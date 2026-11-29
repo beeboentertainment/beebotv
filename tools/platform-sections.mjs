@@ -67,7 +67,7 @@ export function platformMatrixHtml(J, { esc, featureId, iso, requireStamp }) {
     if (!heavy) return '';
     const pairs = cell.evidence.length
       ? [['What we tried', esc(cell.tested)], ['Result', `${esc(cell.word)}${cell.why ? '. ' + esc(cell.why) : ''}`], ['Tested by', esc(cell.who.join('; '))], ['When', whens], ['Build', esc(cell.builds.join(', ') || 'see the dated records')], ['Devices and specs', devs], ['Does not cover', esc(cell.notCovered)], ['Still open', esc(cell.open)], ['Also noticed', esc(cell.note)], ['Feature rows', rowsTxt]]
-      : [['Result', `${esc(cell.word)}. ${esc(cell.why)}`], ['Feature rows', rowsTxt]];
+      : [['Result', `${esc(cell.word)}. ${esc(cell.why)}`], ['Still open', String(cell.open).trim() ? esc(cell.open) : ''], ['Feature rows', rowsTxt]];
     return `<li class="pm-detail" id="${cid(r.id, c.id)}"><h5>${esc(c.name)} ${badge(cell)}</h5><div class="pm-body">${dl(pairs)}</div></li>`;
   };
   const details = M.rows.map((r) => `<details class="pm-rowdetail" id="pm-row-${esc(r.id)}"><summary>${esc(r.question)}: how each box was tested</summary><ul class="pm-details">${M.columns.map((c) => detail(r, c)).join('')}</ul></details>`).join('');

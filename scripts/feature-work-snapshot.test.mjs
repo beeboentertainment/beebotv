@@ -8,6 +8,7 @@ import { validateSnapshot, activityState, codeEstimate, renderActivity, latestCh
 import { readinessAudit, validateReadinessAudit } from '../tools/readiness-audit.mjs';
 import { featureId } from '../tools/feature-directory.mjs';
 import { aiTestedBlock } from '../tools/ai-tested.mjs';
+import { platformMatrixHtml } from '../tools/platform-sections.mjs';
 const require = createRequire(import.meta.url);
 const data = JSON.parse(readFileSync(new URL('../testing-status.json', import.meta.url), 'utf8'));
 const page = readFileSync(new URL('../release-evidence.html', import.meta.url), 'utf8');
@@ -76,6 +77,31 @@ test('long evidence is collapsed below prominent charts and feature cards', () =
   assert.match(page, /<details class="feature-evidence" id="feature-evidence">/);
   assert.ok(page.indexOf('id="platform-matrix"') < page.indexOf('id="feature-work-groups"'));
   assert.ok(page.indexOf('id="feature-work-groups"') < page.indexOf('id="release-changes"'));
+});
+test('the matrix renders an escaped open note for a cell without evidence', () => {
+  const why = 'This platform still needs a check';
+  const open = 'Confirm <save> & retry';
+  const untested = { state: 'untested', why };
+  const input = {
+    features: [],
+    platformMatrix: {
+      columns: [{ id: 'and', name: 'Android' }, { id: 'web', name: 'Web' }],
+      rows: [{ id: 'watchlist', question: 'Edit a watchlist', cells: { and: { ...untested, open: '   ' }, web: { ...untested, open } } }],
+      devices: [],
+      oldPhone: { shortText: 'Galaxy S3, 2012, Android 7.0' }
+    }
+  };
+  const html = platformMatrixHtml(input, { esc: escape, iso: () => '', requireStamp: () => {} });
+  const dom = JSDOM.fragment(html);
+  const web = dom.querySelector('#pm-d-watchlist-web');
+  const android = dom.querySelector('#pm-d-watchlist-and');
+
+  assert.match(web.querySelector('.pm-badge').textContent, /Not tested yet/);
+  assert.ok(web.querySelector('.pm-facts').textContent.includes(why));
+  const openLabel = [...web.querySelectorAll('dt')].find(dt => dt.textContent === 'Still open');
+  assert.equal(openLabel?.nextElementSibling?.textContent, open);
+  assert.equal(web.querySelector('save'), null);
+  assert.doesNotMatch(android.querySelector('.pm-facts').textContent, /Still open/);
 });
 test('card and activity styles include narrow-screen wrapping and visible focus', () => {
   assert.match(css, /\.feature-work-card/);
