@@ -18,6 +18,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const P = require('../site-data/progress-score.js');
 import { platformProgressHtml, platformMatrixHtml } from './platform-sections.mjs';
+import { checklistMarkup, checklistSummary } from './checklist-scores.mjs';
 import { featureId, activityDirectoryMarkup } from './feature-directory.mjs';
 import { readinessAuditMarkup, validateReadinessAudit } from './readiness-audit.mjs';
 import { renderCards, compactEvidenceLayout, codeEstimate, renderRecentEvidence } from './feature-work-snapshot.mjs';
@@ -27,6 +28,8 @@ import { fileURLToPath } from 'node:url';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const J = JSON.parse(readFileSync(join(root, 'testing-status.json'), 'utf8'));
+const checklist = JSON.parse(readFileSync(join(root, 'site-data/checklist-scores.json'), 'utf8'));
+const checklistScore = checklistSummary(checklist);
 const workSnapshot = JSON.parse(readFileSync(join(root, 'site-data/feature-work-snapshot.json'), 'utf8'));
 const problems = P.problems(J); if (problems.length) throw Error(problems.join('\n'));
 validateReadinessAudit(J);
@@ -63,6 +66,7 @@ const stampProblems = [];
 function requireStamp(label, v) { if (v !== undefined && v !== null && !STAMP_RE.test(String(v))) stampProblems.push(`${label}: ${JSON.stringify(v)} needs a date AND time, like "Oct 13, 2026, 2:00 PM Eastern"`); }
 function requireIso(label, v) { if (v !== undefined && v !== null && !ISO_FULL_RE.test(String(v))) stampProblems.push(`${label}: ${JSON.stringify(v)} needs a full ISO timestamp with the Eastern offset, like "2026-10-13T14:00:00-04:00"`); }
 function checkStamps(Jd) {
+  for (const key of ['updatedEastern', 'countedThroughEastern']) requireStamp('checklist.' + key, checklist[key] || '');
   requireStamp('updatedEastern', Jd.updatedEastern);
   requireStamp('previousUpdatedEastern', Jd.previousUpdatedEastern);
   requireIso('updated', Jd.updated);
@@ -232,7 +236,8 @@ const upd = J.updatedEastern || '';
 const THEAD = '<thead><tr><th scope="col">Feature</th><th scope="col">Status</th><th scope="col" aria-label="Progress">Done</th><th scope="col">Checks<span class="feature-check-legend"> (Built / Automated tests / Real device / Real-world check / Ready to call Available)</span></th><th scope="col">Last tested</th></tr></thead>';
 
 let sec = `<section class="evidence-section" id="features" aria-labelledby="features-title">
-<span class="evidence-kicker">Progress by feature${upd ? ` · last updated ${esc(upd)}` : ''}</span><h2 id="features-title">Every feature: how far along, and what gets it to 100%.</h2>
+<span class="evidence-kicker">Weighted snapshot${upd ? ` · ${esc(upd)}` : ''}</span><h2 id="features-title">Earlier readiness scores by feature</h2>
+<p><a href="#checklist-scores">See the latest test checklist scores and dated pass records.</a></p>
 <p><strong>How the percentage works.</strong> ${esc(J.scoring.rule)} The Emulator step (98%) counts only a recorded emulator or test-PC run of the public build; the separate tag &ldquo;Fixed in next update &ndash; emulator passed&rdquo; is about newer, not yet public code and never changes the percentage. Realistic AI checks on real devices may count toward Real-world when the evidence covers actual use. Muted or state-only checks cannot prove behavior they did not judge. Only Nick records Ready. Each row lists its limits; all listed checks passing does not mean a feature can never fail.</p>
 `;
 if (markers) {
@@ -329,7 +334,7 @@ for (const g of groups) {
 }
 sec += '</div>';
 const top = features.filter(f => f.percentComplete >= 100).length;
-sec += `<p><strong>Across all ${features.length} features the average is ${overall}%.</strong> That average mixes features that are well along with features that are only plans, so use the individual rows. ${top === 0 ? 'No feature is at 100% today, because none has yet passed a real-world check and a readiness review together.' : `${top} feature${top === 1 ? ' is' : 's are'} at 100%.`}</p>\n`;
+sec += `<p><strong>The weighted snapshot averaged ${overall}% across ${features.length} features.</strong> ${top} had reached the snapshot’s Ready mark.</p>\n`;
 sec += '<p id="data-download">Machine-readable copy of this progress data: <a href="/testing-status.json">testing-status.json</a> (feature, status, percent, the checks, last tested date, what is left and, while markers are on, what changed and when). Search engines and tools can read it.</p>\n    </section>';
 const workHeaderEnd = sec.indexOf('</h2>') + '</h2>'.length;
 const workFooterStart = sec.indexOf('<p id="data-download">');
@@ -404,10 +409,8 @@ if (J.hero) {
 const hn = (J.historyNew || []).map(e => `<details class="history-entry"><summary><span class="history-date"><time datetime="${esc(e.iso)}">${esc(e.date)}</time></span><span class="history-headline">${esc(e.headline)}</span></summary><div class="history-body"><p><strong>What was tested:</strong> ${esc(e.tested)}</p><p><strong>What happened:</strong> ${esc(e.happened)}</p></div></details>`).join('\n');
 html = html.replace(/<!--HISTORY-NEW-->[\s\S]*?<!--\/HISTORY-NEW-->/, () => `<!--HISTORY-NEW-->${hn}<!--/HISTORY-NEW-->`);
 
-// Top stamp, read from updatedEastern.
-const stampHtml = upd
-  ? `<!--STATUS-STAMP--><p class="site-stamp" id="site-updated"><strong>Site last updated:</strong> <time${iso(upd) ? ` datetime="${iso(upd)}"` : ''}>${esc(upd)}</time>${markers && changedCount ? ` · <a href="#features">${changedCount} feature${changedCount === 1 ? '' : 's'} changed since the previous update</a>` : ''}</p><!--/STATUS-STAMP-->`
-  : '<!--STATUS-STAMP--><!--/STATUS-STAMP-->';
+const checklistAt = checklist.updatedEastern;
+const stampHtml = `<!--STATUS-STAMP--><p class="site-stamp" id="site-updated"><strong>Site last updated:</strong> <time datetime="${iso(checklistAt)}">${esc(checklistAt)}</time> · <a href="#checklist-scores">See the latest scores</a></p><!--/STATUS-STAMP-->`;
 if (html.includes('<!--STATUS-STAMP-->')) html = html.replace(/<!--STATUS-STAMP-->[\s\S]*?<!--\/STATUS-STAMP-->/, () => stampHtml);
 else html = html.replace('<section class="evidence-hero"', () => `${stampHtml}\n    <section class="evidence-hero"`);
 
@@ -473,14 +476,19 @@ if (csRe.test(html)) {
  html=html.replace(csRe,()=>'<!--CODE-STATUS-SUMMARY--><section class="evidence-section code-status-summary" id="code-status" aria-labelledby="code-status-title"><p>Where Beebo stands · updated '+esc(upd)+'</p><h2 id="code-status-title">Code completion: not yet verified. Device and real-world checks recorded: '+o.humanTestingDone+'%.</h2><p>'+o.features+' features; '+o.codeItemsLeft+' code items remain. The recorded-check percentage is not a code-completion estimate. Use the feature scores and evidence for readiness.</p>'+groups+'</section><!--/CODE-STATUS-SUMMARY-->');
 }
 
+const checklistBlock = checklistMarkup(checklist, checklistScore, esc);
+html = html.replace(/\s*<!--CHECKLIST-SCORES-->[\s\S]*?<!--\/CHECKLIST-SCORES-->/, '');
+if (!html.includes('<!--/READY-BANNER-->')) throw new Error('Missing checklist insertion marker');
+html = html.replace('<!--/READY-BANNER-->', () => `<!--/READY-BANNER-->\n    ${checklistBlock}`);
+
 // Description dates and JSON-LD.
-const sd = upd; // the full date-and-time stamp, never the bare date
+const sd = checklist.updatedEastern;
 const STAMP_IN_TEXT = '[A-Z][a-z]{2} \\d{1,2}, \\d{4}(?:, \\d{1,2}:\\d{2} (?:AM|PM) Eastern)?';
 if (sd) html = html.replace(new RegExp(`Beebo testing status, updated ${STAMP_IN_TEXT}:`, 'g'), `Beebo testing status, updated ${sd}:`);
 html = html.replace(/(<script type="application\/ld\+json" id="testing-ld">)([\s\S]*?)(<\/script>)/, (all, a, body, c) => {
   const ld = JSON.parse(body);
   if (sd) ld.description = ld.description.replace(new RegExp(`updated ${STAMP_IN_TEXT}:`), `updated ${sd}:`);
-  if (iso(upd)) ld.dateModified = iso(upd);
+  if (iso(sd)) ld.dateModified = iso(sd);
   ld.mainEntity.numberOfItems = features.length;
   ld.mainEntity.itemListElement = features.map((f, i) => {
     const n = SCORED.filter(k => f.checks?.[k]).length;
@@ -563,8 +571,7 @@ if (process.argv.includes('--check')) {
 // historical body is preserved; only this generated summary follows the data.
 const progressPath = join(root, 'progress-update.html');
 const progressBefore = readFileSync(progressPath, 'utf8');
-const waitingFeatures = features.filter(f => f.percentComplete === 99).length;
-const currentProgress = `<!--CURRENT-EVIDENCE--><aside class="progress-note" aria-label="Current evidence summary"><p><strong>Current record: ${esc(upd)}.</strong> The weighted score is ${J.overallAveragePercent}% across ${features.length} features. ${features.filter(f => f.percentComplete === 100).length} features retain the final Ready mark and ${waitingFeatures} ${waitingFeatures === 1 ? 'is' : 'are'} at 99%. Device and real-world checklist records: ${J.codeVsHuman.overall.humanTestingDone}%. Code completion: not yet verified. ${J.codeVsHuman.overall.codeItemsLeft} code items remain in the roadmap. These are recorded checks, not a claim that the app is bug-free. <a href="release-evidence.html#features">Read the current per-feature evidence</a>. The report below is dated history; its older numbers describe that earlier record.</p></aside><!--/CURRENT-EVIDENCE-->`;
+const currentProgress = `<!--CURRENT-EVIDENCE--><aside class="progress-note" aria-label="Current evidence summary"><p><strong>${checklistScore.headline}.</strong> Checklist updated ${esc(checklist.updatedEastern)}. <a href="release-evidence.html#checklist-scores">See the scores, builds and dates by platform and feature</a>.</p><p>Code completion: not yet verified.</p><p>The ${esc(upd)} weighted snapshot averaged ${overall}% across ${features.length} features. Device and real-world checklist records: ${J.codeVsHuman.overall.humanTestingDone}%. The report below is dated history.</p></aside><!--/CURRENT-EVIDENCE-->`;
 const progressOut = progressBefore.includes('<!--CURRENT-EVIDENCE-->')
   ? progressBefore.replace(/<!--CURRENT-EVIDENCE-->[\s\S]*?<!--\/CURRENT-EVIDENCE-->/, () => currentProgress)
   : progressBefore.replace(/(<main\b[^>]*>)/, (_, tag) => tag + '\n' + currentProgress);
@@ -573,3 +580,16 @@ if (process.argv.includes('--check')) {
     console.error('progress-update.html current summary is out of date'); process.exitCode = 1;
   }
 } else if (progressBefore !== progressOut) writeFileSync(progressPath, progressOut);
+
+const testingPath = join(root, 'testing.html');
+const testingBefore = readFileSync(testingPath, 'utf8');
+const testingSummary = `<!--CHECKLIST-SUMMARY--><section class="note evidence-scope" aria-labelledby="checklist-summary-title"><h2 id="checklist-summary-title">Latest test checklist scores</h2><p><strong>${checklistScore.headline}.</strong> Updated ${esc(checklist.updatedEastern)}.</p><p><a href="/release-evidence.html#checklist-scores">See scores and dated test records by platform and feature</a></p></section><!--/CHECKLIST-SUMMARY-->`;
+const testingBase = testingBefore.replace(/<!--CHECKLIST-SUMMARY-->[\s\S]*?<!--\/CHECKLIST-SUMMARY-->\r?\n/, '');
+const exampleSection = '<section class="section" aria-labelledby="examples-title">';
+if (!testingBase.includes(exampleSection)) throw new Error('Missing testing checklist insertion marker');
+const testingOut = testingBase.replace(exampleSection, () => testingSummary + '\n' + exampleSection);
+if (process.argv.includes('--check')) {
+  if (testingBefore !== testingOut) {
+    console.error('testing.html checklist summary is out of date'); process.exitCode = 1;
+  }
+} else if (testingBefore !== testingOut) writeFileSync(testingPath, testingOut);

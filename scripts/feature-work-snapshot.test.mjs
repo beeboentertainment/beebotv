@@ -222,7 +222,8 @@ test('current summaries show code completion as unknown and preserve the dated p
  for(const feature of data.features)assert.equal(feature.codeCompletionPercent,null,feature.name);
  const report=readFileSync(new URL('../progress-update.html',import.meta.url),'utf8');
  assert.equal((report.match(/<!--CURRENT-EVIDENCE-->/g)||[]).length,1);
- assert.ok(report.includes(`The weighted score is ${data.overallAveragePercent}% across ${data.features.length} features.`));
+ assert.ok(report.includes(`The ${data.updatedEastern} weighted snapshot averaged ${data.overallAveragePercent}% across ${data.features.length} features.`));
+ assert.match(report, /listed checks passed.*release-evidence\.html#checklist-scores/);
  assert.ok(report.includes(`Device and real-world checklist records: ${data.codeVsHuman.overall.humanTestingDone}%.`));
  assert.match(report,/The report below is dated history/);
  assert.match(report,/October 23 and October 24/);
