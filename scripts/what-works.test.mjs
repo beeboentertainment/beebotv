@@ -88,6 +88,16 @@ test('a row held by percentCap goes in the "more checks to come" group with its 
   assert.throws(() => whatWorksData(bad), /needs a scoreNote/);
 });
 
+test('private details in a held-at note or an open-issue line stop the build', () => {
+  const note = fixture({ a: [check('1', 'Pass')] });
+  note.status.features[0].percentCap = 99;
+  note.status.features[0].scoreNote = 'Held at 99%: seen on 192.168.1.20.';
+  assert.throws(() => whatWorksData(note), /scoreNote would show an IP address/);
+  const issue = fixture({ a: [check('1', 'Pass')] });
+  issue.status.features[0].issueReview = { minor: [{ issue: 'Reported by nick@example.com', evidence: 'x' }] };
+  assert.throws(() => whatWorksData(issue), /issue line would show an e-mail address/);
+});
+
 test('plain customer wording replaces a check name that reads like the old problem', () => {
   const f = fixture({ a: [check('1', 'Pass', { name: 'Keep me signed in said not available' })] });
   f.wording = { 1: 'Keep me signed in is available' };

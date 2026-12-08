@@ -26,7 +26,7 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const SITE = 'https://www.beeboentertainment.com';
 const STATUSES = ['Available', 'Beta', 'In development', 'Planned'];
 const REAL = ['yes', 'partly', 'no'];
-const NOT_COUNTED = ['Dropped', 'Retired', 'Paused'];
+const NOT_COUNTED = ['Dropped', 'Retired', 'In development'];
 
 const data = JSON.parse(read('site-data/what-we-offer.json'));
 

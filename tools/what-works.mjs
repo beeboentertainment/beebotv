@@ -90,6 +90,11 @@ export function whatWorksData({ status, checklist, map, directory, wording = {} 
     const capped = Number.isInteger(f.percentCap) && f.percentCap < 100;
     if (capped && !f.scoreNote) throw new Error(`${f.name}: percentCap needs a scoreNote to print on the page`);
     const issueLines = ((f.issueReview && f.issueReview.minor) || []).map((i) => i.issue);
+    // Text printed from the row (the held-at note and the open-issue lines) gets the same privacy scan as the check names.
+    for (const [what, text] of [...(capped ? [['scoreNote', f.scoreNote]] : []), ...issueLines.map((t) => ['issue line', t])]) {
+      const bad = privacyProblems(String(text));
+      if (bad.length) throw new Error(`${f.name}: ${what} would show ${bad.join(', ')} on the public page`);
+    }
     shown.push({
       name: f.name,
       id: dirById.get(f.name) || null,
