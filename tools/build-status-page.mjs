@@ -25,6 +25,7 @@ import { renderCards, compactEvidenceLayout, codeEstimate, renderRecentEvidence 
 import { join, dirname } from 'node:path';
 import { loadAiTested, validateAiTested, aiTestedBlock, needsDeviceSection } from './ai-tested.mjs';
 import { fileURLToPath } from 'node:url';
+import { syncWhatWorksPage } from './what-works.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const J = JSON.parse(readFileSync(join(root, 'testing-status.json'), 'utf8'));
@@ -591,15 +592,20 @@ if (process.argv.includes('--check')) {
   }
 } else if (progressBefore !== progressOut) writeFileSync(progressPath, progressOut);
 
+// A CRLF working copy (Windows autocrlf) is the same page: compare without line-ending noise.
+const sameText = (a, b) => a.replace(/\r\n/g, '\n') === b.replace(/\r\n/g, '\n');
 const testingPath = join(root, 'testing.html');
 const testingBefore = readFileSync(testingPath, 'utf8');
-const testingSummary = `<!--CHECKLIST-SUMMARY--><section class="note evidence-scope" aria-labelledby="checklist-summary-title"><h2 id="checklist-summary-title">Latest test checklist scores</h2><p><strong>${checklistScore.headline}.</strong> Updated ${esc(checklist.updatedEastern)}.</p><p><a href="/release-evidence.html#checklist-scores">See scores and dated test records by platform and feature</a></p></section><!--/CHECKLIST-SUMMARY-->`;
+const testingSummary = `<!--CHECKLIST-SUMMARY--><section class="note evidence-scope" aria-labelledby="checklist-summary-title"><h2 id="checklist-summary-title">Latest test checklist scores</h2><p><strong>${checklistScore.headline}.</strong> Updated ${esc(checklist.updatedEastern)}.</p><p><a href="/release-evidence.html#checklist-scores">See scores and dated test records by platform and feature</a> · <a href="/what-works.html">What we know works</a></p></section><!--/CHECKLIST-SUMMARY-->`;
 const testingBase = testingBefore.replace(/<!--CHECKLIST-SUMMARY-->[\s\S]*?<!--\/CHECKLIST-SUMMARY-->\r?\n/, '');
 const exampleSection = '<section class="section" aria-labelledby="examples-title">';
 if (!testingBase.includes(exampleSection)) throw new Error('Missing testing checklist insertion marker');
 const testingOut = testingBase.replace(exampleSection, () => testingSummary + '\n' + exampleSection);
 if (process.argv.includes('--check')) {
-  if (testingBefore !== testingOut) {
+  if (!sameText(testingBefore, testingOut)) {
     console.error('testing.html checklist summary is out of date'); process.exitCode = 1;
   }
-} else if (testingBefore !== testingOut) writeFileSync(testingPath, testingOut);
+} else if (!sameText(testingBefore, testingOut)) writeFileSync(testingPath, testingOut);
+
+// The public "What we know works" page is generated from the same checklist (tools/what-works.mjs).
+if (!syncWhatWorksPage(root, process.argv.includes('--check'))) { console.error('what-works.html is out of date: run node tools/build-status-page.mjs'); process.exitCode = 1; }

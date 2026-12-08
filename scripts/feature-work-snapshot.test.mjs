@@ -96,13 +96,17 @@ test('public snapshot has exactly the public feature names and no private proven
 });
 // The dated data changes over time. Guard public readiness against the previous
 // published record rather than pinning the live data to an obsolete November 7 snapshot.
-const PRIOR14=JSON.parse(execFileSync('git',['show','95ac8f2433c57dd9cf30a7d172609ddabab3c5d1:testing-status.json'],{cwd:new URL('..',import.meta.url),encoding:'utf8',maxBuffer:10*1024*1024,windowsHide:true}));
+// Dec 8, 2026: Nick removed TalkBack from the Accessibility row's name; older published snapshots still use the old name.
+const RENAMED={'Accessibility choices (large text, high contrast, reduced motion, TalkBack)':'Accessibility choices (large text, high contrast, reduced motion)'};
+const renameRows=(d)=>{for(const f of d.features)if(RENAMED[f.name])f.name=RENAMED[f.name];return d;};
+const PRIOR14=renameRows(JSON.parse(execFileSync('git',['show','95ac8f2433c57dd9cf30a7d172609ddabab3c5d1:testing-status.json'],{cwd:new URL('..',import.meta.url),encoding:'utf8',maxBuffer:10*1024*1024,windowsHide:true})));
 test('new evidence preserves availability and final acceptance while requiring recorded support for new checks',()=>{
  for(const old of PRIOR14.features){
   const current=data.features.find(f=>f.name===old.name);
   assert.equal(current.status,old.status,old.name+': no release inferred');
   assert.ok(!(current.checks['Ready to call Available']&&!old.checks['Ready to call Available']),old.name+': no new owner acceptance');
-  if(current.openIssues)assert.ok(current.percentComplete<=90,old.name+': unresolved failure cap');
+  // A breaking open issue caps the row at 90; minor issues (openIssuesMinor, Nick Dec 8, 2026) do not.
+  if((current.openIssues||0)-(current.openIssuesMinor||0)>0)assert.ok(current.percentComplete<=90,old.name+': unresolved failure cap');
   for(const check of ['Real device','Real-world check','Emulator']){
    if(current.checks[check]&&!old.checks[check]){
     assert.ok(current.deviceTests.some(r=>r.result==='PASS'&&r.ticks?.includes(check)&&r.sourceCommentIds?.length&&/PUBLIC/.test(r.build)),old.name+': new '+check+' needs a dated public-build report');
@@ -170,7 +174,7 @@ test('the dated percentage audit accounts for all 70 rows and keeps evidence gap
  assert.equal(readinessAudit.features.length,70);
  assert.equal(readinessAudit.features.filter(f=>f.outcome==='evidence-gap').length,7);
  // Each row compares against the immediately preceding published evidence update on November 19.
- const prior=JSON.parse(execFileSync('git',['show','65f6473a7ecd2da355ba11d42c851571c9693b27:testing-status.json'],{cwd:new URL('..',import.meta.url),encoding:'utf8',maxBuffer:10*1024*1024,windowsHide:true}));
+ const prior=renameRows(JSON.parse(execFileSync('git',['show','65f6473a7ecd2da355ba11d42c851571c9693b27:testing-status.json'],{cwd:new URL('..',import.meta.url),encoding:'utf8',maxBuffer:10*1024*1024,windowsHide:true})));
  for(const current of data.features){
   const previous=prior.features.find(f=>f.name===current.name);
   const row=readinessAudit.features.find(f=>f.featureId===featureId(current));

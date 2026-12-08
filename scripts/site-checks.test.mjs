@@ -59,7 +59,7 @@ test('feature check still rejects a real content change', () => {
 test('shell check covers current canonical pages and explicit standalone exceptions', () => {
   const result = run('scripts/check-site-shell.mjs');
   assert.equal(result.code, 0, result.output);
-  assert.match(result.output, /116 canonical pages; 99 unchanged exceptions \(215 HTML files total\)/);
+  assert.match(result.output, /117 canonical pages; 99 unchanged exceptions \(216 HTML files total\)/);
 });
 
 test('dependencies and local check snapshots are outside the website inventory', () => {
@@ -69,7 +69,7 @@ test('dependencies and local check snapshots are outside the website inventory',
   }
   const result = run('scripts/check-site-shell.mjs');
   assert.equal(result.code, 0, result.output);
-  assert.match(result.output, /215 HTML files total/);
+  assert.match(result.output, /216 HTML files total/);
 });
 
 test('shell check rejects an edited page body against its base', () => {
