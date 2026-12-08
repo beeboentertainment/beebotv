@@ -54,7 +54,7 @@ export function checklistMarkup(data, summary, esc) {
 <span class="evidence-kicker">Checklist updated <time>${esc(data.updatedEastern)}</time></span>
 <h2 id="checklist-scores-title">Latest test checklist scores</h2>
 <p><strong>${summary.headline}</strong> across Android phone, Windows app, Chrome player and Google TV. Results counted through ${esc(data.countedThroughEastern)}.</p>
-<p>Each score uses the newest conclusive result for each listed check across the builds we tested. A failed check stays open until it passes. A blocked, partial or unrun attempt adds no pass. A feature reaches 100% when every check in its list has a passing result. Older build results describe the builds and test setups shown.</p>
+<p>Each score uses the newest conclusive result for each listed check across the builds we tested. A failed check stays open until it passes. A blocked, partial or unrun attempt adds no pass. A feature reaches 100% when every check in its list has a passing result, on any build, with no later failure (Nick, Dec 8, 2026). Older build results describe the builds and test setups shown; a build label is the app version that was tested, which can be a test build that is not public yet. One check that Nick deferred (captions on a TV) is left out of the lists.</p>
 <p>Some Chrome results were reported without the tested build number. Earlier dated passes with a recorded build are shown where available. Android Auto and other TV checks are listed separately from the four-platform total.</p>
 ${platformRows}
 </section><!--/CHECKLIST-SCORES-->`;

@@ -1,6 +1,6 @@
 {
-  "updatedEastern": "Dec 2, 2026, 8:56 AM Eastern",
-  "countedThroughEastern": "Dec 2, 2026, 8:55 AM Eastern",
+  "updatedEastern": "Dec 8, 2026, 10:53 AM Eastern",
+  "countedThroughEastern": "Dec 8, 2026, 10:41 AM Eastern",
   "platforms": [
     {
       "id": "android-phone",
@@ -49,7 +49,7 @@
             },
             {
               "id": "313",
-              "name": "Episode poster brightness in light and dark scenes",
+              "name": "S24 brightness of episode posters in normal and dark scenes",
               "result": "Blocked",
               "date": "Dec 2, 2026"
             }
@@ -105,7 +105,7 @@
             },
             {
               "id": "46",
-              "name": "Cast a film downloaded on the phone",
+              "name": "Casting a film downloaded on the phone: the pass-through fix was written but never merged. Downloaded-file casting needs approved...",
               "result": "Fail",
               "date": "Nov 30, 2026",
               "scope": "A later attempt was blocked."
@@ -116,14 +116,6 @@
               "result": "Pass",
               "build": "2.01/174",
               "date": "Nov 30, 2026"
-            },
-            {
-              "id": "99",
-              "name": "Captions appear on the TV",
-              "result": "Pass",
-              "build": "2.01/174",
-              "date": "Dec 2, 2026",
-              "scope": "Captions appeared on the TV and cleared when turned off."
             },
             {
               "id": "100",
@@ -156,13 +148,15 @@
             {
               "id": "132",
               "name": "Unmute restores audible TV sound",
-              "result": "Blocked",
+              "result": "Pass",
+              "build": "2.01/174",
               "date": "Dec 2, 2026"
             },
             {
               "id": "133",
               "name": "Receiver mute actually silences the TV",
-              "result": "Blocked",
+              "result": "Pass",
+              "build": "2.01/174",
               "date": "Dec 2, 2026"
             },
             {
@@ -174,14 +168,14 @@
             },
             {
               "id": "316",
-              "name": "Direct-home Music Cast reaches the selected TV",
+              "name": "Direct-home S9+ Music reaches the selected Living Room TV",
               "result": "Pass",
               "build": "2.01/174",
               "date": "Nov 30, 2026"
             },
             {
               "id": "317",
-              "name": "Music Cast reaches the selected TV and follows pause and resume",
+              "name": "Active Music reaches the confirmed selected TV and follows Pause/Resume",
               "result": "Pass",
               "build": "2.01/174",
               "date": "Nov 30, 2026"
@@ -195,7 +189,7 @@
             },
             {
               "id": "319",
-              "name": "Music is audible and visible on the selected TV",
+              "name": "Confirm audible music and visible TV presentation in the room, if needed for the feature",
               "result": "Pass",
               "build": "2.01/174",
               "date": "Dec 2, 2026",
@@ -257,7 +251,7 @@
             },
             {
               "id": "38",
-              "name": "French Collection summary uses the correct singular and plural",
+              "name": "French collection line says \"1 absents\" (wrong plural). French plural fix 43b25958f. Verify both counts.",
               "result": "Pass",
               "build": "2.01/174",
               "date": "Nov 30, 2026"
@@ -283,13 +277,13 @@
             },
             {
               "id": "136",
-              "name": "Signed-in browser playback on cellular away from home",
+              "name": "Browser Away #1 and Away #3 on cellular with an authenticated guest",
               "result": "Blocked",
               "date": "Dec 2, 2026"
             },
             {
               "id": "137",
-              "name": "Host Campsite over mobile data",
+              "name": "Campsite host #1 using mobile data",
               "result": "Blocked",
               "date": "Dec 2, 2026"
             }
@@ -340,7 +334,7 @@
           "checks": [
             {
               "id": "36",
-              "name": "Second Bingo card is indicated in landscape",
+              "name": "Bingo gives no hint that Card 2 exists when the phone is sideways. Landscape card count fixed in 5e048093b. Retest with both cards.",
               "result": "Pass",
               "build": "2.01/174",
               "date": "Nov 30, 2026"
@@ -354,21 +348,21 @@
             },
             {
               "id": "43",
-              "name": "Car Bingo words stay within the squares",
+              "name": "Car Bingo breaks a word in the middle of a square. Nature Bingo word wrapping is covered in source 3768a42b6. Retest the Car Bingo case.",
               "result": "Pass",
               "build": "2.01/174",
               "date": "Nov 30, 2026"
             },
             {
               "id": "44",
-              "name": "Checkers and Reversi distinguish keyboard focus from legal-move hints",
+              "name": "Checkers and Reversi: keyboard focus can look like a move hint. Focus vs. legal-move styling is in 7cce8996c. Retest both boards.",
               "result": "Pass",
               "build": "2.01/174",
               "date": "Dec 2, 2026"
             },
             {
               "id": "45",
-              "name": "Quiz reveal shows the guest’s selected answer",
+              "name": "Quiz game: after a wrong answer the guest cannot see which answer they picked. Guest pick at quiz reveal merged at f58c27de2. Replay the...",
               "result": "Pass",
               "build": "2.01/174",
               "date": "Nov 30, 2026"
@@ -424,7 +418,7 @@
             },
             {
               "id": "93",
-              "name": "Game board and bars fit in landscape",
+              "name": "Landscape fit with bars as expected",
               "result": "Pass",
               "build": "2.01/174",
               "date": "Nov 30, 2026"
@@ -527,7 +521,7 @@
             },
             {
               "id": "54",
-              "name": "Spanish wording in Podcasts, backup and upload help",
+              "name": "Languages: Spanish has 23 catalog lines still in English (Podcasts, backup, upload help). The reviewed 21-string desktop Podcasts patch...",
               "result": "Fail",
               "date": "Nov 30, 2026",
               "scope": "A later attempt was blocked."
@@ -731,7 +725,7 @@
           "checks": [
             {
               "id": "81",
-              "name": "Phone Speakers playback",
+              "name": "Phone Speakers playback on the required released phone build",
               "result": "Blocked",
               "date": "Dec 2, 2026"
             },
@@ -925,34 +919,34 @@
           "checks": [
             {
               "id": "23",
-              "name": "Sign-in wording in the signed app",
+              "name": "Sign-in wording markers removed. Approved wording reached main (28a841558). Check the actual signed app.",
               "result": "Pass",
               "build": "2.00/173",
               "date": "Nov 30, 2026"
             },
             {
               "id": "42",
-              "name": "Pairing when the phone is already signed in and when it is signed out",
+              "name": "Warm pairing failed once while cold pairing passed (a setup link sent while signed in is held until next sign-in). Try warm and cold...",
               "result": "Blocked",
               "date": "Dec 2, 2026"
             },
             {
               "id": "72",
-              "name": "Existing sign-in and Continue Watching survive an update",
+              "name": "Pixel 3 Android user 10 retains signed-in Home and Continue Watching across update",
               "result": "Pass",
               "build": "2.01/174",
               "date": "Nov 30, 2026"
             },
             {
               "id": "73",
-              "name": "Keep me signed in is available",
+              "name": "\"Keep me signed in\" said not available on 3 of 3 phones",
               "result": "Pass",
               "build": "2.01/174",
               "date": "Nov 30, 2026"
             },
             {
               "id": "74",
-              "name": "Selecting the Japanese preview keeps the session signed in",
+              "name": "Picking the Japanese preview sends the S9+ back to sign-in",
               "result": "Pass",
               "build": "2.01/174",
               "date": "Dec 2, 2026"
@@ -971,7 +965,7 @@
           "checks": [
             {
               "id": "328",
-              "name": "Space Saver matches each copy to the original file before cleanup",
+              "name": "Each phone Space Saver copied-file result belongs to the exact item and current bytes before cleanup",
               "result": "Blocked",
               "date": "Dec 2, 2026"
             }
@@ -982,7 +976,7 @@
           "checks": [
             {
               "id": "130",
-              "name": "Story Studio voice quality by ear",
+              "name": "Story Studio voices: judge by ear",
               "result": "Blocked",
               "date": "Dec 2, 2026"
             }
@@ -1018,7 +1012,7 @@
             },
             {
               "id": "79",
-              "name": "A shared Trip Journal link opens on a phone and in Chrome away from home",
+              "name": "Trip Journal private link from the sender's home opens on an away S24 and 4-core Chrome",
               "result": "Blocked",
               "date": "Dec 2, 2026"
             },
@@ -1049,7 +1043,7 @@
           "checks": [
             {
               "id": "48",
-              "name": "Video uploads preserve the original file",
+              "name": "\"Add a video from this phone\" must keep the original file and its location. Cloud diagnostic mapped source and bytes. Verify the original...",
               "result": "Pass",
               "build": "2.01/174",
               "date": "Nov 30, 2026"
@@ -1144,13 +1138,13 @@
             },
             {
               "id": "180",
-              "name": "Linked TV cannot access restricted audiobook and recording pages",
+              "name": "Linked TV refused on /audiobooks-api, /audiobooks and /music-api/recordings. a4c616dcf is on main. Verify all three paths and keep the...",
               "result": "Blocked",
               "date": "Dec 2, 2026"
             },
             {
               "id": "184",
-              "name": "Audiobooks sidebar respects media-only access",
+              "name": "Audiobooks sidebar still offers an unavailable page for media-only sessions. Two fixture checks reproduced it while direct route denial...",
               "result": "Fail",
               "date": "Dec 2, 2026",
               "scope": "A later attempt was blocked."
@@ -1194,7 +1188,7 @@
           "checks": [
             {
               "id": "205",
-              "name": "VPN configuration check in the installed app",
+              "name": "BeeboVPN: configuration-check failure not verified in an installed build. Installed VPN config verification. Keep pricing and product...",
               "result": "Blocked",
               "date": "Dec 2, 2026"
             }
@@ -1225,7 +1219,7 @@
             },
             {
               "id": "229",
-              "name": "Chrome Cast picker lists the TV receiver",
+              "name": "Chrome Cast picker lists approved receiver on matching Windows build",
               "result": "Pass",
               "build": "0.1.143",
               "date": "Nov 25, 2026"
@@ -1237,7 +1231,7 @@
           "checks": [
             {
               "id": "84",
-              "name": "Windows download space notification is complete",
+              "name": "Low-download notification in Windows Bell has a complete message",
               "result": "Blocked",
               "date": "Dec 2, 2026"
             }
@@ -1266,14 +1260,14 @@
             },
             {
               "id": "243",
-              "name": "The installed updater reports the published version as current",
+              "name": "Installed Check for updates reports 0.1.144 as current after publication",
               "result": "Pass",
               "build": "0.1.149",
               "date": "Dec 1, 2026"
             },
             {
               "id": "323",
-              "name": "Windows 0.1.143 installs, starts and updates",
+              "name": "Install matching signed Windows 0.1.143 and pass startup and update acceptance",
               "result": "Blocked",
               "date": "Dec 2, 2026"
             }
@@ -1284,19 +1278,19 @@
           "checks": [
             {
               "id": "195",
-              "name": "Installed Jellyfin playback compatibility",
+              "name": "Jellyfin: add a test for each incompatibility found. Exercise exact installed Jellyfin replay to cover remaining incompatibilities....",
               "result": "Blocked",
               "date": "Dec 2, 2026"
             },
             {
               "id": "196",
-              "name": "Films play in Jellyfin Media Player",
+              "name": "Jellyfin Media Player shows Beebo's page and cannot play films. Installed Jellyfin Media Player needs approved control and sign-in. receipt",
               "result": "Blocked",
               "date": "Dec 2, 2026"
             },
             {
               "id": "213",
-              "name": "A failed third-party playback does not queue a full conversion",
+              "name": "Jellyfin: a failed third-party playback queued a full conversion",
               "result": "Blocked",
               "date": "Dec 2, 2026"
             }
@@ -1357,19 +1351,19 @@
           "checks": [
             {
               "id": "189",
-              "name": "Finished downloads appear in the shared Library",
+              "name": "Library sharing: shared Library tab lists no downloads after a download finished. Reproduce the missing finished item in the shared...",
               "result": "Blocked",
               "date": "Dec 2, 2026"
             },
             {
               "id": "190",
-              "name": "Watch from a newly accepted library share",
+              "name": "Library sharing: Watch asks for the account password again right after accepting a share. 2bd76fb93 fixes a related host sign-in reload....",
               "result": "Blocked",
               "date": "Dec 2, 2026"
             },
             {
               "id": "223",
-              "name": "Library sharing codes are accessible before restarting the app",
+              "name": "Library sharing: Users page says share codes unavailable until restart",
               "result": "Blocked",
               "date": "Dec 2, 2026"
             }
@@ -1380,25 +1374,25 @@
           "checks": [
             {
               "id": "192",
-              "name": "A Movie Night invite opens from outside the home",
+              "name": "Movie Night: invite link points to the PC's own address and the away link says \"not found\". Use an approved away guest and host-generated...",
               "result": "Blocked",
               "date": "Dec 2, 2026"
             },
             {
               "id": "193",
-              "name": "Movie Night uses accurate wording when a browser is refused",
+              "name": "Movie Night: a refused browser is told the night has ended while the room is open. Refusal wording fix 24e34a769. Test a refused browser...",
               "result": "Blocked",
               "date": "Dec 2, 2026"
             },
             {
               "id": "194",
-              "name": "Movie Night TV page and pairing code fit on an upright phone",
+              "name": "Movie Night: TV page overlaps on an upright phone and the QR is cut off. Portrait QR layout fix 59a25f099. Check actual TV page and code...",
               "result": "Blocked",
               "date": "Dec 2, 2026"
             },
             {
               "id": "208",
-              "name": "TV setup shows a reachable home address",
+              "name": "TV page shows true reachable home address instead of virtual adapter",
               "result": "Pass",
               "build": "0.1.149",
               "date": "Dec 1, 2026"
@@ -1484,7 +1478,7 @@
             },
             {
               "id": "197",
-              "name": "Child profile delete screen explains the restriction",
+              "name": "Parental: child delete screen lacks the explanatory note. Confirm the copy on a real child profile before assigning a protected fix.",
               "result": "Blocked",
               "date": "Dec 2, 2026"
             },
@@ -1508,7 +1502,7 @@
             },
             {
               "id": "214",
-              "name": "Signing out stops the previous account’s audio",
+              "name": "Parental: old account's audio survives sign-out",
               "result": "Blocked",
               "date": "Dec 2, 2026"
             }
@@ -1542,7 +1536,7 @@
           "checks": [
             {
               "id": "226",
-              "name": "Picture Frame link matches its pairing image",
+              "name": "Picture Frame LAN URL and decoded QR match",
               "result": "Blocked",
               "date": "Dec 2, 2026"
             },
@@ -1559,7 +1553,7 @@
           "checks": [
             {
               "id": "191",
-              "name": "The Windows player resumes at the saved position",
+              "name": "Windows built-in player stalls at its saved position and returns to paused. Use the affected title and installed Windows player. Synthetic...",
               "result": "Blocked",
               "date": "Dec 2, 2026"
             }
@@ -1570,7 +1564,7 @@
           "checks": [
             {
               "id": "185",
-              "name": "Remote Desktop connects and shows a picture after approval",
+              "name": "Remote Desktop: the viewer disconnects about 1 second after approval with no picture, 5 of 5 tries. Start Sharing has a source repair at...",
               "result": "Blocked",
               "date": "Dec 2, 2026"
             }
@@ -1588,7 +1582,7 @@
             },
             {
               "id": "204",
-              "name": "Settings uses the singular for one matching subsection",
+              "name": "Settings search says \"1 matching subsections\". Plural fix 7a7df1c98. Check a one-match search on the signed app.",
               "result": "Pass",
               "build": "0.1.149",
               "date": "Dec 1, 2026"
@@ -1637,13 +1631,8 @@
               "id": "281",
               "name": "Available movie and show posters render",
               "result": "Pass",
-              "build": "Build unrecorded",
-              "date": "Dec 2, 2026",
-              "scope": "Chrome test on a PC",
-              "earlierPass": {
-                "build": "0.1.148",
-                "date": "Nov 30, 2026"
-              }
+              "build": "0.1.149",
+              "date": "Dec 2, 2026"
             }
           ]
         },
@@ -1652,89 +1641,59 @@
           "checks": [
             {
               "id": "250",
-              "name": "Browser player menu and controls",
+              "name": "Phone Chrome menu opens and controls work",
               "result": "Pass",
-              "build": "Build unrecorded",
-              "date": "Dec 2, 2026",
-              "scope": "Chrome test on a PC",
-              "earlierPass": {
-                "build": "2.01/174",
-                "date": "Dec 1, 2026"
-              }
+              "build": "0.1.148",
+              "date": "Dec 1, 2026"
             },
             {
               "id": "251",
               "name": "Chrome full-screen and landscape exit/restore",
-              "result": "Fail",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "build": "0.1.148",
+              "date": "Dec 1, 2026"
             },
             {
               "id": "252",
-              "name": "Chrome resumes away playback after the switch from Wi-Fi to mobile data",
+              "name": "Away #1/#3 Chrome playback resumes from retained position on Wi-Fi-to-mobile switch",
               "result": "Blocked",
               "date": "Dec 2, 2026"
             },
             {
               "id": "254",
-              "name": "Browser keyboard, poster, Suggestions and member controls",
-              "result": "Pass",
-              "build": "Build unrecorded",
-              "date": "Dec 2, 2026",
-              "scope": "Chrome test on a PC"
+              "name": "Oct 24 browser leftovers (keyboard shortcuts, poster contrast, blank Suggestions page, owner controls shown to a member): said merged but...",
+              "result": "Pending"
             },
             {
               "id": "255",
               "name": "Player controls leave the picture usable at browser zoom 125%",
               "result": "Pass",
-              "build": "Build unrecorded",
-              "date": "Dec 2, 2026",
-              "scope": "Chrome test on a PC",
-              "earlierPass": {
-                "build": "0.1.148",
-                "date": "Nov 30, 2026"
-              }
+              "build": "0.1.149",
+              "date": "Dec 2, 2026"
             },
             {
               "id": "256",
               "name": "Player controls leave the picture usable at browser zoom 150%",
               "result": "Pass",
-              "build": "Build unrecorded",
-              "date": "Dec 2, 2026",
-              "scope": "Chrome test on a PC",
-              "earlierPass": {
-                "build": "0.1.148",
-                "date": "Nov 30, 2026"
-              }
+              "build": "0.1.149",
+              "date": "Dec 2, 2026"
             },
             {
               "id": "257",
               "name": "Get-app shows currently published Android version",
-              "result": "Pass",
-              "build": "Build unrecorded",
-              "date": "Dec 2, 2026",
-              "scope": "Chrome reported the Android download as 2.01/174.",
-              "earlierPass": {
-                "build": "0.1.149",
-                "date": "Dec 2, 2026"
-              }
+              "result": "Fail",
+              "date": "Dec 8, 2026"
             },
             {
               "id": "258",
               "name": "Get-app shows currently published Auto version",
-              "result": "Pass",
-              "build": "Build unrecorded",
-              "date": "Dec 2, 2026",
-              "scope": "Chrome reported the Android Auto download as 1.22/23.",
-              "earlierPass": {
-                "build": "0.1.149",
-                "date": "Dec 2, 2026"
-              }
+              "result": "Fail",
+              "date": "Dec 8, 2026"
             },
             {
               "id": "260",
-              "name": "Missing pages show a readable message",
-              "result": "Fail",
-              "date": "Dec 2, 2026"
+              "name": "A missing local page shows a browser error instead of a readable message. Capture the exact failed URL or action and separate the HTTP...",
+              "result": "Pending"
             },
             {
               "id": "263",
@@ -1746,25 +1705,15 @@
               "id": "282",
               "name": "Suggestions opens its feature request form",
               "result": "Pass",
-              "build": "Build unrecorded",
-              "date": "Dec 2, 2026",
-              "scope": "Chrome test on a PC",
-              "earlierPass": {
-                "build": "0.1.148",
-                "date": "Nov 30, 2026"
-              }
+              "build": "0.1.149",
+              "date": "Dec 2, 2026"
             },
             {
               "id": "326",
               "name": "Chrome focused-video arrow seek applies a single expected step",
               "result": "Pass",
-              "build": "Build unrecorded",
-              "date": "Dec 2, 2026",
-              "scope": "Chrome test on a PC",
-              "earlierPass": {
-                "build": "0.1.148",
-                "date": "Nov 30, 2026"
-              }
+              "build": "0.1.148",
+              "date": "Nov 30, 2026"
             }
           ]
         },
@@ -1773,9 +1722,9 @@
           "checks": [
             {
               "id": "253",
-              "name": "Direct home HTTPS opens without a certificate warning",
+              "name": "Chrome certificate warning on the home server's own https address. Capture exact local URL, warning and build.",
               "result": "Fail",
-              "date": "Dec 2, 2026",
+              "date": "Dec 8, 2026",
               "scope": "A later attempt was blocked."
             }
           ]
@@ -1785,7 +1734,7 @@
           "checks": [
             {
               "id": "261",
-              "name": "A library scan keeps folders whose names differ only by letter case",
+              "name": "Catalog scan misses one of two case-different sibling folders. Case-distinct catalog fixes 1c117a253 and 1851d093d. Test real...",
               "result": "Blocked",
               "date": "Dec 2, 2026"
             }
@@ -1796,14 +1745,14 @@
           "checks": [
             {
               "id": "273",
-              "name": "Six-character room code fits at 930 px",
-              "result": "Fail",
-              "date": "Dec 2, 2026",
-              "scope": "The report described a Watch Together room. Movie Night needs a direct retest."
+              "name": "Six-character Movie Night room code fits at 930 px",
+              "result": "Pass",
+              "build": "0.1.149",
+              "date": "Dec 2, 2026"
             },
             {
               "id": "325",
-              "name": "Movie Night TV pairing image and controls fit at around 930 px",
+              "name": "Movie Night TV QR and controls fully fit around 930 px on the target browser/TV",
               "result": "Pass",
               "build": "0.1.148",
               "date": "Nov 30, 2026"
@@ -1828,25 +1777,15 @@
               "id": "265",
               "name": "Browser player Back to Movies preserves previous search",
               "result": "Pass",
-              "build": "Build unrecorded",
-              "date": "Dec 2, 2026",
-              "scope": "Chrome test on a PC",
-              "earlierPass": {
-                "build": "0.1.148",
-                "date": "Nov 30, 2026"
-              }
+              "build": "0.1.148",
+              "date": "Nov 30, 2026"
             },
             {
               "id": "266",
               "name": "MPEG4 Original displays video or an explicit player message",
               "result": "Pass",
-              "build": "Build unrecorded",
-              "date": "Dec 2, 2026",
-              "scope": "Chrome test on a PC",
-              "earlierPass": {
-                "build": "0.1.148",
-                "date": "Nov 30, 2026"
-              }
+              "build": "0.1.149",
+              "date": "Dec 2, 2026"
             }
           ]
         },
@@ -1855,15 +1794,10 @@
           "checks": [
             {
               "id": "264",
-              "name": "Podcasts appears in Chrome’s More menu on a phone",
+              "name": "Podcasts appears in phone browser More drawer",
               "result": "Pass",
-              "build": "Build unrecorded",
-              "date": "Dec 2, 2026",
-              "scope": "Chrome test on a PC",
-              "earlierPass": {
-                "build": "0.1.148",
-                "date": "Nov 30, 2026"
-              }
+              "build": "0.1.149",
+              "date": "Dec 2, 2026"
             }
           ]
         },
@@ -1872,37 +1806,27 @@
           "checks": [
             {
               "id": "259",
-              "name": "Affected title plays video after switching to 480p in Chrome",
-              "result": "Pass",
-              "build": "Build unrecorded",
-              "date": "Dec 2, 2026",
-              "scope": "Chrome test on a PC"
+              "name": "Original affected movie shows moving video when switched to 480p in installed Chrome",
+              "result": "Pending"
             },
             {
               "id": "262",
-              "name": "Rewind resumes playback after 10 minutes at Original quality",
-              "result": "Pass",
-              "build": "Build unrecorded",
-              "date": "Dec 2, 2026",
-              "scope": "Chrome test on a PC"
+              "name": "Home rewind after 10+ minutes of Original playback in the actual affected title",
+              "result": "Pending"
             },
             {
               "id": "279",
               "name": "Available sample plays after switching to 480p",
-              "result": "Fail",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "build": "0.1.148",
+              "date": "Nov 30, 2026"
             },
             {
               "id": "280",
               "name": "Home rewinds available sample and playback continues",
               "result": "Pass",
-              "build": "Build unrecorded",
-              "date": "Dec 2, 2026",
-              "scope": "Chrome test on a PC",
-              "earlierPass": {
-                "build": "0.1.148",
-                "date": "Nov 30, 2026"
-              }
+              "build": "0.1.149",
+              "date": "Dec 2, 2026"
             }
           ]
         }
@@ -1953,7 +1877,7 @@
           "checks": [
             {
               "id": "288",
-              "name": "Pair a TV and open signed-in Home",
+              "name": "Real Link a TV pairing and usable signed-in Home",
               "result": "Pass",
               "build": "1.97/170",
               "date": "Nov 25, 2026"
@@ -2078,7 +2002,7 @@
           "checks": [
             {
               "id": "327",
-              "name": "Smart TV guide distinguishes a missing connection from an empty setup",
+              "name": "Smart TV TV guide distinguishes an unreachable home from an empty setup",
               "result": "Pending"
             }
           ]

@@ -162,7 +162,7 @@ function tsInfo(f) {
   if (!f.ts) return '';
   const t = tsByName.get(f.ts);
   const n = Object.keys(ts.scoring.weights).filter(k => (t.checks || {})[k]).length;
-  return t.percentComplete + '% on the testing evidence page (' + n + ' of 5 checks recorded' + (t.lastTested ? ', last tested ' + t.lastTested : '') + ')' + (t.scoreNote ? '. ' + t.scoreNote : '');
+  return t.percentComplete + '% on the testing evidence page (' + n + ' of ' + Object.keys(ts.scoring.weights).length + ' checks recorded' + (t.lastTested ? ', last tested ' + t.lastTested : '') + ')' + (t.scoreNote ? '. ' + t.scoreNote : '');
 }
 function testedOn(f) {
   const t = f.ts ? tsByName.get(f.ts) : null;
@@ -199,7 +199,7 @@ function percentBlock(headingTag) {
 <p class="wwo-big"><strong>${o.pctAvailable}%</strong> of the ${o.listed} features we list are <em>Available</em>, <strong>${o.pctAvailableOrBeta}%</strong> are Available or Beta.</p>
 ${codeStatusBlock(h === 'h2' ? 'h3' : 'h4')}
 <p><a href="release-evidence.html#checklist-scores">See the latest test checklist scores, with build numbers and dates.</a></p>
-<p>The <a href="release-evidence.html#features">earlier weighted snapshot</a> from ${esc(ts.updatedEastern)} averaged <strong>${ts.overallAveragePercent}%</strong> across ${ts.featureCount} features using five readiness checks (${esc(WEIGHT_TEXT)}). The table’s last column averages the weighted scores of features that appear on both lists.</p>
+<p>The <a href="release-evidence.html#features">earlier weighted snapshot</a> from ${esc(ts.updatedEastern)} averaged <strong>${ts.overallAveragePercent}%</strong> across ${ts.featureCount} features using four evidence checks (${esc(WEIGHT_TEXT)}); a feature shows 100% when every check listed for it has a Pass as its newest result. The table’s last column averages the weighted scores of features that appear on both lists.</p>
 <p>By status: ${o.byStatus.Available} Available, ${o.byStatus.Beta} Beta, ${o.byStatus['In development']} In development, ${o.byStatus.Planned} Planned.</p>
 <p class="wwo-fine"><strong>How to read this.</strong> These percentages are share-of-list counts, not a promise or an audit. Every feature we list counts once, whether it is big or small, so a long list of small Beta items can move the number as much as one big feature. Features that were dropped or retired, and ideas, are not counted. Available means it is in a current download and a person has run its main use on a real device or PC. Beta means it is in a download or switchable today but is new, tested only by automatic tests, or had real problems. In development means it is being built, switched off, not in a download, or never tried on the real equipment it needs. Planned means intended, not built. The data file is <a href="site-data/what-we-offer.json">site-data/what-we-offer.json</a>; a script calculates the label counts from it and reads the testing numbers from <a href="testing-status.json">testing-status.json</a>.</p>
 <div class="wwo-tablewrap"><table class="wwo-table wwo-table-pct"><thead><tr><th scope="col">Area</th><th scope="col">Listed</th><th scope="col">Available</th><th scope="col">Available or Beta</th><th scope="col">Testing evidence page, average of matched features</th></tr></thead><tbody>

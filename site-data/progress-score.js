@@ -3,8 +3,14 @@
  *
  * testing-status.json is the single source of truth. It holds a "scoring" block (the weights, the cap, the
  * labels, the colour tiers) and, per feature, the five "checks" plus two optional numbers:
- *   openIssues   whole number, default 0. Known errors that are still open. Above 0 the score is capped
- *                (scoring.openIssuesCap, 90), so a feature with an open known error can never reach 99.
+ *   openIssues   whole number, default 0. Known errors that are still open.
+ *   openIssuesMinor  optional whole number, at most openIssues, default 0. How many of those open issues are MINOR (they do not
+ *                break the feature). Only an open issue that breaks the feature caps the score (scoring.openIssuesCap, 90), so
+ *                a feature with an open breaking issue can never reach 99. Nick, Dec 8, 2026: a minor issue does not cap.
+ *   listedChecks optional list of { id, name, result, build, date }: the checks listed for this feature (site-data/feature-check-map.json,
+ *                from site-data/checklist-scores.json). Result is Pass, Fail, Blocked or Pending. A Pass needs its build and date.
+ *                Nick, Dec 8, 2026: a feature shows 100% when every listed check's newest result is a Pass (any build, no Fail
+ *                since) and no breaking issue is open. Nick's separate "Ready to call Available" tick is no longer required.
  *   nextUpdate   optional { emulatorPassed, date, evidence }: newest main code passed on the emulator / test PC.
  *                Shows a tag only; never changes the percent. Cleared on release day.
  *   percentCap   optional whole number. An explicit upper limit that is explained by the feature's scoreNote.
@@ -22,6 +28,19 @@
   'use strict';
 
   function wholeNumber(v) { return typeof v === 'number' && Number.isInteger(v) && v >= 0; }
+
+  // Open issues that break the feature (the ones that cap the score). Minor issues are counted apart and never cap.
+  function breakingIssues(feature) {
+    const n = wholeNumber(feature.openIssues) ? feature.openIssues : 0;
+    const minor = wholeNumber(feature.openIssuesMinor) ? Math.min(feature.openIssuesMinor, n) : 0;
+    return n - minor;
+  }
+
+  // True when the feature lists at least one check and every listed check's newest result is a Pass.
+  function allListedPass(feature) {
+    const list = feature.listedChecks;
+    return Array.isArray(list) && list.length > 0 && list.every((c) => c && c.result === 'Pass');
+  }
 
   // The Real device tick only counts for the 98 step when a dated PASS on a real (non-emulator) device with a PUBLIC (published) build is recorded in the
   // feature's own device or owner tests. A tick with no such record gets no new credit (it keeps what it had).
@@ -41,14 +60,17 @@
     // a row with openIssues above 0 keeps its plain added-up score (the 90 cap still applies), so an emulator pass is never ranked above a real-device pass. It is a
     // floor, never a deduction; Real-world check on top still gives 99.
     const em = scoring.emulator;
-    const noOpenIssues = !(wholeNumber(feature.openIssues) && feature.openIssues > 0);
+    const noOpenIssues = breakingIssues(feature) === 0;
     if (em && noOpenIssues && (checks[em.check] === true || (checks['Real device'] === true && hasRealDevicePass(feature))) && checks.Built === true && checks['Automated tests'] === true) p = Math.max(p, em.percent);
-    if (wholeNumber(feature.openIssues) && feature.openIssues > 0) p = Math.min(p, scoring.openIssuesCap);
+    if (breakingIssues(feature) > 0) p = Math.min(p, scoring.openIssuesCap);
+    // 100 (Nick, Dec 8, 2026): every listed check's newest result is a Pass and nothing that breaks the feature is open.
+    if (allListedPass(feature) && breakingIssues(feature) === 0) p = scoring.readyPercent;
     if (wholeNumber(feature.percentCap)) p = Math.min(p, feature.percentCap);
     return p;
   }
 
   // Label shown beside the bar. Only 99 and 100 get a special label; everything else shows its colour tier.
+  // 100 = every listed check passed; 99 = the four evidence steps are done but not every listed check has passed yet.
   function labelFor(percent, scoring) {
     if (percent >= scoring.readyPercent) return { id: 'ready', text: scoring.readyLabel };
     if (percent === scoring.waitingPercent) return { id: 'waiting', text: scoring.waitingLabel };
@@ -65,8 +87,7 @@
     return l;
   }
 
-  // Optional "Fixed in next update - emulator passed" tag. It NEVER changes the percent (the percent is the public
-  // build only). feature.nextUpdate = { emulatorPassed: true, date, evidence } is recorded when the newest main code,
+  // Optional "Fixed in next update - emulator passed" tag. It NEVER changes the percent. feature.nextUpdate = { emulatorPassed: true, date, evidence } is recorded when the newest main code,
   // not yet public, passed on the emulator / test PC. Shown only while the public score is still below the emulator
   // step; on release day the tag is cleared and the row moves to 98 from the public build.
   function nextUpdateTag(feature, scoring) {
@@ -97,9 +118,8 @@
     const s = data.scoring;
     if (!s || !s.weights) return ['testing-status.json has no "scoring" block'];
     const total = Object.values(s.weights).reduce((a, b) => a + b, 0);
-    if (total !== s.readyPercent) out.push(`scoring.weights add up to ${total}, not ${s.readyPercent}`);
-    const withoutLast = total - (s.weights['Ready to call Available'] || 0);
-    if (withoutLast !== s.waitingPercent) out.push(`the four checks before Ready add up to ${withoutLast}, not ${s.waitingPercent}`);
+    if (s.weights['Ready to call Available'] !== undefined) out.push('scoring.weights must not include "Ready to call Available" (no longer required, Dec 8, 2026)');
+    if (total !== s.waitingPercent) out.push(`the four evidence checks add up to ${total}, not ${s.waitingPercent}`);
     if (s.openIssuesCap !== 90) out.push('open issue cap must be 90');
     const requiredTiers = [[100,'gold'],[99,'purple'],[90,'green'],[80,'teal'],[40,'yellow'],[0,'red']];
     if (JSON.stringify((s.tiers || []).map(t => [t.min,t.id])) !== JSON.stringify(requiredTiers)) out.push('tiers must separate 100, 99, 90–98, 80–89, 40–79 and 0–39');
@@ -118,9 +138,19 @@
         else if (n.emulatorPassed && s.emulator && percentFor(f, s) >= s.emulator.percent) out.push(`${f.name}: nextUpdate tag must be cleared once the public score is ${s.emulator.percent} or more (clear it on release day)`);
       }
       if (f.openIssues !== undefined && !wholeNumber(f.openIssues)) out.push(`${f.name}: openIssues must be a whole number, 0 or more`);
+      if (f.openIssuesMinor !== undefined && (!wholeNumber(f.openIssuesMinor) || f.openIssuesMinor > (f.openIssues || 0))) out.push(`${f.name}: openIssuesMinor must be a whole number no larger than openIssues`);
+      if (f.listedChecks !== undefined) {
+        if (!Array.isArray(f.listedChecks) || !f.listedChecks.length) out.push(`${f.name}: listedChecks must be a non-empty list (leave it out when no checks are listed)`);
+        else f.listedChecks.forEach((c) => {
+          if (!c || !/^[0-9]+$/.test(String(c.id)) || !String(c.name || '').trim()) out.push(`${f.name}: a listed check needs an id and a name`);
+          else if (!['Pass', 'Fail', 'Blocked', 'Pending'].includes(c.result)) out.push(`${f.name}: listed check ${c.id} has result ${JSON.stringify(c.result)}`);
+          else if (c.result === 'Pass' && (!String(c.build || '').trim() || !/^[A-Z][a-z]{2} [0-9]{1,2}, [0-9]{4}$/.test(c.date || ''))) out.push(`${f.name}: listed check ${c.id} passed but has no build and date`);
+        });
+      }
+      if (f.percentComplete === 100 && !allListedPass(f)) out.push(`${f.name}: 100% needs every listed check to be a Pass`);
       if (f.percentCap !== undefined && !wholeNumber(f.percentCap)) out.push(`${f.name}: percentCap must be a whole number, 0 or more`);
       if (f.percentCap !== undefined && !f.scoreNote) out.push(`${f.name}: percentCap needs a scoreNote that explains it`);
-      if (wholeNumber(f.openIssues) && f.openIssues > 0 && !/open known issue/i.test(f.leftToReach100 || '')) {
+      if (breakingIssues(f) > 0 && !/open known issue/i.test(f.leftToReach100 || '')) {
         out.push(`${f.name}: openIssues is ${f.openIssues} but leftToReach100 does not name the open issue`);
       }
     });
@@ -135,5 +165,5 @@
     return out;
   }
 
-  return { percentFor, labelFor, stepLabel, hasRealDevicePass, nextUpdateTag, tierFor, average, recompute, problems };
+  return { breakingIssues, allListedPass, percentFor, labelFor, stepLabel, hasRealDevicePass, nextUpdateTag, tierFor, average, recompute, problems };
 });

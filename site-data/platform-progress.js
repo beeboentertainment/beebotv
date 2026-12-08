@@ -73,7 +73,7 @@ function compute(d) {
       return { id: b.id, title: b.title, text: fill(b.text), features: b.features || [] };
     });
     if (blockers.length < 3 || blockers.length > 5) problems.push(`${p.id}: needs 3 to 5 blockers, has ${blockers.length}`);
-    const sentence = `${p.name}: ${ready.length} of ${total} features ${plural(ready.length, 'is', 'are')} fully confirmed (Ready); ` +
+    const sentence = `${p.name}: ${ready.length} of ${total} features ${plural(ready.length, 'is', 'are')} at 100% (every listed check passed); ` +
       `${almost.length} more ${plural(almost.length, 'is', 'are')} almost there (90 to 98%); ` +
       `${building.length} ${plural(building.length, 'is', 'are')} earlier on (below 90%).`;
     return { id: p.id, name: p.name, group: p.group, scope: p.scope, counted, retired, ready, almost, building, needs, blockers, stats, sentence };

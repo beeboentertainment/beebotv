@@ -90,7 +90,7 @@ function compute(d) {
         if (!evidence.length) problems.push(`${where}: ${raw.state} needs at least one dated record`);
         if (!rowFeats.length) problems.push(`${where}: ${raw.state} needs a mapped feature row`);
         if (raw.state === 'fails' && !(raw.quotes || []).length) problems.push(`${where}: a cross needs a quote from the feature record`);
-        if (raw.state === 'mostly' && rowFeats.length && rowFeats.every((f) => f.percentComplete >= 100)) problems.push(`${where}: "mostly" but every mapped row is Ready`);
+        // A row at 100% now means every check listed for it passed (Nick, Dec 8, 2026); one platform's cell can still say "mostly".
       } else { need('why'); }
       cells[c] = {
         col: c, state: raw.state, symbol: st.symbol, word: raw.word || st.word, long: st.long,

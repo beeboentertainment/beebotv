@@ -11,7 +11,7 @@ export function validateReadinessAudit(data, audit = readinessAudit) {
     const feature = data.features.find(f => f.name === entry.name);
     if (!row || !feature || !['reviewed', 'evidence-gap'].includes(row.outcome) || !row.summary || !row.evidenceDates?.length ||
         row.scoreAfter !== feature.percentComplete || !Number.isInteger(row.scoreBefore) || row.scoreBefore < 0 || row.scoreBefore > 100) throw Error('Invalid audit record for ' + entry.name);
-    if (row.scoreAfter === 100 && row.scoreBefore !== 100) throw Error('A new 100% requires a separate per-feature owner acceptance update.');
+    if (row.scoreAfter === 100 && !(feature.listedChecks?.length && feature.listedChecks.every(c => c.result === 'Pass'))) throw Error('A 100% score needs every listed check to be a Pass (Nick, Dec 8, 2026): ' + entry.name);
   }
 }
 export function featureAuditMarkup(id) {

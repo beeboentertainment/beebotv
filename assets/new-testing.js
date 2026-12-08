@@ -6,8 +6,7 @@
     ['Automated tests', 'Automated checks'],
     ['Emulator', 'Emulator checks'],
     ['Real device', 'Real-device checks'],
-    ['Real-world check', 'Real-world checks'],
-    ['Ready to call Available', 'Owner acceptance']
+    ['Real-world check', 'Real-world checks']
   ];
   const esc = value => String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
   const finiteCount = value => Number.isInteger(value) && value >= 0;

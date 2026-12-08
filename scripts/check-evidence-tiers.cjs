@@ -10,9 +10,33 @@ for (const [value, tier] of [[0,'red'],[39,'red'],[40,'yellow'],[79,'yellow'],[8
 }
 const checks=Object.fromEntries(Object.keys(d.scoring.weights).map(k=>[k,true]));
 assert.equal(P.percentFor({checks,openIssues:1},d.scoring),90,'an open issue caps even five passed checks');
-assert.equal(P.percentFor({checks,openIssues:0},d.scoring),100);
-checks['Ready to call Available']=false;
+assert.equal(P.percentFor({checks,openIssues:0},d.scoring),99,'the four evidence checks give 99, never 100 on their own');
 assert.equal(P.percentFor({checks},d.scoring),99);
+// 100% rule (Nick, Dec 8, 2026): every listed check's newest result is a Pass; Nick's Ready tick is not needed and not counted.
+{
+ const sc=d.scoring, pass=id=>({id:String(id),name:'Check '+id,result:'Pass',build:'2.01/174',date:'Nov 30, 2026'});
+ assert.equal(sc.weights['Ready to call Available'],undefined,'no Ready weight');
+ assert.equal(Object.values(sc.weights).reduce((a,b)=>a+b,0),99);
+ assert.equal(P.percentFor({checks:{},listedChecks:[pass(1),pass(2)]},sc),100,'all listed checks passed gives 100 without any tick');
+ assert.equal(P.percentFor({checks:{Built:true},listedChecks:[pass(1)]},sc),100);
+ assert.equal(P.percentFor({checks,listedChecks:[pass(1),{id:'2',name:'b',result:'Fail'}]},sc),99,'one failed listed check blocks 100');
+ assert.equal(P.percentFor({checks,listedChecks:[pass(1),{id:'2',name:'b',result:'Blocked'}]},sc),99,'a blocked listed check blocks 100');
+ assert.equal(P.percentFor({checks,listedChecks:[pass(1),{id:'2',name:'b',result:'Pending'}]},sc),99,'a listed check with no result blocks 100');
+ assert.equal(P.percentFor({checks},sc),99,'a feature with no listed checks cannot reach 100');
+ assert.equal(P.percentFor({checks,listedChecks:[]},sc),99,'an empty list cannot reach 100');
+ assert.equal(P.percentFor({checks,listedChecks:[pass(1)],openIssues:1},sc),90,'an open issue (breaking by default) caps even when every listed check passed');
+ assert.equal(P.percentFor({checks,listedChecks:[pass(1)],openIssues:2,openIssuesMinor:1},sc),90,'one breaking issue left still caps');
+ assert.equal(P.percentFor({checks,listedChecks:[pass(1)],openIssues:2,openIssuesMinor:2},sc),100,'minor issues do not cap');
+ assert.equal(P.percentFor({checks,openIssues:3,openIssuesMinor:3},sc),99,'minor issues do not cap the evidence steps either');
+ assert.equal(P.percentFor({checks,listedChecks:[pass(1)],percentCap:98},sc),98,'an explicit record limit still applies');
+ assert.equal(P.labelFor(100,sc).text,'Every listed check passed');
+ const bad=JSON.parse(JSON.stringify(d)); bad.features[0].percentComplete=100; bad.features[0].listedChecks=[{id:'1',name:'x',result:'Fail'}];
+ assert.ok(P.problems(bad).some(x=>/100% needs every listed check/.test(x)),'a stored 100 without all passes is a problem');
+ const bad2=JSON.parse(JSON.stringify(d)); bad2.features[0].listedChecks=[{id:'1',name:'x',result:'Pass'}];
+ assert.ok(P.problems(bad2).some(x=>/no build and date/.test(x)),'a listed pass needs its build and date');
+ for(const f of d.features) for(const c of f.listedChecks||[]) if(c.result==='Pass') assert.ok(c.build&&c.date,'pass has build and date: '+f.name+' '+c.id);
+ for(const f of d.features) if(f.percentComplete===100) assert.ok(P.allListedPass(f)&&!P.breakingIssues(f),'100 needs all listed passes and no breaking issue: '+f.name);
+}
 // Emulator step (98) and the "Fixed in next update" tag.
 {
  const sc=d.scoring, B={Built:true,'Automated tests':true};
@@ -68,7 +92,7 @@ for(const t of d.scoring.tiers) {
  if(n===0)assert.ok(chip.includes('none right now'));
 }
 for(const f of d.features) {
- if(f.percentComplete>=99)assert.equal(f.openIssues||0,0,'open issue at 99/100: '+f.name);
+ if(f.percentComplete>=99)assert.equal(P.breakingIssues(f),0,'open breaking issue at 99/100: '+f.name);
  for(const r of f.ownerTests||[]) assert.ok(r.date.includes(' Eastern')&&/\d+:\d+/.test(r.date),'dated owner observation');
  if (f.checks['Real-world check'] && !d.checksBaseline.features[f.name]?.['Real-world check']) {
   assert.ok([...(f.ownerTests||[]),...(f.deviceTests||[])].some(r=>r.result==='PASS'&&r.ticks?.includes('Real-world check')&&/Eastern/.test(r.date)), 'post-baseline Real-world tick needs dated realistic PASS evidence: '+f.name);
@@ -143,7 +167,7 @@ if(d.checksConfirmed){
   const list=d.features.filter(f=>f.group===p.group && !/^Retired/i.test(f.status||''));
   const n={ready:0,almost:0,building:0}; for(const f of list) n[tierOf(f.percentComplete)]++;
   const total=list.length, is=k=>k===1?'is':'are';
-  const sentence=p.name+': '+n.ready+' of '+total+' features '+is(n.ready)+' fully confirmed (Ready); '+n.almost+' more '+is(n.almost)+' almost there (90 to 98%); '+n.building+' '+is(n.building)+' earlier on (below 90%).';
+  const sentence=p.name+': '+n.ready+' of '+total+' features '+is(n.ready)+' at 100% (every listed check passed); '+n.almost+' more '+is(n.almost)+' almost there (90 to 98%); '+n.building+' '+is(n.building)+' earlier on (below 90%).';
   assert.ok(pb.includes('<p class="pp-sentence"><strong>'+sentence+'</strong></p>'),'sentence counts equal the data for '+p.name+': '+sentence);
   assert.ok(pb.includes('aria-label="'+p.name+': '+n.ready+' Ready, '+n.almost+' almost there, '+n.building+' earlier on, out of '+total+' features."'),'bar aria-label for '+p.name);
   const card=pb.slice(pb.indexOf('id="platform-'+p.id+'"'));
@@ -252,4 +276,4 @@ if(d.checksConfirmed){
  // the page-wide stamp is untouched by this work
  assert.ok(/<strong>Site last updated:<\/strong> <time datetime="[^"]+">/.test(html),'page stamp present');
 }
-console.log('PASS: tier boundaries, open-issue cap, Ready weight, generated rows, labels and the single colour-key filter');
+console.log('PASS: tier boundaries, open-issue cap, 100% rule, minor issues, generated rows, labels and the single colour-key filter');
