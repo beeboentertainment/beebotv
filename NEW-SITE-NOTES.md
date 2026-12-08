@@ -291,3 +291,7 @@ Local QA scripts, raw receipts and refreshed screenshots remain in ignored `site
 | `whats-tested.html` | Retained unchanged; outside new navigation | `testing.html` |
 | `will-beebo-work.html` | Retained unchanged; outside new navigation | `how-it-works.html#away` |
 | `windows.html` | Retained unchanged; outside new navigation | `download.html#windows` |
+
+## Refresh after a batch of test results (Dec 8, 2026)
+
+Update `site-data/checklist-scores.json` (and `feature-check-map.json` when a new check joins a row), then run one command: `npm run refresh`. It rescores every row (`tools/rescore-features.mjs`), then rebuilds release-evidence.html, testing.html, the feature pages, what-works.html (`tools/what-works.mjs`) and the what-we-offer blocks. Then `npm test` and `npm run check:evidence`. A row held by `percentCap` is lifted by removing its percentCap and scoreNote once its new checks are listed and passing.

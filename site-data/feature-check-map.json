@@ -1,7 +1,7 @@
 {
   "_note": "Which listed checks (site-data/checklist-scores.json) belong to which feature row in testing-status.json. 'platform/Name' takes every check of that checklist group; 'id:N' adds one check; '-id:N' removes one. A feature with no entry here has no listed checks yet and cannot reach 100%. The 100% rule (Nick, Dec 8, 2026): every listed check's newest result is a Pass, on any build, with no Fail since. Written by tools/rescore-features.mjs; edit here, then run it.",
   "map": {
-    "Opening the app and the five tabs": ["android-phone/Opening the app"],
+    "Opening the app and the five tabs": ["android-phone/Opening the app", "id:72", "id:73", "id:74"],
     "Playing films, seeking, picture-in-picture": ["android-phone/Playback"],
     "Away from home (direct, then relay)": ["android-phone/Connection and recovery"],
     "Watch Together": ["android-phone/Watch Together"],
@@ -40,5 +40,10 @@
     "Picture frame (photo wall for a tablet or TV)": ["windows/Picture Frame"],
     "Kitchen announcements (messages to phones)": ["windows/Kitchen announcements"],
     "BeeboVPN": ["windows/BeeboVPN"]
+  },
+  "customerWording": {
+    "_note": "Optional plain wording for a check on the public What we know works page (tools/what-works.mjs), by check id, when the checklist name reads like the old problem rather than what now passes.",
+    "73": "Keep me signed in is available and keeps the phone signed in",
+    "74": "Choosing the Japanese preview in Settings keeps the phone signed in"
   }
 }
