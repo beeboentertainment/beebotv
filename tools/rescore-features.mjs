@@ -71,10 +71,19 @@ const isoNow = `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.
 
 const before = P.recompute(J);
 const after = P.recompute(next);
+// A run that changes nothing keeps every stamp (Dec 8, 2026 review note): moving previousUpdatedEastern on a no-op run would
+// hide the "changed since the previous update" markers of the real update before it.
+const noChange = !lifted.length && next.features.every((f, i) => after.percents[i] === J.features[i].percentComplete
+  && JSON.stringify(f.listedChecks || null) === JSON.stringify(J.features[i].listedChecks || null)
+  && f.percentCap === J.features[i].percentCap);
+if (noChange) {
+  console.log('Nothing changed (scores, listed checks and limits are the same): testing-status.json and its stamps are left as they are.');
+  process.exit(0);
+}
 const NOTE = 'New score rule (Nick, Dec 8, 2026): a feature shows 100% when every one of its listed checks has a Pass as its newest result, on any build, with the build and date of each pass shown.';
 next.features.forEach((f, i) => {
   f.percentComplete = after.percents[i];
-  const was = before.percents[i];
+  const was = J.features[i].percentComplete; // what the page showed (a hand-edited percentCap can differ from a recompute of the old rows)
   if (was === f.percentComplete) return;
   if (f.changedEastern && f.changeNote) f.changeHistory = [{ changedEastern: f.changedEastern, previousPercent: f.previousPercent ?? null, changeNote: f.changeNote }, ...(f.changeHistory || [])];
   f.previousPercent = was;

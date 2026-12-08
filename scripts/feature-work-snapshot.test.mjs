@@ -115,7 +115,9 @@ test('new evidence preserves availability and final acceptance while requiring r
  }
  const car=data.features.find(f=>f.name==='Car party (host and passengers)');
  assert.equal(car.checks['Real-world check'],false,'untried passenger video must not receive whole-feature real-world credit');
- assert.equal(car.percentComplete,98);
+ // Dec 8, 2026: the listed Car party checks passed, so the row may reach 99, but it is held below 100 while mobile data and
+ // no-internet camp Wi-Fi are untried (refresh 2).
+ assert.ok(car.percentComplete<100&&car.percentCap===99&&/mobile data/.test(car.scoreNote),'Car party stays below 100 with its untried parts named');
  const tv=data.features.find(f=>f.name==='Android TV and Fire TV screens');
  assert.equal(tv.checks['Real device'],true);assert.equal(tv.checks['Real-world check'],false);
 });

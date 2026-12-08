@@ -1,6 +1,6 @@
 {
-  "updatedEastern": "Dec 8, 2026, 2:30 PM Eastern",
-  "countedThroughEastern": "Dec 8, 2026, 2:29 PM Eastern",
+  "updatedEastern": "Dec 8, 2026, 4:18 PM Eastern",
+  "countedThroughEastern": "Dec 8, 2026, 4:09 PM Eastern",
   "platforms": [
     {
       "id": "android-phone",
@@ -1070,6 +1070,13 @@
               "result": "Pass",
               "build": "2.01/174",
               "date": "Nov 30, 2026"
+            },
+            {
+              "id": "346",
+              "name": "Packing List on two phones: an item ticked while offline reaches the other phone's open list",
+              "result": "Fail",
+              "date": "Dec 8, 2026",
+              "scope": "The tick reached the other phone only after it reopened the list. A fix is in review."
             }
           ]
         },
@@ -1148,6 +1155,139 @@
               "date": "Nov 29, 2026"
             }
           ]
+        },
+        {
+          "name": "Car party",
+          "checks": [
+            {
+              "id": "401",
+              "name": "Car party: a passenger joins with the code, sees what is playing and who is in the car, and leaves",
+              "result": "Pass",
+              "build": "2.01/174",
+              "date": "Dec 8, 2026",
+              "scope": "Host on a Galaxy S9+, passenger in Chrome on a Pixel 3."
+            },
+            {
+              "id": "402",
+              "name": "Car party: Pause and Play reach the passenger within seconds, and the passenger is told when the party ends",
+              "result": "Pass",
+              "build": "2.01/174",
+              "date": "Dec 8, 2026"
+            },
+            {
+              "id": "403",
+              "name": "Car party: a passenger who loses Wi-Fi for 20 seconds gets back into the party with the current state",
+              "result": "Pass",
+              "build": "2.01/174",
+              "date": "Dec 8, 2026"
+            }
+          ]
+        },
+        {
+          "name": "Library health",
+          "checks": [
+            {
+              "id": "408",
+              "name": "Library health on a phone that is not the owner's says only the owner can run the folder check, and the other checks still work",
+              "result": "Pass",
+              "build": "2.01/174",
+              "date": "Dec 8, 2026"
+            }
+          ]
+        },
+        {
+          "name": "Surprise me, playlists and watchlist",
+          "checks": [
+            {
+              "id": "409",
+              "name": "Watchlist: add a film, find it in Library, keep it after the app restarts, then remove it",
+              "result": "Pass",
+              "build": "2.01/174",
+              "date": "Dec 8, 2026"
+            },
+            {
+              "id": "411",
+              "name": "Playlists: create one, add two films, play through in order, reorder, remove a film (it stays in the library), rename and delete",
+              "result": "Pass",
+              "build": "2.01/174",
+              "date": "Dec 8, 2026"
+            },
+            {
+              "id": "412",
+              "name": "Surprise me picks different films and TV episodes, and every pick plays",
+              "result": "Pass",
+              "build": "2.01/174",
+              "date": "Dec 8, 2026",
+              "scope": "The empty-library case was not run."
+            }
+          ]
+        },
+        {
+          "name": "Shared photos and videos",
+          "checks": [
+            {
+              "id": "414",
+              "name": "A shared video plays on the guest's phone with its sound on",
+              "result": "Pass",
+              "build": "2.01/174",
+              "date": "Dec 8, 2026",
+              "scope": "Sound judged from the phone's own audio state (playing, volume up), not by ear."
+            },
+            {
+              "id": "415",
+              "name": "Guests see only the photo that was shared, and a saved photo keeps its real file type",
+              "result": "Pass",
+              "build": "2.01/174",
+              "date": "Dec 8, 2026"
+            }
+          ]
+        },
+        {
+          "name": "Family Dashboard and Camp Jobs",
+          "checks": [
+            {
+              "id": "424",
+              "name": "Family Dashboard cards open the right screens with matching counts",
+              "result": "Pass",
+              "build": "2.01/174",
+              "date": "Dec 8, 2026",
+              "scope": "Run as the owner member; a limited member was not tried."
+            },
+            {
+              "id": "425",
+              "name": "Camp Jobs: add people, spin the wheel, tick a job and get exactly one star",
+              "result": "Pass",
+              "build": "2.01/174",
+              "date": "Dec 8, 2026"
+            },
+            {
+              "id": "426",
+              "name": "Star chart keeps its stars after the app restarts and clears them only when asked",
+              "result": "Pass",
+              "build": "2.01/174",
+              "date": "Dec 8, 2026"
+            }
+          ]
+        },
+        {
+          "name": "Family achievements",
+          "checks": [
+            {
+              "id": "432",
+              "name": "Family achievements start off; the host turns them on and each person is asked before anything is kept",
+              "result": "Pass",
+              "build": "2.01/174",
+              "date": "Dec 8, 2026",
+              "scope": "One member on the phone; a second member's choice was not tried."
+            },
+            {
+              "id": "434",
+              "name": "Family achievements: clear mine, clear everyone's, and the host can turn them off again",
+              "result": "Pass",
+              "build": "2.01/174",
+              "date": "Dec 8, 2026"
+            }
+          ]
         }
       ]
     },
@@ -1193,8 +1333,12 @@
               "id": "201",
               "name": "Real Windows and browser sidebar Tab, play, pause and keyboard seek",
               "result": "Pass",
-              "build": "0.1.149",
-              "date": "Dec 1, 2026"
+              "build": "0.1.157",
+              "date": "Dec 8, 2026",
+              "earlierPass": {
+                "build": "0.1.149",
+                "date": "Dec 1, 2026"
+              }
             },
             {
               "id": "202",
@@ -1206,15 +1350,23 @@
               "id": "215",
               "name": "Film-card focus ring remains visible with keyboard",
               "result": "Pass",
-              "build": "0.1.149",
-              "date": "Dec 1, 2026"
+              "build": "0.1.157",
+              "date": "Dec 8, 2026",
+              "earlierPass": {
+                "build": "0.1.149",
+                "date": "Dec 1, 2026"
+              }
             },
             {
               "id": "216",
               "name": "Narrow Windows layout and sidebar Tab stops",
               "result": "Pass",
-              "build": "0.1.149",
-              "date": "Dec 1, 2026"
+              "build": "0.1.157",
+              "date": "Dec 8, 2026",
+              "earlierPass": {
+                "build": "0.1.149",
+                "date": "Dec 1, 2026"
+              }
             }
           ]
         },
@@ -1236,8 +1388,12 @@
               "id": "244",
               "name": "Desktop All movies preserves prior search",
               "result": "Pass",
-              "build": "0.1.149",
-              "date": "Dec 1, 2026"
+              "build": "0.1.157",
+              "date": "Dec 8, 2026",
+              "earlierPass": {
+                "build": "0.1.149",
+                "date": "Dec 1, 2026"
+              }
             }
           ]
         },
@@ -1422,8 +1578,10 @@
             {
               "id": "194",
               "name": "Movie Night: TV page overlaps on an upright phone and the QR is cut off. Portrait QR layout fix 59a25f099. Check actual TV page and code...",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "date": "Dec 8, 2026",
+              "build": "0.1.158",
+              "scope": "Layout measured at two phone sizes; no screenshot."
             },
             {
               "id": "208",
@@ -1441,8 +1599,10 @@
             {
               "id": "210",
               "name": "Guest screen reader announces the room close",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "date": "Dec 8, 2026",
+              "build": "0.1.158",
+              "scope": "Checked by reading the page's announcement area; no screen reader was used."
             },
             {
               "id": "211",
@@ -1454,9 +1614,10 @@
             {
               "id": "212",
               "name": "Native room text remains within expected layout",
-              "result": "Fail",
-              "date": "Dec 1, 2026",
-              "scope": "A later attempt was blocked."
+              "result": "Pass",
+              "date": "Dec 8, 2026",
+              "scope": "Readable at three normal window sizes. A very small window has no minimum size yet.",
+              "build": "0.1.157"
             }
           ]
         },
@@ -1479,8 +1640,12 @@
               "id": "222",
               "name": "Now Playing becomes visible from the actual Music Mix controls",
               "result": "Pass",
-              "build": "0.1.149",
-              "date": "Dec 1, 2026"
+              "build": "0.1.157",
+              "date": "Dec 8, 2026",
+              "earlierPass": {
+                "build": "0.1.149",
+                "date": "Dec 1, 2026"
+              }
             },
             {
               "id": "230",
@@ -1561,8 +1726,12 @@
               "id": "173",
               "name": "Home Photos previews render in all four preview layouts",
               "result": "Pass",
-              "build": "0.1.149",
-              "date": "Dec 1, 2026"
+              "build": "0.1.157",
+              "date": "Dec 8, 2026",
+              "earlierPass": {
+                "build": "0.1.149",
+                "date": "Dec 1, 2026"
+              }
             }
           ]
         },
@@ -1572,8 +1741,9 @@
             {
               "id": "226",
               "name": "Picture Frame LAN URL and decoded QR match",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "date": "Dec 8, 2026",
+              "build": "0.1.157"
             },
             {
               "id": "227",
@@ -1589,8 +1759,10 @@
             {
               "id": "191",
               "name": "Windows built-in player stalls at its saved position and returns to paused. Use the affected title and installed Windows player. Synthetic...",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "date": "Dec 8, 2026",
+              "build": "0.1.157",
+              "scope": "Checked on another film; the check does not name the original one."
             }
           ]
         },
@@ -1631,14 +1803,19 @@
               "id": "206",
               "name": "Active movie quality switch retains position",
               "result": "Pass",
-              "build": "0.1.149",
-              "date": "Dec 1, 2026"
+              "build": "0.1.157",
+              "date": "Dec 8, 2026",
+              "earlierPass": {
+                "build": "0.1.149",
+                "date": "Dec 1, 2026"
+              }
             },
             {
               "id": "207",
               "name": "Auto keeps Original when estimated 480p savings are tiny",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "date": "Dec 8, 2026",
+              "build": "0.1.158"
             }
           ]
         },
@@ -1648,8 +1825,143 @@
             {
               "id": "181",
               "name": "Members-only Watch Together",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "date": "Dec 8, 2026",
+              "build": "0.1.157",
+              "scope": "A signed-in member joining was not tried."
+            }
+          ]
+        },
+        {
+          "name": "Update modes and start with Windows",
+          "checks": [
+            {
+              "id": "436",
+              "name": "Update mode \"Ask me\" is kept after a restart, tells you a new version is out, and installs only when you say so",
+              "result": "Pass",
+              "build": "0.1.157",
+              "date": "Dec 8, 2026",
+              "scope": "The PC was updated to 0.1.158 when asked."
+            },
+            {
+              "id": "439",
+              "name": "Start with Windows: Beebo opens by itself after a real restart when ticked, and does not when unticked",
+              "result": "Pass",
+              "build": "0.1.157",
+              "date": "Dec 8, 2026"
+            }
+          ]
+        },
+        {
+          "name": "Live TV",
+          "checks": [
+            {
+              "id": "440",
+              "name": "Live TV: your own playlist loads only after you tick that it is your own and you may use it",
+              "result": "Pass",
+              "build": "0.1.157",
+              "date": "Dec 8, 2026"
+            },
+            {
+              "id": "441",
+              "name": "Live TV: two channels play with moving picture and sound, and switching takes under 2 seconds",
+              "result": "Pass",
+              "build": "0.1.157",
+              "date": "Dec 8, 2026",
+              "scope": "Sound checked by measuring the stream, not by ear."
+            },
+            {
+              "id": "442",
+              "name": "Live TV: the programme guide shows the titles and times from the guide file",
+              "result": "Pass",
+              "build": "0.1.157",
+              "date": "Dec 8, 2026"
+            },
+            {
+              "id": "443",
+              "name": "Live TV on a profile with parental controls is refused with a clear message",
+              "result": "Fail",
+              "date": "Dec 8, 2026",
+              "scope": "It was refused, but the message wrongly said the server was not running. The fix waits for the next Windows build."
+            }
+          ]
+        },
+        {
+          "name": "Posters and info",
+          "checks": [
+            {
+              "id": "444",
+              "name": "Saved posters still show with the internet off, with no endless spinner",
+              "result": "Pass",
+              "build": "0.1.157",
+              "date": "Dec 8, 2026",
+              "scope": "Every poster on screen was already saved, so the message for an unsaved poster was not seen."
+            },
+            {
+              "id": "445",
+              "name": "TV show posters show, episode lists are readable in the dark theme, and unmatched shows get a clear placeholder",
+              "result": "Pass",
+              "build": "0.1.157",
+              "date": "Dec 8, 2026"
+            },
+            {
+              "id": "446",
+              "name": "Two films with the same name and different years get different, correct posters",
+              "result": "Pass",
+              "build": "0.1.157",
+              "date": "Dec 8, 2026",
+              "scope": "The broken poster key and full-disk cases were not run."
+            }
+          ]
+        },
+        {
+          "name": "Strong volume leveler",
+          "checks": [
+            {
+              "id": "447",
+              "name": "Strong volume leveler, measured: quiet and loud scenes end up close in loudness, with no clipping",
+              "result": "Pass",
+              "build": "0.1.158",
+              "date": "Dec 8, 2026",
+              "scope": "Measured on the playing audio (the gap between scenes shrank by more than 20 dB); not judged by ear.",
+              "earlierPass": {
+                "build": "0.1.157",
+                "date": "Dec 8, 2026"
+              }
+            },
+            {
+              "id": "448",
+              "name": "Changing the volume leveler while a film plays carries on from the same place",
+              "result": "Pass",
+              "build": "0.1.157",
+              "date": "Dec 8, 2026"
+            }
+          ]
+        },
+        {
+          "name": "Home layouts",
+          "checks": [
+            {
+              "id": "450",
+              "name": "All five Home layouts open with posters and rows, and no broken tile",
+              "result": "Pass",
+              "build": "0.1.157",
+              "date": "Dec 8, 2026"
+            },
+            {
+              "id": "451",
+              "name": "Customize layout: Cancel keeps the old layout, Save keeps the new one, Reset brings back Standard, with a visible focus ring",
+              "result": "Pass",
+              "build": "0.1.157",
+              "date": "Dec 8, 2026",
+              "scope": "The saved layout was checked after reloading the window; a full app restart was not done."
+            },
+            {
+              "id": "452",
+              "name": "A shared layout file applies the Desktop layout from another layout",
+              "result": "Pass",
+              "build": "0.1.157",
+              "date": "Dec 8, 2026"
             }
           ]
         }
