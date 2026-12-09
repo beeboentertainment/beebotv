@@ -1,6 +1,6 @@
 {
-  "updatedEastern": "Dec 8, 2026, 9:52 PM Eastern",
-  "countedThroughEastern": "Dec 8, 2026, 9:49 PM Eastern",
+  "updatedEastern": "Dec 8, 2026, 11:16 PM Eastern",
+  "countedThroughEastern": "Dec 8, 2026, 11:13 PM Eastern",
   "platforms": [
     {
       "id": "android-phone",
@@ -1694,8 +1694,10 @@
             {
               "id": "209",
               "name": "Guest sees when host ends room",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "build": "0.1.160",
+              "date": "Dec 8, 2026",
+              "scope": "Windows 0.1.160, 4-core PC: a guest joined a Movie Night from a Chrome tab; when the host pressed End Movie Night the guest page showed \"Movie Night has ended.\" 4 milliseconds after the room closed."
             },
             {
               "id": "210",
@@ -1955,9 +1957,10 @@
             {
               "id": "349",
               "name": "The film page’s Watch together note clears when the room ends",
-              "result": "Fail",
+              "result": "Pass",
+              "build": "0.1.160",
               "date": "Dec 8, 2026",
-              "scope": "On Windows 0.1.158 the note with the ended room’s code stayed on the film page, and an old Phone speakers note stayed too. The fix is coming in the next Windows build."
+              "scope": "Windows 0.1.160, 4-core PC: after \"End room for everyone\" the film-page note was gone within about 3 seconds and stayed gone; closing the player window also cleared it. The old Watch together and Phone speakers notes from 0.1.158 did not come back."
             }
           ]
         },
@@ -2208,17 +2211,22 @@
             {
               "id": "326",
               "name": "Chrome focused-video arrow seek applies a single expected step",
-              "result": "Fail",
-              "build": "0.1.159",
+              "result": "Pass",
+              "build": "0.1.160",
               "date": "Dec 8, 2026",
-              "scope": "On Windows 0.1.159: In Chrome on the 4-core PC, the Left and Right arrow keys on a focused video moved 2.4 seconds instead of 5 seconds (3 of 3 each way, 5 retries). Fix in progress. Earlier pass: 0.1.148, Nov 30, 2026."
+              "earlierPass": {
+                "build": "0.1.148",
+                "date": "Nov 30, 2026"
+              },
+              "scope": "Windows 0.1.160, 4-core PC, Chrome: on a focused video the Right and Left arrows moved the film 5 seconds each (Right 120.1 to 125.3, Left 125.3 to 120.4). With the \"Resume from\" box open, the arrows did not move the film (3 of 3) and focus went to Resume."
             },
             {
               "id": "348",
               "name": "Guest QR film pass: a guest on the home Wi-Fi joins from a phone browser, and the member can Lock, Hide or Stop it",
-              "result": "Fail",
+              "result": "Pass",
+              "build": "0.1.160",
               "date": "Dec 8, 2026",
-              "scope": "On Windows 0.1.158 the guest’s Join was refused and the Lock, Hide and Stop buttons did not show. The fix is coming in the next Windows build."
+              "scope": "Windows 0.1.160, 4-core PC, Chrome guest tab (not a real phone): the guest typed a name and pressed Join and reached the film (the 0.1.158 \"Forbidden\" is gone); Hide, Lock, Stop guest access and Close all showed. Stop guest access cut the guest off from anything new, but the guest could finish what was already buffered (about a minute for a small file). Not run on a real phone."
             }
           ]
         },
