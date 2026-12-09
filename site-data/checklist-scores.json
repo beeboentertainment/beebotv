@@ -1,6 +1,6 @@
 {
-  "updatedEastern": "Dec 8, 2026, 8:28 PM Eastern",
-  "countedThroughEastern": "Dec 8, 2026, 8:27 PM Eastern",
+  "updatedEastern": "Dec 8, 2026, 9:52 PM Eastern",
+  "countedThroughEastern": "Dec 8, 2026, 9:49 PM Eastern",
   "platforms": [
     {
       "id": "android-phone",
@@ -2106,10 +2106,14 @@
             {
               "id": "281",
               "name": "Available movie and show posters render",
-              "result": "Pending",
+              "result": "Pass",
               "build": "0.1.159",
               "date": "Dec 8, 2026",
-              "scope": "On Windows 0.1.159: Movies half passed: 12 poster pictures loaded and none were broken. TV half is not sure: the 4-core PC has only 2 test shows and neither has a poster, so the check of a loaded TV poster could not be met. Needs a library with real show posters. Earlier pass: 0.1.149, Dec 2, 2026."
+              "earlierPass": {
+                "build": "0.1.149",
+                "date": "Dec 2, 2026"
+              },
+              "scope": "Windows 0.1.159, 4-core PC. Movies half: 12 poster pictures loaded and none were broken. TV half: a test show with a poster picture in its folder showed that picture on the TV Shows page in Chrome and in the desktop app (400x600, loaded, none broken); the shows with no poster show the \"No poster\" box. The test show was removed afterwards."
             }
           ]
         },
@@ -2140,7 +2144,10 @@
             {
               "id": "254",
               "name": "Oct 24 browser leftovers (keyboard shortcuts, poster contrast, blank Suggestions page, owner controls shown to a member): said merged but...",
-              "result": "Pending"
+              "result": "Pending",
+              "build": "0.1.159",
+              "date": "Dec 8, 2026",
+              "scope": "On Windows 0.1.159 (4-core PC): the show page's poster loaded and its buttons all had contrast 12.2 (4.5 needed); keyboard shortcuts passed in earlier lists and Suggestions passed as check 282. The half that shows owner controls to a member was not run (needs a member session), so the row stays pending."
             },
             {
               "id": "255",
