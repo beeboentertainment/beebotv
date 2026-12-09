@@ -1,6 +1,6 @@
 {
-  "updatedEastern": "Dec 8, 2026, 7:13 PM Eastern",
-  "countedThroughEastern": "Dec 8, 2026, 5:06 PM Eastern",
+  "updatedEastern": "Dec 8, 2026, 7:58 PM Eastern",
+  "countedThroughEastern": "Dec 8, 2026, 7:57 PM Eastern",
   "platforms": [
     {
       "id": "android-phone",
@@ -1463,9 +1463,13 @@
               "id": "228",
               "name": "Cold Cast tooltip is neutral before receiver discovery",
               "result": "Pass",
-              "build": "0.1.149",
-              "date": "Dec 2, 2026",
-              "scope": "Headless browser fixture"
+              "build": "0.1.159",
+              "date": "Dec 8, 2026",
+              "earlierPass": {
+                "build": "0.1.149",
+                "date": "Dec 2, 2026"
+              },
+              "scope": "The Cast button read \"Cast to TV\" at 0.9, 10 and 30 seconds with no \"no TV found\" wording; on hover the title attribute stayed \"Cast to TV\" (Chrome’s own tooltip was not captured). No TV was on the network and Cast was never pressed (Chrome on the 4-core PC)."
             },
             {
               "id": "229",
@@ -1512,8 +1516,13 @@
               "id": "243",
               "name": "Installed Check for updates reports 0.1.144 as current after publication",
               "result": "Pass",
-              "build": "0.1.149",
-              "date": "Dec 1, 2026"
+              "build": "0.1.159",
+              "date": "Dec 8, 2026",
+              "earlierPass": {
+                "build": "0.1.149",
+                "date": "Dec 1, 2026"
+              },
+              "scope": "Updates mode \"Ask me\". Pressing Check for updates on 0.1.159 said it was up to date, with no download card and no Out of date badge (4-core PC)."
             },
             {
               "id": "323",
@@ -1591,8 +1600,13 @@
               "id": "218",
               "name": "German Settings leftover English",
               "result": "Pass",
-              "build": "0.1.149",
-              "date": "Dec 1, 2026"
+              "build": "0.1.159",
+              "date": "Dec 8, 2026",
+              "earlierPass": {
+                "build": "0.1.149",
+                "date": "Dec 1, 2026"
+              },
+              "scope": "German Settings: the Schlankes Setup text and its 22-row review list, and all 9 category pages, were German (4-core PC). Layout and colour pack names stay English, and one page says \"du\" where the rest says \"Sie\"."
             },
             {
               "id": "219",
@@ -1659,8 +1673,13 @@
               "id": "208",
               "name": "TV page shows true reachable home address instead of virtual adapter",
               "result": "Pass",
-              "build": "0.1.149",
-              "date": "Dec 1, 2026"
+              "build": "0.1.159",
+              "date": "Dec 8, 2026",
+              "earlierPass": {
+                "build": "0.1.149",
+                "date": "Dec 1, 2026"
+              },
+              "scope": "The TV address on the film page and in the TV lobby used the PC’s real Wi-Fi address, not one of its 3 virtual adapters (4-core PC; addresses not recorded here)."
             },
             {
               "id": "209",
@@ -1680,8 +1699,13 @@
               "id": "211",
               "name": "Second press opens a fresh room",
               "result": "Pass",
-              "build": "0.1.149",
-              "date": "Dec 1, 2026"
+              "build": "0.1.159",
+              "date": "Dec 8, 2026",
+              "earlierPass": {
+                "build": "0.1.149",
+                "date": "Dec 1, 2026"
+              },
+              "scope": "Starting Movie Night a second time, in the app window and for a TV, gave a new room code each time (4-core PC)."
             },
             {
               "id": "212",
@@ -1862,15 +1886,25 @@
               "id": "203",
               "name": "Settings Notifications heading and status at standard width, plus long locale",
               "result": "Pass",
-              "build": "0.1.149",
-              "date": "Dec 1, 2026"
+              "build": "0.1.159",
+              "date": "Dec 8, 2026",
+              "earlierPass": {
+                "build": "0.1.149",
+                "date": "Dec 1, 2026"
+              },
+              "scope": "The Notifications table was fully readable in English, French and German with no sideways scrolling (4-core PC). In French and German the E-mail heading wraps onto two lines."
             },
             {
               "id": "204",
               "name": "Settings search says \"1 matching subsections\". Plural fix 7a7df1c98. Check a one-match search on the signed app.",
               "result": "Pass",
-              "build": "0.1.149",
-              "date": "Dec 1, 2026"
+              "build": "0.1.159",
+              "date": "Dec 8, 2026",
+              "earlierPass": {
+                "build": "0.1.149",
+                "date": "Dec 1, 2026"
+              },
+              "scope": "One match read \"1 matching subsection\" in English, French and German; plural counts and the no-match line also read correctly (4-core PC)."
             }
           ]
         },
@@ -2062,9 +2096,10 @@
             {
               "id": "281",
               "name": "Available movie and show posters render",
-              "result": "Pass",
-              "build": "0.1.149",
-              "date": "Dec 2, 2026"
+              "result": "Pending",
+              "build": "0.1.159",
+              "date": "Dec 8, 2026",
+              "scope": "On Windows 0.1.159: Movies half passed: 12 poster pictures loaded and none were broken. TV half is not sure: the 4-core PC has only 2 test shows and neither has a poster, so the check of a loaded TV poster could not be met. Needs a library with real show posters. Earlier pass: 0.1.149, Dec 2, 2026."
             }
           ]
         },
@@ -2113,19 +2148,26 @@
             {
               "id": "257",
               "name": "Get-app shows currently published Android version",
-              "result": "Fail",
-              "date": "Dec 8, 2026"
+              "result": "Pass",
+              "build": "0.1.159",
+              "date": "Dec 8, 2026",
+              "scope": "The browser Get the apps page showed the published phone version 2.02 (build 175) with its publish time, and the public file size matched the feed (4-core PC)."
             },
             {
               "id": "258",
               "name": "Get-app shows currently published Auto version",
-              "result": "Fail",
-              "date": "Dec 8, 2026"
+              "result": "Pass",
+              "build": "0.1.159",
+              "date": "Dec 8, 2026",
+              "scope": "The browser Get the apps page showed the published Beebo Auto version 1.22 (build 23) with its publish time, and the public file size matched the feed (4-core PC)."
             },
             {
               "id": "260",
               "name": "A missing local page shows a browser error instead of a readable message. Capture the exact failed URL or action and separate the HTTP...",
-              "result": "Pending"
+              "result": "Pass",
+              "build": "0.1.159",
+              "date": "Dec 8, 2026",
+              "scope": "A page that does not exist showed a readable \"Page not found\" message with a Back to library link, in English and German (Chrome on the 4-core PC)."
             },
             {
               "id": "263",
@@ -2137,15 +2179,21 @@
               "id": "282",
               "name": "Suggestions opens its feature request form",
               "result": "Pass",
-              "build": "0.1.149",
-              "date": "Dec 2, 2026"
+              "build": "0.1.159",
+              "date": "Dec 8, 2026",
+              "earlierPass": {
+                "build": "0.1.149",
+                "date": "Dec 2, 2026"
+              },
+              "scope": "Pressing Send my idea with the box empty showed \"Please type an idea first.\" Nothing was typed or sent (Chrome on the 4-core PC)."
             },
             {
               "id": "326",
               "name": "Chrome focused-video arrow seek applies a single expected step",
-              "result": "Pass",
-              "build": "0.1.148",
-              "date": "Nov 30, 2026"
+              "result": "Fail",
+              "build": "0.1.159",
+              "date": "Dec 8, 2026",
+              "scope": "On Windows 0.1.159: In Chrome on the 4-core PC, the Left and Right arrow keys on a focused video moved 2.4 seconds instead of 5 seconds (3 of 3 each way, 5 retries). Fix in progress. Earlier pass: 0.1.148, Nov 30, 2026."
             },
             {
               "id": "348",
@@ -2186,15 +2234,25 @@
               "id": "273",
               "name": "Six-character Movie Night room code fits at 930 px",
               "result": "Pass",
-              "build": "0.1.149",
-              "date": "Dec 2, 2026"
+              "build": "0.1.159",
+              "date": "Dec 8, 2026",
+              "earlierPass": {
+                "build": "0.1.149",
+                "date": "Dec 2, 2026"
+              },
+              "scope": "The six-character TV room code stayed on one line, unclipped, at 930 and 929 pixels wide (measured in a Chrome window on the 4-core PC)."
             },
             {
               "id": "325",
               "name": "Movie Night TV QR and controls fully fit around 930 px on the target browser/TV",
               "result": "Pass",
-              "build": "0.1.148",
-              "date": "Nov 30, 2026"
+              "build": "0.1.159",
+              "date": "Dec 8, 2026",
+              "earlierPass": {
+                "build": "0.1.148",
+                "date": "Nov 30, 2026"
+              },
+              "scope": "The TV lobby QR stayed square and in view, with no controls covered and no sideways scrolling, at 930 and 929 pixels wide (measured in a Chrome window on the 4-core PC; no screenshot)."
             }
           ]
         },
@@ -2216,15 +2274,25 @@
               "id": "265",
               "name": "Browser player Back to Movies preserves previous search",
               "result": "Pass",
-              "build": "0.1.148",
-              "date": "Nov 30, 2026"
+              "build": "0.1.159",
+              "date": "Dec 8, 2026",
+              "earlierPass": {
+                "build": "0.1.148",
+                "date": "Nov 30, 2026"
+              },
+              "scope": "Search for a title, open it, then Back to library: the search text and the single match were kept; with an empty search all 37 titles showed (Chrome on the 4-core PC)."
             },
             {
               "id": "266",
               "name": "MPEG4 Original displays video or an explicit player message",
               "result": "Pass",
-              "build": "0.1.149",
-              "date": "Dec 2, 2026"
+              "build": "0.1.159",
+              "date": "Dec 8, 2026",
+              "earlierPass": {
+                "build": "0.1.149",
+                "date": "Dec 2, 2026"
+              },
+              "scope": "A 60-second MPEG-4 Part 2 film in an AVI file, set to Original, showed the plain message \"This video’s format can’t play on this device\" and no raw error code. Beebo then converted it by itself (Chrome on the 4-core PC)."
             }
           ]
         },
@@ -2257,15 +2325,25 @@
               "id": "279",
               "name": "Available sample plays after switching to 480p",
               "result": "Pass",
-              "build": "0.1.148",
-              "date": "Nov 30, 2026"
+              "build": "0.1.159",
+              "date": "Dec 8, 2026",
+              "earlierPass": {
+                "build": "0.1.148",
+                "date": "Nov 30, 2026"
+              },
+              "scope": "Run on a 120-second 1080p test film. Choosing 480p played at 854x480 and the picture changed (Chrome on the 4-core PC)."
             },
             {
               "id": "280",
               "name": "Home rewinds available sample and playback continues",
               "result": "Pass",
-              "build": "0.1.149",
-              "date": "Dec 2, 2026"
+              "build": "0.1.159",
+              "date": "Dec 8, 2026",
+              "earlierPass": {
+                "build": "0.1.149",
+                "date": "Dec 2, 2026"
+              },
+              "scope": "Run on a 120-second 1080p test film, seeking to 100 seconds. Home restarted the film at 480p and at Original and it kept playing (Chrome on the 4-core PC)."
             }
           ]
         }
