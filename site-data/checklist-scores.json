@@ -1,6 +1,6 @@
 {
-  "updatedEastern": "Dec 9, 2026, 7:45 AM Eastern",
-  "countedThroughEastern": "Dec 9, 2026, 7:38 AM Eastern",
+  "updatedEastern": "Dec 9, 2026, 2:47 PM Eastern",
+  "countedThroughEastern": "Dec 9, 2026, 2:41 PM Eastern",
   "platforms": [
     {
       "id": "android-phone",
@@ -148,6 +148,14 @@
               "result": "Fail",
               "date": "Dec 2, 2026",
               "scope": "A later attempt was blocked."
+            },
+            {
+              "id": "618",
+              "name": "A browser guest who refreshes and rejoins a playing Campsite watch party plays and pauses with the host",
+              "result": "Pass",
+              "build": "2.03/176",
+              "date": "Dec 9, 2026",
+              "scope": "Galaxy S9+ host and PC Chrome guest on 2.03 (build 176), same Wi-Fi, Watch along on: the guest joined in step; after a refresh it showed \"Join the watch party\" and rejoined playing; 10 seconds later the host's pause paused the guest within 2 seconds and the host's play resumed it. Not stuck paused."
             }
           ]
         },
@@ -296,6 +304,14 @@
               "build": "2.03/176",
               "date": "Dec 9, 2026",
               "scope": "Pixel 3 and the Living Room TV on Android 2.03 (build 176): the same failure as on 2.02. With the cast playing, Pixel Wi-Fi off for 15 seconds then on: the phone shows \"Your phone is paused. The TV could not confirm this movie.\" with PLAY ON THIS PHONE and Cast shows Disconnected, while the TV keeps playing; still so 85 seconds after Wi-Fi returned."
+            },
+            {
+              "id": "620",
+              "name": "While casting, internet radio and music play on the TV, not the phone",
+              "result": "Pass",
+              "build": "2.03/176",
+              "date": "Dec 9, 2026",
+              "scope": "Galaxy S9+ casting to the Living Room TV on 2.03 (build 176): internet radio started with the TV cast session playing it and a music track on the TV and no Beebo audio on the phone; then a music track the same way. Paused, then Stop casting ended the TV session."
             }
           ]
         },
@@ -388,6 +404,14 @@
               "build": "2.02/175",
               "date": "Dec 9, 2026",
               "scope": "Galaxy S24, home PC on Windows 0.1.160 (4-core): playing 1.7 seconds after the tap, resumed at the saved spot, over a minute with no stalls, at home and direct."
+            },
+            {
+              "id": "617",
+              "name": "On the home Wi-Fi after a quiet spell the phone connects directly, never through Relay",
+              "result": "Pass",
+              "build": "2.03/176",
+              "date": "Dec 9, 2026",
+              "scope": "Galaxy S9+ on Android 2.03 (build 176), home Wi-Fi: 3 rounds of force-closing Beebo, 15 minutes with the screen off, then opening it. Each round the app's own route log showed \"network changed (LOCAL)\" then \"home computer's own local address answers; using it\" within 0.2 seconds and no Relay line (3 of 3 direct). Limit: after 15 minutes asleep the phone asked for its PIN, which the tester did not type, so the on-screen connection line was not read; the result is from the route log on the device."
             }
           ]
         },
@@ -437,6 +461,14 @@
               "build": "2.02/175",
               "date": "Dec 9, 2026",
               "scope": "Galaxy S24 on Android 2.02 (build 175), home Wi-Fi: the sheet said \"This download is 113.6 MB at its original size\" and offered Original or Smaller 720p; Original finished in under 90 seconds and the notification said it was downloaded; Library > Downloads showed \"1 downloaded - 113.6 MB on this phone\" and tapping it played it as a downloaded movie; the bin icon asked \"Delete download?\" and Delete emptied the list while the PC's file was still there."
+            },
+            {
+              "id": "619",
+              "name": "Stop from the download notification keeps the partial, and Resume after a cold restart continues from it",
+              "result": "Pass",
+              "build": "2.03/176",
+              "date": "Dec 9, 2026",
+              "scope": "Galaxy S9+ on 2.03 (build 176), a 2.8 GB test download: Stop pressed in the notification at about 75% (the LAN ran at 13 MB/s so it passed 50% before the shade opened) left \"Paused, 2.2 GB of 2.8 GB\" with Resume and Delete; after force-closing Beebo and reopening it was still 2.2 GB; Resume continued 2.2, 2.3, 2.5, 2.7 GB to \"Ready offline\", with no restart from 0 and no frozen progress."
             }
           ]
         },
@@ -590,6 +622,14 @@
               "result": "Pass",
               "build": "2.01/174",
               "date": "Nov 30, 2026"
+            },
+            {
+              "id": "621",
+              "name": "Checkers and Reversi guest boards: keyboard focus is visibly different from the move hints",
+              "result": "Pass",
+              "build": "2.03/176",
+              "date": "Dec 9, 2026",
+              "scope": "Galaxy S9+ host and PC Chrome guest on 2.03 (build 176): in Checkers the focused square has a solid gold inner frame and a white outline, and a move hint is a thin dashed green outline; with both on one square the gold frame shows on top; Reversi the same. Focus was never hidden and never looked like a hint. Note: arrow keys do not move focus on these two boards (only Tab does; they are wired only in Sea Battle)."
             }
           ]
         },
@@ -1126,6 +1166,14 @@
               "build": "2.02/175",
               "date": "Dec 9, 2026",
               "scope": "Galaxy S24 on Android 2.02 (build 175) with the home PC on Windows 0.1.160: a show with episodes 1, 2 and 4 (no 3) started from the show page went from episode 2 to episode 4 with \"Up next ... Playing in 4s...\" in 3 of 3 runs and never stuck on 3; Previous from episode 4 went to episode 2. Side notes: starting episode 2 from a search result plays it alone (no Up next); the phone show page has no \"missing\" row. One stray tap hit \"Report quality\" (a flag was recorded)."
+            },
+            {
+              "id": "616",
+              "name": "Back in the player leaves the player and stops the sound",
+              "result": "Pass",
+              "build": "2.03/176",
+              "date": "Dec 9, 2026",
+              "scope": "Galaxy S9+ on Android 2.03 (build 176), two test films (one with sound): one Back leaves the player for the search screen; the media session goes from playing to paused within 3 seconds, Beebo's audio track pauses and is released, and nothing plays hidden at 6, 9 and 12 seconds. The same with the screen on, with picture-in-picture on (default), and with the Home small window off."
             }
           ]
         },
@@ -1821,6 +1869,22 @@
               "build": "0.1.160",
               "date": "Dec 9, 2026",
               "scope": "Windows 0.1.160: asked for 300x400, Beebo kept a minimum of 624x361 and the main page still showed beside the sidebar (controls wrapped, nothing hidden). At that height the sidebar footer takes almost all of the sidebar (noted)."
+            },
+            {
+              "id": "612",
+              "name": "On Home shelves the arrow keys move the highlight and Enter opens the highlighted film",
+              "result": "Fail",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Desktop Home, Gallery Flow layout, shelf \"Fresh in Movies\", 3 tries: Tab reached each card but Left and Right only scrolled the row while the ring stayed on the card it was on (which slid out of view); Enter then opened the off-screen ringed card, not the film in view. Enter on a shelf card also started playback in the Windows default player (VLC on this PC) instead of opening the film page. The with-a-dialog-open part and the covered-window focus part were not run. Focus never went to another window."
+            },
+            {
+              "id": "613",
+              "name": "At the narrowest window (640 px) Settings text and controls are not clipped, and the window cannot shrink below the sidebar",
+              "result": "Fail",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Window resized by a Windows call asking for 400 px: Windows kept it at the app's 640 px minimum, so the sidebar always fits (that part passes). At 640 px Library & folders, Appearance & language and Playback & media wrap cleanly and Tab shows a visible ring. Broken: Settings > Playback & media > Playback > Hardware acceleration, the encoder row (its label \"Use\" wrapped onto two lines and its drop-down ran past the right edge, seen on 2 passes); and on Home at 640 px the \"Home layout\" control sat on top of the TV-claimed-room banner text. Not every collapsed subsection in all 9 sections was opened."
             }
           ]
         },
@@ -2372,6 +2436,14 @@
               "name": "Parental: old account's audio survives sign-out",
               "result": "Blocked",
               "date": "Dec 2, 2026"
+            },
+            {
+              "id": "614",
+              "name": "A backup saved without protection (no passphrase) holds no private sign-in material or secrets",
+              "result": "Pending",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Settings > Security & backups, the option to include secrets and keys unticked, exported to a test folder outside the library (339,538-byte JSON, read by field name only): includesSecrets false and secrets null; no sign-in hash, salt, PIN, 2FA secret, session, cookie or live share code (8 library shares, all with an empty invite code). Not sure: two random key-like values remain readable (the Jellyfin ID key and a per-profile page-binding value), and whether either is private needs a reviewer. Other-profile PINs: none are set, so none could appear. Backup file deleted."
             }
           ]
         },
@@ -2450,6 +2522,14 @@
               "date": "Dec 8, 2026",
               "build": "0.1.157",
               "scope": "Checked on another film; the check does not name the original one."
+            },
+            {
+              "id": "609",
+              "name": "The built-in Windows player (Watch together or Resume) resumes at the saved position and keeps playing",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "4-core PC, Windows 0.1.161, a 3-minute 720p H.264 test film with silent AAC: Watch together opened Beebo's own player; played to about 1:00 and closed, then \"Resume from 1:06\" played for 60 seconds (1:06, 1:31, 1:51, 2:11) with no stall; a second Resume from 2:20 played to the end and the film showed Watched; a third saved spot at 0:46 resumed and played (0:51, 1:21, 1:51). Resumed at the saved spot and kept playing 3 of 3. Not the same as the main Play button, which opens the file in the Windows default player (VLC on this PC). Fixture deleted."
             }
           ]
         },
@@ -3034,6 +3114,14 @@
                 "date": "Dec 8, 2026"
               },
               "scope": "Windows 0.1.160, 4-core PC, Chrome: Movies showed 12 poster pictures, all loaded, and a plain \"Poster unavailable\" box (never a broken picture) where there was no poster. A new test show with a poster file in its folder showed that poster on the TV Shows page (400x600, loaded) and on its show page."
+            },
+            {
+              "id": "610",
+              "name": "Browser Back from a film returns to Movies with the search text and the same filtered cards",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Chrome on the 4-core PC, signed-in owner Movies page (35 films): the search \"4C Long\" left 1 matching title and 1 visible card; opening it and pressing the real browser Back 3 times (3 tries) each time kept the search text, \"1 matching title\" and exactly 1 of 35 cards. Alt+Left was not run (the browser tool could not send it to Chrome itself)."
             }
           ]
         },
@@ -3216,6 +3304,14 @@
               "build": "0.1.161",
               "date": "Dec 9, 2026",
               "scope": "Chrome on the 4-core PC, paused, sound off, page 794 CSS pixels wide (narrower than this screen at 150% zoom): the player buttons wrapped into 3 rows above the picture, the video started at y=211 and 0 visible buttons overlapped it; only the normal seek bar sits on the bottom edge. Limits: Chrome's own zoom control could not be driven, so real 125% and 150% zoom was not set, and the original report was from the S9+ phone, which was not retested."
+            },
+            {
+              "id": "611",
+              "name": "The Chrome Cast button agrees with the Cast SDK, and picking the TV starts playback",
+              "result": "Pending",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Chrome on the 4-core PC, signed-in player (paused, muted): before pressing, the button read \"Cast\" (tooltip \"Cast to TV\") and the Cast SDK was not loaded; after one press the SDK was loaded and its state was NOT_CONNECTED (a Cast device is available) while the button still read \"Cast\" with no no-device text or error. Partial: choosing the Google TV and confirming picture and sound there was not run, because Chrome's own device picker cannot be driven from the test tool."
             }
           ]
         },
@@ -3268,6 +3364,14 @@
                 "date": "Dec 8, 2026"
               },
               "scope": "Windows 0.1.160, Chrome at 930 and 929 pixels wide (466 tall): the TV QR stayed square and in view, clear of the controls, with no sideways scroll and the End button reachable."
+            },
+            {
+              "id": "624",
+              "name": "Android Movie Night room text and host controls are not collapsed to zero height",
+              "result": "Pass",
+              "build": "2.03/176",
+              "date": "Dec 9, 2026",
+              "scope": "Galaxy S9+ on 2.03 (build 176): the room page in the app showed title, room code, join line, player count, six game tiles and the host buttons at full height (the app screen stays portrait, so rotating changed nothing there); the guest page in S9+ Chrome, made host, showed every host control 44 to 58 px tall in portrait and in landscape. The only 1-pixel items are the screen-reader-only heading and status line, on purpose."
             }
           ]
         },
@@ -3281,6 +3385,14 @@
               "build": "0.1.160",
               "date": "Dec 9, 2026",
               "scope": "Windows 0.1.160 playing in Chrome on the 4-core PC, a Galaxy S24 in Chrome on the same Wi-Fi joined phone speakers by link. A person watching heard the film's sound and said voices matched lips (\"In sync\"), and again after pausing 5 seconds and after a 2-minute seek. The phone showed Ready and about plus or minus 3 to 5 ms; the PC listed it as in sync. Ending the room took four tries because the confirmation box kept redrawing (noted)."
+            },
+            {
+              "id": "615",
+              "name": "Wireless speakers: the sync label does not flash \"Out of sync\" in Windows Chrome (PC-hosted room)",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Chrome on the 4-core PC, a PC-hosted room (silent 3-minute 720p test film) with the guest page open in a second Chrome tab and the guest tab in front: 208 once-a-second readings in two undisturbed runs (118 + 90): In sync 201, Ready 7, Out of sync 0, Adjusting 0 (the 7 Ready were right after a seek and at the end of the film); within +/-2 to +/-13 ms. After the host jumped forward 60 seconds: Ready +/-3 ms at 2 s, In sync +/-13 ms at 5 s, In sync +/-2 ms at 10 s. Not covered: a phone host (the original report), the desktop Music page (the web Music page has no phone-speakers button)."
             }
           ]
         },
@@ -3752,6 +3864,22 @@
               "result": "Pass",
               "build": "2.00/173",
               "date": "Dec 2, 2026"
+            },
+            {
+              "id": "622",
+              "name": "After watching a film on the TV, Beebo appears in the Google TV launcher's Continue watching (Watch Next) row",
+              "result": "Fail",
+              "build": "2.03/176",
+              "date": "Dec 9, 2026",
+              "scope": "Living Room TV (Google TV) on 2.03 (build 176): a film played for over 2 minutes in Beebo, then back to the Google TV Home: no Continue watching or Watch Next row on the launcher at all and no Beebo title in any row, checked at once and 3 minutes later. Beebo's own Home has its Continue watching list. The TV profile has no test films, so one of the TV's own library films was used."
+            },
+            {
+              "id": "623",
+              "name": "TV search: the D-pad moves focus out of the search box after the keyboard is closed, and Back goes up one screen at a time",
+              "result": "Pass",
+              "build": "2.03/176",
+              "date": "Dec 9, 2026",
+              "scope": "Living Room TV on 2.03 (build 176): typed a letter with the on-screen keyboard, Back closed the keyboard, D-pad Down moved focus to the filter chips and into the results grid, Right and Down moved between posters, and Back went results, Filters, Beebo Home, Google TV Home one screen at a time."
             }
           ]
         }
