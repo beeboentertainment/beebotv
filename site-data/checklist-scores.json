@@ -1,6 +1,6 @@
 {
-  "updatedEastern": "Dec 9, 2026, 3:25 AM Eastern",
-  "countedThroughEastern": "Dec 9, 2026, 3:06 AM Eastern",
+  "updatedEastern": "Dec 9, 2026, 4:35 AM Eastern",
+  "countedThroughEastern": "Dec 9, 2026, 4:28 AM Eastern",
   "platforms": [
     {
       "id": "android-phone",
@@ -134,8 +134,9 @@
               "id": "24",
               "name": "Same movie and receiver recover across three Wi-Fi drops on the corrected build",
               "result": "Fail",
-              "date": "Nov 26, 2026",
-              "scope": "A later attempt was blocked."
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Pixel 3 on Android 2.02 (build 175) casting a 6-minute test film to a TV, with a camera on the TV: after the first short Wi-Fi drop the phone lost control (the same result as check 322). Drops 2 and 3 were not run because the phone had already lost control."
             },
             {
               "id": "25",
@@ -251,10 +252,10 @@
             {
               "id": "320",
               "name": "Cast episode Previous and app-return Pause control the same receiver",
-              "result": "Fail",
+              "result": "Pass",
               "build": "2.02/175",
               "date": "Dec 9, 2026",
-              "scope": "Pixel 3 on Android 2.02 (build 175) casting an episode to a TV: Previous pressed 3 seconds in restarted the episode instead of loading the previous one (presses after 5 seconds correctly restart it). The other half passed: after leaving the app and coming back, Pause reached the same TV."
+              "scope": "Pixel 3 on Android 2.02 (build 175) casting episodes to a TV: Previous pressed 3 seconds in went to the previous episode at 0:00; at about 17 seconds the first Previous restarted the episode and a second Previous about a second later went to the previous episode. Pause after leaving and re-entering the app reached the same TV (earlier run the same day). This replaces the earlier Fail."
             },
             {
               "id": "321",
@@ -267,8 +268,9 @@
               "id": "322",
               "name": "Same-home handset recovers control of the same receiver after a short phone-only Wi-Fi drop",
               "result": "Fail",
-              "date": "Nov 25, 2026",
-              "scope": "A later attempt was blocked."
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Pixel 3 on Android 2.02 (build 175) and a TV, two runs (the second a fresh cast): after the phone's Wi-Fi was off for 15 seconds, the phone showed \"Your phone is paused. The TV could not confirm this movie.\" with only a play-on-this-phone button and no recovery after 60 seconds. Pause, Play and +15 did nothing while the TV kept playing."
             }
           ]
         },
@@ -501,9 +503,10 @@
             {
               "id": "95",
               "name": "Guest focus enters and returns to the correct control",
-              "result": "Fail",
-              "date": "Nov 30, 2026",
-              "scope": "A later attempt was blocked."
+              "result": "Pass",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Pixel 3 hosting a Campsite game with a Galaxy S9+ guest in Chrome, keyboard only, on Tic-Tac-Toe and Checkers: opening a card with Enter put focus on the game heading; Tab then reached How to play and Add a bot; All games with Enter returned focus to the same card with a solid gold outline."
             },
             {
               "id": "96",
@@ -1009,6 +1012,62 @@
               "result": "Pass",
               "build": "2.01/174",
               "date": "Nov 30, 2026"
+            },
+            {
+              "id": "521",
+              "name": "Phone player: subtitle file starts off, shows English cues, and keeps them after a seek",
+              "result": "Pass",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Galaxy S24 on Android 2.02 (build 175) with the home PC on Windows 0.1.160: subtitles started Off; choosing English showed the first cue at about 0:03, the cue after tapping the seek bar to 0:10, and the last at 0:15; set back to Off."
+            },
+            {
+              "id": "522",
+              "name": "Phone player: the audio-track list shows both tracks and keeps the chosen language through a replay",
+              "result": "Pass",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Galaxy S24 on Android 2.02 (build 175) with a 2-track film: the quality sheet listed English and Spanish; Spanish stayed selected after Replay and the film played. Which track was heard was not judged (no sound checks)."
+            },
+            {
+              "id": "523",
+              "name": "Phone Home: Continue watching resumes mid-film",
+              "result": "Pass",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Galaxy S24 on Android 2.02 (build 175): the Continue watching card (30%) started at about 0:54, not 0:00; after leaving at 1:32 it showed first at 77%; a later card from 33% resumed at 0:40 within a second, with no Resume box."
+            },
+            {
+              "id": "524",
+              "name": "Phone Continue watching: a film with under a minute left restarts or asks",
+              "result": "Pending",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Galaxy S24 on Android 2.02 (build 175): a 2-minute film at 77% (under a minute left) started near the beginning with no question and Home then showed 12%; from 33% it resumed correctly. This may be a deliberate \"nearly finished\" rule; not decided whether it is intended."
+            },
+            {
+              "id": "525",
+              "name": "Phone picture-in-picture shows moving video and closes when the film ends",
+              "result": "Pass",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Galaxy S24 on Android 2.02 (build 175): the PiP window showed a changing picture, its controls appeared when tapped, Continue watching updated live behind it, and it closed by itself when the film ended. Expand to full screen was not proven (the controls had faded)."
+            },
+            {
+              "id": "526",
+              "name": "Continue watching after short sessions lists the films with percent and time left, most recent first",
+              "result": "Pass",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Galaxy S24 on Android 2.02 (build 175): it listed six films with percent and time left; the last played moved to the top; films watched to the end dropped off."
+            },
+            {
+              "id": "527",
+              "name": "Search on Home: Home tab or Search icon leaves search",
+              "result": "Pending",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Galaxy S24 on Android 2.02 (build 175): with the top-bar Search open, tapping the Home tab twice or the Search icon did not leave search; it took two Back presses. Might be by design."
             }
           ]
         },
@@ -1165,6 +1224,38 @@
               "result": "Fail",
               "date": "Dec 8, 2026",
               "scope": "The tick reached the other phone only after it reopened the list. A fix is in review."
+            },
+            {
+              "id": "503",
+              "name": "Trip Recap lists what happened between \"We're heading out\" and \"We're home\", and Share recap opens the share sheet",
+              "result": "Pass",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Pixel 3 on Android 2.02 (build 175): a trip with a game round showed what happened in its recap; Share recap opened the Android share sheet (Back, nothing sent)."
+            },
+            {
+              "id": "504",
+              "name": "Trip Journal records activity during a trip with times: a packing tick, a game round and the right game name",
+              "result": "Pending",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Pixel 3 on Android 2.02 (build 175): the trip and game activity were recorded, but a packing item ticked during the trip was not counted, the recap shows dates only (no start or end time), and a Roadside Quiz round was labelled \"This or That\". Not decided whether this is a pass or a fix."
+            },
+            {
+              "id": "505",
+              "name": "A trip link turned off on the home computer stops opening on a phone away from home",
+              "result": "Pass",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Galaxy S24 on mobile data with Wi-Fi off, home PC on Windows 0.1.160: a new 1-day private link opened the recap with no sign-in; after Turn off on the PC, reloading on the S24 showed only \"This link has expired or was turned off\" with no trip content. The away-from-home switch was set back off afterwards."
+            },
+            {
+              "id": "506",
+              "name": "A trip link stops opening after its expiry time, away from home",
+              "result": "Pending",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Not run: the shortest expiry the app offers is 1 day. A 1-day link made earlier ends on Dec 10, 2026 and is left in place to open after that time, away from home."
             }
           ]
         },
@@ -1473,6 +1564,48 @@
               "scope": "Galaxy S9+: Share in the Shopping list opened the Android share sheet with every line; nothing was sent. There is no share action on a single recipe."
             }
           ]
+        },
+        {
+          "name": "Honest labels",
+          "checks": [
+            {
+              "id": "507",
+              "name": "The phone app shows no Portrait Party anywhere",
+              "result": "Pass",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Pixel 3 on Android 2.02 (build 175): no \"Portrait\" or \"Portrait Party\" in More, Play, Browse, Library or Settings; in-app search for \"Portrait\" gave only \"Request this title\"."
+            },
+            {
+              "id": "508",
+              "name": "The phone app makes no advertising requests and shows no rewards, credit or wallet screen",
+              "result": "Pass",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Pixel 3 on Android 2.02 (build 175): 5.5 minutes of live device log while using Browse, Library, Play, More, a 60-second film and a game had no advertising or rewarded-ad lines (an earlier 9-minute dump also none); no ad component in the installed app; the only relay text is the \"Always use Beebo Relay\" setting with no balance."
+            },
+            {
+              "id": "509",
+              "name": "The phone app does not offer Beebo Play, managed hosting, 3D characters, Assistant or Alexa as working",
+              "result": "Pass",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Pixel 3 on Android 2.02 (build 175): searches found nothing for Beebo Play, managed hosting, 3D characters or Alexa; Help says Google Assistant commands are planned, and its dialog says so."
+            }
+          ]
+        },
+        {
+          "name": "Read It To Me",
+          "checks": [
+            {
+              "id": "510",
+              "name": "Read It To Me: pause, leave the app and come back, resume",
+              "result": "Pass",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Pixel 3 on Android 2.02 (build 175), \"This phone\" voice, about 120 words: pause showed \"Part 1 of 3 - paused\"; Home for 10 seconds and back still showed paused; resume continued at the start of Part 1 (a few seconds before the stop), then Part 2 of 3."
+            }
+          ]
         }
       ]
     },
@@ -1559,6 +1692,22 @@
                 "build": "0.1.149",
                 "date": "Dec 1, 2026"
               }
+            },
+            {
+              "id": "512",
+              "name": "Film cards: every film can be reached with the Tab key and shows a focus ring",
+              "result": "Fail",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.160, Movies page with 36 films: the \"Skip to main content\" link and the first card's buttons (gold focus ring) work, but only the first film card can be reached by Tab, 3 of 3 tries; the other 35 are never reached, and crossing the sidebar takes about 41 Tabs without the skip link. A real screen reader was not run."
+            },
+            {
+              "id": "513",
+              "name": "The window cannot shrink narrower than its sidebar and hide the main content",
+              "result": "Pass",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.160: asked for 300x400, Beebo kept a minimum of 624x361 and the main page still showed beside the sidebar (controls wrapped, nothing hidden). At that height the sidebar footer takes almost all of the sidebar (noted)."
             }
           ]
         },
@@ -1596,13 +1745,13 @@
               "id": "228",
               "name": "Cold Cast tooltip is neutral before receiver discovery",
               "result": "Pass",
-              "build": "0.1.159",
-              "date": "Dec 8, 2026",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
               "earlierPass": {
-                "build": "0.1.149",
-                "date": "Dec 2, 2026"
+                "build": "0.1.159",
+                "date": "Dec 8, 2026"
               },
-              "scope": "The Cast button read \"Cast to TV\" at 0.9, 10 and 30 seconds with no \"no TV found\" wording; on hover the title attribute stayed \"Cast to TV\" (Chrome’s own tooltip was not captured). No TV was on the network and Cast was never pressed (Chrome on the 4-core PC)."
+              "scope": "Cast button read \"Cast to TV\", dimmed, at 3, 11 and 31 seconds before any tap, and \"No TV or cast device found right now\" never appeared (browser player on the 4-core PC, Windows 0.1.160)."
             },
             {
               "id": "229",
@@ -1670,6 +1819,14 @@
               "build": "0.1.158",
               "date": "Dec 8, 2026",
               "scope": "Looked at on an existing install with nothing pressed inside it; a fresh install was not used."
+            },
+            {
+              "id": "501",
+              "name": "The public Windows download matches the update feed: same size, same checksum, one download link",
+              "result": "Pass",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.160 feed: the release asset size matched the feed (about 275 MB), the checksum matched, the download page had exactly one installer link, and it was the feed's link. Nothing was downloaded."
             }
           ]
         },
@@ -1693,6 +1850,14 @@
               "name": "Jellyfin: a failed third-party playback queued a full conversion",
               "result": "Blocked",
               "date": "Dec 2, 2026"
+            },
+            {
+              "id": "496",
+              "name": "Compatible media clients switch: on answers the Jellyfin addresses and the self-check, off hides them again",
+              "result": "Pass",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.160: the three Jellyfin addresses answered \"Not found\" while it was off; after ticking it they answered with Beebo Entertainment, and \"Run the check\" said all 16 checks passed (one line not run: the test item had no poster). After unticking, all three were \"Not found\" again. A real Jellyfin app was not used."
             }
           ]
         },
@@ -1740,13 +1905,13 @@
               "id": "218",
               "name": "German Settings leftover English",
               "result": "Pass",
-              "build": "0.1.159",
-              "date": "Dec 8, 2026",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
               "earlierPass": {
-                "build": "0.1.149",
-                "date": "Dec 1, 2026"
+                "build": "0.1.159",
+                "date": "Dec 8, 2026"
               },
-              "scope": "German Settings: the Schlankes Setup text and its 22-row review list, and all 9 category pages, were German (4-core PC). Layout and colour pack names stay English, and one page says \"du\" where the rest says \"Sie\"."
+              "scope": "Windows 0.1.160, German: the lean-setup box, its three paragraphs and all 19 rows in its \"check the exact changes\" list were German; Cancel closed it and nothing was applied; all 9 settings category pages had German titles. Only product names stayed English. Language set back to Automatic (English)."
             },
             {
               "id": "219",
@@ -1763,8 +1928,10 @@
             {
               "id": "324",
               "name": "Spanish Upload location error and Podcasts wording on installed Windows",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Fail",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.160, English: a picture dragged from Chrome onto the Upload box was refused with the generic \"Something went wrong. Please try again.\" instead of saying only video files can be uploaded, and nothing was added. In Spanish the same drag said Beebo could not find the file on this computer, also with \"try again\". An old Spanish error line stayed untranslated after switching back to English. A real video dragged from Chrome was not tried."
             }
           ]
         },
@@ -1822,13 +1989,13 @@
               "id": "208",
               "name": "TV page shows true reachable home address instead of virtual adapter",
               "result": "Pass",
-              "build": "0.1.159",
-              "date": "Dec 8, 2026",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
               "earlierPass": {
-                "build": "0.1.149",
-                "date": "Dec 1, 2026"
+                "build": "0.1.159",
+                "date": "Dec 8, 2026"
               },
-              "scope": "The TV address on the film page and in the TV lobby used the PC’s real Wi-Fi address, not one of its 3 virtual adapters (4-core PC; addresses not recorded here)."
+              "scope": "Windows 0.1.160: the film-page TV note and the TV lobby hint both show the Wi-Fi adapter's address, not one of the three virtual adapters on this PC."
             },
             {
               "id": "209",
@@ -1850,13 +2017,13 @@
               "id": "211",
               "name": "Second press opens a fresh room",
               "result": "Pass",
-              "build": "0.1.159",
-              "date": "Dec 8, 2026",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
               "earlierPass": {
-                "build": "0.1.149",
-                "date": "Dec 1, 2026"
+                "build": "0.1.159",
+                "date": "Dec 8, 2026"
               },
-              "scope": "Starting Movie Night a second time, in the app window and for a TV, gave a new room code each time (4-core PC)."
+              "scope": "Windows 0.1.160: Movie Night opened in its own window, ended, and left no note on the film page; a second start gave a different six-character code. The TV way also gave a different four-digit code."
             },
             {
               "id": "212",
@@ -1903,6 +2070,14 @@
               "name": "Gapless playback, crossfade, and lyrics against actual sound",
               "result": "Blocked",
               "date": "Dec 2, 2026"
+            },
+            {
+              "id": "515",
+              "name": "Music mixes in the browser player each open and start playing",
+              "result": "Pass",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.160, browser Music page (muted): Deep cuts, Recently added, Workout, Wind down and Focus each opened with Play and Refresh and started within 4 seconds; Workout, Wind down and Focus said they use song tags while music is still being measured; songs under 30 seconds were left out as designed. Lyrics and gapless playback were not run."
             }
           ]
         },
@@ -2041,25 +2216,25 @@
               "id": "203",
               "name": "Settings Notifications heading and status at standard width, plus long locale",
               "result": "Pass",
-              "build": "0.1.159",
-              "date": "Dec 8, 2026",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
               "earlierPass": {
-                "build": "0.1.149",
-                "date": "Dec 1, 2026"
+                "build": "0.1.159",
+                "date": "Dec 8, 2026"
               },
-              "scope": "The Notifications table was fully readable in English, French and German with no sideways scrolling (4-core PC). In French and German the E-mail heading wraps onto two lines."
+              "scope": "Settings Notifications heading and status at a maximized window in English, French and German: Webhooks and its state word fully readable with no cut-off or overlap. The Notifications panel also fitted at 1920 and 1366 pixels wide."
             },
             {
               "id": "204",
               "name": "Settings search says \"1 matching subsections\". Plural fix 7a7df1c98. Check a one-match search on the signed app.",
               "result": "Pass",
-              "build": "0.1.159",
-              "date": "Dec 8, 2026",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
               "earlierPass": {
-                "build": "0.1.149",
-                "date": "Dec 1, 2026"
+                "build": "0.1.159",
+                "date": "Dec 8, 2026"
               },
-              "scope": "One match read \"1 matching subsection\" in English, French and German; plural counts and the no-match line also read correctly (4-core PC)."
+              "scope": "Settings search says \"1 matching subsection\" (singular) in English, \"1 sous-section correspondante\" in French and \"1 passender Unterabschnitt\" in German, with the plural forms for 2 (Windows 0.1.160, 4-core PC)."
             }
           ]
         },
@@ -2083,6 +2258,14 @@
               "result": "Pass",
               "date": "Dec 8, 2026",
               "build": "0.1.158"
+            },
+            {
+              "id": "514",
+              "name": "Changing quality mid-film restarts at the real position, not at the start",
+              "result": "Pass",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.160, Chrome player: paused at 6:19, chose 480p 1.5 Mbps and played; the app log shows the conversion started \"from piece 94\" (about 6:19) and the first segment was ready after 656 ms. No start from piece 0."
             }
           ]
         },
@@ -2158,6 +2341,14 @@
               "result": "Fail",
               "date": "Dec 8, 2026",
               "scope": "It was refused, but the message wrongly said the server was not running. The fix waits for the next Windows build."
+            },
+            {
+              "id": "493",
+              "name": "Live TV, Settings search, Podcasts and Users pages show no stale refusal or \"checking\" message after opening",
+              "result": "Pass",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.160, 4-core PC, look only: Live TV showed its tabs and 16 or more channel rows with a plain grey \"no programme guide\" line; Settings search for \"live tv\" showed its one subsection and the Set up Live TV button even after 15 seconds; Podcasts showed its tabs with no red or grey line; Users showed no other-account or earlier-household notice."
             }
           ]
         },
@@ -2237,6 +2428,72 @@
               "result": "Pass",
               "build": "0.1.157",
               "date": "Dec 8, 2026"
+            },
+            {
+              "id": "491",
+              "name": "A saved Home layout is kept through a full quit and restart of Beebo",
+              "result": "Pass",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.160, 4-core PC: the layout choice saved for all 4 profiles was identical before and after a person quit Beebo from the tray and started it again, and Home showed the same Gallery Flow layout, rows and sidebar. The app was fully restarted (new processes, start-up sequence complete)."
+            },
+            {
+              "id": "492",
+              "name": "Customize layout: focus starts on Cancel when it opens and returns to the Customize layout button when it closes",
+              "result": "Pass",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.160, 4-core PC: opened by keyboard, the gold focus ring was on Cancel 3 of 3; opened by mouse, 3 of 3; after closing by keyboard, focus returned to the Customize layout button 3 of 3. Nothing was saved or moved."
+            }
+          ]
+        },
+        {
+          "name": "Honest labels",
+          "checks": [
+            {
+              "id": "497",
+              "name": "Menus and settings offer nothing that is not built: no ads, rewards, hosting, assistants, Portrait Party or Beebo Play; no outside hosts at Home or in playback",
+              "result": "Pass",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.160, 4-core PC: Settings search for advert, reward, portrait, alexa, assistant and hosting found nothing; the browser menu, the desktop sidebar and the wallet showed none of them; in the browser, Home after 10 seconds and a film playing for 20 seconds contacted no host other than Beebo and no advertising host."
+            },
+            {
+              "id": "498",
+              "name": "Public website pages label Beebo Play, hosting, 3D characters, assistants and Alexa as in development or planned, never as available",
+              "result": "Pass",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "A sweep of all 118 pages of the public website found 74 mentions, 61 with a label and none offering or selling any of the five. One schema.org product listing still names Beebo Play (noted)."
+            }
+          ]
+        },
+        {
+          "name": "Servers and downloads",
+          "checks": [
+            {
+              "id": "499",
+              "name": "Beebo's nine web addresses all resolve and agree between resolvers",
+              "result": "Pass",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "Checked from the 4-core PC: all nine names resolve, Cloudflare and Google answers agree, and the name servers are as expected."
+            },
+            {
+              "id": "500",
+              "name": "Beebo's nine web addresses all have valid certificates and redirect from http to https",
+              "result": "Pass",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "Checked from the 4-core PC: all nine certificates verified for their names with 40 to 82 days left; http redirected to https on every name."
+            },
+            {
+              "id": "502",
+              "name": "Beebo Relay is reachable in the app logs, with no \"unavailable\" line",
+              "result": "Pass",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.160 app logs on the 4-core PC for the 4.4 hours since the update: relay ready 1, reconnecting 1, unavailable 0; no unavailable line in any kept log. The full check asks for 24 hours, so this is a short window."
             }
           ]
         }
@@ -2253,13 +2510,13 @@
               "id": "281",
               "name": "Available movie and show posters render",
               "result": "Pass",
-              "build": "0.1.159",
-              "date": "Dec 8, 2026",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
               "earlierPass": {
-                "build": "0.1.149",
-                "date": "Dec 2, 2026"
+                "build": "0.1.159",
+                "date": "Dec 8, 2026"
               },
-              "scope": "Windows 0.1.159, 4-core PC. Movies half: 12 poster pictures loaded and none were broken. TV half: a test show with a poster picture in its folder showed that picture on the TV Shows page in Chrome and in the desktop app (400x600, loaded, none broken); the shows with no poster show the \"No poster\" box. The test show was removed afterwards."
+              "scope": "Windows 0.1.160, 4-core PC, Chrome: Movies showed 12 poster pictures, all loaded, and a plain \"Poster unavailable\" box (never a broken picture) where there was no poster. A new test show with a poster file in its folder showed that poster on the TV Shows page (400x600, loaded) and on its show page."
             }
           ]
         },
@@ -2277,9 +2534,9 @@
               "id": "251",
               "name": "Chrome full-screen and landscape exit/restore",
               "result": "Pending",
-              "build": "0.1.159",
-              "date": "Dec 8, 2026",
-              "scope": "On Windows 0.1.159, Chrome player on the 4-core PC: the Full screen button, the F key and Esc all entered and left full screen with playback and sound state kept, but the page size did not grow while in full screen, so the desktop half is not sure. The landscape half needs a phone and was not run. Earlier pass: 0.1.148, Dec 1, 2026."
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.160, 4-core PC, Chrome: the desktop half passed. A person pressed F on the keyboard and the film filled the screen edge to edge (\"Exit full screen\", playing), and Esc restored the window to its starting size. Full screen was refused when the browser tool pressed the button, which was the tool, not the app. The landscape half needs a phone and was not run, so this check stays pending."
             },
             {
               "id": "252",
@@ -2293,9 +2550,9 @@
               "id": "254",
               "name": "Oct 24 browser leftovers (keyboard shortcuts, poster contrast, blank Suggestions page, owner controls shown to a member): said merged but...",
               "result": "Pending",
-              "build": "0.1.159",
-              "date": "Dec 8, 2026",
-              "scope": "On Windows 0.1.159 (4-core PC): the show page's poster loaded and its buttons all had contrast 12.2 (4.5 needed); keyboard shortcuts passed in earlier lists and Suggestions passed as check 282. The half that shows owner controls to a member was not run (needs a member session), so the row stays pending."
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.160, 4-core PC: a show page's poster loaded and every button had contrast 12.2 (4.5 needed); keyboard shortcuts worked with focus off the video (Space 5 of 5, arrows 10 seconds each way); Suggestions passed (check 282). The half that shows owner controls to a member was not run (needs a member session), so this check stays pending."
             },
             {
               "id": "255",
@@ -2357,25 +2614,21 @@
               "id": "282",
               "name": "Suggestions opens its feature request form",
               "result": "Pass",
-              "build": "0.1.159",
-              "date": "Dec 8, 2026",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
               "earlierPass": {
-                "build": "0.1.149",
-                "date": "Dec 2, 2026"
+                "build": "0.1.159",
+                "date": "Dec 8, 2026"
               },
-              "scope": "Pressing Send my idea with the box empty showed \"Please type an idea first.\" Nothing was typed or sent (Chrome on the 4-core PC)."
+              "scope": "Windows 0.1.160, 4-core PC, Chrome: Suggestions opened \"Tell us what you wish Beebo had\" with its box and button; pressing it empty said \"Please type an idea first.\" and nothing was sent."
             },
             {
               "id": "326",
               "name": "Chrome focused-video arrow seek applies a single expected step",
               "result": "Pass",
               "build": "0.1.160",
-              "date": "Dec 8, 2026",
-              "earlierPass": {
-                "build": "0.1.148",
-                "date": "Nov 30, 2026"
-              },
-              "scope": "Windows 0.1.160, 4-core PC, Chrome: on a focused video the Right and Left arrows moved the film 5 seconds each (Right 120.1 to 125.3, Left 125.3 to 120.4). With the \"Resume from\" box open, the arrows did not move the film (3 of 3) and focus went to Resume."
+              "date": "Dec 9, 2026",
+              "scope": "Chrome player on the 4-core PC (Windows 0.1.160): with the video focused and paused at 60 seconds, real Right and Left key presses moved 5 seconds each way in 3 of 3 rounds, with no double step."
             },
             {
               "id": "348",
@@ -2417,25 +2670,25 @@
               "id": "273",
               "name": "Six-character Movie Night room code fits at 930 px",
               "result": "Pass",
-              "build": "0.1.159",
-              "date": "Dec 8, 2026",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
               "earlierPass": {
-                "build": "0.1.149",
-                "date": "Dec 2, 2026"
+                "build": "0.1.159",
+                "date": "Dec 8, 2026"
               },
-              "scope": "The six-character TV room code stayed on one line, unclipped, at 930 and 929 pixels wide (measured in a Chrome window on the 4-core PC)."
+              "scope": "Windows 0.1.160, Chrome pop-up 930 and 929 pixels wide (466 tall, the most the window allowed; the check asks for 523): the six-character code stayed on one line, unclipped and clear of the controls."
             },
             {
               "id": "325",
               "name": "Movie Night TV QR and controls fully fit around 930 px on the target browser/TV",
               "result": "Pass",
-              "build": "0.1.159",
-              "date": "Dec 8, 2026",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
               "earlierPass": {
-                "build": "0.1.148",
-                "date": "Nov 30, 2026"
+                "build": "0.1.159",
+                "date": "Dec 8, 2026"
               },
-              "scope": "The TV lobby QR stayed square and in view, with no controls covered and no sideways scrolling, at 930 and 929 pixels wide (measured in a Chrome window on the 4-core PC; no screenshot)."
+              "scope": "Windows 0.1.160, Chrome at 930 and 929 pixels wide (466 tall): the TV QR stayed square and in view, clear of the controls, with no sideways scroll and the End button reachable."
             }
           ]
         },
@@ -2445,8 +2698,10 @@
             {
               "id": "82",
               "name": "Windows Chrome Wireless Speakers guest recovers from valid resync",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.160 playing in Chrome on the 4-core PC, a Galaxy S24 in Chrome on the same Wi-Fi joined phone speakers by link. A person watching heard the film's sound and said voices matched lips (\"In sync\"), and again after pausing 5 seconds and after a 2-minute seek. The phone showed Ready and about plus or minus 3 to 5 ms; the PC listed it as in sync. Ending the room took four tries because the confirmation box kept redrawing (noted)."
             }
           ]
         },
@@ -2457,25 +2712,41 @@
               "id": "265",
               "name": "Browser player Back to Movies preserves previous search",
               "result": "Pass",
-              "build": "0.1.159",
-              "date": "Dec 8, 2026",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
               "earlierPass": {
-                "build": "0.1.148",
-                "date": "Nov 30, 2026"
+                "build": "0.1.159",
+                "date": "Dec 8, 2026"
               },
-              "scope": "Search for a title, open it, then Back to library: the search text and the single match were kept; with an empty search all 37 titles showed (Chrome on the 4-core PC)."
+              "scope": "Windows 0.1.160, 4-core PC, Chrome: after searching Movies, opening a film and pressing Library, the search box and its single matching card were still there; with no search typed it showed all 37. Browser Back after a search also kept the search and only its matching cards in 3 of 3 tries."
             },
             {
               "id": "266",
               "name": "MPEG4 Original displays video or an explicit player message",
               "result": "Pass",
-              "build": "0.1.159",
-              "date": "Dec 8, 2026",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
               "earlierPass": {
-                "build": "0.1.149",
-                "date": "Dec 2, 2026"
+                "build": "0.1.159",
+                "date": "Dec 8, 2026"
               },
-              "scope": "A 60-second MPEG-4 Part 2 film in an AVI file, set to Original, showed the plain message \"This video’s format can’t play on this device\" and no raw error code. Beebo then converted it by itself (Chrome on the 4-core PC)."
+              "scope": "Windows 0.1.160, 4-core PC, Chrome: a film made with the old MPEG-4 Part 2 format played at 720p with moving frames and no error, and on a 3-minute film choosing Original gave the clear message \"This video's format can't play on this device\" while the converted stream kept playing, 3 of 3. No black picture or silent clock."
+            },
+            {
+              "id": "494",
+              "name": "Browser player: switching audio track and subtitles, the C key and Space",
+              "result": "Pass",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.160, 4-core PC, Chrome with a test film (English and French audio, English file subtitles and Spanish subtitles): the English file and Spanish subtitles each showed their line and Off removed it; C cycled them; Space paused and played; French audio then English audio moved on by about 3 seconds in 3 seconds each, and the saved preferences were put back. The video was muted throughout."
+            },
+            {
+              "id": "495",
+              "name": "Up next: the next episode starts by itself, can be cancelled, and the last episode shows no card",
+              "result": "Pass",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.160, 4-core PC, Chrome with a 2-episode test show: the Up next card appeared with \"Playing in 8s\" and Cancel kept the episode; the countdown moved on to episode 2 by itself within 15 seconds (it waited on the Resume question when that episode had a saved spot); the last episode showed no card. Muted throughout."
             }
           ]
         },
@@ -2508,25 +2779,88 @@
               "id": "279",
               "name": "Available sample plays after switching to 480p",
               "result": "Pass",
-              "build": "0.1.159",
-              "date": "Dec 8, 2026",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
               "earlierPass": {
-                "build": "0.1.148",
-                "date": "Nov 30, 2026"
+                "build": "0.1.159",
+                "date": "Dec 8, 2026"
               },
-              "scope": "Run on a 120-second 1080p test film. Choosing 480p played at 854x480 and the picture changed (Chrome on the 4-core PC)."
+              "scope": "Windows 0.1.160, 4-core PC, Chrome: choosing 480p 1.5 Mbps on an 8 Mbps test film played at 854x480 with moving frames within a second; on the local page, 480p and 720p each played in 1 to 2 seconds in 3 of 3 tries with no error or interrupted message. A person watching the screen saw the moving counter."
             },
             {
               "id": "280",
               "name": "Home rewinds available sample and playback continues",
               "result": "Pass",
-              "build": "0.1.159",
-              "date": "Dec 8, 2026",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
               "earlierPass": {
-                "build": "0.1.149",
-                "date": "Dec 2, 2026"
+                "build": "0.1.159",
+                "date": "Dec 8, 2026"
               },
-              "scope": "Run on a 120-second 1080p test film, seeking to 100 seconds. Home restarted the film at 480p and at Original and it kept playing (Chrome on the 4-core PC)."
+              "scope": "Windows 0.1.160, 4-core PC, Chrome: seeked to 2:30 at 480p and at Original, pressed Home, and each time the film went back to the start and kept playing (never stuck or spinning). Quality put back to Auto."
+            }
+          ]
+        },
+        {
+          "name": "Website games (Firefox)",
+          "checks": [
+            {
+              "id": "511",
+              "name": "The five website games finish a round in Firefox against Hopping Beebo",
+              "result": "Pass",
+              "build": "Build unrecorded",
+              "date": "Dec 9, 2026",
+              "scope": "Firefox 162 on Windows, public games page with no sign-in: Tic-Tac-Toe (draw), Drop Four, Memory Match, Reversi and War all loaded, Hopping Beebo answered every move, and each reached its end screen. A person clicked while the end screens were read. The Firefox console was not checked."
+            }
+          ]
+        },
+        {
+          "name": "Watchlist and playlists",
+          "checks": [
+            {
+              "id": "516",
+              "name": "Watchlist: add, kept after a reload, remove",
+              "result": "Pass",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.160, browser: two titles added from Discover showed \"On watchlist\", stayed listed after a reload, and the empty message showed after removing both and reloading."
+            },
+            {
+              "id": "517",
+              "name": "Smart playlist rules count the right titles and save",
+              "result": "Pass",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.160, browser: \"not watched\" gave 35 and \"watched\" gave 1, matching the 36 films on the desktop; the saved rules showed 1 item after a reload. The test playlist was deleted."
+            },
+            {
+              "id": "518",
+              "name": "Manual playlist: create, add, reorder, rename, remove, delete",
+              "result": "Pass",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.160, browser: a new playlist took two films, the new order and a rename were kept after reloads, removing went from 2 to 1, and Delete asked to confirm and left \"No playlists yet\"."
+            },
+            {
+              "id": "519",
+              "name": "Surf \"Surprise me\" with TV shows reaches every episode",
+              "result": "Pass",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.160, browser (muted): Surf for TV Shows said 4 episodes; Start surfing played one part-way in, and the next picks reached all 4 with no Resume box. No genre or year filters because no TMDB data was downloaded for these episodes (the page says so)."
+            }
+          ]
+        },
+        {
+          "name": "Media requests",
+          "checks": [
+            {
+              "id": "520",
+              "name": "Media requests title search tells films of the same name apart",
+              "result": "Pending",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.160, browser: a search for a common title gave 12 results; the first said \"already in the library\", but the other 11 rows show only a name, with no year and no poster, so same-name films cannot be told apart before requesting. No request was made."
             }
           ]
         }
