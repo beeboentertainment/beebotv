@@ -1,6 +1,6 @@
 {
-  "updatedEastern": "Dec 9, 2026, 1:40 AM Eastern",
-  "countedThroughEastern": "Dec 8, 2026, 11:13 PM Eastern",
+  "updatedEastern": "Dec 9, 2026, 3:11 AM Eastern",
+  "countedThroughEastern": "Dec 9, 2026, 3:06 AM Eastern",
   "platforms": [
     {
       "id": "android-phone",
@@ -53,6 +53,38 @@
                 "date": "Nov 26, 2026"
               },
               "scope": "Bookmarks kept through the in-place upgrade from 2.01 to 2.02 on a Pixel 3."
+            },
+            {
+              "id": "487",
+              "name": "Audiobooks: play, pause and resume, and reopen at the same spot",
+              "result": "Pass",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Pixel 3 on Android 2.02 (build 175), a 3-chapter test book: pause held, resume carried on, and after Back the book page offered “Resume 0:23” and reopened there."
+            },
+            {
+              "id": "488",
+              "name": "Audiobooks: chapter list, chapter jump, next and previous chapter",
+              "result": "Pass",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Pixel 3: the Chapters list showed 3 chapters with start times; tapping a chapter jumped to its start; next and previous chapter moved one chapter each way."
+            },
+            {
+              "id": "489",
+              "name": "Audiobooks: 1.5x speed plays about one and a half times faster",
+              "result": "Pass",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Pixel 3: at 1.5x the position moved 1.45 and 1.48 times as fast as real time over two timed stretches; set back to 1x after."
+            },
+            {
+              "id": "490",
+              "name": "Audiobooks: the end-of-chapter sleep timer pauses at the chapter end",
+              "result": "Pass",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Pixel 3: with Sleep set to “End of chapter”, playback paused by itself about 0.9 seconds before the next chapter began, and the button went back to “Sleep”. There is no separate “timer ended” message."
             }
           ]
         },
@@ -220,8 +252,9 @@
               "id": "320",
               "name": "Cast episode Previous and app-return Pause control the same receiver",
               "result": "Fail",
-              "date": "Nov 30, 2026",
-              "scope": "A later attempt was blocked."
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Pixel 3 on Android 2.02 (build 175) casting an episode to a TV: Previous pressed 3 seconds in restarted the episode instead of loading the previous one (presses after 5 seconds correctly restart it). The other half passed: after leaving the app and coming back, Pause reached the same TV."
             },
             {
               "id": "321",
@@ -312,6 +345,22 @@
               "name": "Campsite host #1 using mobile data",
               "result": "Blocked",
               "date": "Dec 2, 2026"
+            },
+            {
+              "id": "484",
+              "name": "On mobile data the phone app plays a film from the home PC through Beebo Relay, with pause and seek",
+              "result": "Pass",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Galaxy S24 on mobile data (Wi-Fi off), home PC on Windows 0.1.160 (4-core): two films, the first picture in about 9 to 10 seconds (connection setup) and the second playing in about 3 seconds; 0 stalls in 2 and 3 minutes; pause and a 1-minute skip worked; direct play of a 720p original at about 4.5 Mbps. The PC Dashboard showed the session, and kept a stopped one listed for 45 seconds or more. Casting was not tried: no TV is offered on mobile data."
+            },
+            {
+              "id": "485",
+              "name": "Back on the home Wi-Fi the phone app resumes a film directly with no stalls",
+              "result": "Pass",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Galaxy S24, home PC on Windows 0.1.160 (4-core): playing 1.7 seconds after the tap, resumed at the saved spot, over a minute with no stalls, at home and direct."
             }
           ]
         },
@@ -638,14 +687,18 @@
             {
               "id": "110",
               "name": "Link a TV shows the waiting row while a disposable setup code is pending",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Pixel 3 on Android 2.02 (build 175) linking an Android TV emulator running the public TV app 2.02 (build 175), not a real TV: right after Approve, Linked TVs showed a waiting row named for that TV and no new TV row. When the TV app was sent to the background right after Approve, the waiting row stayed for 40 seconds or more."
             },
             {
               "id": "111",
               "name": "Approval wording matches the actual connection state",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Pixel 3 and Android TV emulator (2.02, build 175): the Confirm screen showed the TV name, the code’s age and time left, and the stay-linked warning. After Approve the TV opened Beebo signed in; on a Deny round the TV stayed signed out and said so."
             },
             {
               "id": "112",
@@ -657,8 +710,10 @@
             {
               "id": "113",
               "name": "Remove completes for a disposable pairing",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Pixel 3 and Android TV emulator (2.02, build 175): Remove asked first, Cancel kept the row and Remove cleared it. The TV stayed signed in for 45 seconds or more (the dialog says a film already playing can finish) and showed “This TV was removed. Link it again.” after its app restarted."
             },
             {
               "id": "114",
@@ -788,26 +843,34 @@
             {
               "id": "75",
               "name": "PC verifies copy bytes plus numbered collision without overwrite",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "build": "2.01/174",
+              "date": "Dec 9, 2026",
+              "scope": "Galaxy S9+ on Android 2.01 (build 174), backing up to Windows 0.1.160 on the 24-core test PC: 3 test photos arrived with identical bytes (SHA-256). A different photo with the same name was kept as a numbered copy; nothing was overwritten."
             },
             {
               "id": "76",
               "name": "PC deduplicates exact numbered backup after fresh scan",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "build": "2.01/174",
+              "date": "Dec 9, 2026",
+              "scope": "Same phone and PC: byte-identical photos sent again after a fresh scan added no numbered copy (checked by SHA-256); a new fifth photo was added. The phone does not name the skipped duplicates."
             },
             {
               "id": "77",
               "name": "Stop during independently observed partial staging, then retry the same exact file",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "build": "2.01/174",
+              "date": "Dec 9, 2026",
+              "scope": "Same phone and PC: this build offers Pause rather than Stop. Pausing a 209 MB video mid-transfer froze the partial file on the PC for 15 seconds with nothing published; Resume finished from the kept partial as one byte-identical copy."
             },
             {
               "id": "78",
               "name": "Photo backup preserves location metadata",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "build": "2.01/174",
+              "date": "Dec 9, 2026",
+              "scope": "Same phone and PC: a test photo with a location was copied byte-identical, and its location (latitude, longitude and altitude) reads the same on both sides. Keep location was on (the default)."
             }
           ]
         },
@@ -921,8 +984,10 @@
             {
               "id": "68",
               "name": "Subtitles after seek",
-              "result": "Fail",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Pixel 3 on Android 2.02 (build 175): a 6-minute test film with English subtitles (one cue every 5 seconds). After 4 seeks forward and back, the cue shown matched the player clock each time, with no stale line. Each seek re-buffered first; one took about 14 seconds to resume."
             },
             {
               "id": "69",
@@ -1067,14 +1132,18 @@
             {
               "id": "79",
               "name": "Trip Journal private link from the sender's home opens on an away S24 and 4-core Chrome",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Galaxy S24 on Android 2.02 (build 175); home PC on Windows 0.1.160 (4-core) with “Let trip links work away from home” turned on for the test (it was off, and was set back to off after). The private trip link (a beebo.tv link) opened the trip recap with no sign-in in Chrome on the PC, and in Chrome on the S24 on mobile data within about 8 seconds. Expiry and turning a link off were not tried away from home."
             },
             {
               "id": "134",
               "name": "Trip link opened away from home on someone else's phone",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "On mobile data the same link opened in a Chrome Incognito tab on the S24, standing in for someone else’s phone with no Beebo sign-in: only that trip’s recap showed and no sign-in was asked. Nick looked at the screen (Incognito blocks screenshots). Not a second person’s own phone."
             },
             {
               "id": "151",
@@ -1172,6 +1241,14 @@
               "result": "Pass",
               "build": "2.00/173",
               "date": "Nov 29, 2026"
+            },
+            {
+              "id": "486",
+              "name": "A member on mobile data joins a PC Watch Together room by code and stays in sync",
+              "result": "Pass",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Galaxy S24 on mobile data, PC host on Windows 0.1.160 (4-core): joined by code and playing in about 12 seconds; 3 pauses from the PC matched within 1 second, and play resumed within 3 seconds. When the host ended the room the phone stayed paused with no “room ended” message, and joining set the joiner’s own saved spot to the room’s spot."
             }
           ]
         },
@@ -1309,6 +1386,13 @@
               "result": "Pass",
               "build": "2.01/174",
               "date": "Dec 8, 2026"
+            },
+            {
+              "id": "427",
+              "name": "Camp Jobs and the star chart over three days",
+              "result": "Pending",
+              "date": "Dec 9, 2026",
+              "scope": "Started Dec 9, 2026 on a Galaxy S9+ (Android 2.01, build 174): day 1 of 3 done (one job ticked, the star chart went from 6 to 7 stars). Days 2 and 3 are still to run."
             }
           ]
         },
@@ -1352,6 +1436,43 @@
               "scope": "Host Galaxy S9+: it still worked at 25 minutes and was refused at 31 minutes, while the Campsite stayed up."
             }
           ]
+        },
+        {
+          "name": "Family Recipes",
+          "checks": [
+            {
+              "id": "428",
+              "name": "Family Recipes: open a starter recipe, add a recipe and edit it",
+              "result": "Pass",
+              "build": "2.01/174",
+              "date": "Dec 9, 2026",
+              "scope": "Galaxy S9+ on Android 2.01 (build 174): the starter opened, a new recipe saved, an edit added an ingredient, and all ingredients and the step were there after reopening."
+            },
+            {
+              "id": "429",
+              "name": "Family Recipes: amounts scale with the number of people",
+              "result": "Pass",
+              "build": "2.01/174",
+              "date": "Dec 9, 2026",
+              "scope": "Galaxy S9+: 200 g for 2 people read 600 g for 6 and 100 g for 1; an ingredient with no amount stayed as written. Wording note: “1 carrots”."
+            },
+            {
+              "id": "430",
+              "name": "Family Recipes: one shopping list across two recipes, with ticks kept after a restart",
+              "result": "Pass",
+              "build": "2.01/174",
+              "date": "Dec 9, 2026",
+              "scope": "Galaxy S9+: flour from two recipes showed once as 400 g with both recipes named; a tick stayed after the app was force-stopped and reopened."
+            },
+            {
+              "id": "431",
+              "name": "Family Recipes: share the shopping list",
+              "result": "Pass",
+              "build": "2.01/174",
+              "date": "Dec 9, 2026",
+              "scope": "Galaxy S9+: Share in the Shopping list opened the Android share sheet with every line; nothing was sent. There is no share action on a single recipe."
+            }
+          ]
         }
       ]
     },
@@ -1365,8 +1486,10 @@
             {
               "id": "177",
               "name": "Media-only and paired TV denied admin and uploads",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Fail",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "A TV linked with Link a TV (Android TV emulator, TV app 2.02 build 175, home on Windows 0.1.160) was not denied Admin: it opened Admin with the home’s data. Nothing was changed there. The upload half: the TV app offers no upload entry."
             },
             {
               "id": "178",
@@ -1526,13 +1649,13 @@
               "id": "243",
               "name": "Installed Check for updates reports 0.1.144 as current after publication",
               "result": "Pass",
-              "build": "0.1.159",
-              "date": "Dec 8, 2026",
               "earlierPass": {
-                "build": "0.1.149",
-                "date": "Dec 1, 2026"
+                "build": "0.1.159",
+                "date": "Dec 8, 2026"
               },
-              "scope": "Updates mode \"Ask me\". Pressing Check for updates on 0.1.159 said it was up to date, with no download card and no Out of date badge (4-core PC)."
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "Updates mode “Ask me”. Pressing Check for updates on 0.1.160 said it was up to date (0.1.160 is the latest version), with no download card and no Out of date badge (4-core PC)."
             },
             {
               "id": "323",
@@ -1591,8 +1714,10 @@
             {
               "id": "225",
               "name": "S24 receives the expected kitchen announcement",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Fail",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.160 (4-core) and a Galaxy S24 on Android 2.02 (build 175) on the home Wi-Fi: with Beebo in the background, 2 announcements did not arrive within 60 seconds. With Beebo open, 2 arrived within about 3 seconds as a card with Listen and Dismiss."
             }
           ]
         },
@@ -1672,8 +1797,10 @@
             {
               "id": "192",
               "name": "Movie Night: invite link points to the PC's own address and the away link says \"not found\". Use an approved away guest and host-generated...",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Fail",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.160 (4-core) with a Galaxy S24 on mobile data: the Movie Night invite (QR and link) uses the PC’s home-network address, so the away phone could not open it. On the home Wi-Fi the same link opens. The home’s public address does not carry Movie Night yet."
             },
             {
               "id": "193",
@@ -2157,8 +2284,10 @@
             {
               "id": "252",
               "name": "Away #1/#3 Chrome playback resumes from retained position on Wi-Fi-to-mobile switch",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Fail",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "Chrome on a Galaxy S24 on the home’s public address, home PC on Windows 0.1.160 (4-core), 3 tries: switching from Wi-Fi to mobile data kept the position within 10 seconds, but the player reloaded and stayed paused until tapped. In one try the connection ended after 60 seconds."
             },
             {
               "id": "254",
@@ -2186,25 +2315,37 @@
               "id": "257",
               "name": "Get-app shows currently published Android version",
               "result": "Pass",
-              "build": "0.1.159",
-              "date": "Dec 8, 2026",
-              "scope": "The browser Get the apps page showed the published phone version 2.02 (build 175) with its publish time, and the public file size matched the feed (4-core PC)."
+              "earlierPass": {
+                "build": "0.1.159",
+                "date": "Dec 8, 2026"
+              },
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "The browser Get the apps page showed the published phone version 2.02 (build 175) with its publish time, and the public file size matched the feed (4-core PC, Windows 0.1.160)."
             },
             {
               "id": "258",
               "name": "Get-app shows currently published Auto version",
               "result": "Pass",
-              "build": "0.1.159",
-              "date": "Dec 8, 2026",
-              "scope": "The browser Get the apps page showed the published Beebo Auto version 1.22 (build 23) with its publish time, and the public file size matched the feed (4-core PC)."
+              "earlierPass": {
+                "build": "0.1.159",
+                "date": "Dec 8, 2026"
+              },
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "The browser Get the apps page showed the published Beebo Auto version 1.22 (build 23) with its publish time, and the public file size matched the feed (4-core PC, Windows 0.1.160)."
             },
             {
               "id": "260",
               "name": "A missing local page shows a browser error instead of a readable message. Capture the exact failed URL or action and separate the HTTP...",
               "result": "Pass",
-              "build": "0.1.159",
-              "date": "Dec 8, 2026",
-              "scope": "A page that does not exist showed a readable \"Page not found\" message with a Back to library link, in English and German (Chrome on the 4-core PC)."
+              "earlierPass": {
+                "build": "0.1.159",
+                "date": "Dec 8, 2026"
+              },
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "A page that does not exist showed a readable “Page not found” page with a Back to library link that works, in English and German, not a browser error (Chrome on the 4-core PC, Windows 0.1.160)."
             },
             {
               "id": "263",
@@ -2239,10 +2380,10 @@
             {
               "id": "348",
               "name": "Guest QR film pass: a guest on the home Wi-Fi joins from a phone browser, and the member can Lock, Hide or Stop it",
-              "result": "Pass",
+              "result": "Fail",
               "build": "0.1.160",
-              "date": "Dec 8, 2026",
-              "scope": "Windows 0.1.160, 4-core PC, Chrome guest tab (not a real phone): the guest typed a name and pressed Join and reached the film (the 0.1.158 \"Forbidden\" is gone); Hide, Lock, Stop guest access and Close all showed. Stop guest access cut the guest off from anything new, but the guest could finish what was already buffered (about a minute for a small file). Not run on a real phone."
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.160 (4-core) with a real phone (Galaxy S24) on the same home Wi-Fi: the guest join page never loaded in 3 tries. The PC answered on Beebo’s main port but not on the guest pass port. The Dec 8 pass used a Chrome tab on the same PC, not a phone. Away from home the guest pass does not open, by design (home Wi-Fi only)."
             }
           ]
         },
