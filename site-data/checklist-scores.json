@@ -1,6 +1,6 @@
 {
-  "updatedEastern": "Dec 9, 2026, 6:08 AM Eastern",
-  "countedThroughEastern": "Dec 9, 2026, 5:59 AM Eastern",
+  "updatedEastern": "Dec 9, 2026, 7:45 AM Eastern",
+  "countedThroughEastern": "Dec 9, 2026, 7:38 AM Eastern",
   "platforms": [
     {
       "id": "android-phone",
@@ -158,9 +158,9 @@
               "id": "24",
               "name": "Same movie and receiver recover across three Wi-Fi drops on the corrected build",
               "result": "Fail",
-              "build": "2.02/175",
+              "build": "2.03/176",
               "date": "Dec 9, 2026",
-              "scope": "Pixel 3 on Android 2.02 (build 175) casting a 6-minute test film to a TV, with a camera on the TV: after the first short Wi-Fi drop the phone lost control (the same result as check 322). Drops 2 and 3 were not run because the phone had already lost control."
+              "scope": "Pixel 3 and the Living Room TV on Android 2.03 (build 176): the first of three Wi-Fi drops already fails as in check 322, so the other two were not run."
             },
             {
               "id": "25",
@@ -183,10 +183,11 @@
             },
             {
               "id": "46",
-              "name": "Casting a film downloaded on the phone: the pass-through fix was written but never merged. Downloaded-file casting needs approved...",
-              "result": "Fail",
-              "date": "Nov 30, 2026",
-              "scope": "A later attempt was blocked."
+              "name": "Casting a film downloaded on the phone: the phone plays it offline, then Cast continues it on the TV and the controls work",
+              "result": "Pass",
+              "date": "Dec 9, 2026",
+              "scope": "Pixel 3 and the Living Room TV on Android 2.03 (build 176): a film downloaded to the phone (\"Ready offline\", 239.4 MB) played offline, then Cast to the TV continued from the same point (1:13); the TV media session showed it playing, phone pause and play moved the TV, and Stop casting returned the TV to its home screen.",
+              "build": "2.03/176"
             },
             {
               "id": "56",
@@ -292,9 +293,9 @@
               "id": "322",
               "name": "Same-home handset recovers control of the same receiver after a short phone-only Wi-Fi drop",
               "result": "Fail",
-              "build": "2.02/175",
+              "build": "2.03/176",
               "date": "Dec 9, 2026",
-              "scope": "Pixel 3 on Android 2.02 (build 175) and a TV, two runs (the second a fresh cast): after the phone's Wi-Fi was off for 15 seconds, the phone showed \"Your phone is paused. The TV could not confirm this movie.\" with only a play-on-this-phone button and no recovery after 60 seconds. Pause, Play and +15 did nothing while the TV kept playing."
+              "scope": "Pixel 3 and the Living Room TV on Android 2.03 (build 176): the same failure as on 2.02. With the cast playing, Pixel Wi-Fi off for 15 seconds then on: the phone shows \"Your phone is paused. The TV could not confirm this movie.\" with PLAY ON THIS PHONE and Cast shows Disconnected, while the TV keeps playing; still so 85 seconds after Wi-Fi returned."
             }
           ]
         },
@@ -410,9 +411,10 @@
             {
               "id": "146",
               "name": "Downloads screen Stop keeps the partial and offers Resume or Delete",
-              "result": "Fail",
-              "date": "Nov 30, 2026",
-              "scope": "A later attempt was blocked."
+              "result": "Pass",
+              "date": "Dec 9, 2026",
+              "scope": "Pixel 3 on Android 2.03 (build 176): Stop during a download kept the partial (\"Paused, 217.4 MB of 239.4 MB\" with Resume and Delete); Resume continued from 217.4 MB, not from 0, and the finished file played, including at 9:23 of 10:34. A second run stopped at 37.0 MB, and Delete removed only that row.",
+              "build": "2.03/176"
             },
             {
               "id": "165",
@@ -1200,6 +1202,14 @@
               "name": "Each phone Space Saver copied-file result belongs to the exact item and current bytes before cleanup",
               "result": "Blocked",
               "date": "Dec 2, 2026"
+            },
+            {
+              "id": "607",
+              "name": "Phone photo backup: the PC copy of a photo with GPS direction tags is byte-identical to the original",
+              "result": "Pass",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Galaxy S24 and the 4-core PC (Nick approved a one-album test): a test JPEG with GPS tags (version, latitude and longitude, GPSImgDirection and its Ref, GPSDestBearing and its Ref, orientation 6) alone in its own album, only that album ticked, Keep location ON. After \"Up to date\" the PC copy (103,665 bytes) had the same SHA-256 as the phone original, so both direction markers arrived intact. An earlier photo without GPS tags (113,429 bytes) also matched byte for byte. Free up space was not pressed; fixtures deleted on both sides. Not covered: Keep location off. Also tested against Windows 0.1.161 on the PC."
             }
           ]
         },
@@ -1445,6 +1455,14 @@
               "build": "2.01/174",
               "date": "Dec 8, 2026",
               "scope": "Host on a Galaxy S9+ on Wi-Fi; passenger in Chrome on a Galaxy S24 on 5G (Wi-Fi off). The passenger joined by code in about 5 seconds, saw the film playing and the host plus one guest, and left cleanly. Camp Wi-Fi with no internet was not run. On the host phone, Stop first said it could not reach Beebo during a desktop update and worked on Retry 45 seconds later."
+            },
+            {
+              "id": "608",
+              "name": "Car party: a passenger who types the code gets the Watch button for the film the host phone shares with Watch along",
+              "result": "Fail",
+              "build": "2.03/176",
+              "date": "Dec 9, 2026",
+              "scope": "S9+ host and Pixel 3 passenger in Chrome (roles swapped because the Pixel could not host): car party started, Watch along started in the player; the Pixel typed the 6-digit code on origin.beebo.tv/car and saw \"You are in the party\" and Now playing, but no Watch button, only \"If there is no Watch button, open it in your Beebo app.\" The page runs the new typed-code Watch script, so the beats carried no watch link, and the host card never showed its watch-link note. Stop for everyone ended the passenger page at once. The address-removal check could not run. Also seen: leaving the player and coming back reset the card to \"Start car party\" (the same code on restart). (Server 6b33bf38e.)"
             }
           ]
         },
@@ -1987,6 +2005,38 @@
               "build": "0.1.161",
               "date": "Dec 9, 2026",
               "scope": "Windows 0.1.161 desktop Announce panel, message sent once: the history listed it at once (Nick saw the message on his phone); a Galaxy S24 on Android 2.02 (build 175) with Beebo on Home showed a \"Kitchen announcements\" card with Listen and Dismiss within 6 seconds, and the card hid itself after about 10 seconds with nothing pressed. Nothing was heard, and quiet hours, the sending limits and Listen by ear were not covered."
+            },
+            {
+              "id": "597",
+              "name": "The sender holds its limits: one announcement every 10 seconds and 140 characters",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Desktop Announce panel on the 4-core PC: an announcement sent at 6:28 AM was in the history; a second one about 2 seconds later was not sent and its text stayed in the box; another press after 10 seconds sent it; a third straight away was not sent (2 of 2 too-soon presses held). A 150-character message was cut to exactly 140 characters. Quiet hours are the next checks."
+            },
+            {
+              "id": "598",
+              "name": "A too-soon Announce press tells the person why",
+              "result": "Pending",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Twice (2 of 2), pressing Announce within 10 seconds of the last message did nothing visible: no wait message, no greyed button, no toast. The rule is only in the panel's small top line."
+            },
+            {
+              "id": "599",
+              "name": "Quiet hours on the installed sender: a message sent inside a member's quiet hours is not delivered, and a new message sent after quiet hours are turned off is delivered",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Desktop Announce panel > Quiet hours for the 4core profile (10 PM to 7 AM, covering now): a message sent at about 6:29:48 AM is in the PC history and the S24 received nothing in the next 63 seconds. With quiet hours unticked and saved, a message sent at about 6:31:08 AM reached the S24 4 seconds later. The setting was put back. Small note: Save quiet hours gives no \"Saved\" message."
+            },
+            {
+              "id": "600",
+              "name": "Quiet hours on the phone: with Beebo open on Home, nothing arrives during quiet hours and the card appears when quiet hours are off",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Galaxy S24 on Android 2.02 (build 175) with Beebo open on Home the whole time, watched every 1 to 4 seconds: with quiet hours ON nothing arrived (no card, no notification) for over a minute; with quiet hours OFF the \"Kitchen announcements\" card with Listen and Dismiss showed about 4 seconds after sending. No system notification either time, expected with the app in front. Not tested: an announcement held during quiet hours being delivered later, other profiles, and the app in the background (background delivery failed 3 of 3 earlier, check 225). (Phone app: Android 2.02, build 175.)"
             }
           ]
         },
@@ -2160,6 +2210,14 @@
               "build": "0.1.161",
               "date": "Dec 9, 2026",
               "scope": "Windows 0.1.161 desktop, film page: the first press opened a player window with the room (Here now 1); pressing again brought the same room forward with no new empty room and only one player window; \"End room for everyone\" showed \"You ended the room.\" and the film page then showed only its normal buttons. One run. The two Oct 28 (0.1.108) faults did not happen."
+            },
+            {
+              "id": "596",
+              "name": "Watch together: pressing the row button a second time brings the same room forward, and ending it clears the row message",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Desktop, signed in as test1, Movies > 4C 1080p Test > More ways to watch > Watch together: the first press opened one host window with the room code; the second press (main window in front) brought the same window forward, paused at 0:20 with the same room code, and the taskbar still showed one player window. \"End room for everyone\" said \"You ended the room.\" and offered a new room; after closing the window the row had no room message and no \"You already have the most rooms open\". Note: the host player starts playing by itself as the room opens."
             }
           ]
         },
@@ -2231,6 +2289,22 @@
               "build": "0.1.160",
               "date": "Dec 9, 2026",
               "scope": "The \"artist - album\" line in the player is plain text and clicking it does nothing; clicking an artist name in Artists does nothing (no artist page); the search box says \"Search albums and artists\" and a song-title word found no albums. Not decided whether these are meant to exist."
+            },
+            {
+              "id": "588",
+              "name": "Music mix cards say why instead of a bare Ready, and the mixes still play",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Desktop Music > Mixes and radio (9 songs): Deep cuts and Recently added say Ready; Workout, Wind down and Focus say \"Not enough songs have been analysed yet; this mix uses genre tags\"; Time travel is greyed out with \"Not enough songs yet in your library\". In the browser Recently added and Workout both started playing. The first half of the old report is the next check."
+            },
+            {
+              "id": "589",
+              "name": "A mix pressed before a rescan starts at once, and after \"Check for new songs\" a new song appears in it",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "4-core PC: a new 60-second test song was added to the music folder at 6:17:00 AM; a mix pressed at 6:17:10 played at once with no failure or vague message (the new song was not in it yet, as expected). After Settings > Music > Check for new songs the counts went from 9 songs / 4 albums / 3 artists to 10 / 5 / 4 and the mix included the new song as track 1 and played. The test folder was deleted and the counts returned to 9 / 4 / 3."
             }
           ]
         },
@@ -2355,6 +2429,14 @@
               "build": "0.1.158",
               "date": "Dec 8, 2026",
               "scope": "Corner and fill layouts measured in Chrome at three phone and tablet sizes on the PC (no scrolling, the photo fills the screen). Full screen opened on 1 of 2 real clicks; leaving full screen with the Esc key was not tested."
+            },
+            {
+              "id": "590",
+              "name": "Installed Windows Picture frame setup: create a frame, a link with the real Wi-Fi address, open it, remove the link and the open page ends within seconds",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Settings > Sharing & integrations > Picture frame on the installed app: the note box, Frames list, photo chooser with an album filter (counter followed the clicks), schedule, display, link expiry and room-check options all showed, and Create frame link stayed greyed out until the room check was ticked. A test frame with 2 photos made a link and QR using the PC's real Wi-Fi address; Chrome showed the photo, time, date and household note and the list said \"Last used\". Remove link asked to confirm, and within 5 seconds the open page said \"Frame access ended\". The test frame was removed and the existing frames and settings were untouched. A real one-day expiry was not waited out (an older frame shows Expired)."
             }
           ]
         },
@@ -2444,6 +2526,22 @@
               "build": "0.1.160",
               "date": "Dec 9, 2026",
               "scope": "Windows 0.1.160, Chrome player: paused at 6:19, chose 480p 1.5 Mbps and played; the app log shows the conversion started \"from piece 94\" (about 6:19) and the first segment was ready after 656 ms. No start from piece 0."
+            },
+            {
+              "id": "585",
+              "name": "Prepare for streaming: the button greys out, progress and Cancel show on the film page and in the Prepare Queue, and it ends at Ready",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.161, 4-core PC: Movies > 4C 1080p Test > More ways to watch > 1080p > Prepare for streaming. The film page showed \"Preparing... 6/30\" counting up with a Cancel button; the sidebar Prepare Queue listed the title with its size, quality, progress and Cancel; about 20 seconds later it read \"Ready at 1080p, playing this later will start instantly\" and Cancel was gone. The empty-queue help text was right beforehand. Cancel was not pressed because it finished too fast, so Cancel is still untested."
+            },
+            {
+              "id": "586",
+              "name": "A film prepared for streaming starts from the prepared copy when it is played later",
+              "result": "Pending",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.161, 4-core PC: Chrome played the film 1.2 seconds after the page opened, but it played the original file directly (1920x1080, no HLS playlist or segments), so the prepared copy was not used and this shows nothing about it. It needs a client that must convert the title, such as a phone away from home or a lower quality than the original."
             }
           ]
         },
@@ -2775,6 +2873,14 @@
               "build": "0.1.161",
               "date": "Dec 9, 2026",
               "scope": "Windows 0.1.161 desktop: the film page for the featured film showed \"On watchlist\" (it changed to that during the test) while the Home \"Featured\" card still showed \"+ Add to watchlist\" at 5:27 AM, after leaving and reopening Home. Either Home does not refresh the watchlist state or the two read it differently. Neither button was pressed."
+            },
+            {
+              "id": "601",
+              "name": "Desktop film page: the Watched mark and Mark unwatched work and stick",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Desktop, test1, Movies > 4C 1080p Test: a green \"Watched\" mark and a \"Mark unwatched\" button; pressing it removed the mark and the button became \"Mark watched\"; the film stayed unwatched after going back to All movies and reopening it; pressing Mark watched put the mark back. Not covered: whether the browser Continue Watching row picks up a manual unwatch (the browser has no Watched mark, check 557)."
             }
           ]
         },
@@ -2820,6 +2926,14 @@
               "build": "0.1.161",
               "date": "Dec 9, 2026",
               "scope": "Windows 0.1.161 desktop: the Movies badge says 38 while the Movies page says \"37 movies\" (the browser also shows 37 cards); the TV Shows badge says 2 while the page lists 3 shows. Two episodes of a test show also appear as movies. Maybe the badge counts something else; not decided."
+            },
+            {
+              "id": "606",
+              "name": "Converted Videos page (look only): summary tiles, rows with sizes and reasons, and Delete buttons that explain what they free",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Needs your review > Converted on the 4-core PC: the heading says nothing is deleted on its own; tiles showed Conversions 3, Converted copies 2.5 GB, Originals on disk 2.6 GB and Could be freed 2.6 GB; each of 3 rows showed original and converted names and sizes, Play original and Play converted, \"Delete original (frees X)\" and \"Delete converted copy\", the reason and the date; a file that came out larger carried an orange warning. Nothing was pressed or deleted. Note: a grey line says \"Both files were already gone, so only this row was removed from the list\" with no close button or time, and it is unclear what it refers to."
             }
           ]
         },
@@ -2865,6 +2979,38 @@
               "build": "0.1.161",
               "date": "Dec 9, 2026",
               "scope": "Windows 0.1.161 (4-core PC), read with netsh: an inbound rule \"Beebo Entertainment Guests\" is enabled, allow, TCP, local ports 8099 to 8109, on the Domain, Private and Public profiles; the existing \"Beebo Entertainment\" rule for port 47811 is also there. Which remote addresses the rule allows was not read. Nothing was changed."
+            },
+            {
+              "id": "602",
+              "name": "Help: \"Show what's in it\" shows a diagnostics report with the version, disk, library folders, server, router, away access, updates and recent warnings",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Settings > Help & updates > Help on the 4-core PC: the report showed app version 0.1.161, computer, disk space, library folders (21 / 18 / 21 video files), server (port, answering yes), router (no mapping), away from home (signed in, relay off), home address, always on, updates (installed 0.1.161, newest known 0.1.161) and recent warnings. No passwords were seen. Small notes: the \"Always on\" part prints raw code text, and \"Secure (HTTPS) certificate active\" reads \"unknown\"."
+            },
+            {
+              "id": "603",
+              "name": "Help: \"Run self-test\" shows its result on the screen",
+              "result": "Fail",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Run self-test, 3 tries on the 4-core PC: the button says \"Working...\" for under a second, then goes back to \"Run self-test\" and nothing is shown (no result, no toast, no window). The log shows the test ran and passed each time (184 ms), so the test works but the person never sees the result."
+            },
+            {
+              "id": "604",
+              "name": "Owner dashboard (desktop): now playing, bandwidth, activity, library and server health show live data",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Server & people > Dashboard on the 4-core PC: Now playing listed exactly the one paused Chrome tab (direct play, 0:08 of 2:00); bandwidth showed sending now, peak today and sent today; Activity showed 7-day (45 plays) and 30-day (62 plays) totals with a bar chart and the toggle worked; Library, storage per folder, disk space, Recently added and Server health (CPU, transcode load, memory, uptime, version 0.1.161 up to date, away online, relay this month, problems 0, and \"Last backup 31 days ago\") all showed."
+            },
+            {
+              "id": "605",
+              "name": "Dashboard and sidebar counts agree (or say what they count)",
+              "result": "Pending",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "4-core PC: the Dashboard says Movies 35 while the sidebar Movies badge says 38; Dashboard storage says Downloads 20 files and BeeboTest\\Movies 16 files while the diagnostics report says 21 and 18 video files. They may count different things (playable titles against files), but the screens do not say so."
             }
           ]
         }
@@ -2921,9 +3067,9 @@
               "id": "254",
               "name": "Oct 24 browser leftovers (keyboard shortcuts, poster contrast, blank Suggestions page, owner controls shown to a member): said merged but...",
               "result": "Pending",
-              "build": "0.1.160",
+              "build": "0.1.161",
               "date": "Dec 9, 2026",
-              "scope": "Windows 0.1.160, 4-core PC: a show page's poster loaded and every button had contrast 12.2 (4.5 needed); keyboard shortcuts worked with focus off the video (Space 5 of 5, arrows 10 seconds each way); Suggestions passed (check 282). The half that shows owner controls to a member was not run (needs a member session), so this check stays pending."
+              "scope": "Windows 0.1.160, 4-core PC: a show page's poster loaded and every button had contrast 12.2 (4.5 needed); keyboard shortcuts worked with focus off the video (Space 5 of 5, arrows 10 seconds each way); Suggestions passed (check 282). The half that shows owner controls to a member was not run (needs a member session), so this check stays pending. Dec 9 retest on Windows 0.1.161 (Chrome, 4-core PC): keyboard shortcuts with focus on the page passed (check 591), the Suggestions page is not blank and its idea flow works (check 592), and show-page button contrast passed (check 593). Still not shown: a show that has a poster (check 594) and the owner-only controls for a member. Stays Pending."
             },
             {
               "id": "255",
@@ -3030,6 +3176,46 @@
               "build": "0.1.161",
               "date": "Dec 9, 2026",
               "scope": "Windows 0.1.161, browser player, Guest QR: the \"Can't scan?\" line gives the PC's real Wi-Fi address on port 8099, but the panel lists four addresses: the Wi-Fi one plus three virtual-adapter addresses (VirtualBox host-only, Hyper-V Default Switch and WSL) that a guest phone can never reach. The 0.1.161 fix for the real Wi-Fi address does not cover this list."
+            },
+            {
+              "id": "591",
+              "name": "Keyboard shortcuts (Space, Left and Right arrows) work with focus on the page, without clicking the video",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Chrome on the 4-core PC, sound off, focus on the page (BODY): Space paused at 9.6 seconds, Right jumped to 19.6, Left came back to 9.6, Space resumed. Focus stayed on the page. M was not pressed."
+            },
+            {
+              "id": "592",
+              "name": "Suggestions page is not blank: send an idea, the owner sees it, Mark done and Delete work",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Chrome on the 4-core PC: /suggest shows \"Tell us what you wish Beebo had\", a text box and Send my idea. A test idea was sent (\"Thank you! Your idea was sent.\"), Admin > Suggestions listed it with the sender, Mark done changed it and Delete removed it, leaving the list empty again. Small note: Delete acted at once with no \"are you sure\" question."
+            },
+            {
+              "id": "593",
+              "name": "Show-page button text contrast is above 4.5:1",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Chrome on the 4-core PC, TV > 4C Test Show: \"+ Playlist\", \"Play next\" and \"Add to queue\" measured 12.2:1 and the \"All shows\" link 6.9:1, all above the 4.5:1 needed. The poster half is the next check."
+            },
+            {
+              "id": "594",
+              "name": "A show that has a poster shows it on the show page, with no broken image",
+              "result": "Pending",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "The test show on the 4-core PC has no artwork: its list card says \"Poster unavailable\" and the show page shows no poster area at all rather than a broken image. A show with a real poster was not available, so the original poster problem was not checked."
+            },
+            {
+              "id": "595",
+              "name": "Player buttons wrap above the picture at a narrow browser width and do not cover it",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Chrome on the 4-core PC, paused, sound off, page 794 CSS pixels wide (narrower than this screen at 150% zoom): the player buttons wrapped into 3 rows above the picture, the video started at y=211 and 0 visible buttons overlapped it; only the normal seek bar sits on the bottom edge. Limits: Chrome's own zoom control could not be driven, so real 125% and 150% zoom was not set, and the original report was from the S9+ phone, which was not retested."
             }
           ]
         },
@@ -3237,6 +3423,14 @@
                 "date": "Dec 8, 2026"
               },
               "scope": "Windows 0.1.160, 4-core PC, Chrome: seeked to 2:30 at 480p and at Original, pressed Home, and each time the film went back to the start and kept playing (never stuck or spinning). Quality put back to Auto."
+            },
+            {
+              "id": "587",
+              "name": "Chrome on the PC: 480p plays moving video, keeps the spot, and a remembered 480p is re-applied after leaving and reopening the film",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Chrome on the 4-core PC, local https address, 4C 1080p Test, sound off: choosing 480p loaded an 854x480 stream in 0.9 seconds, kept the spot (7.1 seconds) and played to 15.0 seconds with real colour-bar video and no \"Playback interrupted\" or error box; after leaving to Movies and reopening the film the remembered 480p was re-applied and played again to 8.8 seconds. Quality was put back to Auto. Not covered: the sign-in part of the original report (nobody signed out or in)."
             }
           ]
         },
