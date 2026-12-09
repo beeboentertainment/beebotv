@@ -1,6 +1,6 @@
 {
-  "updatedEastern": "Dec 8, 2026, 4:18 PM Eastern",
-  "countedThroughEastern": "Dec 8, 2026, 4:09 PM Eastern",
+  "updatedEastern": "Dec 8, 2026, 7:13 PM Eastern",
+  "countedThroughEastern": "Dec 8, 2026, 5:06 PM Eastern",
   "platforms": [
     {
       "id": "android-phone",
@@ -46,8 +46,13 @@
               "id": "61",
               "name": "Bookmarks survive in-place upgrade",
               "result": "Pass",
-              "build": "1.97/170",
-              "date": "Nov 26, 2026"
+              "build": "2.02/175",
+              "date": "Dec 8, 2026",
+              "earlierPass": {
+                "build": "1.97/170",
+                "date": "Nov 26, 2026"
+              },
+              "scope": "Bookmarks kept through the in-place upgrade from 2.01 to 2.02 on a Pixel 3."
             }
           ]
         },
@@ -64,8 +69,10 @@
             {
               "id": "313",
               "name": "S24 brightness of episode posters in normal and dark scenes",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "build": "2.02/175",
+              "date": "Dec 8, 2026",
+              "scope": "Galaxy S24. The fallback for an episode with no art was not tried."
             }
           ]
         },
@@ -286,8 +293,13 @@
               "id": "135",
               "name": "S24 native route switch and fresh playback on mobile data",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Dec 2, 2026"
+              "build": "2.02/175",
+              "date": "Dec 8, 2026",
+              "earlierPass": {
+                "build": "2.01/174",
+                "date": "Dec 2, 2026"
+              },
+              "scope": "Galaxy S24 on mobile data over a direct connection (no relay)."
             },
             {
               "id": "136",
@@ -502,8 +514,13 @@
               "id": "49",
               "name": "Appearance, My API keys and Privacy load in DE/ES/FR/IT/PT-BR",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Dec 1, 2026"
+              "build": "0.1.158",
+              "date": "Dec 8, 2026",
+              "earlierPass": {
+                "build": "2.01/174",
+                "date": "Dec 1, 2026"
+              },
+              "scope": "These browser pages come from the home PC: checked in Chrome on the 4-core PC against Windows 0.1.158, not on a phone."
             },
             {
               "id": "50",
@@ -1226,6 +1243,22 @@
           "name": "Shared photos and videos",
           "checks": [
             {
+              "id": "350",
+              "name": "A guest’s request to save a shared video arrives only after the host approves it",
+              "result": "Pass",
+              "build": "2.01/174",
+              "date": "Dec 8, 2026",
+              "scope": "Host Galaxy S9+ on 2.01, guest in Chrome on a Pixel 3. Deny gave no file; Approve started the download."
+            },
+            {
+              "id": "413",
+              "name": "A guest sees a shared photo and saves an identical copy",
+              "result": "Pass",
+              "build": "2.01/174",
+              "date": "Dec 8, 2026",
+              "scope": "Host Galaxy S9+, guest in Chrome on a Pixel 3. Photos are free to save by design, and the host is told so before adding them."
+            },
+            {
               "id": "414",
               "name": "A shared video plays on the guest's phone with its sound on",
               "result": "Pass",
@@ -1288,6 +1321,27 @@
               "date": "Dec 8, 2026"
             }
           ]
+        },
+        {
+          "name": "Share the app",
+          "checks": [
+            {
+              "id": "418",
+              "name": "Share the app: wrong addresses never serve the app, and Turn off sharing closes the address",
+              "result": "Pass",
+              "build": "2.01/174",
+              "date": "Dec 8, 2026",
+              "scope": "Host Galaxy S9+. The share address carries no code, so wrong paths were tried instead. One request just before Turn off sharing answered with an empty file."
+            },
+            {
+              "id": "419",
+              "name": "Share the app: the link stops working after 30 minutes",
+              "result": "Pass",
+              "build": "2.01/174",
+              "date": "Dec 8, 2026",
+              "scope": "Host Galaxy S9+: it still worked at 25 minutes and was refused at 31 minutes, while the Campsite stayed up."
+            }
+          ]
         }
       ]
     },
@@ -1308,8 +1362,12 @@
               "id": "178",
               "name": "Full member or owner still reaches approved admin/upload paths",
               "result": "Pass",
-              "build": "0.1.149",
-              "date": "Dec 1, 2026"
+              "build": "0.1.158",
+              "date": "Dec 8, 2026",
+              "earlierPass": {
+                "build": "0.1.149",
+                "date": "Dec 1, 2026"
+              }
             },
             {
               "id": "180",
@@ -1462,6 +1520,14 @@
               "name": "Install matching signed Windows 0.1.143 and pass startup and update acceptance",
               "result": "Blocked",
               "date": "Dec 2, 2026"
+            },
+            {
+              "id": "347",
+              "name": "Get Started shows the five simple steps, and the German text uses the formal Sie",
+              "result": "Pass",
+              "build": "0.1.158",
+              "date": "Dec 8, 2026",
+              "scope": "Looked at on an existing install with nothing pressed inside it; a fresh install was not used."
             }
           ]
         },
@@ -1495,8 +1561,13 @@
               "id": "224",
               "name": "Enable Kitchen announcements setting works",
               "result": "Pass",
-              "build": "0.1.149",
-              "date": "Dec 1, 2026"
+              "build": "0.1.158",
+              "date": "Dec 8, 2026",
+              "earlierPass": {
+                "build": "0.1.149",
+                "date": "Dec 1, 2026"
+              },
+              "scope": "Switched off and on again 2 of 2 times on the 4-core PC; each state stayed after leaving Settings."
             },
             {
               "id": "225",
@@ -1628,14 +1699,18 @@
             {
               "id": "220",
               "name": "Music Mix and additional Radio cards in the affected locales",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "build": "0.1.158",
+              "date": "Dec 8, 2026",
+              "scope": "Music Mix cards and Internet Radio cards checked in Korean and Simplified Chinese on the 4-core PC. The radio list needed one press of Search after opening."
             },
             {
               "id": "221",
               "name": "Starting a Music Mix during rescan does not fail",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "build": "0.1.158",
+              "date": "Dec 8, 2026",
+              "scope": "A Music Mix started while a rescan of 3,009 test songs was running, 2 of 2 tries; that rescan took under 3 seconds, so a longer rescan was not tried."
             },
             {
               "id": "222",
@@ -1749,8 +1824,10 @@
             {
               "id": "227",
               "name": "Phone/tablet picture frame fills its screen",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "build": "0.1.158",
+              "date": "Dec 8, 2026",
+              "scope": "Corner and fill layouts measured in Chrome at three phone and tablet sizes on the PC (no scrolling, the photo fills the screen). Full screen opened on 1 of 2 real clicks; leaving full screen with the Esc key was not tested."
             }
           ]
         },
@@ -1830,6 +1907,13 @@
               "date": "Dec 8, 2026",
               "build": "0.1.157",
               "scope": "A signed-in member joining was not tried."
+            },
+            {
+              "id": "349",
+              "name": "The film page’s Watch together note clears when the room ends",
+              "result": "Fail",
+              "date": "Dec 8, 2026",
+              "scope": "On Windows 0.1.158 the note with the ended room’s code stayed on the film page, and an old Phone speakers note stayed too. The fix is coming in the next Windows build."
             }
           ]
         },
@@ -2062,6 +2146,13 @@
               "result": "Pass",
               "build": "0.1.148",
               "date": "Nov 30, 2026"
+            },
+            {
+              "id": "348",
+              "name": "Guest QR film pass: a guest on the home Wi-Fi joins from a phone browser, and the member can Lock, Hide or Stop it",
+              "result": "Fail",
+              "date": "Dec 8, 2026",
+              "scope": "On Windows 0.1.158 the guest’s Join was refused and the Lock, Hide and Stop buttons did not show. The fix is coming in the next Windows build."
             }
           ]
         },
