@@ -1,6 +1,6 @@
 {
-  "updatedEastern": "Dec 9, 2026, 4:35 AM Eastern",
-  "countedThroughEastern": "Dec 9, 2026, 4:28 AM Eastern",
+  "updatedEastern": "Dec 9, 2026, 6:08 AM Eastern",
+  "countedThroughEastern": "Dec 9, 2026, 5:59 AM Eastern",
   "platforms": [
     {
       "id": "android-phone",
@@ -29,6 +29,14 @@
               "result": "Pass",
               "build": "2.01/174",
               "date": "Dec 8, 2026"
+            },
+            {
+              "id": "583",
+              "name": "App Larger text 150%, High contrast and Reduce motion apply at once, stay after leaving the screen, and the Library chips stay whole",
+              "result": "Pass",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Galaxy S24 on Android 2.02 (build 175) with the phone's own font scale at 0.8: Larger text 150% applied at once with the Library chips whole and a scroll hint; High contrast gave a black and yellow theme on Library, Home and Settings at once; Reduce motion held; all five tabs opened with no crash; both switches stayed on after leaving and reopening; all three were put back. The open \"chip clipping and overlap\" note was not seen. Not tested: TalkBack by ear, visibly removed animations, Caregiver view and Simple Mode."
             }
           ]
         },
@@ -105,6 +113,22 @@
               "build": "2.02/175",
               "date": "Dec 8, 2026",
               "scope": "Galaxy S24. The fallback for an episode with no art was not tried."
+            },
+            {
+              "id": "580",
+              "name": "Phone film details: the info button opens details with Favourite, Watchlist, Watched, Add to playlist, Download and Play, and Play starts the film",
+              "result": "Pass",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Galaxy S24 on Android 2.02 (build 175): the small info button on each Browse > Films poster opens a details box with title, year, quality, poster, Favourite, Watchlist, Watched, Add to playlist, Bad quality, Download and Play; Play started the film. Tapping the poster itself starts the player. A cast list and a versions picker did not show because the test file has no metadata and one version; Watchlist was not pressed."
+            },
+            {
+              "id": "581",
+              "name": "Phone Browse recovers by itself after a library rescan",
+              "result": "Pending",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Galaxy S24 on Android 2.02 (build 175) with the home PC on Windows 0.1.160 and then 0.1.161: for about 10 minutes after the desktop rescanned, Browse > All, Films and Shows said \"Nothing here yet\" through pull-to-refresh and chip switches, while Home, Continue watching and search worked; it listed titles again by itself. Not decided whether a 10-minute empty Browse after a rescan is expected."
             }
           ]
         },
@@ -403,6 +427,14 @@
               "result": "Pass",
               "build": "2.01/174",
               "date": "Dec 1, 2026"
+            },
+            {
+              "id": "577",
+              "name": "Phone download: choose Original, play it offline from Downloads, delete it, and the PC file stays",
+              "result": "Pass",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Galaxy S24 on Android 2.02 (build 175), home Wi-Fi: the sheet said \"This download is 113.6 MB at its original size\" and offered Original or Smaller 720p; Original finished in under 90 seconds and the notification said it was downloaded; Library > Downloads showed \"1 downloaded - 113.6 MB on this phone\" and tapping it played it as a downloaded movie; the bin icon asked \"Delete download?\" and Delete emptied the list while the PC's file was still there."
             }
           ]
         },
@@ -778,6 +810,22 @@
               "result": "Pass",
               "build": "2.01/174",
               "date": "Dec 8, 2026"
+            },
+            {
+              "id": "578",
+              "name": "Phone Music: after a film takes over, Resume shows and resumes at the saved position",
+              "result": "Pass",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Galaxy S24 on Android 2.02 (build 175): a song played to about 0:20, a film was started and replaced the music; back in Browse > Music \"Resume <song>\" showed at the top of Music and above the bottom bar, and tapping it resumed at about 0:31, not 0:00. The same happened with another song earlier. Heard overlap, manual track reselection and the Family viewing and sign-out cases were not tested."
+            },
+            {
+              "id": "579",
+              "name": "Phone Music: play a song, Next, Previous and Pause work",
+              "result": "Pass",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Galaxy S24 on Android 2.02 (build 175), Browse > Music > Long Album: tapping a song played it; Next in the mini player went to the next song; Previous a few seconds in restarted the song and two quick presses went back; Pause stopped it at 0:05 and it stayed paused. Sound was not judged."
             }
           ]
         },
@@ -1068,6 +1116,14 @@
               "build": "2.02/175",
               "date": "Dec 9, 2026",
               "scope": "Galaxy S24 on Android 2.02 (build 175): with the top-bar Search open, tapping the Home tab twice or the Search icon did not leave search; it took two Back presses. Might be by design."
+            },
+            {
+              "id": "574",
+              "name": "Phone player: after a missing episode, Up next goes to the next episode that exists and Previous skips the gap",
+              "result": "Pass",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Galaxy S24 on Android 2.02 (build 175) with the home PC on Windows 0.1.160: a show with episodes 1, 2 and 4 (no 3) started from the show page went from episode 2 to episode 4 with \"Up next ... Playing in 4s...\" in 3 of 3 runs and never stuck on 3; Previous from episode 4 went to episode 2. Side notes: starting episode 2 from a search result plays it alone (no Up next); the phone show page has no \"missing\" row. One stray tap hit \"Report quality\" (a flag was recorded)."
             }
           ]
         },
@@ -1284,8 +1340,10 @@
             {
               "id": "124",
               "name": "Wake my PC exposes the Wi-Fi target rather than virtual adapters",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pending",
+              "date": "Dec 9, 2026",
+              "build": "2.02/175",
+              "scope": "Galaxy S24 on Android 2.02 (build 175) with the home PC on Windows 0.1.161: Wake my PC pressed once with the PC awake said \"Your computer is answering.\" The phone screen lists no network adapters, so the Wi-Fi-only address list itself was not checked; that needs the PC-side wake information."
             }
           ]
         },
@@ -1295,14 +1353,18 @@
             {
               "id": "20",
               "name": "Home-only phone cannot host member Watch Together",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "date": "Dec 9, 2026",
+              "build": "2.02/175",
+              "scope": "Pixel 3 on Android 2.02 (build 175), the home-only phone, on a profile with parental controls (Windows 0.1.160 at home): Host in Watch Together said \"Watch Together could not connect. Sign in with your Beebo account to use it.\" within 15 seconds and no room was made. A Galaxy S9+ (2.01, build 174) signed in with its Beebo account hosted normally."
             },
             {
               "id": "21",
               "name": "Home-only phone cannot join member Watch Together",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "date": "Dec 9, 2026",
+              "build": "2.02/175",
+              "scope": "Pixel 3 on Android 2.02 (build 175), the home-only phone, on a profile with parental controls: Join as viewer gave the same message within 15 seconds; the phone never showed the host's film or controls and was not listed in the host's room."
             },
             {
               "id": "22",
@@ -1340,6 +1402,14 @@
               "build": "2.02/175",
               "date": "Dec 9, 2026",
               "scope": "Galaxy S24 on mobile data, PC host on Windows 0.1.160 (4-core): joined by code and playing in about 12 seconds; 3 pauses from the PC matched within 1 second, and play resumed within 3 seconds. When the host ended the room the phone stayed paused with no “room ended” message, and joining set the joiner’s own saved spot to the room’s spot."
+            },
+            {
+              "id": "584",
+              "name": "Host on a phone signed in to the home server: Host shows the room and Leave removes it, with no \"Sign in with your Beebo account\" message",
+              "result": "Pass",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Galaxy S24 on Android 2.02 (build 175) with the home PC on Windows 0.1.161, 2 of 2 tries: the Watch together panel listed Host, Join as viewer, Car party and Room on this Beebo with all buttons visible in landscape; Host showed \"Hosting - this device plays the audio. Nobody else is here yet.\" with the host in \"In the room\"; Leave removed the room. Not tested: a second device joining, sync timing, Join as viewer, Car party and Room on this Beebo."
             }
           ]
         },
@@ -1414,6 +1484,22 @@
               "build": "2.01/174",
               "date": "Dec 8, 2026",
               "scope": "The empty-library case was not run."
+            },
+            {
+              "id": "575",
+              "name": "Phone playlists: create, Rename, Share and Delete fit at text size 0.8 and 1.0, and Rename and Delete work",
+              "result": "Pass",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Galaxy S24 on Android 2.02 (build 175): a new playlist opened with \"0 items\" and Play, Shuffle, Rename, Share and Delete chips; at text size 0.8 the row scrolls sideways and each chip shows in full on one line after a swipe, and at 1.0 the same; Rename saved the new title and Delete said \"The titles stay in your library; only the playlist goes.\" and returned to \"No playlists yet\"."
+            },
+            {
+              "id": "576",
+              "name": "Phone playlists: after deleting a playlist no leftover \"Your queue\" card shows",
+              "result": "Pass",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Galaxy S24 on Android 2.02 (build 175): a playlist with one film (added from the film's details) was played from its play button and then deleted; Library said \"No playlists yet\", no \"Your queue\" card showed in Library or on Home before or after, and the film stayed in Browse. A two-film queue and Next in the queue were not tested. Resuming the film buffered for about 9 seconds while the PC was busy with another test."
             }
           ]
         },
@@ -1525,6 +1611,14 @@
               "build": "2.01/174",
               "date": "Dec 8, 2026",
               "scope": "Host Galaxy S9+: it still worked at 25 minutes and was refused at 31 minutes, while the Campsite stayed up."
+            },
+            {
+              "id": "582",
+              "name": "Share the app: the page, the app file and its checksum match, and installing it over the same build keeps the install",
+              "result": "Pending",
+              "build": "2.02/175",
+              "date": "Dec 9, 2026",
+              "scope": "Pixel 3 host on Android 2.02 (build 175): \"Sharing is on. It switches itself off in 30 min.\", Version 2.02, 46.2 MB; the /get-app page and the app file loaded (48,394,336 bytes) and the page's checksum, the public file and the served download matched; installing the downloaded file over the same build succeeded and kept the install; after Turn off sharing the address returned 404. Not shown: the download in an emulator browser (stopped at Chrome's first-run screen) and \"stays signed in\". A fresh install on a phone with no Beebo is not run."
             }
           ]
         },
@@ -1628,12 +1722,13 @@
               "id": "178",
               "name": "Full member or owner still reaches approved admin/upload paths",
               "result": "Pass",
-              "build": "0.1.158",
-              "date": "Dec 8, 2026",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
               "earlierPass": {
-                "build": "0.1.149",
-                "date": "Dec 1, 2026"
-              }
+                "build": "0.1.158",
+                "date": "Dec 8, 2026"
+              },
+              "scope": "Windows 0.1.160 desktop half (4-core PC): the Users page (Watch away from home, Add a user, Owner PIN, Account security, Security log, All users with each person's Admin tick) and Settings > Internet connection & relay (Beebo Relay enabled, monthly use) opened with no owner-only refusal anywhere; main.log for the last 10 minutes had no refused, owner_only, not_owner or forbidden line. Nothing that pays was opened and nothing was changed."
             },
             {
               "id": "180",
@@ -1655,15 +1750,15 @@
           "checks": [
             {
               "id": "201",
-              "name": "Real Windows and browser sidebar Tab, play, pause and keyboard seek",
+              "name": "Real Windows and browser sidebar Tab, play, pause and keyboard seek (desktop half re-run on 0.1.160)",
               "result": "Pass",
-              "build": "0.1.157",
-              "date": "Dec 8, 2026",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
               "earlierPass": {
-                "build": "0.1.149",
-                "date": "Dec 1, 2026"
+                "build": "0.1.157",
+                "date": "Dec 8, 2026"
               },
-              "scope": "Desktop app main window and Beebo player window; the browser half was not run this time."
+              "scope": "Windows 0.1.160 desktop half, real key presses: Skip to main content, the menu button, Show all tabs, the Library header, Movies, TV Shows, Video Playlists, Get Started and Home each showed a gold ring in order; Enter on the skip link then one Tab put focus inside the page; 2 runs agreed. The player half was not run (the default player on that PC is VLC). Film cards on the Movies page are check 512."
             },
             {
               "id": "202",
@@ -1697,9 +1792,9 @@
               "id": "512",
               "name": "Film cards: every film can be reached with the Tab key and shows a focus ring",
               "result": "Fail",
-              "build": "0.1.160",
+              "build": "0.1.161",
               "date": "Dec 9, 2026",
-              "scope": "Windows 0.1.160, Movies page with 36 films: the \"Skip to main content\" link and the first card's buttons (gold focus ring) work, but only the first film card can be reached by Tab, 3 of 3 tries; the other 35 are never reached, and crossing the sidebar takes about 41 Tabs without the skip link. A real screen reader was not run."
+              "scope": "Windows 0.1.161, Movies page, Posters view: from the search box 12 Tabs reach the first card (clear yellow ring), the next 4 Tabs go through its corner buttons, and the 5th Tab jumps to \"Skip to main content\"; the second card and all later cards are never reached, and the Down and Right arrows only scroll. 3 runs, same result. A keyboard-only user can still open only the first film."
             },
             {
               "id": "513",
@@ -1729,12 +1824,13 @@
               "id": "244",
               "name": "Desktop All movies preserves prior search",
               "result": "Pass",
-              "build": "0.1.157",
-              "date": "Dec 8, 2026",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
               "earlierPass": {
-                "build": "0.1.149",
-                "date": "Dec 1, 2026"
-              }
+                "build": "0.1.157",
+                "date": "Dec 8, 2026"
+              },
+              "scope": "Windows 0.1.161 desktop Movies: searching \"undercover\", opening Undercover Brother and pressing All movies kept the search text and the 2 results; 2 runs agreed."
             }
           ]
         },
@@ -1880,9 +1976,17 @@
               "id": "225",
               "name": "S24 receives the expected kitchen announcement",
               "result": "Fail",
-              "build": "0.1.160",
+              "build": "0.1.161",
               "date": "Dec 9, 2026",
-              "scope": "Windows 0.1.160 (4-core) and a Galaxy S24 on Android 2.02 (build 175) on the home Wi-Fi: with Beebo in the background, 2 announcements did not arrive within 60 seconds. With Beebo open, 2 arrived within about 3 seconds as a card with Listen and Dismiss."
+              "scope": "Windows 0.1.161 (4-core) and a Galaxy S24 on Android 2.02 (build 175), home Wi-Fi: with Beebo open, an announcement showed at once as a card with Listen and Dismiss (Nick saw it). With Beebo in the background, 3 of 3 announcements sent over about 14 minutes were neither notified nor waiting when the app was reopened. A locked screen was not tested."
+            },
+            {
+              "id": "533",
+              "name": "The PC's Announce button logs the message in its history, and a phone with Beebo open shows it as a card with Listen and Dismiss",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.161 desktop Announce panel, message sent once: the history listed it at once (Nick saw the message on his phone); a Galaxy S24 on Android 2.02 (build 175) with Beebo on Home showed a \"Kitchen announcements\" card with Listen and Dismiss within 6 seconds, and the card hid itself after about 10 seconds with nothing pressed. Nothing was heard, and quiet hours, the sending limits and Listen by ear were not covered."
             }
           ]
         },
@@ -1973,17 +2077,25 @@
               "id": "193",
               "name": "Movie Night: a refused browser is told the night has ended while the room is open. Refusal wording fix 24e34a769. Test a refused browser...",
               "result": "Pass",
-              "date": "Dec 8, 2026",
-              "build": "0.1.157",
-              "scope": "Windows 0.1.157, 4-core PC, two browsers (two runs): a refused second browser was told \"The host has locked this room.\" or, after being removed, \"You were removed from this room.\"; it was never told the night had ended while the room was open."
+              "date": "Dec 9, 2026",
+              "build": "0.1.160",
+              "scope": "Windows 0.1.160, 4-core PC, two guests in Chrome: a third browser was refused with exactly \"The host has locked this room.\"; after the guest host phone removed a guest, that tab said \"You were removed from this room.\" and a rejoin said \"This browser could not join the room. Check the link or ask the host for help.\" Neither said the night had ended.",
+              "earlierPass": {
+                "build": "0.1.157",
+                "date": "Dec 8, 2026"
+              }
             },
             {
               "id": "194",
               "name": "Movie Night: TV page overlaps on an upright phone and the QR is cut off. Portrait QR layout fix 59a25f099. Check actual TV page and code...",
               "result": "Pass",
-              "date": "Dec 8, 2026",
-              "build": "0.1.158",
-              "scope": "Layout measured at two phone sizes; no screenshot."
+              "date": "Dec 9, 2026",
+              "build": "0.1.160",
+              "scope": "Windows 0.1.160, the TV page in popups at 360 and 412 pixels wide: square QR, code fits, no sideways scroll, the end of the page reachable, and the QR does not overlap text. Layout measured; no screenshot.",
+              "earlierPass": {
+                "build": "0.1.158",
+                "date": "Dec 8, 2026"
+              }
             },
             {
               "id": "208",
@@ -2009,9 +2121,13 @@
               "id": "210",
               "name": "Guest screen reader announces the room close",
               "result": "Pass",
-              "date": "Dec 8, 2026",
-              "build": "0.1.158",
-              "scope": "Checked by reading the page's announcement area; no screen reader was used."
+              "date": "Dec 9, 2026",
+              "build": "0.1.160",
+              "scope": "Windows 0.1.160: after the host ended the room, a guest tab's status region (role status, aria-live polite) said \"Movie Night has ended.\" within 5 seconds. Checked by reading the announcement area; no screen reader was used.",
+              "earlierPass": {
+                "build": "0.1.158",
+                "date": "Dec 8, 2026"
+              }
             },
             {
               "id": "211",
@@ -2029,9 +2145,21 @@
               "id": "212",
               "name": "Native room text remains within expected layout",
               "result": "Pass",
-              "date": "Dec 8, 2026",
-              "scope": "Readable at three normal window sizes. A very small window has no minimum size yet.",
-              "build": "0.1.157"
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.160: the Movie Night window at 1280x720 and at a 300x400 request (client 284x361) stacks into one column with nothing cut off and every button reachable. Windows can still shrink this window to about 120x81, where it is unreadable; Nick says that is not a fail for him.",
+              "build": "0.1.160",
+              "earlierPass": {
+                "build": "0.1.157",
+                "date": "Dec 8, 2026"
+              }
+            },
+            {
+              "id": "532",
+              "name": "Pressing Watch together a second time brings the same room forward, and ending it leaves no \"Room started\" or \"most rooms open\" note",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.161 desktop, film page: the first press opened a player window with the room (Here now 1); pressing again brought the same room forward with no new empty room and only one player window; \"End room for everyone\" showed \"You ended the room.\" and the film page then showed only its normal buttons. One run. The two Oct 28 (0.1.108) faults did not happen."
             }
           ]
         },
@@ -2058,12 +2186,13 @@
               "id": "222",
               "name": "Now Playing becomes visible from the actual Music Mix controls",
               "result": "Pass",
-              "build": "0.1.157",
-              "date": "Dec 8, 2026",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
               "earlierPass": {
-                "build": "0.1.149",
-                "date": "Dec 1, 2026"
-              }
+                "build": "0.1.157",
+                "date": "Dec 8, 2026"
+              },
+              "scope": "Windows 0.1.160 desktop, Music > Mixes and radio > Deep cuts: a \"Now playing\" panel appeared with the song, \"Song 1 of 4\", Previous song, Next song, sleep and Stop; Next showed \"Song 2 of 4\" at the start, Previous went back, Stop removed the panel."
             },
             {
               "id": "230",
@@ -2078,6 +2207,30 @@
               "build": "0.1.160",
               "date": "Dec 9, 2026",
               "scope": "Windows 0.1.160, browser Music page (muted): Deep cuts, Recently added, Workout, Wind down and Focus each opened with Play and Refresh and started within 4 seconds; Workout, Wind down and Focus said they use song tags while music is still being measured; songs under 30 seconds were left out as designed. Lyrics and gapless playback were not run."
+            },
+            {
+              "id": "528",
+              "name": "A song with a timed lyrics (.lrc) file shows its lyrics in step in the browser player, and Check for new songs finds the new song",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.161 (4-core PC), Chrome muted: a 40-second silent song with a matching .lrc (lines at 0, 5, 10 and 20 seconds) was found after Settings > Music > Check for new songs (9 songs, 4 albums, 3 artists became 10, 5 and 4 within 8 seconds). The highlighted line followed the file: line one at 3 s, line two from 5 to 9 s, line three from 11 to 19 s, line four from 28 to 32 s. It also passed on 0.1.160 (4 of 4 lines). The browser Music page has no rescan control and the new song was not found by itself within 3 minutes. The fixture was removed and the counts went back to the start. Lyrics against real sound is check 230 (not run)."
+            },
+            {
+              "id": "529",
+              "name": "Browser music: play, pause, seek, Next and Previous, shuffle and repeat work",
+              "result": "Pass",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.160, Chrome muted, real clicks on a 4-song album: pause held the position for 3 seconds and play moved on; the seek bar at 50% landed within 3 seconds (2 of 2); Next went to the next song, Previous after about 4 seconds restarted it and a second press within 3 seconds went back; Shuffle gave a different order; Repeat current song stayed on the same song past its end; with Repeat off the next song started about 40 ms after the end and the album stopped at its end. Nothing was heard."
+            },
+            {
+              "id": "530",
+              "name": "Browser music: the album and artist line in the player opens the album or artist, and search finds songs",
+              "result": "Pending",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "The \"artist - album\" line in the player is plain text and clicking it does nothing; clicking an artist name in Artists does nothing (no artist page); the search box says \"Search albums and artists\" and a song-title word found no albums. Not decided whether these are meant to exist."
             }
           ]
         },
@@ -2087,32 +2240,42 @@
             {
               "id": "174",
               "name": "Music, podcasts and Internet Radio can start at a reached child viewing limit",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pending",
+              "date": "Dec 9, 2026",
+              "build": "0.1.160",
+              "scope": "Windows 0.1.160, Chrome signed in as a child profile with parental controls: with a 2-minute limit already reached, Album radio started and played (the music half passes). The Podcasts page opened at the limit, but the profile follows no show, so no episode was started. The web player has no Internet radio page, so radio was not tried."
             },
             {
               "id": "175",
               "name": "Already-playing music, podcasts and radio continue at daily viewing limit",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pending",
+              "date": "Dec 9, 2026",
+              "build": "0.1.160",
+              "scope": "Windows 0.1.160, Chrome signed in as a child profile with parental controls: music (Album radio) started before the limit kept playing past it, five tracks in a row over about 6 minutes, while the film tab showed the limit banner (the music half passes). Podcasts and radio were not exercised."
             },
             {
               "id": "176",
               "name": "Video still stops at limit and bedtime; Family viewing still enforced",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Fail",
+              "date": "Dec 9, 2026",
+              "build": "0.1.160",
+              "scope": "Windows 0.1.160, Chrome signed in as a child profile with a 6-minute daily limit: a film already playing kept playing past the limit (to about 7 minutes) and the stats recorded 7 minutes watched; only the banner \"Daily watch limit reached\" showed, new range requests got 403 but the already-open stream kept feeding. Starting a film at the limit and at bedtime is refused correctly. Family viewing was not tested separately."
             },
             {
               "id": "197",
               "name": "Parental: child delete screen lacks the explanatory note. Confirm the copy on a real child profile before assigning a protected fix.",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Fail",
+              "date": "Dec 9, 2026",
+              "build": "0.1.160",
+              "scope": "Windows 0.1.160 desktop app, Users, Delete on a child profile with parental controls on: the screen shows only \"Delete <name>?\" with Yes, delete and Cancel, and no note about what deleting a child profile does. Cancel was pressed; nothing was deleted."
             },
             {
               "id": "198",
               "name": "Tighter child daily limit stops already-playing video",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Fail",
+              "date": "Dec 9, 2026",
+              "build": "0.1.160",
+              "scope": "Windows 0.1.160, Chrome on a child profile: the daily limit was tightened from 6 to 5 minutes (saved) while a film played; playback carried on from about 4 minutes 51 seconds to about 7 minutes with no stop, only the banner. Same cause as check 176."
             },
             {
               "id": "199",
@@ -2125,8 +2288,10 @@
             {
               "id": "200",
               "name": "First play allowed with two-minute limit and plural wording",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pending",
+              "date": "Dec 9, 2026",
+              "build": "0.1.160",
+              "scope": "Windows 0.1.160, Chrome on a child profile: the plural wording was confirmed (\"That's all the watching time for today on this profile (2 minutes). It starts again tomorrow.\"). The first play at exactly 2 minutes could not be shown because the profile had already used 4 minutes that day; with the limit at 6 minutes (2 left) the first play was allowed and played."
             },
             {
               "id": "214",
@@ -2162,6 +2327,14 @@
                 "build": "0.1.149",
                 "date": "Dec 1, 2026"
               }
+            },
+            {
+              "id": "534",
+              "name": "Photos screens: timeline, albums, Videos tab, map setting, folders and viewer arrows (photos only)",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.161 desktop, Other media > Photos: the timeline is grouped by month; the albums and the Folders & backup table agree on counts; the Videos tab lists the phone videos (not opened); the map says to turn on \"Show where photos were taken\" first (left off); the viewer opened a photo, Left and Right moved between photos and Escape returned to the timeline with focus on that photo. Video play in the viewer and the map with locations on were not covered."
             }
           ]
         },
@@ -2256,8 +2429,13 @@
               "id": "207",
               "name": "Auto keeps Original when estimated 480p savings are tiny",
               "result": "Pass",
-              "date": "Dec 8, 2026",
-              "build": "0.1.158"
+              "date": "Dec 9, 2026",
+              "build": "0.1.160",
+              "scope": "Windows 0.1.160, Chrome, a 1 Mbps 720p stand-in file: Quality set back to Auto showed \"Auto: Original (fast connection at home)\" and only the Original row, with no 480p row; it played as a direct file (no conversion started).",
+              "earlierPass": {
+                "build": "0.1.158",
+                "date": "Dec 8, 2026"
+              }
             },
             {
               "id": "514",
@@ -2287,6 +2465,14 @@
               "build": "0.1.160",
               "date": "Dec 8, 2026",
               "scope": "Windows 0.1.160, 4-core PC: after \"End room for everyone\" the film-page note was gone within about 3 seconds and stayed gone; closing the player window also cleared it. The old Watch together and Phone speakers notes from 0.1.158 did not come back."
+            },
+            {
+              "id": "531",
+              "name": "Desktop host and a browser guest: join, pause, play, leave and rejoin and end stay in step, and the host's seek is followed",
+              "result": "Pending",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.161, host in the desktop app, guest in Chrome muted: the guest joined within about 6 seconds at the host's spot, a host pause reached the guest within 2 seconds, play followed within 3 seconds, the guest rejoined by itself after leaving the film page, and \"End room for everyone\" closed the guest within 3 seconds (live-region proxy). Not shown: the guest following a host seek; three tries on the host's seek bar in the desktop window did not move it (possibly missed clicks)."
             }
           ]
         },
@@ -2338,9 +2524,10 @@
             {
               "id": "443",
               "name": "Live TV on a profile with parental controls is refused with a clear message",
-              "result": "Fail",
-              "date": "Dec 8, 2026",
-              "scope": "It was refused, but the message wrongly said the server was not running. The fix waits for the next Windows build."
+              "result": "Pass",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.160, Chrome signed in as a child profile with parental controls: Live TV said \"Live TV is not available on profiles with parental controls, because those limits are about films and shows, not channels. Ask the person who runs Beebo.\" Podcasts and Audiobooks said \"Not available for this profile ... Ask the person who runs this server to turn them on.\" All clear sentences, no \"server not running yet\" and no raw code. This replaces the Dec 8 Fail.",
+              "build": "0.1.160"
             },
             {
               "id": "493",
@@ -2441,9 +2628,13 @@
               "id": "492",
               "name": "Customize layout: focus starts on Cancel when it opens and returns to the Customize layout button when it closes",
               "result": "Pass",
-              "build": "0.1.160",
+              "build": "0.1.161",
               "date": "Dec 9, 2026",
-              "scope": "Windows 0.1.160, 4-core PC: opened by keyboard, the gold focus ring was on Cancel 3 of 3; opened by mouse, 3 of 3; after closing by keyboard, focus returned to the Customize layout button 3 of 3. Nothing was saved or moved."
+              "scope": "Windows 0.1.161 desktop Home (Gallery Flow), Customize layout opened by mouse 3 of 3: the yellow focus ring was already on Cancel before any Tab. Cancel was used each time; nothing was saved or reset. (The first click of the session did nothing once; not seen again.)",
+              "earlierPass": {
+                "build": "0.1.160",
+                "date": "Dec 9, 2026"
+              }
             }
           ]
         },
@@ -2494,6 +2685,186 @@
               "build": "0.1.160",
               "date": "Dec 9, 2026",
               "scope": "Windows 0.1.160 app logs on the 4-core PC for the 4.4 hours since the update: relay ready 1, reconnecting 1, unavailable 0; no unavailable line in any kept log. The full check asks for 24 hours, so this is a short window."
+            },
+            {
+              "id": "553",
+              "name": "Main website pages and their same-site links, images, stylesheets and scripts all answer",
+              "result": "Pass",
+              "build": "Build unrecorded",
+              "date": "Dec 9, 2026",
+              "scope": "Live website, Chrome on Windows 10: index, updates, testing, help, what-beebo-can-do, next-features, subscribe, play-games and download (all 200), plus every same-site page linked from download and help (14 pages); a HEAD request for each same-site link, image, stylesheet and script (148 and 169 addresses) got no 4xx or 5xx. Links to other sites and how the pages look were not checked."
+            },
+            {
+              "id": "554",
+              "name": "The download buttons match the version feeds: Windows 0.1.161, phone 2.02 (build 175) and Beebo Auto 1.22 (build 23)",
+              "result": "Pass",
+              "build": "Build unrecorded",
+              "date": "Dec 9, 2026",
+              "scope": "Live website: /desktop-version.json, /downloads/app-build.json and /downloads/auto-build.json gave 0.1.161, 2.02 (build 175) and 1.22 (build 23); the download and updates pages link the 0.1.161 installer and both APKs and show those versions; the home page buttons go to the download page; both APKs answered 200 to a HEAD request. Nothing was downloaded, so the file sizes and the installer's checksum were not compared."
+            }
+          ]
+        },
+        {
+          "name": "Radio, podcasts, audiobooks and trailers (desktop)",
+          "checks": [
+            {
+              "id": "535",
+              "name": "Internet Radio screens load: Browse, search, Favourites, My stations, Recent, Recordings and Settings (nothing played)",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.161 desktop, Other media > Internet Radio: Browse lists stations from the Radio Browser directory (named on the page); the search \"jazz\" listed only jazz stations; Favourites, My stations (an add-by-address form), Recent (3 stations), Recordings (\"Recording is off unless the owner turns it on\") and Settings (two boxes, both off by default) opened. Nothing was played, added or changed."
+            },
+            {
+              "id": "536",
+              "name": "Podcasts screens load: Find, Queue and Settings, with nothing followed or played",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.161 desktop, Other media > Podcasts: the empty page says to follow a show from the Find tab; searching \"science\" listed real shows with publisher, category and a Follow button; the page says the search only finds feed addresses; Queue says it is empty; Settings shows OPML import and export, the 5 GB folder limit, hourly checks and \"Allow feeds on my own network\" (off by default). Nothing was followed, played or changed."
+            },
+            {
+              "id": "537",
+              "name": "Trailers page: library films, filters and the matching \"You might be interested in\" cards (nothing played)",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.161 desktop, Library > Trailers: 11 library films with year, rating, plot, Play and Watch trailer; the title filter \"brother\" left 3 library films plus matching titles not in the library (each with Watch trailer, Add to watchlist and Where to watch); the TV shows switch, the Comedy chip and Clear filters worked; the page names TMDB and says watch history is not sent. No trailer or Play was pressed and the watchlist was not changed."
+            },
+            {
+              "id": "538",
+              "name": "Audiobooks list: every book card shows its title and author",
+              "result": "Fail",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.161 desktop, Other media > Audiobooks: the header says 2 books and \"Continue listening\" shows one book with its time left, but 2 more book cards show only a headphone icon with no title, author or \"All books\" heading (one has a progress bar). Seen 3 of 3 times: on opening, after Series and back, and after a search. Search and clear work. Nothing was played."
+            },
+            {
+              "id": "539",
+              "name": "Browser audiobook player: the sleep timer stops a book that is still playing",
+              "result": "Pending",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.160, browser /audiobooks, muted: the timer counted down from \"Stops in 4:58\" and at 5:00 showed \"Sleep timer ended.\" with playback paused (2 of 2). But in both tries the book had already paused earlier (at 0:30 and 1:34), the second time at the moment the tab went hidden, so the timer's own stop was never seen on a book that kept playing. It looks like the browser player pauses when its tab is hidden; that would also stop a book when a phone browser's screen turns off. Needs a quiet re-run."
+            }
+          ]
+        },
+        {
+          "name": "Playlists, watchlist and Watch History (desktop)",
+          "checks": [
+            {
+              "id": "540",
+              "name": "Video playlists: create, rename, delete, and a one-click smart playlist",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.161 desktop, Library > Video Playlists: a new playlist opened with 0 items and Play, Shuffle, Rename, Share with household and Delete; Rename saved the new name; Delete asked \"Are you sure? ... The titles stay in your library.\" and removed it. The smart playlist \"Short episodes under 30 minutes\" matched the 2 right episodes and was deleted the same way. Adding a title by hand was not found or tried. Nothing was played."
+            },
+            {
+              "id": "541",
+              "name": "Watch History lists today's plays newest first with the right times and progress (look only)",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.161 desktop, Server & people > Watch History: the day's real plays were listed newest first with the right times and percentages, each with Remove and \"Remove all for this movie\", and a Clear watch history button at the top. Nothing was removed."
+            },
+            {
+              "id": "542",
+              "name": "The Home featured card and the film page show the same watchlist state",
+              "result": "Pending",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.161 desktop: the film page for the featured film showed \"On watchlist\" (it changed to that during the test) while the Home \"Featured\" card still showed \"+ Add to watchlist\" at 5:27 AM, after leaving and reopening Home. Either Home does not refresh the watchlist state or the two read it differently. Neither button was pressed."
+            }
+          ]
+        },
+        {
+          "name": "Library tools and lists (desktop)",
+          "checks": [
+            {
+              "id": "543",
+              "name": "Library Health is a read-only page with true counts and cards that open the right area",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.161 desktop, Server & people > Library Health: \"this page never changes your files\", 26 items need attention; the first cards (Inbox files waiting, missing posters for two films, a missing show poster) were true for the test files. \"Open\" on a film card goes to the whole Movies list, not that film (a small note). The A-Z jump in Movies worked."
+            },
+            {
+              "id": "544",
+              "name": "Flags and Missing Files lists match their sidebar badges (look only)",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.161 desktop, Needs your review: Flags (badge 2) listed 2 flagged videos with file name, who flagged them, search links, Resolved and Remove; Missing Files (badge 1) listed 1 open request with Status, a reply box, Save, Found it, Decline and Remove. Nothing was changed. Resolving, removing and replying were not covered."
+            },
+            {
+              "id": "545",
+              "name": "Converted: Delete on a row whose files are already gone removes only the row, with a clear message",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.161 desktop Converted, two test rows marked \"That file is gone\" (neither the original nor the converted copy existed on disk): Delete converted copy then Yes, continue said \"Both files were already gone, so only this row was removed from the list. No file was touched.\" (5 conversions became 4, then 3, no \"unknown error\"). Delete original on the second row said \"Couldn't delete the original: ... the converted copy can't be found, so the original is being kept.\" and kept the row, although the original was gone too (a small wording point). The other rows were untouched."
+            },
+            {
+              "id": "546",
+              "name": "TV shows without a TMDB match say why missing episodes cannot be shown",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.161 desktop, TV Shows, a 2-episode show with no TMDB match: ticking \"Show missing episodes\" changed its label to \"Show missing episodes (needs a TMDB match first)\" within 5 seconds, and no fake missing episodes appeared. A show with a TMDB match was not available, and the browser page was not rechecked."
+            },
+            {
+              "id": "547",
+              "name": "Sidebar badges for Movies and TV Shows match the lists",
+              "result": "Pending",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.161 desktop: the Movies badge says 38 while the Movies page says \"37 movies\" (the browser also shows 37 cards); the TV Shows badge says 2 while the page lists 3 shows. Two episodes of a test show also appear as movies. Maybe the badge counts something else; not decided."
+            }
+          ]
+        },
+        {
+          "name": "Settings, notifications, users and dashboard (desktop)",
+          "checks": [
+            {
+              "id": "548",
+              "name": "Notifications: the list, category filters, Unread only and the counts add up (desktop bell)",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.161 desktop sidebar Notifications (badge 21): \"shown\" counts matched the ticked categories (27 + 3 + 22 + 16 + 0 = 68); Unread only showed 18 and the badge's 21 is those 18 plus 3 items hidden by default; unticking a category and ticking it again changed the count by exactly its size. Items were real and readable. Nothing was marked read or cleared."
+            },
+            {
+              "id": "549",
+              "name": "Every Settings section opens with a heading, a description and its sub-sections (look only)",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.161 desktop: each of the 9 Settings section buttons opened its own page with no blank page, error or overlap; the Settings search for \"music\" found 2 matching subsections and opened the Music folder settings. Nothing was saved, imported or changed."
+            },
+            {
+              "id": "550",
+              "name": "Users and Sign-in Security pages show members, view stats, lockout settings and failed attempts (look only)",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.161 desktop: Users shows \"5 of 6 places used\", away-access defaults, Add a user, Owner PIN, Account security, a Security log and each user card with its buttons; View stats showed Last hour to All time and the latest session matching the day's own test. Sign-in Security shows the notify box, the lockout settings and recent failed attempts. Nothing was changed or saved."
+            },
+            {
+              "id": "551",
+              "name": "PC Dashboard Now playing: a stopped web-player session leaves the list within about 2 minutes",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.161 desktop, a film played muted in Chrome: it appeared under Now playing with a Stop this stream button; after the page was left, about 70 seconds later the row was still there without the Stop button, and at about 130 seconds it was gone (count 5 to 4). Four rows from a phone session stayed listed the whole time (the phone may still have had them open)."
+            },
+            {
+              "id": "552",
+              "name": "The installer adds an inbound firewall rule for the guest pass ports, next to the main Beebo rule (read only)",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.161 (4-core PC), read with netsh: an inbound rule \"Beebo Entertainment Guests\" is enabled, allow, TCP, local ports 8099 to 8109, on the Domain, Private and Public profiles; the existing \"Beebo Entertainment\" rule for port 47811 is also there. Which remote addresses the rule allows was not read. Nothing was changed."
             }
           ]
         }
@@ -2556,17 +2927,27 @@
             },
             {
               "id": "255",
-              "name": "Player controls leave the picture usable at browser zoom 125%",
+              "name": "Player controls leave the picture usable at browser zoom 125% (re-checked at the same window size, not real zoom; real-zoom pass Dec 2)",
               "result": "Pass",
-              "build": "0.1.149",
-              "date": "Dec 2, 2026"
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.160: checked with a popup of the same viewport size as 125% zoom (1536x700), not real browser zoom: the video fits, no off-screen buttons, no sideways scroll, and the Quality panel fits. The seek click inside the popup was a script click, so seeking at this size was not proven; real-click seeking was proven in a full tab. The Dec 2 real-zoom pass stays on record.",
+              "earlierPass": {
+                "build": "0.1.149",
+                "date": "Dec 2, 2026"
+              }
             },
             {
               "id": "256",
-              "name": "Player controls leave the picture usable at browser zoom 150%",
+              "name": "Player controls leave the picture usable at browser zoom 150% (re-checked at the same window size, not real zoom; real-zoom pass Dec 2)",
               "result": "Pass",
-              "build": "0.1.149",
-              "date": "Dec 2, 2026"
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.160: checked with a popup of the same viewport size as 150% zoom (1280x580), not real browser zoom: the video fits, no off-screen buttons, no sideways scroll, and the Quality panel fits with its own scroll. No real seek click inside the popup. The Dec 2 real-zoom pass stays on record.",
+              "earlierPass": {
+                "build": "0.1.149",
+                "date": "Dec 2, 2026"
+              }
             },
             {
               "id": "257",
@@ -2632,11 +3013,23 @@
             },
             {
               "id": "348",
-              "name": "Guest QR film pass: a guest on the home Wi-Fi joins from a phone browser, and the member can Lock, Hide or Stop it",
-              "result": "Fail",
-              "build": "0.1.160",
+              "name": "Guest QR film pass: a guest on the home Wi-Fi joins from a phone browser, and the member can Lock, Hide or Stop it (join and play re-run on 0.1.161)",
+              "result": "Pass",
+              "build": "0.1.161",
               "date": "Dec 9, 2026",
-              "scope": "Windows 0.1.160 (4-core) with a real phone (Galaxy S24) on the same home Wi-Fi: the guest join page never loaded in 3 tries. The PC answered on Beebo’s main port but not on the guest pass port. The Dec 8 pass used a Chrome tab on the same PC, not a phone. Away from home the guest pass does not open, by design (home Wi-Fi only)."
+              "scope": "Windows 0.1.161 with a real phone (Galaxy S24) on the same home Wi-Fi: the guest join page loaded (it stayed blank on 0.1.160), the code opened the watch page and the film played (the clock moved about 9 seconds between two screenshots). The member's Lock, Hide and Stop were passed earlier (Dec 8) and not re-run here. Nick also typed the code on that phone, so one of the \"1 watching\" may have been his. Away from home the guest pass does not open, by design.",
+              "earlierPass": {
+                "build": "0.1.160",
+                "date": "Dec 8, 2026"
+              }
+            },
+            {
+              "id": "571",
+              "name": "Guest QR panel lists only addresses a guest can reach",
+              "result": "Fail",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.161, browser player, Guest QR: the \"Can't scan?\" line gives the PC's real Wi-Fi address on port 8099, but the panel lists four addresses: the Wi-Fi one plus three virtual-adapter addresses (VirtualBox host-only, Hyper-V Default Switch and WSL) that a guest phone can never reach. The 0.1.161 fix for the real Wi-Fi address does not cover this list."
             }
           ]
         },
@@ -2747,6 +3140,46 @@
               "build": "0.1.160",
               "date": "Dec 9, 2026",
               "scope": "Windows 0.1.160, 4-core PC, Chrome with a 2-episode test show: the Up next card appeared with \"Playing in 8s\" and Cancel kept the episode; the countdown moved on to episode 2 by itself within 15 seconds (it waited on the Resume question when that episode had a saved spot); the last episode showed no card. Muted throughout."
+            },
+            {
+              "id": "555",
+              "name": "Browser player bar: play, picture click, seek track, Restart, speed 0.5 and 1.5, mute, Quality, picture-in-picture and auto-hide work",
+              "result": "Pass",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.160, Chrome, a 3-minute test film, muted, real clicks: play and a click on the picture paused and played; the seek track at 25, 50 and 75% landed within 1 second; Restart went to 1 second; speed 0.5 and 1.5 measured 0.50x and 1.46x (2.0 was not reached by a real pick); mute and the Quality panel (Esc closes it) worked; picture-in-picture opened and closed; the bar hid after about 5 seconds and returned on pointer move. 0 console errors. There are no skip back or forward buttons."
+            },
+            {
+              "id": "556",
+              "name": "Browser resume: Continue Watching and the Resume box follow the real position (Resume, Start over, a finished film leaves the list)",
+              "result": "Pass",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.160, Chrome, a fresh 3-minute test film: after a real seek to about 0:41 and Back to library, Continue Watching listed it at 23% (bar 23%); reopening offered \"Resume from 0:41?\" and Resume moved on from there; \"Start over\" played from the start; a film let to end left Continue Watching and reopened at 0:00."
+            },
+            {
+              "id": "557",
+              "name": "Browser: a finished film shows a Watched mark that can be cleared",
+              "result": "Pending",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.160, Chrome: there is no visible Watched mark anywhere in the browser for a finished film (not on the Movies card, not in the player), and no \"mark as not watched\" control. The mark may exist only in the desktop app or the phone; not run there."
+            },
+            {
+              "id": "558",
+              "name": "When Chrome refuses full screen the Full screen button stays; with Chrome in front it works and Escape leaves",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.161, Chrome web player: with Chrome behind another window the Full screen button was refused 3 of 3 times and stayed visible every time (on 0.1.160 it disappeared and only a reload brought it back), with no error text; with Chrome in front one click gave full screen and Escape left it with the button still there. Where Chrome always refuses, the button never works (known edge)."
+            },
+            {
+              "id": "559",
+              "name": "A file replaced by a different file of the same name does not inherit the old file's Resume point",
+              "result": "Fail",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.160, Chrome: a 15-second file that replaced a 60-second file of the same name offered \"Resume from 0:35?\" (3 of 3 opens), Continue Watching listed it at \"59% - 1 min left\" (the old numbers) and Resume jumped straight to the end. A different name started fresh; the same name in a new folder started fresh but its old point had just been cleared, so that case proves little."
             }
           ]
         },
@@ -2768,12 +3201,18 @@
             {
               "id": "259",
               "name": "Original affected movie shows moving video when switched to 480p in installed Chrome",
-              "result": "Pending"
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.161, Chrome, a real 86-minute film at 1080p: switching to 480p (real click) was playing again about 2 seconds later at 854x480, with changing pictures in two frames 2 seconds apart and no \"could not convert\" text; the log shows 480p with processor decoding. Note: one click started two 480p conversions at the same moment (one was needed)."
             },
             {
               "id": "262",
               "name": "Home rewind after 10+ minutes of Original playback in the actual affected title",
-              "result": "Pending"
+              "result": "Pending",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Home on a short run works (Home rewound the video, 2 of 2). A true 10 unbroken minutes of Original play was not reached in 5 tries: each stop came in the same second the tab went hidden because another session brought another Chrome window forward (the player pauses while its tab is hidden and resumes when shown, which looks intended). A quiet re-run in a window nobody else uses is needed."
             },
             {
               "id": "279",
@@ -2861,6 +3300,125 @@
               "build": "0.1.160",
               "date": "Dec 9, 2026",
               "scope": "Windows 0.1.160, browser: a search for a common title gave 12 results; the first said \"already in the library\", but the other 11 rows show only a name, with no year and no poster, so same-name films cannot be told apart before requesting. No request was made."
+            },
+            {
+              "id": "569",
+              "name": "Media requests: make a request, change its status, reply, and delete it",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.161, Chrome, owner view: a Movie request sent with a note appeared first with New, who asked and the time; setting Seen and replying kept both after a reload; Delete asked \"Delete this request?\" and the card stayed gone after a reload; the other two requests were untouched. No console errors. After sending, the Title box keeps the typed title, so a second click would send a duplicate (a small point)."
+            },
+            {
+              "id": "570",
+              "name": "Media requests: the requester's note shows once on the request card",
+              "result": "Fail",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.161, Chrome: the requester's note appears twice on the request card, as two identical lines one under the other, straight after sending and again after a reload (the card has the same paragraph twice)."
+            }
+          ]
+        },
+        {
+          "name": "Browser pages (Continue Watching, account, appearance, discover, search)",
+          "checks": [
+            {
+              "id": "560",
+              "name": "Continue Watching: the newest film is first and Remove drops only that card",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.161, Chrome: the first card was the film last played in that browser; each card has Resume, Remove and \"Remove all for this title\"; Remove on a test film reloaded the page and the card stayed gone after a second reload (12 cards became 11) with the other cards untouched."
+            },
+            {
+              "id": "561",
+              "name": "Continue Watching drops films whose files have been deleted",
+              "result": "Pending",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.161, Chrome: five Continue Watching cards point at test films that are no longer in the library (they show \"No poster\" and a Resume button that looks live). Whether a deleted file should leave the list by itself is not decided."
+            },
+            {
+              "id": "562",
+              "name": "Account security page: two-factor status, signed-in devices and recent activity show correctly (look only)",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.161, Chrome: the page shows the two-factor status with a plain explanation, a Change password form, 7 signed-in devices with their buttons, \"Sign out everywhere\" options and recent activity; no \"undefined\", \"NaN\" or raw keys, no console errors, and at a 400-pixel width nothing went past the edge. No Revoke, Sign out, two-factor or password button was pressed."
+            },
+            {
+              "id": "563",
+              "name": "Appearance: choosing a theme applies and the old theme can be put back",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.161, Chrome /appearance: Ember was chosen and saved, the page and Home changed to the warm theme; Graphite was put back and saved and the other four settings were unchanged."
+            },
+            {
+              "id": "564",
+              "name": "Live TV in the browser: channel list, search, group filter, Recordings and Set up tabs (look only)",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.161, Chrome at 1920 pixels wide: the own-playlist list (about 5,000 channels, no guide loaded) searched by name and by number, nonsense gave \"No channels match these filters.\", and the group filter and Clear worked; Recordings says recording is off and Set up shows its tuner, guide and playlist notes. Nothing in Set up was pressed. The group menu has 124 entries, 93 of them raw combined playlist tags (a tidiness note). The 1366-pixel width was not run."
+            },
+            {
+              "id": "565",
+              "name": "Discover in the browser: Movies and TV toggle, genre, search, details and where to watch",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.161, Chrome: the four rows load; TV with Comedy gave shows only; searching \"dune\" and, in TV mode, \"brides\" gave matching titles and nonsense gave \"Nothing found\"; details for a film opened with year, length, rating, genres, plot, Watchlist, Watch trailer and Where to watch; changing Country changed the providers and was put back; Escape closed the box and returned focus to its card. Nothing was added to the watchlist and no trailer was played."
+            },
+            {
+              "id": "566",
+              "name": "Search in the browser library for Movies and TV Shows, and opening a collection from a film card",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.161, Chrome, real typing: a partial word, a full title and nonsense all gave the right matches or \"No matching titles. Try another search.\", and clearing the box brought the full list back; on Movies the \"Part of ... Collection\" button opened the collection with exactly its 2 films and Back returned to Movies with the same list. The 1366-pixel width was not run."
+            }
+          ]
+        },
+        {
+          "name": "Owner dashboard (browser)",
+          "checks": [
+            {
+              "id": "567",
+              "name": "All 15 /admin tabs plus /upload, /my-api-keys and /requests load with real content and no layout break",
+              "result": "Pass",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.160, signed-in Chrome, look only: all 18 pages answered 200 with real content, none showed \"undefined\", \"NaN\" or \"[object\", 0 console errors, and at 1366 and 768 pixels wide no page had sideways scroll or cut-off text. Nothing was pressed or changed."
+            },
+            {
+              "id": "568",
+              "name": "Owner dashboard wording uses the right singular and plural",
+              "result": "Fail",
+              "build": "0.1.160",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.160, 3 of 3 loads: Admin > Settings > Login protection says \"Lockout lasts 1 minutes\" (should be \"1 minute\"), and Admin > Markers says \"intro found in 0 and credits in 0 of 1 episodes\" on every film row (films are shown with a TV icon, lowercase titles and called episodes)."
+            }
+          ]
+        },
+        {
+          "name": "Website games (Chrome)",
+          "checks": [
+            {
+              "id": "572",
+              "name": "Twelve website games each finish a round against Hopping Beebo in Chrome and restart cleanly",
+              "result": "Pass",
+              "build": "Build unrecorded",
+              "date": "Dec 9, 2026",
+              "scope": "Live website /play-games/, Chrome on Windows 10 at 1920 pixels, scripted random legal moves through each board's own buttons: Checkers, Chess (Medium), Dominoes, Mancala, Nine Men's Morris, Five Dice, Ludo, Crazy Eights, Go Fish, Snakes and Ladders, Sea Battle and Dots and Boxes were each played to the end (Hopping Beebo replied every time), New game or New round restarted correctly, and the console had 0 errors. Small wording notes: \"You to play on ...\" in Crazy Eights and Go Fish, and Dominoes asks to reveal the hand every turn even against Hopping Beebo."
+            },
+            {
+              "id": "573",
+              "name": "All 17 website game pages fit a 400-pixel-wide screen",
+              "result": "Pass",
+              "build": "Build unrecorded",
+              "date": "Dec 9, 2026",
+              "scope": "Live website, Chrome on Windows 10, each game page in a 400-pixel frame: no sideways scroll (page width 385), no button or board off screen, no button smaller than 24 pixels; Checkers was also played 4 moves at that width and Beebo replied every time. A real phone, touch and real browser zoom were not run."
             }
           ]
         }
