@@ -1,5 +1,5 @@
 {
-  "updatedEastern": "Dec 8, 2026, 11:16 PM Eastern",
+  "updatedEastern": "Dec 9, 2026, 1:40 AM Eastern",
   "countedThroughEastern": "Dec 8, 2026, 11:13 PM Eastern",
   "platforms": [
     {
@@ -1040,8 +1040,10 @@
             {
               "id": "80",
               "name": "Request same-named new title by selecting its different year",
-              "result": "Fail",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "date": "Dec 8, 2026",
+              "build": "2.01/174",
+              "scope": "S9+ phone, Android 2.01 (build 174): searching Batman showed the 1989 film in the library; Request a title listed the 1966 Batman TV show as its own row, and requesting it was accepted and appeared in All requests as New."
             }
           ]
         },
@@ -1197,6 +1199,14 @@
               "result": "Pass",
               "build": "2.01/174",
               "date": "Dec 8, 2026"
+            },
+            {
+              "id": "404",
+              "name": "Car party: a passenger on mobile data joins with the code while the host is on Wi-Fi",
+              "result": "Pass",
+              "build": "2.01/174",
+              "date": "Dec 8, 2026",
+              "scope": "Host on a Galaxy S9+ on Wi-Fi; passenger in Chrome on a Galaxy S24 on 5G (Wi-Fi off). The passenger joined by code in about 5 seconds, saw the film playing and the host plus one guest, and left cleanly. Camp Wi-Fi with no internet was not run. On the host phone, Stop first said it could not reach Beebo during a desktop update and worked on Retry 45 seconds later."
             }
           ]
         },
@@ -1668,8 +1678,10 @@
             {
               "id": "193",
               "name": "Movie Night: a refused browser is told the night has ended while the room is open. Refusal wording fix 24e34a769. Test a refused browser...",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "date": "Dec 8, 2026",
+              "build": "0.1.157",
+              "scope": "Windows 0.1.157, 4-core PC, two browsers (two runs): a refused second browser was told \"The host has locked this room.\" or, after being removed, \"You were removed from this room.\"; it was never told the night had ended while the room was open."
             },
             {
               "id": "194",
@@ -1803,8 +1815,10 @@
             {
               "id": "199",
               "name": "First play allowed with one-minute limit and singular wording",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "date": "Dec 8, 2026",
+              "build": "0.1.157",
+              "scope": "Windows 0.1.157, 24-core PC (test profile with Admin temporarily unticked, then restored): with a one-minute daily limit the first play opened, and the next play was refused with \"That’s all the watching time for today on this profile (1 minute).\" in the singular. The video itself did not decode in that run."
             },
             {
               "id": "200",
@@ -1826,8 +1840,10 @@
             {
               "id": "183",
               "name": "Members-only Phone Speakers room controls",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "date": "Dec 8, 2026",
+              "build": "0.1.158",
+              "scope": "Windows 0.1.158, 4-core PC with Chrome: signed out, the room list redirected to the login page and a Pause command was refused (401) and did nothing; signed in, the member saw only the rooms started from the browser. Not run with a second phone."
             }
           ]
         },
