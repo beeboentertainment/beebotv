@@ -1,6 +1,6 @@
 {
-  "updatedEastern": "Dec 9, 2026, 2:47 PM Eastern",
-  "countedThroughEastern": "Dec 9, 2026, 2:41 PM Eastern",
+  "updatedEastern": "Dec 9, 2026, 5:10 PM Eastern",
+  "countedThroughEastern": "Dec 9, 2026, 4:36 PM Eastern",
   "platforms": [
     {
       "id": "android-phone",
@@ -1130,10 +1130,10 @@
             {
               "id": "524",
               "name": "Phone Continue watching: a film with under a minute left restarts or asks",
-              "result": "Pending",
+              "result": "Pass",
               "build": "2.02/175",
               "date": "Dec 9, 2026",
-              "scope": "Galaxy S24 on Android 2.02 (build 175): a 2-minute film at 77% (under a minute left) started near the beginning with no question and Home then showed 12%; from 33% it resumed correctly. This may be a deliberate \"nearly finished\" rule; not decided whether it is intended."
+              "scope": "Galaxy S24 on Android 2.02 (build 175), Dec 9, 2026: a 2-minute film at 77% (under a minute left) started near the beginning with no question and Home then showed 12%; from 33% it resumed correctly. Nick decided on Dec 9, 2026, 4:19 PM Eastern (#680 comment 7566158237) that a film with under a minute left starting over is by design, so this check passes on that run."
             },
             {
               "id": "525",
@@ -1154,10 +1154,10 @@
             {
               "id": "527",
               "name": "Search on Home: Home tab or Search icon leaves search",
-              "result": "Pending",
+              "result": "Pass",
               "build": "2.02/175",
               "date": "Dec 9, 2026",
-              "scope": "Galaxy S24 on Android 2.02 (build 175): with the top-bar Search open, tapping the Home tab twice or the Search icon did not leave search; it took two Back presses. Might be by design."
+              "scope": "Galaxy S24 on Android 2.02 (build 175), Dec 9, 2026: with the top-bar Search open, tapping the Home tab twice or the Search icon did not leave search; it took two Back presses. Nick decided on Dec 9, 2026, 4:19 PM Eastern (#680 comment 7566158237) that the Home tab or Search icon leaving search is by design, so this check passes on that run."
             },
             {
               "id": "574",
@@ -2621,7 +2621,7 @@
               "result": "Pending",
               "build": "0.1.161",
               "date": "Dec 9, 2026",
-              "scope": "Windows 0.1.161, 4-core PC: Chrome played the film 1.2 seconds after the page opened, but it played the original file directly (1920x1080, no HLS playlist or segments), so the prepared copy was not used and this shows nothing about it. It needs a client that must convert the title, such as a phone away from home or a lower quality than the original."
+              "scope": "Windows 0.1.161, 4-core PC: Chrome played the film 1.2 seconds after the page opened, but it played the original file directly (1920x1080, no HLS playlist or segments), so the prepared copy was not used and this shows nothing about it. A later try as the household member \"4core\" chose 720p on the same film, which has a 720p and a 1080p kept copy prepared by the owner account: a NEW conversion started (new ffmpeg process, first segment after about 1 second) and the 720p kept copy's last-used time did not change, so the kept copy was not used. The kept-copy match includes the requesting account, so a member not having the owner's copy may be by design; the owner's own client (desktop app or owner's phone) was not available. Not decided. The member's saved quality ended on Auto, as it was before (correction in #680 7566606473)."
             }
           ]
         },
@@ -3292,10 +3292,10 @@
             {
               "id": "594",
               "name": "A show that has a poster shows it on the show page, with no broken image",
-              "result": "Pending",
+              "result": "Pass",
               "build": "0.1.161",
               "date": "Dec 9, 2026",
-              "scope": "The test show on the 4-core PC has no artwork: its list card says \"Poster unavailable\" and the show page shows no poster area at all rather than a broken image. A show with a real poster was not available, so the original poster problem was not checked."
+              "scope": "Windows 0.1.161, Chrome on the 4-core PC: a new test show with a poster file (400x600) in its folder appeared on the TV Shows page and showed the poster there (loaded, from the folder picture) and on its show page (loaded 400x600, 2 episodes, buttons readable at 12.2:1), with no broken image; the two test shows without a picture showed the plain \"Poster unavailable\" box. The first load of a brand-new show showed the box once, because the copy is made the first time it is seen. Test show deleted afterwards."
             },
             {
               "id": "595",
@@ -3311,7 +3311,7 @@
               "result": "Pending",
               "build": "0.1.161",
               "date": "Dec 9, 2026",
-              "scope": "Chrome on the 4-core PC, signed-in player (paused, muted): before pressing, the button read \"Cast\" (tooltip \"Cast to TV\") and the Cast SDK was not loaded; after one press the SDK was loaded and its state was NOT_CONNECTED (a Cast device is available) while the button still read \"Cast\" with no no-device text or error. Partial: choosing the Google TV and confirming picture and sound there was not run, because Chrome's own device picker cannot be driven from the test tool."
+              "scope": "Chrome Cast button vs Cast SDK: on the 4-core PC (0.1.161) the button read \"Cast\" with the SDK loaded and a device available, and on the 24-core PC (host 0.1.160, Chrome cast-test profile) Chrome's SDK list showed \"Living Room TV\" before and after the press while the Beebo button read \"Cast to TV\" / \"Cast\" the whole time, never \"no device found\": the button and the SDK agree. Picking the TV and confirming picture and sound there was NOT proven: the tester cannot click Chrome's own device picker; pre-choosing the TV through the DevTools Cast domain crashed Chrome both times, and pressing Cast without it left Chrome's picker open with the TV staying on its Home screen. The 4-core run of the pick was NOT RUN (no one at the TV). Needs one person to tap the TV in Chrome's picker."
             }
           ]
         },
@@ -3478,6 +3478,14 @@
               "build": "0.1.160",
               "date": "Dec 9, 2026",
               "scope": "Windows 0.1.160, Chrome: a 15-second file that replaced a 60-second file of the same name offered \"Resume from 0:35?\" (3 of 3 opens), Continue Watching listed it at \"59% - 1 min left\" (the old numbers) and Resume jumped straight to the end. A different name started fresh; the same name in a new folder started fresh but its old point had just been cleared, so that case proves little."
+            },
+            {
+              "id": "625",
+              "name": "Browser playback error: the player retries once and keeps the same video and position (simulated error)",
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 9, 2026",
+              "scope": "Windows 0.1.161, Chrome on the 4-core PC, the installed player on a direct-play 1080p film (Original), muted. A real PC sleep or Beebo restart could not be done, so a network error (MediaError code 2) was given to the video by script and its error event fired; everything after that is the player's own code. 3 tries: playing at 69.1 s went back to 69.1 s and played again 2.0 s later; a second error on the same page at 83.3 s was back at 83.3 s after 2.3 s; a fresh page at 44.8 s was back at 44.8 s after 1.2 s. The error box stayed hidden each time. One extra case: after a try where the film had reached its end, a further error on the same page showed the \"format can't play ... has been flagged\" box while the film kept playing; no flag was written, read as the one-retry limit when no successful play happened in between. Not covered: a real sleep or restart, the conversion (HLS) path, and the another-video-starts case. The 4-core list called this check 539; on the site 539 is the audiobook sleep timer."
             }
           ]
         },
@@ -3510,7 +3518,7 @@
               "result": "Pending",
               "build": "0.1.161",
               "date": "Dec 9, 2026",
-              "scope": "Home on a short run works (Home rewound the video, 2 of 2). A true 10 unbroken minutes of Original play was not reached in 5 tries: each stop came in the same second the tab went hidden because another session brought another Chrome window forward (the player pauses while its tab is hidden and resumes when shown, which looks intended). A quiet re-run in a window nobody else uses is needed."
+              "scope": "Windows 0.1.161, 4-core PC, Chrome: Home on a short run rewound the video (2 of 2). A true 10 unbroken minutes in the actual affected title was not reached in 5 tries (the tab went hidden when another session brought another Chrome window forward). A later run on a stand-in test film (620 seconds, 1080p, Original, 7.9 Mbps, volume 0) played 607 seconds with no pause or seek, every minute matching the clock; a real Home key press then went back 0.1, then 2.1, 4.1, 6.1 and 8.1 seconds at 2-second steps, still playing at 1080p with no error box. This passes on the stand-in only, not in the actual affected title, so the check stays open; the 480p half (check 206) was not run."
             },
             {
               "id": "279",
