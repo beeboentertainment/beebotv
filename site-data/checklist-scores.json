@@ -1,6 +1,6 @@
 {
-  "updatedEastern": "Dec 10, 2026, 9:11 AM Eastern",
-  "countedThroughEastern": "Dec 10, 2026, 8:59 AM Eastern",
+  "updatedEastern": "Dec 10, 2026, 10:04 AM Eastern",
+  "countedThroughEastern": "Dec 10, 2026, 10:03 AM Eastern",
   "platforms": [
     {
       "id": "android-phone",
@@ -500,8 +500,13 @@
               "id": "43",
               "name": "Car Bingo breaks a word in the middle of a square. Nature Bingo word wrapping is covered in source 3768a42b6. Retest the Car Bingo case.",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Nov 30, 2026"
+              "earlierPass": {
+                "build": "2.01/174",
+                "date": "Nov 30, 2026"
+              },
+              "build": "2.03/176",
+              "date": "Dec 10, 2026",
+              "scope": "Pixel 3 on the public Android 2.03 (build 176), 9:26 AM Eastern, default text size (system settings not changed): Car Bingo License plates (Massachusetts, North Carolina, West Virginia, South Dakota and others) and Out the window (\"An airplane overhead\" and others) wrapped on spaces only, with no word broken in the middle. Larger text sizes were not run."
             },
             {
               "id": "44",
@@ -535,8 +540,13 @@
               "id": "88",
               "name": "Patience never shows null and board fits viewport",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Nov 30, 2026"
+              "earlierPass": {
+                "build": "2.01/174",
+                "date": "Nov 30, 2026"
+              },
+              "build": "2.03/176",
+              "date": "Dec 10, 2026",
+              "scope": "Pixel 3 on the public Android 2.03 (build 176), 9:26 AM Eastern: the Patience board fits the width and the status line read \"0:00 Moves 0 Score 0\", then \"0:02 Moves 2 Score 0\" after two draws, with no \"null\". A full game and other screen sizes were not run."
             },
             {
               "id": "89",
@@ -570,8 +580,13 @@
               "id": "93",
               "name": "Landscape fit with bars as expected",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Nov 30, 2026"
+              "earlierPass": {
+                "build": "2.01/174",
+                "date": "Nov 30, 2026"
+              },
+              "build": "2.03/176",
+              "date": "Dec 10, 2026",
+              "scope": "Pixel 3 on the public Android 2.03 (build 176), 9:26 AM Eastern, Drop Four and Checkers held sideways: the app bars hide, the whole board is visible and nothing is cut off. Two games were tried; the other games from the Nov 9 report were not rerun."
             },
             {
               "id": "95",
@@ -599,8 +614,13 @@
               "id": "98",
               "name": "Car Bingo keeps full words within squares",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Nov 30, 2026"
+              "earlierPass": {
+                "build": "2.01/174",
+                "date": "Nov 30, 2026"
+              },
+              "build": "2.03/176",
+              "date": "Dec 10, 2026",
+              "scope": "Pixel 3 on the public Android 2.03 (build 176), 9:26 AM Eastern, default text size: License plates and Out the window squares kept every word whole (wrapped on spaces only). Larger text sizes were not run."
             },
             {
               "id": "149",
@@ -2693,9 +2713,13 @@
               "id": "436",
               "name": "Update mode \"Ask me\" is kept after a restart, tells you a new version is out, and installs only when you say so",
               "result": "Pass",
-              "build": "0.1.157",
-              "date": "Dec 8, 2026",
-              "scope": "The PC was updated to 0.1.158 when asked."
+              "earlierPass": {
+                "build": "0.1.157",
+                "date": "Dec 8, 2026"
+              },
+              "build": "0.1.162",
+              "date": "Dec 10, 2026",
+              "scope": "Windows 0.1.162, 4-core PC, 9:13 AM Eastern: \"Ask me\" was saved, Nick quit Beebo fully from the tray (no processes left) and reopened it from Start, and the config and the Settings screen still read \"Ask me\". The same full quit and reopen kept \"Download automatically, I choose when to install\". \"Download and install automatically\" (the mode in place at the start) was set back and saved, and was not quit a third time. Earlier pass (0.1.157, Dec 8, 2026): the PC was updated to 0.1.158 when asked."
             },
             {
               "id": "439",
@@ -2772,9 +2796,13 @@
               "id": "446",
               "name": "Two films with the same name and different years get different, correct posters",
               "result": "Pass",
-              "build": "0.1.161",
+              "earlierPass": {
+                "build": "0.1.161",
+                "date": "Dec 10, 2026"
+              },
+              "build": "0.1.162",
               "date": "Dec 10, 2026",
-              "scope": "Windows 0.1.161, checked on the web library the desktop app serves (Chrome), 5:25 AM Eastern: Dune (1984) showed the 1984 poster and Dune (2021) showed the 2021 poster, each correct and different. The desktop app window itself was not used for this run. The broken poster key and full-disk cases were not run."
+              "scope": "Windows 0.1.162, 4-core desktop app, about 9:45 AM Eastern: two 20-second test clips, \"The Parent Trap (1961)\" and \"The Parent Trap (1998)\", added in a new test folder showed as two separate cards in Movies, each with its own poster and year (1961 and 1998), not merged. Earlier pass (0.1.161, Chrome): Dune (1984) and Dune (2021) each showed the right poster. The broken poster key and full-disk cases were not run."
             }
           ]
         },
@@ -2785,13 +2813,13 @@
               "id": "447",
               "name": "Strong volume leveler, measured: quiet and loud scenes end up close in loudness, with no clipping",
               "result": "Pass",
-              "build": "0.1.158",
-              "date": "Dec 8, 2026",
-              "scope": "Measured on the playing audio (the gap between scenes shrank by more than 20 dB); not judged by ear.",
               "earlierPass": {
-                "build": "0.1.157",
+                "build": "0.1.158",
                 "date": "Dec 8, 2026"
-              }
+              },
+              "build": "0.1.162",
+              "date": "Dec 10, 2026",
+              "scope": "Heard: Windows 0.1.162 4-core PC serving a Galaxy S24 (Android 2.03, build 176), 8:57 AM Eastern, \"House B Loudness Test\" (40 seconds, quiet and loud parts): Nick tried Off, Basic, EBU R128 and Strong himself and said the settings help equalize the sound, loud parts quieter and quieter parts louder, and \"it’s good\". With a leveler on the quality read \"Auto · 480p\" (the server converts the audio) and \"Auto · Original\" with it Off. Which speaker or headphones carried the sound was not recorded. Measured: 24-core server 0.1.161, 9:51 to 9:55 AM Eastern, a 440 Hz test tone (5 seconds quiet, 5 seconds loud): the gap between quiet and loud went from 29.9 dB (Off) to 4.0 dB (Strong), a test tone and not a real film. Earlier measured pass (0.1.158, Dec 8, 2026): 25 dB to 2.5 dB on a real film, no clipping."
             },
             {
               "id": "448",
@@ -2969,7 +2997,7 @@
               "result": "Pass",
               "build": "0.1.161",
               "date": "Dec 9, 2026",
-              "scope": "Windows 0.1.161 desktop, Library > Video Playlists: a new playlist opened with 0 items and Play, Shuffle, Rename, Share with household and Delete; Rename saved the new name; Delete asked \"Are you sure? ... The titles stay in your library.\" and removed it. The smart playlist \"Short episodes under 30 minutes\" matched the 2 right episodes and was deleted the same way. Adding a title by hand was not found or tried. Nothing was played."
+              "scope": "Windows 0.1.161 desktop, Library > Video Playlists: a new playlist opened with 0 items and Play, Shuffle, Rename, Share with household and Delete; Rename saved the new name; Delete asked \"Are you sure? ... The titles stay in your library.\" and removed it. The smart playlist \"Short episodes under 30 minutes\" matched the 2 right episodes and was deleted the same way. Adding a title by hand was not found or tried. Nothing was played. Later record (Windows 0.1.162, 4-core desktop, about 9:47 AM Eastern, The Parent Trap (1961) test clip): Add to watchlist changed to \"On watchlist\"; a playlist made with the film played it from Video Playlists (0:03 to 0:05 of 0:20); removing it from the playlist read \"0 items\" and removing it from the watchlist put \"Add to watchlist\" back. Whether the removals stay after Beebo is quit and reopened, and the same on the phone, were not run."
             },
             {
               "id": "541",
