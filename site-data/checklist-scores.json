@@ -1,6 +1,6 @@
 {
-  "updatedEastern": "Dec 10, 2026, 10:04 AM Eastern",
-  "countedThroughEastern": "Dec 10, 2026, 10:03 AM Eastern",
+  "updatedEastern": "Dec 10, 2026, 2:46 PM Eastern",
+  "countedThroughEastern": "Dec 10, 2026, 2:38 PM Eastern",
   "platforms": [
     {
       "id": "android-phone",
@@ -1415,6 +1415,14 @@
               "build": "2.02/175",
               "date": "Dec 9, 2026",
               "scope": "Not run: the shortest expiry the app offers is 1 day. A 1-day link made earlier ends on Dec 10, 2026 and is left in place to open after that time, away from home."
+            },
+            {
+              "id": "626",
+              "name": "Trip Recap lists the films and episodes watched during the trip, not only the games",
+              "result": "Pass",
+              "build": "2.04/177",
+              "date": "Dec 10, 2026",
+              "scope": "Galaxy S9+ on Android 2.04 (build 177), 2:34 PM Eastern: Play > Trips & memories > Trip Recap for the trip \"Road trip\" read \"45 games played\" and \"Watched 4 movies & 1 show\" followed by the five titles, including Big Buck Bunny played that day. The intro text also says watch history is included. One trip on one phone."
             }
           ]
         },
@@ -1552,10 +1560,10 @@
             {
               "id": "608",
               "name": "Car party: a passenger who types the code gets the Watch button for the film the host phone shares with Watch along",
-              "result": "Fail",
-              "build": "2.03/176",
-              "date": "Dec 9, 2026",
-              "scope": "Retest with the original roles, Pixel 3 host (Test Kid) and Galaxy S9+ passenger in Chrome, Android 2.03 (build 176), server 6b33bf38e: car party started (6-digit code), Campsite on, Watch along started in the player (menu \"Watching with guests\", the Campsite server streamed the film). The S9+ typed the code on origin.beebo.tv/car and saw \"You are in the party\" and Now playing, but no Watch button, only \"If there is no Watch button, open it in your Beebo app.\" The host card never showed its watch-link note. Stop for everyone returned the passenger page to the join form within 5 seconds. The address-removal check could not run because no watch link ever appeared. Also seen again: leaving the player reset the host card to \"Start car party\" (the same code on restart). Same result as the 7:33 AM run with the roles swapped."
+              "result": "Pass",
+              "build": "2.04/177",
+              "date": "Dec 10, 2026",
+              "scope": "Android 2.04 (build 177), Galaxy S9+ host and Pixel 3 passenger, 2:26 to 2:28 PM Eastern. Watch button: the host started a Car party and switched on Watch along (Campsite on, same Wi-Fi); the passenger typed the 6-digit code on the car page and saw \"Watch this movie\", and tapping it opened the host's Campsite watch page for the film. The film itself did not start on the guest in about 35 seconds (\"Getting the next part from your host's phone...\"), so playback after the tap is not proven. Code fresh: with the sheet closed for about 2.5 minutes the Pixel joined with the code, and a web guest joined a minute later. End the party: Stop for everyone made the host sheet read \"Not in a party\", the Pixel's room list was gone within 40 seconds, and the old code said \"No party with that code\". Seen: the first Start after Watch along said \"Couldn't reach Beebo\" once and the retry worked; after leaving and reopening the player the sheet showed Start again and gave back the same code. Earlier result: fail on 2.03 (build 176), Dec 9, 2026."
             }
           ]
         },
@@ -1639,9 +1647,13 @@
               "id": "414",
               "name": "A shared video plays on the guest's phone with its sound on",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Dec 8, 2026",
-              "scope": "Sound judged from the phone's own audio state (playing, volume up), not by ear."
+              "earlierPass": {
+                "build": "2.01/174",
+                "date": "Dec 8, 2026"
+              },
+              "build": "2.03/176",
+              "date": "Dec 10, 2026",
+              "scope": "Pixel 3 host and Galaxy S9+ guest in Chrome on Android 2.03 (build 176), 10:17 AM Eastern: the S9+ followed the shared video as the host pressed Next; its audio state showed a media player started, the stream not muted and the volume up. Sound judged from the phone's own audio state, not by ear. The saved video copy was not checked (the guest page had no save button and the guest-save toggle was left off). Earlier pass (2.01/174, Dec 8, 2026)."
             },
             {
               "id": "415",
@@ -2519,12 +2531,13 @@
               "id": "173",
               "name": "Home Photos previews render in all four preview layouts",
               "result": "Pass",
-              "build": "0.1.157",
-              "date": "Dec 8, 2026",
               "earlierPass": {
-                "build": "0.1.149",
-                "date": "Dec 1, 2026"
-              }
+                "build": "0.1.157",
+                "date": "Dec 8, 2026"
+              },
+              "build": "0.1.162",
+              "date": "Dec 10, 2026",
+              "scope": "Windows 0.1.162, 4-core PC, about 10:00 AM Eastern: real photos showed in the photo row of 4 layouts (Focus & Queue, Studio Canvas, High-Impact Theater, Gallery Flow) and Command Deck showed a \"Recent memories 12\" count by design; no broken tiles. The layout was set back to Gallery Flow. Earlier pass (0.1.157, Dec 8, 2026)."
             },
             {
               "id": "534",
