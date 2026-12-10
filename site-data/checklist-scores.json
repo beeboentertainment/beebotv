@@ -3027,10 +3027,10 @@
             {
               "id": "547",
               "name": "Sidebar badges for Movies and TV Shows match the lists",
-              "result": "Pending",
+              "result": "Fail",
               "build": "0.1.161",
-              "date": "Dec 9, 2026",
-              "scope": "Windows 0.1.161 desktop: the Movies badge says 38 while the Movies page says \"37 movies\" (the browser also shows 37 cards); the TV Shows badge says 2 while the page lists 3 shows. Two episodes of a test show also appear as movies. Maybe the badge counts something else; not decided."
+              "date": "Dec 10, 2026",
+              "scope": "Windows 0.1.161 desktop, about 6:51 AM Eastern: the sidebar Movies badge said 33 while the Movies page listed 31 films; two films each show \"2 versions\", so the badge counts the extra files. The TV Shows badge (4) matched the 4 shows listed. The fix for this is not in 0.1.161 or 0.1.162."
             },
             {
               "id": "606",
@@ -3112,10 +3112,10 @@
             {
               "id": "605",
               "name": "Dashboard and sidebar counts agree (or say what they count)",
-              "result": "Pending",
+              "result": "Fail",
               "build": "0.1.161",
-              "date": "Dec 9, 2026",
-              "scope": "4-core PC: the Dashboard says Movies 35 while the sidebar Movies badge says 38; Dashboard storage says Downloads 20 files and BeeboTest\\Movies 16 files while the diagnostics report says 21 and 18 video files. They may count different things (playable titles against files), but the screens do not say so."
+              "date": "Dec 10, 2026",
+              "scope": "Windows 0.1.161 desktop, about 6:52 AM Eastern: the Dashboard Library card said Movies 31 and TV Shows 4 (19 episodes) while the sidebar said Movies 33 and TV Shows 4; neither screen says what its Movies number counts. The planned fix (label the counts) is not in this build."
             }
           ]
         }
