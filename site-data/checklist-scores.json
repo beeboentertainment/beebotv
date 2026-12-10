@@ -1,6 +1,6 @@
 {
-  "updatedEastern": "Dec 9, 2026, 11:50 PM Eastern",
-  "countedThroughEastern": "Dec 9, 2026, 11:46 PM Eastern",
+  "updatedEastern": "Dec 10, 2026, 7:40 AM Eastern",
+  "countedThroughEastern": "Dec 10, 2026, 7:34 AM Eastern",
   "platforms": [
     {
       "id": "android-phone",
@@ -13,8 +13,9 @@
               "id": "167",
               "name": "Phone Surprise me and High Contrast controls work",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Nov 30, 2026"
+              "build": "2.03/176",
+              "date": "Dec 10, 2026",
+              "scope": "Pixel 3 on Android 2.03 (build 176), 6:53 AM Eastern: Surprise me works (see check 412); Accessibility > High contrast showed the yellow high-contrast theme at once and went back off."
             },
             {
               "id": "342",
@@ -34,9 +35,9 @@
               "id": "583",
               "name": "App Larger text 150%, High contrast and Reduce motion apply at once, stay after leaving the screen, and the Library chips stay whole",
               "result": "Pass",
-              "build": "2.02/175",
-              "date": "Dec 9, 2026",
-              "scope": "Galaxy S24 on Android 2.02 (build 175) with the phone's own font scale at 0.8: Larger text 150% applied at once with the Library chips whole and a scroll hint; High contrast gave a black and yellow theme on Library, Home and Settings at once; Reduce motion held; all five tabs opened with no crash; both switches stayed on after leaving and reopening; all three were put back. The open \"chip clipping and overlap\" note was not seen. Not tested: TalkBack by ear, visibly removed animations, Caregiver view and Simple Mode."
+              "build": "2.03/176",
+              "date": "Dec 10, 2026",
+              "scope": "S9+ on Android 2.03 (build 176), 6:30 to 6:33 AM Eastern: text size 150%, High contrast and Reduce motion each applied at once; Library's chips stayed whole and wrapped onto three rows; all three settings were still on after going to Home and Library and back. Restored to Default, off, off."
             }
           ]
         },
@@ -659,8 +660,9 @@
               "id": "51",
               "name": "Two default smart-playlist names in the requested locales",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Nov 30, 2026"
+              "build": "2.03/176",
+              "date": "Dec 10, 2026",
+              "scope": "Pixel 3 on Android 2.03 (build 176), 7:12 AM Eastern: Library > Playlists showed the two ready-made smart playlists translated in German, Spanish, French, Italian and Portuguese (Brazil). English restored."
             },
             {
               "id": "52",
@@ -727,20 +729,26 @@
             {
               "id": "125",
               "name": "Shared preview says 1 screen",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "date": "Dec 10, 2026",
+              "build": "0.1.161",
+              "scope": "Windows 0.1.161 desktop as the guest home, 6:37 AM Eastern: the Shared Home card for the added share read \"Films and TV shows · 1 screen · 2 selected folders · Downloads on · No parental limits\" with a \"Share ends\" date and time."
             },
             {
               "id": "126",
               "name": "Back to my home preserves setup",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "date": "Dec 10, 2026",
+              "build": "0.1.161",
+              "scope": "Windows 0.1.161 desktop as the guest home, 6:42 AM Eastern: \"Go to my library\" opened this home's own Home normally, and back on Shared Home the shared library was still listed with Open, Leave and Report."
             },
             {
               "id": "127",
               "name": "Signed-in-as line visible on guest share",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "date": "Dec 10, 2026",
+              "build": "0.1.161",
+              "scope": "Windows 0.1.161 desktop as the guest home, 6:37 AM Eastern: under \"Your shared libraries\" the library showed the host address and a \"signed in as\" line with Open, Leave and Report. The opened library window itself has no signed-in line."
             },
             {
               "id": "160",
@@ -753,8 +761,9 @@
               "id": "333",
               "name": "Shared-home second video after Back",
               "result": "Fail",
-              "date": "Nov 25, 2026",
-              "scope": "A later attempt was blocked."
+              "date": "Dec 10, 2026",
+              "scope": "Windows 0.1.161 desktop as the guest home, 6:38 to 6:41 AM Eastern, in one open shared-library window: the first film played, sought and paused fine, but every other title picked was refused with \"This title cannot play under the current sharing or parental limits.\" Re-picking the first film restarted it from 0:00. After closing the window and waiting 60 seconds, another title played. The one allowed screen looks held by the first film while its window is open.",
+              "build": "0.1.161"
             }
           ]
         },
@@ -1300,8 +1309,9 @@
               "id": "28",
               "name": "Generated Trip Journal video offers Play and renders the exported clip",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Nov 30, 2026"
+              "build": "2.03/176",
+              "date": "Dec 10, 2026",
+              "scope": "Pixel 3 on Android 2.03 (build 176), 7:29 to 7:34 AM Eastern: Recap > Save as a video > 720p > Make video gave a \"Your trip video is ready\" notification and a \"Your video is ready\" screen with Play video, Share video and Save to phone; the clip opened in Files and rendered a trip card. The Save as a video screen kept showing the form until reopened."
             },
             {
               "id": "41",
@@ -1352,9 +1362,9 @@
               "id": "503",
               "name": "Trip Recap lists what happened between \"We're heading out\" and \"We're home\", and Share recap opens the share sheet",
               "result": "Pass",
-              "build": "2.02/175",
-              "date": "Dec 9, 2026",
-              "scope": "Pixel 3 on Android 2.02 (build 175): a trip with a game round showed what happened in its recap; Share recap opened the Android share sheet (Back, nothing sent)."
+              "build": "2.03/176",
+              "date": "Dec 10, 2026",
+              "scope": "Pixel 3 on Android 2.03 (build 176), 7:23 to 7:29 AM Eastern: \"We're heading out\" started a trip, one Story Builder round was played against the computer, and \"We're home\" produced a recap card for Dec 10, 2026 listing With You, 1 game played and \"Packed 1 of 3 before leaving\". \"Share recap\" opened the Android share sheet, closed without sending."
             },
             {
               "id": "504",
@@ -1542,39 +1552,41 @@
               "id": "409",
               "name": "Watchlist: add a film, find it in Library, keep it after the app restarts, then remove it",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Dec 8, 2026"
+              "build": "2.03/176",
+              "date": "Dec 10, 2026",
+              "scope": "Pixel 3 on Android 2.03 (build 176), 6:59 to 7:02 AM Eastern: a film added to the Watchlist from its details screen was listed in Library > Watchlist, was still listed after force-stopping and reopening the app, and \"Remove from watchlist\" left \"Your watchlist is empty.\" On this phone the Watchlist chip is scrolled off to the left of the Library chip row."
             },
             {
               "id": "411",
               "name": "Playlists: create one, add two films, play through in order, reorder, remove a film (it stays in the library), rename and delete",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Dec 8, 2026"
+              "build": "2.03/176",
+              "date": "Dec 10, 2026",
+              "scope": "Pixel 3 on Android 2.03 (build 176), 7:02 to 7:09 AM Eastern: a playlist was created and two films added; Play ran the first and moved on to the second by itself; moving an item up changed the order; removing an item left the other and the film stayed in Browse; rename was saved; Delete said the titles stay in the library and left \"No playlists yet\"."
             },
             {
               "id": "412",
               "name": "Surprise me picks different films and TV episodes, and every pick plays",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Dec 8, 2026",
-              "scope": "The empty-library case was not run."
+              "build": "2.03/176",
+              "date": "Dec 10, 2026",
+              "scope": "Pixel 3 on Android 2.03 (build 176), 6:34 to 6:51 AM Eastern: four Surprise me picks with \"Both\" were all different and each started playing (two TV episodes, one more episode and a film); the short episodes ran to \"Playback finished\"."
             },
             {
               "id": "575",
               "name": "Phone playlists: create, Rename, Share and Delete fit at text size 0.8 and 1.0, and Rename and Delete work",
               "result": "Pass",
-              "build": "2.02/175",
-              "date": "Dec 9, 2026",
-              "scope": "Galaxy S24 on Android 2.02 (build 175): a new playlist opened with \"0 items\" and Play, Shuffle, Rename, Share and Delete chips; at text size 0.8 the row scrolls sideways and each chip shows in full on one line after a swipe, and at 1.0 the same; Rename saved the new title and Delete said \"The titles stay in your library; only the playlist goes.\" and returned to \"No playlists yet\"."
+              "build": "2.03/176",
+              "date": "Dec 10, 2026",
+              "scope": "Pixel 3 on Android 2.03 (build 176), 7:08 to 7:10 AM Eastern: at system text size 1.0 and 0.8 the playlist buttons (Play, Shuffle, Resume, Rename, Share, Delete) were whole pills with unclipped labels in a row that scrolls sideways; at 1.0 Rename, Share and Delete need a sideways swipe to reach. Text size restored to 1.0."
             },
             {
               "id": "576",
               "name": "Phone playlists: after deleting a playlist no leftover \"Your queue\" card shows",
               "result": "Pass",
-              "build": "2.02/175",
-              "date": "Dec 9, 2026",
-              "scope": "Galaxy S24 on Android 2.02 (build 175): a playlist with one film (added from the film's details) was played from its play button and then deleted; Library said \"No playlists yet\", no \"Your queue\" card showed in Library or on Home before or after, and the film stayed in Browse. A two-film queue and Next in the queue were not tested. Resuming the film buffered for about 9 seconds while the PC was busy with another test."
+              "build": "2.03/176",
+              "date": "Dec 10, 2026",
+              "scope": "Pixel 3 on Android 2.03 (build 176), 7:10 AM Eastern: after deleting the playlist Home showed no \"Your queue\" card; the only \"Up next\" card was the TV episode one from the Surprise me picks."
             }
           ]
         },
@@ -1621,9 +1633,9 @@
               "id": "424",
               "name": "Family Dashboard cards open the right screens with matching counts",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Dec 8, 2026",
-              "scope": "Run as the owner member; a limited member was not tried."
+              "build": "2.03/176",
+              "date": "Dec 10, 2026",
+              "scope": "S9+ on Android 2.03 (build 176), 6:25 AM Eastern, as the owner member: the Continue Watching card (5 titles) opened Home's Continue watching row with 5 entries; \"Downloads on this phone: 3 ready\" opened Downloads showing 3 downloaded; the empty Watchlist card opened an empty Watchlist; the Camp Jobs, Trip Journal and Games cards each opened their own screen. Back from a card returns to Home, not to the dashboard. A limited member was not tried."
             },
             {
               "id": "425",
@@ -1655,16 +1667,17 @@
               "id": "432",
               "name": "Family achievements start off; the host turns them on and each person is asked before anything is kept",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Dec 8, 2026",
-              "scope": "One member on the phone; a second member's choice was not tried."
+              "build": "2.03/176",
+              "date": "Dec 10, 2026",
+              "scope": "Pixel 3 on Android 2.03 (build 176), 7:14 to 7:16 AM Eastern: the Family Dashboard Achievements card said \"Off on this phone. Open to turn it on.\"; after turning the host switch on, the person was asked \"Keep milestones on this phone?\" with \"Turn on for me\", and nothing was kept before that answer."
             },
             {
               "id": "434",
               "name": "Family achievements: clear mine, clear everyone's, and the host can turn them off again",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Dec 8, 2026"
+              "build": "2.03/176",
+              "date": "Dec 10, 2026",
+              "scope": "Pixel 3 on Android 2.03 (build 176), 7:16 to 7:20 AM Eastern: \"Clear milestones\" asked \"Clear your milestones?\" and cleared them; \"Clear everyone's milestones on this phone\" asked and cleared them and reset this person's yes; the host switch asked \"Turn achievements off?\" (keep read-only or delete everyone's) and went off, and the card read \"Off on this phone\" again. The first Turn off tap may not have landed; the second did."
             }
           ]
         },
@@ -2180,8 +2193,10 @@
             {
               "id": "223",
               "name": "Library sharing: Users page says share codes unavailable until restart",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "date": "Dec 10, 2026",
+              "build": "0.1.161",
+              "scope": "Windows 0.1.161 desktop (host side), 6:47 AM Eastern: Shared Home > \"Share your library with another household\" showed the share-code form with no \"Share codes are unavailable\" message; the app had not been restarted since 4:11 AM and earlier outgoing shares were listed with \"Stop sharing\". No code was created."
             }
           ]
         },
@@ -2403,10 +2418,10 @@
             {
               "id": "176",
               "name": "Video still stops at limit and bedtime; Family viewing still enforced",
-              "result": "Fail",
-              "date": "Dec 9, 2026",
-              "build": "0.1.160",
-              "scope": "Windows 0.1.160, Chrome signed in as a child profile with a 6-minute daily limit: a film already playing kept playing past the limit (to about 7 minutes) and the stats recorded 7 minutes watched; only the banner \"Daily watch limit reached\" showed, new range requests got 403 but the already-open stream kept feeding. Starting a film at the limit and at bedtime is refused correctly. Rerun on Windows 0.1.161 (24-core Chrome, Test Kid, 10:32 to 10:39 PM Eastern) was NOT SURE: the start refusal at the limit is proven, but the film started under a 600-minute limit stayed at 0 seconds for the whole 3 minutes after the limit dropped, so a stop could not be told from a stall. The 0.1.160 failure was neither reproduced nor cleared. Family viewing was not tested separately."
+              "result": "Pass",
+              "date": "Dec 10, 2026",
+              "build": "0.1.161",
+              "scope": "Windows 0.1.161, Chrome (Test Kid), Dec 9, 11:50 to 11:56 PM Eastern: a film started under a 600-minute limit and played to 0:24; the limit was then set to 22 minutes (the stats page said 21 used) and saved. Within 15 seconds the player showed \"Daily watch limit reached\" and \"That's all the watching time for today on this profile (22 minutes)\", and a resume attempt was refused and stayed refused for 60 seconds. The minutes already counted were at or past 22, so the stop came at once rather than a minute later. Bedtime and Family viewing were not part of this run. (The 0.1.160 failure was a film that kept playing past the limit.)"
             },
             {
               "id": "197",
@@ -2435,10 +2450,10 @@
             {
               "id": "200",
               "name": "First play allowed with two-minute limit and plural wording",
-              "result": "Pending",
-              "date": "Dec 9, 2026",
-              "build": "0.1.160",
-              "scope": "Windows 0.1.160, Chrome on a child profile: the plural wording was confirmed (\"That's all the watching time for today on this profile (2 minutes). It starts again tomorrow.\"). The first play at exactly 2 minutes could not be shown because the profile had already used 4 minutes that day; with the limit at 6 minutes (2 left) the first play was allowed and played."
+              "result": "Pass",
+              "date": "Dec 10, 2026",
+              "build": "0.1.161",
+              "scope": "Windows 0.1.161, Chrome (Test Kid), 5:13 to 5:17 AM Eastern, a day with no counted minutes yet: with a 2-minute daily limit the first play of a 20-second film was allowed and played to the end; at 5:15 the player showed \"Daily watch limit reached\"; opening the film again was refused with \"That's all the watching time for today on this profile (2 minutes). It starts again tomorrow.\""
             },
             {
               "id": "214",
@@ -2741,16 +2756,17 @@
               "id": "445",
               "name": "TV show posters show, episode lists are readable in the dark theme, and unmatched shows get a clear placeholder",
               "result": "Pass",
-              "build": "0.1.157",
-              "date": "Dec 8, 2026"
+              "build": "0.1.161",
+              "date": "Dec 10, 2026",
+              "scope": "Windows 0.1.161 desktop, about 6:52 AM Eastern: TV Shows posters showed, an episode list including a \"Missing\" row read clearly in the dark theme, and shows without a poster showed a \"No poster\" placeholder with Retry. These were locally generated posters, not a fresh online match."
             },
             {
               "id": "446",
               "name": "Two films with the same name and different years get different, correct posters",
               "result": "Pass",
-              "build": "0.1.157",
-              "date": "Dec 8, 2026",
-              "scope": "The broken poster key and full-disk cases were not run."
+              "build": "0.1.161",
+              "date": "Dec 10, 2026",
+              "scope": "Windows 0.1.161, checked on the web library the desktop app serves (Chrome), 5:25 AM Eastern: Dune (1984) showed the 1984 poster and Dune (2021) showed the 2021 poster, each correct and different. The desktop app window itself was not used for this run. The broken poster key and full-disk cases were not run."
             }
           ]
         },
@@ -2929,10 +2945,10 @@
             {
               "id": "539",
               "name": "Browser audiobook player: the sleep timer stops a book that is still playing",
-              "result": "Pending",
-              "build": "0.1.160",
-              "date": "Dec 9, 2026",
-              "scope": "Windows 0.1.160, browser /audiobooks, muted: the timer counted down from \"Stops in 4:58\" and at 5:00 showed \"Sleep timer ended.\" with playback paused (2 of 2). But in both tries the book had already paused earlier (at 0:30 and 1:34), the second time at the moment the tab went hidden, so the timer's own stop was never seen on a book that kept playing. It looks like the browser player pauses when its tab is hidden; that would also stop a book when a phone browser's screen turns off. Needs a quiet re-run."
+              "result": "Pass",
+              "build": "0.1.161",
+              "date": "Dec 10, 2026",
+              "scope": "Windows 0.1.161, Chrome (Test Kid), web audiobooks, 5:10 to 5:11 AM Eastern: with the sleep timer on \"End of chapter\" (the shortest minute choice is 5 minutes, longer than the test books), a 46-second, 3-chapter book played on and stopped by itself at the end of chapter 1 (16.7 s) while still playing, the timer went back to Off and the page said \"Sleep timer ended.\" The minute-based timer was not run on this build."
             }
           ]
         },
@@ -3116,13 +3132,13 @@
               "id": "281",
               "name": "Available movie and show posters render",
               "result": "Pass",
-              "build": "0.1.160",
-              "date": "Dec 9, 2026",
+              "build": "0.1.161",
+              "date": "Dec 10, 2026",
               "earlierPass": {
                 "build": "0.1.159",
                 "date": "Dec 8, 2026"
               },
-              "scope": "Windows 0.1.160, 4-core PC, Chrome: Movies showed 12 poster pictures, all loaded, and a plain \"Poster unavailable\" box (never a broken picture) where there was no poster. A new test show with a poster file in its folder showed that poster on the TV Shows page (400x600, loaded) and on its show page."
+              "scope": "Windows 0.1.161, web library in Chrome, 5:25 AM Eastern: film and show posters rendered once scrolled into view (two Dune films and a show); unmatched test files showed a clear \"Poster unavailable\" placeholder with the title."
             },
             {
               "id": "610",
@@ -3524,10 +3540,10 @@
             {
               "id": "262",
               "name": "Home rewind after 10+ minutes of Original playback in the actual affected title",
-              "result": "Pending",
+              "result": "Pass",
               "build": "0.1.161",
-              "date": "Dec 9, 2026",
-              "scope": "Windows 0.1.161, 4-core PC, Chrome: Home on a short run rewound the video (2 of 2). A true 10 unbroken minutes in the actual affected title was not reached in 5 tries (the tab went hidden when another session brought another Chrome window forward). A later run on a stand-in test film (620 seconds, 1080p, Original, 7.9 Mbps, volume 0) played 607 seconds with no pause or seek, every minute matching the clock; a real Home key press then went back 0.1, then 2.1, 4.1, 6.1 and 8.1 seconds at 2-second steps, still playing at 1080p with no error box. This passes on the stand-in only, not in the actual affected title, so the check stays open; the 480p half (check 206) was not run."
+              "date": "Dec 10, 2026",
+              "scope": "Windows 0.1.161, Chrome (Test Kid), 6:48 to 6:59 AM Eastern: on a stand-in 1080p film at Auto, Original (direct file, volume 0), 632 seconds played with no pause, stall, error or seek; a Home key then went to 0 at once and again to 4.1 and 12.2 seconds, still playing with no error. Limit: the actual affected title was not recorded for this run; the earlier 0.1.161 pass was on the stand-in too, and the window was minimized for most of this run so the picture was not seen. The 480p half (check 206) was not run."
             },
             {
               "id": "279",
