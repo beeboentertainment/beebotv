@@ -119,7 +119,7 @@ export function whatWorksData({ status, checklist, map, directory, wording = {} 
 const openIssueLine = (f) => {
   if (!f.openIssues) return '';
   const n = f.openIssues;
-  const head = `<strong>Open known ${n === 1 ? 'issue' : 'issues'}:</strong> ${n} ${n === 1 ? 'problem is' : 'problems are'} still open for this feature${f.openIssuesMinor ? (f.openIssuesMinor === n ? (n === 1 ? ', marked minor' : ', all marked minor') : `, ${f.openIssuesMinor} marked minor`) : ''}.`;
+  const head = f.openIssuesMinor === n ? `<strong>Minor known ${n === 1 ? 'issue' : 'issues'}:</strong> ${n} minor known ${n === 1 ? "issue (doesn't stop the feature working)" : "issues (they don't stop the feature working)"}.` : `<strong>Open known ${n === 1 ? 'issue' : 'issues'}:</strong> ${n} ${n === 1 ? 'problem is' : 'problems are'} still open for this feature${f.openIssuesMinor ? (f.openIssuesMinor === n ? (n === 1 ? ', marked minor' : ', all marked minor') : `, ${f.openIssuesMinor} marked minor`) : ''}.`;
   if (!f.issueLines.length) return `<p class="works-open">${head} Details are on the <a href="/testing.html#known-problems">testing page</a>.</p>`;
   return `<div class="works-open"><p>${head}</p><ul>${f.issueLines.map((l) => `<li>${esc(l)}</li>`).join('')}</ul></div>`;
 };

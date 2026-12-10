@@ -44,6 +44,19 @@ export function validateSnapshot(snapshot, features) {
   if (seen.size !== names.size) errors.push('Every feature needs an activity entry, including unverified entries.');
   return [...new Set(errors)];
 }
+// Known-issue wording (Nick, Dec 8, 2026: only issues that break a feature cap it). Minor items are named as minor so a 100% row
+// does not read as having open problems; breaking items keep the plain "open known issue" wording.
+export function knownIssueWording(f) {
+  const n = Number(f?.openIssues) || 0;
+  if (n <= 0) return '';
+  const m = Math.min(Number(f.openIssuesMinor) || 0, n);
+  const open = k => `${k} open known issue${k === 1 ? '' : 's'}`;
+  const minor = k => `${k} minor known issue${k === 1 ? '' : 's'}`;
+  const stop = k => (k === 1 ? "doesn't stop the feature working" : "they don't stop the feature working");
+  if (m === 0) return open(n);
+  if (m === n) return `${minor(m)} (${stop(m)})`;
+  return `${open(n)}, ${m} of them minor (${m === 1 ? "it doesn't" : "they don't"} stop the feature working)`;
+}
 export function activityState(row, snapshot, now = snapshot.capturedAt) {
   if (![now,snapshot.expiresAt,snapshot.capturedAt].every(t=>Number.isFinite(Date.parse(t))) || Date.parse(now) > Date.parse(snapshot.expiresAt) || Date.parse(now) < Date.parse(snapshot.capturedAt)) return 'unknown';
   return row.active === true ? 'active' : row.active === false ? 'inactive' : 'unknown';
@@ -112,7 +125,7 @@ export function renderCards(data, snapshot, { featureId, tierFor, checksLine, le
   const byName = new Map(snapshot.features.map(row => [row.name, row]));
   const card = f => {
     const id = featureId(f), entry = byName.get(f.name), tier = tierFor(f.percentComplete, data.scoring);
-    const risk = f.openIssues ? `${f.openIssues} open known issue${f.openIssues === 1 ? '' : 's'}.` : 'No open issue recorded.';
+    const risk = f.openIssues ? `${knownIssueWording(f)}.` : 'No open issue recorded.';
     const estimate = codeEstimate(f);
     return `<article class="feature-work-card tier-${escapeHtml(tier.id)}" data-tier="${escapeHtml(tier.id)}" data-feature-id="${escapeHtml(id)}" data-feature-name="${escapeHtml(f.name)}"><div class="feature-work-heading"><h4><a class="feature-work-link" href="#${escapeHtml(id)}">${escapeHtml(f.name)}</a></h4><strong class="feature-work-percent">${f.percentComplete}%</strong></div><p class="feature-work-status">${escapeHtml(f.status)} · ${escapeHtml(f.group)}</p><p class="feature-work-latest">${escapeHtml(latestCheckLine(f, data))}</p><p class="feature-work-risk">${escapeHtml(risk)}${f.scoreNote ? ' Scoped evidence; expand for tested coverage and limits.' : ''}</p><progress class="feature-card-progress" value="${f.percentComplete}" max="100" aria-label="Recorded readiness for ${escapeHtml(f.name)}">${f.percentComplete}%</progress>${cardExtra ? cardExtra(f) : ''}<a class="feature-about-link" href="features/${escapeHtml(id)}.html">See how it works<span class="sr-only">: ${escapeHtml(f.name)}</span></a>${activityMarkup(id)}<details class="earlier-activity"><summary>Older work-activity snapshot (not a test result)</summary>${renderActivity(entry, snapshot, id)}</details><p class="feature-work-counts"><span class="recorded-checks"><strong>Automated checks:</strong> ${escapeHtml(countSummary(entry, 'automated'))}</span><span class="recorded-device-runs"><strong>Device/world runs:</strong> ${escapeHtml(countSummary(entry, 'deviceWorld'))}</span></p>${estimate ? `<p class="feature-work-limit">${escapeHtml(estimate)}</p>` : ''}<details class="feature-work-details"><summary>Why this score, test records and next step</summary><p>${escapeHtml(checksLine(f))}</p>${f.scoreNote ? `<p><strong>Coverage limits:</strong> ${escapeHtml(f.scoreNote)}</p>` : ''}<p><strong>Next step:</strong> ${escapeHtml(leftLine(f))}</p>${renderRecentEvidence(f, entry.tests.automated)}<p><strong>Latest recorded test:</strong> ${escapeHtml(f.lastTested || 'Not recorded.')}</p><p><strong>Count coverage:</strong> ${escapeHtml(entry.tests.automated.note)} ${escapeHtml(entry.tests.deviceWorld.note)} Counts are partial unless explicitly marked complete; assertions are not device runs. Cutoff: <time datetime="${escapeHtml(snapshot.recordsCutoff)}">${escapeHtml(snapshot.recordsCutoff)}</time>.</p><p><a href="#${escapeHtml(id)}">Full evidence and test history for ${escapeHtml(f.name)}</a></p></details></article>`;
   };

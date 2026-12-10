@@ -21,7 +21,7 @@ import { platformProgressHtml, platformMatrixHtml } from './platform-sections.mj
 import { checklistMarkup, checklistSummary } from './checklist-scores.mjs';
 import { featureId, activityDirectoryMarkup } from './feature-directory.mjs';
 import { readinessAuditMarkup, validateReadinessAudit } from './readiness-audit.mjs';
-import { renderCards, compactEvidenceLayout, codeEstimate, renderRecentEvidence } from './feature-work-snapshot.mjs';
+import { renderCards, compactEvidenceLayout, codeEstimate, renderRecentEvidence, knownIssueWording } from './feature-work-snapshot.mjs';
 import { join, dirname } from 'node:path';
 import { loadAiTested, validateAiTested, aiTestedBlock, needsDeviceSection } from './ai-tested.mjs';
 import { fileURLToPath } from 'node:url';
@@ -202,7 +202,7 @@ function testHistory(f, note) {
   h += listedChecksBlock(f);
   if (f.leftToReach100) h += `<div class="th-sec feature-left"><h4 class="th-h">Left to reach 100%</h4><p>${esc(f.leftToReach100)}</p></div>`;
   if (f.scoreNote) h += `<div class="th-sec score-note"><h4 class="th-h">Record limit</h4><p>${esc(f.scoreNote)}</p></div>`;
-  if (n > 0) h += `<div class="th-sec"><h4 class="th-h">Open issues recorded</h4><p>${n} open issue${n === 1 ? '' : 's'} recorded for this feature.</p></div>`;
+  if (n > 0) h += `<div class="th-sec"><h4 class="th-h">${Number(f.openIssuesMinor) >= n ? 'Minor known issues recorded' : 'Open issues recorded'}</h4><p>${Number(f.openIssuesMinor) > 0 ? `${knownIssueWording(f)} recorded for this feature.` : `${n} open issue${n === 1 ? '' : 's'} recorded for this feature.`}</p></div>`;
   if (note || f.roadTo100) h += `<div class="th-sec">${note}${road(f)}</div>`;
   return `<details class="feature-details test-history"><summary>Test history and notes (${entries.length})</summary><div class="feature-details-body">${h}</div></details>`;
 }

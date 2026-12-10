@@ -48,7 +48,7 @@ test('each card preserves its exact score, name and real evidence anchor', () =>
     const target = /class="feature-work-link" href="#([^"]+)"/.exec(card)?.[1];
     assert.ok(target && page.includes(`id="${target}"`), f.name + ' evidence anchor');
     assert.ok(card.includes(escape(f.status)), f.name + ' status');
-    if (f.openIssues) assert.match(card, /open known issue/);
+    if (f.openIssues) assert.match(card, /(open|minor) known issue/);
   }
 });
 test('green and lower-percentage sections are adjacent and include every tier', () => {

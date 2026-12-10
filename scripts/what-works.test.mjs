@@ -65,7 +65,7 @@ test('open known issues are shown as plain lines, or point to the testing page',
   f.status.features[0].openIssuesMinor = 2;
   f.status.features[0].issueReview = { minor: [{ issue: 'First open problem.', evidence: 'x' }, { issue: 'Second open problem.', evidence: 'y' }] };
   const html = whatWorksMarkup(whatWorksData(f));
-  assert.match(html, /<strong>Open known issues:<\/strong> 2 problems are still open for this feature, all marked minor\./);
+  assert.match(html, /<strong>Minor known issues:<\/strong> 2 minor known issues \(they don't stop the feature working\)\./);
   assert.match(html, /<li>First open problem\.<\/li><li>Second open problem\.<\/li>/);
   const noReview = fixture({ a: [check('1', 'Pass')] });
   noReview.status.features[0].openIssues = 1;
