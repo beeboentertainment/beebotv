@@ -1,6 +1,6 @@
 {
-  "updatedEastern": "Dec 9, 2026, 10:28 PM Eastern",
-  "countedThroughEastern": "Dec 9, 2026, 10:26 PM Eastern",
+  "updatedEastern": "Dec 9, 2026, 11:50 PM Eastern",
+  "countedThroughEastern": "Dec 9, 2026, 11:46 PM Eastern",
   "platforms": [
     {
       "id": "android-phone",
@@ -437,7 +437,7 @@
               "name": "Downloads screen Stop keeps the partial and offers Resume or Delete",
               "result": "Pass",
               "date": "Dec 9, 2026",
-              "scope": "Pixel 3 on Android 2.03 (build 176): Stop during a download kept the partial (\"Paused, 217.4 MB of 239.4 MB\" with Resume and Delete); Resume continued from 217.4 MB, not from 0, and the finished file played, including at 9:23 of 10:34. A second run stopped at 37.0 MB, and Delete removed only that row.",
+              "scope": "Pixel 3 and Galaxy S24 on Android 2.03 (build 176): Stop during a download kept the partial and offered Resume and Delete; Resume continued from the kept part, not from 0, and Delete removed only that row. Pixel 3: stopped at 217.4 MB of 239.4 MB, resumed, and the finished file played, including at 9:23 of 10:34; a second run stopped at 37.0 MB and Delete removed only that row. Galaxy S24 (Dec 9, 2026, 10:58 to 11:00 PM Eastern, home Wi-Fi, a 2.3 GB original-size download): the Stop box said the downloaded part is kept; the card then read \"Paused, 419.1 MB of 2.3 GB\" and did not grow or shrink for 12 seconds while phone free space went from 50.1 to 49.9 GB; Resume reached 453.4 MB after 5 seconds, not from 0; after a second Stop at 517.3 MB the bin asked \"Delete download?\" and Delete emptied the list and returned the free space. Wording note: after Stop the card says \"Paused\", the same word as Pause.",
               "build": "2.03/176"
             },
             {
@@ -896,8 +896,10 @@
             {
               "id": "57",
               "name": "Family viewing stops active audio",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "date": "Dec 9, 2026",
+              "build": "2.03/176",
+              "scope": "Pixel 3 (Test Kid) and the 24-core desktop app, Android 2.03 (build 176) with Windows 0.1.161, 10:40 PM Eastern: a podcast was playing as Test Kid (1:46). Household Family viewing mode was turned on in the desktop app. Within 10 seconds the phone showed nothing playing and Now playing said \"No podcast is playing\"; it stayed stopped for 90 seconds. Family viewing was turned off afterwards."
             },
             {
               "id": "58",
@@ -910,8 +912,10 @@
             {
               "id": "59",
               "name": "Returning to an allowed profile clears stale refusal",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "date": "Dec 9, 2026",
+              "build": "2.03/176",
+              "scope": "Pixel 3 and the 24-core Chrome, Android 2.03 (build 176) with Windows 0.1.161, 10:35 to 10:46 PM Eastern: with Audiobooks not allowed for Test Kid the web page said \"Not available for this profile\", the server refused it (403) and Audiobooks was missing from the phone's Listen list. After Audiobooks was allowed again the server answered 200 and the web page listed 2 books; after the phone went back to the main profile, Audiobooks showed and opened. Seen, not part of this check: while the phone stayed on Test Kid, it kept hiding Audiobooks after the switch was turned on, until the profile was switched."
             }
           ]
         },
@@ -1403,10 +1407,10 @@
             {
               "id": "124",
               "name": "Wake my PC exposes the Wi-Fi target rather than virtual adapters",
-              "result": "Pending",
+              "result": "Pass",
               "date": "Dec 9, 2026",
-              "build": "2.02/175",
-              "scope": "Galaxy S24 on Android 2.02 (build 175) with the home PC on Windows 0.1.161: Wake my PC pressed once with the PC awake said \"Your computer is answering.\" The phone screen lists no network adapters, so the Wi-Fi-only address list itself was not checked; that needs the PC-side wake information."
+              "build": "0.1.161",
+              "scope": "Windows 0.1.161, 4-core PC (PC side only), 11:24 PM Eastern: the PC has 4 adapters with a hardware address (the physical Wi-Fi card plus VirtualBox, Default Switch and WSL virtual ones). The installed app's wake-information code was run 3 times against them: each time it returned exactly one target, the physical Wi-Fi card, and its address matched that card. The old unfiltered logic returns all 4. Not done: reading the target the phone saved and pressing Wake my PC on the phone with a sleeping PC; the live wake-info endpoint was not called. This check does not show a sleeping PC waking."
             }
           ]
         },
@@ -2354,10 +2358,10 @@
             {
               "id": "530",
               "name": "Browser music: the album and artist line in the player opens the album or artist, and search finds songs",
-              "result": "Pending",
-              "build": "0.1.160",
+              "result": "Fail",
+              "build": "0.1.161",
               "date": "Dec 9, 2026",
-              "scope": "The \"artist - album\" line in the player is plain text and clicking it does nothing; clicking an artist name in Artists does nothing (no artist page); the search box says \"Search albums and artists\" and a song-title word found no albums. Not decided whether these are meant to exist."
+              "scope": "Windows 0.1.161, 4-core PC, Chrome as a household member, Music page, 11:21 PM Eastern, 3 tries each: the \"artist - album\" line in the player bar is plain text; clicking the artist once and the album twice opened nothing. The only search box says \"Search albums and artists\": a song-title word and the full song name found no albums, while an album-name word found 2 albums, so it searches albums and artists only. No other search box on the page."
             },
             {
               "id": "588",
@@ -2383,18 +2387,18 @@
             {
               "id": "174",
               "name": "Music, podcasts and Internet Radio can start at a reached child viewing limit",
-              "result": "Pending",
+              "result": "Pass",
               "date": "Dec 9, 2026",
-              "build": "0.1.160",
-              "scope": "Windows 0.1.160, Chrome signed in as a child profile with parental controls: with a 2-minute limit already reached, Album radio started and played (the music half passes). The Podcasts page opened at the limit, but the profile follows no show, so no episode was started. The web player has no Internet radio page, so radio was not tried."
+              "build": "0.1.161",
+              "scope": "Pixel 3 (Test Kid, Android 2.03 build 176) and the 24-core Chrome (Test Kid), Windows 0.1.161, 10:31 to 10:33 PM Eastern: with a 2-minute daily limit already used, the web film was refused (\"That's all the watching time for today on this profile (2 minutes)\"), while on the phone a podcast episode, an Internet radio station and a song each started and played at the reached limit (playback state playing, audio track started). Settings were restored afterwards."
             },
             {
               "id": "175",
               "name": "Already-playing music, podcasts and radio continue at daily viewing limit",
-              "result": "Pending",
+              "result": "Pass",
               "date": "Dec 9, 2026",
-              "build": "0.1.160",
-              "scope": "Windows 0.1.160, Chrome signed in as a child profile with parental controls: music (Album radio) started before the limit kept playing past it, five tracks in a row over about 6 minutes, while the film tab showed the limit banner (the music half passes). Podcasts and radio were not exercised."
+              "build": "0.1.161",
+              "scope": "Pixel 3 (Test Kid, Android 2.03 build 176) with Windows 0.1.161, 10:36 to 10:39 PM Eastern: music shuffle started under a 600-minute limit. The limit was then lowered to 2 minutes (already used) and saved. For 3 minutes the music kept playing and moved from song to song; a podcast also kept playing past the reached limit (11 s to 81 s). Radio was covered by the start check (174) and was not separately run through this change."
             },
             {
               "id": "176",
@@ -2402,7 +2406,7 @@
               "result": "Fail",
               "date": "Dec 9, 2026",
               "build": "0.1.160",
-              "scope": "Windows 0.1.160, Chrome signed in as a child profile with a 6-minute daily limit: a film already playing kept playing past the limit (to about 7 minutes) and the stats recorded 7 minutes watched; only the banner \"Daily watch limit reached\" showed, new range requests got 403 but the already-open stream kept feeding. Starting a film at the limit and at bedtime is refused correctly. Family viewing was not tested separately."
+              "scope": "Windows 0.1.160, Chrome signed in as a child profile with a 6-minute daily limit: a film already playing kept playing past the limit (to about 7 minutes) and the stats recorded 7 minutes watched; only the banner \"Daily watch limit reached\" showed, new range requests got 403 but the already-open stream kept feeding. Starting a film at the limit and at bedtime is refused correctly. Rerun on Windows 0.1.161 (24-core Chrome, Test Kid, 10:32 to 10:39 PM Eastern) was NOT SURE: the start refusal at the limit is proven, but the film started under a 600-minute limit stayed at 0 seconds for the whole 3 minutes after the limit dropped, so a stop could not be told from a stall. The 0.1.160 failure was neither reproduced nor cleared. Family viewing was not tested separately."
             },
             {
               "id": "197",
@@ -2623,10 +2627,10 @@
             {
               "id": "586",
               "name": "A film prepared for streaming starts from the prepared copy when it is played later",
-              "result": "Pending",
+              "result": "Fail",
               "build": "0.1.161",
               "date": "Dec 9, 2026",
-              "scope": "Windows 0.1.161, 4-core PC: Chrome played the film 1.2 seconds after the page opened, but it played the original file directly (1920x1080, no HLS playlist or segments), so the prepared copy was not used and this shows nothing about it. A later try as the household member \"4core\" chose 720p on the same film, which has a 720p and a 1080p kept copy prepared by the owner account: a NEW conversion started (new ffmpeg process, first segment after about 1 second) and the 720p kept copy's last-used time did not change, so the kept copy was not used. The kept-copy match includes the requesting account, so a member not having the owner's copy may be by design; the owner's own client (desktop app or owner's phone) was not available. Not decided. The member's saved quality ended on Auto, as it was before (correction in #680 7566606473)."
+              "scope": "Windows 0.1.161, 4-core PC, and Galaxy S24 on Android 2.03 (build 176), Dec 9, 2026, 11:04 PM to 11:46 PM Eastern. (1) Galaxy S24 as an admin household account on mobile data: NOT SURE; the film started a new conversion at Auto (480p) and again at 720p, so no kept copy was used. From reading the code: a kept copy matches only the account that prepared it, the phone app has no prepare button, and every conversion, kept ones included, is closed and its folder removed after 3 minutes unused and at every restart. (2) Desktop app as the owner: Prepare for streaming at 720p failed 3 of 3 with \"Could not prepare this\" because the kept-copy list still named a copy whose folder was empty; a 1080p copy with its files present was reused and said Ready in about 5 seconds; a new 480p copy prepared and said \"playing this later will start instantly\". (3) Chrome signed in as the same owner, 480p, 3 of 3: a fresh conversion started every time and the kept copy's last-used time did not change, so the prepared copy was not used (the video played fine). The desktop Play button opens the file in the Windows default player, so it was not a streaming test. Nick decided Dec 9, 2026, 11:17 PM Eastern that prepare-now, watch-later must work for every account in the home; today it does not."
             }
           ]
         },
@@ -3159,10 +3163,10 @@
             {
               "id": "254",
               "name": "Oct 24 browser leftovers (keyboard shortcuts, poster contrast, blank Suggestions page, owner controls shown to a member): said merged but...",
-              "result": "Pending",
+              "result": "Pass",
               "build": "0.1.161",
               "date": "Dec 9, 2026",
-              "scope": "Windows 0.1.160, 4-core PC: a show page's poster loaded and every button had contrast 12.2 (4.5 needed); keyboard shortcuts worked with focus off the video (Space 5 of 5, arrows 10 seconds each way); Suggestions passed (check 282). The half that shows owner controls to a member was not run (needs a member session), so this check stays pending. Dec 9 retest on Windows 0.1.161 (Chrome, 4-core PC): keyboard shortcuts with focus on the page passed (check 591), the Suggestions page is not blank and its idea flow works (check 592), and show-page button contrast passed (check 593). Still not shown: a show that has a poster (check 594) and the owner-only controls for a member. Stays Pending."
+              "scope": "Windows 0.1.161, 4-core PC, Chrome. Owner-controls half, 11:34 PM Eastern: signed in as an account that is not an admin, the sidebar has no Suggestions, Upload or Admin entries (the admin account shows all three); the admin, suggestions and users pages answer not found, the upload page says it is only for admin accounts with no form, and the admin settings, users and API-key endpoints answer 401. \"My API keys\" shows only the member's own keys, as designed. Earlier halves on the same build: keyboard shortcuts (check 591), Suggestions (check 282), and poster and button contrast 12.2 against the 4.5 needed on Windows 0.1.160. All halves are now Pass. Look only; nothing was pressed."
             },
             {
               "id": "255",
