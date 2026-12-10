@@ -1,6 +1,6 @@
 {
-  "updatedEastern": "Dec 9, 2026, 5:10 PM Eastern",
-  "countedThroughEastern": "Dec 9, 2026, 4:36 PM Eastern",
+  "updatedEastern": "Dec 9, 2026, 10:28 PM Eastern",
+  "countedThroughEastern": "Dec 9, 2026, 10:26 PM Eastern",
   "platforms": [
     {
       "id": "android-phone",
@@ -168,7 +168,7 @@
               "result": "Fail",
               "build": "2.03/176",
               "date": "Dec 9, 2026",
-              "scope": "Pixel 3 and the Living Room TV on Android 2.03 (build 176): the first of three Wi-Fi drops already fails as in check 322, so the other two were not run."
+              "scope": "Pixel 3 and the Living Room TV on Android 2.03 (build 176), Dec 9, 2026, 10:15 PM Eastern: the first of the three Wi-Fi drops already fails as in check 322, so drops 2 and 3 were not run."
             },
             {
               "id": "25",
@@ -303,7 +303,7 @@
               "result": "Fail",
               "build": "2.03/176",
               "date": "Dec 9, 2026",
-              "scope": "Pixel 3 and the Living Room TV on Android 2.03 (build 176): the same failure as on 2.02. With the cast playing, Pixel Wi-Fi off for 15 seconds then on: the phone shows \"Your phone is paused. The TV could not confirm this movie.\" with PLAY ON THIS PHONE and Cast shows Disconnected, while the TV keeps playing; still so 85 seconds after Wi-Fi returned."
+              "scope": "Pixel 3 (24core1) and the Living Room TV on Android 2.03 (build 176), one retry, Dec 9, 2026, 10:15 PM Eastern: Big Buck Bunny cast to the TV (TV playing), Pixel Wi-Fi off 15 seconds then on. At 20, 40, 60 and 90 seconds the phone said \"Your phone is paused. The TV could not confirm this movie.\" with only PLAY ON THIS PHONE, while the TV kept playing (position moving). Same as the earlier runs."
             },
             {
               "id": "620",
@@ -902,8 +902,10 @@
             {
               "id": "58",
               "name": "Member switch clears the previous member's audio",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "date": "Dec 9, 2026",
+              "build": "2.03/176",
+              "scope": "Pixel 3 on Android 2.03 (build 176): Test Kid played music (Shuffle all), then More > Switch profile > 24core1 switched at once with no PIN. After the switch the phone showed \"Signed in as 24core1\", no mini-player, the media session had no title and no Beebo audio track was running, still none 20 seconds later. Scope: Test Kid had no parental limits at the time, so this proves a plain member switch, not a switch out of a restricted profile."
             },
             {
               "id": "59",
@@ -919,8 +921,10 @@
             {
               "id": "81",
               "name": "Phone Speakers playback on the required released phone build",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "date": "Dec 9, 2026",
+              "build": "2.03/176",
+              "scope": "Passed on device audio state, not by ear. Galaxy S9+ host and Pixel 3 guest in Chrome on one Wi-Fi, Android 2.03 (build 176): Campsite on, a song started in Music, then Music together > Play together. The guest page joined as Guest1 and showed \"Playing together\" and \"In sync ±3 ms\" (host listed it at ±5 to 7 ms); the Pixel's Chrome audio player was in the started state on the media stream; the guest followed the host to the next song and stopped when the host paused. The host phone stays silent by design. The Pixel's music volume was raised for the check and put back. Nobody listened for sound, acoustic delay or Bluetooth."
             },
             {
               "id": "129",
@@ -1335,9 +1339,10 @@
             {
               "id": "346",
               "name": "Packing List on two phones: an item ticked while offline reaches the other phone's open list",
-              "result": "Fail",
-              "date": "Dec 8, 2026",
-              "scope": "The tick reached the other phone only after it reopened the list. A fix is in review."
+              "result": "Pass",
+              "date": "Dec 9, 2026",
+              "scope": "Pixel 3 (Test Kid) and Galaxy S9+ (24core3) on Android 2.03 (build 176), both on Packing List and both saying \"Shared and in sync\": a tick made online on the S9+ reached the Pixel. With the Pixel's Wi-Fi off, a tick on the Pixel showed \"Saved on this phone. Reconnecting to sync with the family…\"; with Wi-Fi back on, the S9+'s already-open list updated within 10 seconds and the Pixel returned to \"Shared and in sync\". Test ticks were undone. Also seen: one older test item (\"ZZ QA item\") is only on the Pixel's list (3 items against 2) while both phones say \"Shared and in sync\"; it looks like a row added while the Pixel could not sync that was never sent.",
+              "build": "2.03/176"
             },
             {
               "id": "503",
@@ -1510,7 +1515,7 @@
               "result": "Fail",
               "build": "2.03/176",
               "date": "Dec 9, 2026",
-              "scope": "S9+ host and Pixel 3 passenger in Chrome (roles swapped because the Pixel could not host): car party started, Watch along started in the player; the Pixel typed the 6-digit code on origin.beebo.tv/car and saw \"You are in the party\" and Now playing, but no Watch button, only \"If there is no Watch button, open it in your Beebo app.\" The page runs the new typed-code Watch script, so the beats carried no watch link, and the host card never showed its watch-link note. Stop for everyone ended the passenger page at once. The address-removal check could not run. Also seen: leaving the player and coming back reset the card to \"Start car party\" (the same code on restart). (Server 6b33bf38e.)"
+              "scope": "Retest with the original roles, Pixel 3 host (Test Kid) and Galaxy S9+ passenger in Chrome, Android 2.03 (build 176), server 6b33bf38e: car party started (6-digit code), Campsite on, Watch along started in the player (menu \"Watching with guests\", the Campsite server streamed the film). The S9+ typed the code on origin.beebo.tv/car and saw \"You are in the party\" and Now playing, but no Watch button, only \"If there is no Watch button, open it in your Beebo app.\" The host card never showed its watch-link note. Stop for everyone returned the passenger page to the join form within 5 seconds. The address-removal check could not run because no watch link ever appeared. Also seen again: leaving the player reset the host card to \"Start car party\" (the same code on restart). Same result as the 7:33 AM run with the roles swapped."
             }
           ]
         },
@@ -3308,10 +3313,10 @@
             {
               "id": "611",
               "name": "The Chrome Cast button agrees with the Cast SDK, and picking the TV starts playback",
-              "result": "Pending",
-              "build": "0.1.161",
+              "result": "Pass",
+              "build": "0.1.160",
               "date": "Dec 9, 2026",
-              "scope": "Chrome Cast button vs Cast SDK: on the 4-core PC (0.1.161) the button read \"Cast\" with the SDK loaded and a device available, and on the 24-core PC (host 0.1.160, Chrome cast-test profile) Chrome's SDK list showed \"Living Room TV\" before and after the press while the Beebo button read \"Cast to TV\" / \"Cast\" the whole time, never \"no device found\": the button and the SDK agree. Picking the TV and confirming picture and sound there was NOT proven: the tester cannot click Chrome's own device picker; pre-choosing the TV through the DevTools Cast domain crashed Chrome both times, and pressing Cast without it left Chrome's picker open with the TV staying on its Home screen. The 4-core run of the pick was NOT RUN (no one at the TV). Needs one person to tap the TV in Chrome's picker."
+              "scope": "Passed with a person's hand. Nick opened the host's web page (Windows 0.1.160, away from home) in his own browser; it offered Cast, he picked the Living Room TV and pressed play. A Galaxy S9+ camera showed the TV leave Google TV Home and play the test film (timecode 0:32), and the TV's cast session read PLAYING. Earlier the same day the Beebo button agreed with the Cast SDK device list (4-core 0.1.161 and 24-core Chrome). The hands-free test path still cannot pick the TV: with the TV pre-picked through DevTools and a trusted Cast press, Chrome did not crash this time but nothing started and the SDK device list went empty."
             }
           ]
         },
