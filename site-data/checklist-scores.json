@@ -1,6 +1,6 @@
 {
-  "updatedEastern": "Dec 10, 2026, 7:40 AM Eastern",
-  "countedThroughEastern": "Dec 10, 2026, 7:34 AM Eastern",
+  "updatedEastern": "Dec 10, 2026, 9:11 AM Eastern",
+  "countedThroughEastern": "Dec 10, 2026, 8:59 AM Eastern",
   "platforms": [
     {
       "id": "android-phone",
@@ -174,8 +174,10 @@
             {
               "id": "25",
               "name": "Explicit Play on phone from a failed TV route and mobile data",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "date": "Dec 10, 2026",
+              "build": "2.03/176",
+              "scope": "Galaxy S24 on Android 2.03 (build 176), 8:37 AM Eastern, mobile data (5G), casting 4C Long Film to the Basement TV: after Wi-Fi went off the phone said \"Your phone is paused. The TV could not confirm this movie.\" with a PLAY ON THIS PHONE button; pressing it played the film from the TV's position (6:50, 6:55, 6:59, 7:04, 7:08, in real time) with a picture, through Beebo Relay, and Nick saw the TV stop at the same moment. Nick decided that stopping the TV on Play on this phone is correct (#680 7588429448). The wording of the message while the TV was still playing is a separate open problem (checks 322 and 24)."
             },
             {
               "id": "26",
@@ -381,14 +383,18 @@
             {
               "id": "136",
               "name": "Browser Away #1 and Away #3 on cellular with an authenticated guest",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "date": "Dec 10, 2026",
+              "build": "2.03/176",
+              "scope": "Galaxy S24 Chrome, Wi-Fi off (5G), 7:47 AM Eastern: the 4-core home's sign-in page link to login.beebo.tv/shares/open (\"Open a shared library\") opened another household's shared library for a guest account from another home (Nick typed the password himself); only the shared titles were listed, 4C Long Film played (0:04 of 12:00) and a tap on the bar moved it to 6:23 and it kept counting. Notes: the video area stayed black while the time advanced (muted; Nick is to confirm whether a picture ever shows), and bare login.beebo.tv with no path says there is no Beebo server there."
             },
             {
               "id": "137",
               "name": "Campsite host #1 using mobile data",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "date": "Dec 10, 2026",
+              "build": "2.03/176",
+              "scope": "Galaxy S24 on Android 2.03 (build 176), Wi-Fi off, 5G, 7:29 AM Eastern, host side only: Campsite > Invite guests > Use my phone's own hotspot showed \"Hosting your campsite\"; after Nick turned the hotspot on, the Wi-Fi join code and the guest join code appeared and mobile data kept internet working (2 of 2 pings). No guest phone joined, so the guest side was not run."
             },
             {
               "id": "484",
@@ -571,9 +577,9 @@
               "id": "95",
               "name": "Guest focus enters and returns to the correct control",
               "result": "Pass",
-              "build": "2.02/175",
-              "date": "Dec 9, 2026",
-              "scope": "Pixel 3 hosting a Campsite game with a Galaxy S9+ guest in Chrome, keyboard only, on Tic-Tac-Toe and Checkers: opening a card with Enter put focus on the game heading; Tab then reached How to play and Add a bot; All games with Enter returned focus to the same card with a solid gold outline."
+              "build": "2.03/176",
+              "date": "Dec 10, 2026",
+              "scope": "Pixel 3 hosting a Tic-Tac-Toe round against the bot with a Galaxy S9+ guest in Chrome, Android 2.03 (build 176), about 8:03 AM Eastern: Enter pressed three times with no focus left the round running; Tab to a cell and Enter placed the move and the round stayed, and the bot answered. (Earlier pass on 2.02, Dec 9, 2026: opening a card with Enter put focus on the game heading and All games returned focus to the same card.)"
             },
             {
               "id": "96",
@@ -1641,15 +1647,17 @@
               "id": "425",
               "name": "Camp Jobs: add people, spin the wheel, tick a job and get exactly one star",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Dec 8, 2026"
+              "build": "2.03/176",
+              "date": "Dec 10, 2026",
+              "scope": "Galaxy S24 on Android 2.03 (build 176), 8:00 AM Eastern, signed in as 4core: Camp Jobs took two added test people, Spin the wheel gave 6 jobs, 3 each, and ticking one job gave \"1 of 6 done\" and exactly one star for that person (the other \"no stars yet\"). The test people were removed afterwards."
             },
             {
               "id": "426",
               "name": "Star chart keeps its stars after the app restarts and clears them only when asked",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Dec 8, 2026"
+              "build": "2.03/176",
+              "date": "Dec 10, 2026",
+              "scope": "Galaxy S24 on Android 2.03 (build 176), 8:00 AM Eastern: after force-stopping and relaunching Beebo the star was still there; \"Clear all stars\" asked first (Yes, clear the stars / Keep them) and only after Yes did both people read \"no stars yet\"."
             },
             {
               "id": "427",
@@ -1880,9 +1888,9 @@
               "id": "512",
               "name": "Film cards: every film can be reached with the Tab key and shows a focus ring",
               "result": "Fail",
-              "build": "0.1.161",
-              "date": "Dec 9, 2026",
-              "scope": "Windows 0.1.161, Movies page, Posters view: from the search box 12 Tabs reach the first card (clear yellow ring), the next 4 Tabs go through its corner buttons, and the 5th Tab jumps to \"Skip to main content\"; the second card and all later cards are never reached, and the Down and Right arrows only scroll. 3 runs, same result. A keyboard-only user can still open only the first film."
+              "build": "0.1.162",
+              "date": "Dec 10, 2026",
+              "scope": "Windows 0.1.162, 4-core PC, 7:35 AM Eastern, Movies page in the Posters view (one poster per letter row): the Tab half passed (Tab from the search box reaches each poster's action buttons; 30 Tabs reached \"Jack and Jill\", well below the first screenful, and the page scrolled with it), but the arrow-key half failed: Down and Up only scroll the page, Right and Left scroll it sideways, and no arrow key moved focus between films (3 tries)."
             },
             {
               "id": "513",
@@ -2937,10 +2945,10 @@
             {
               "id": "538",
               "name": "Audiobooks list: every book card shows its title and author",
-              "result": "Fail",
-              "build": "0.1.161",
-              "date": "Dec 9, 2026",
-              "scope": "Windows 0.1.161 desktop, Other media > Audiobooks: the header says 2 books and \"Continue listening\" shows one book with its time left, but 2 more book cards show only a headphone icon with no title, author or \"All books\" heading (one has a progress bar). Seen 3 of 3 times: on opening, after Series and back, and after a search. Search and clear work. Nothing was played."
+              "result": "Pass",
+              "build": "0.1.162",
+              "date": "Dec 10, 2026",
+              "scope": "Windows 0.1.162, 4-core PC, 7:35 AM Eastern, Other media > Audiobooks: both books (\"4C Chapter Book\" by 4C Test Author and \"House B Test Book\" by Test Author) showed the plain headphones placeholder (no cover art) with their title and author, in Continue listening and in All books."
             },
             {
               "id": "539",
@@ -3028,9 +3036,9 @@
               "id": "547",
               "name": "Sidebar badges for Movies and TV Shows match the lists",
               "result": "Fail",
-              "build": "0.1.161",
+              "build": "0.1.162",
               "date": "Dec 10, 2026",
-              "scope": "Windows 0.1.161 desktop, about 6:51 AM Eastern: the sidebar Movies badge said 33 while the Movies page listed 31 films; two films each show \"2 versions\", so the badge counts the extra files. The TV Shows badge (4) matched the 4 shows listed. The fix for this is not in 0.1.161 or 0.1.162."
+              "scope": "Windows 0.1.162, 4-core PC, 7:35 AM Eastern: the sidebar said Movies 36 and TV Shows 2; the Movies page shows no total anywhere, and the TV Shows page lists 3 shows, so the TV Shows badge (2) does not match the page (3). Retested on 0.1.162, still failing."
             },
             {
               "id": "606",
@@ -3096,10 +3104,10 @@
             {
               "id": "603",
               "name": "Help: \"Run self-test\" shows its result on the screen",
-              "result": "Fail",
-              "build": "0.1.161",
-              "date": "Dec 9, 2026",
-              "scope": "Run self-test, 3 tries on the 4-core PC: the button says \"Working...\" for under a second, then goes back to \"Run self-test\" and nothing is shown (no result, no toast, no window). The log shows the test ran and passed each time (184 ms), so the test works but the person never sees the result."
+              "result": "Pass",
+              "build": "0.1.162",
+              "date": "Dec 10, 2026",
+              "scope": "Windows 0.1.162, 4-core PC, 7:35 AM Eastern, Settings > Help & updates > Help > Run self-test: \"Passed\" appeared right beside the button and was still there afterwards, so it can be read again."
             },
             {
               "id": "604",
@@ -3113,9 +3121,9 @@
               "id": "605",
               "name": "Dashboard and sidebar counts agree (or say what they count)",
               "result": "Fail",
-              "build": "0.1.161",
+              "build": "0.1.162",
               "date": "Dec 10, 2026",
-              "scope": "Windows 0.1.161 desktop, about 6:52 AM Eastern: the Dashboard Library card said Movies 31 and TV Shows 4 (19 episodes) while the sidebar said Movies 33 and TV Shows 4; neither screen says what its Movies number counts. The planned fix (label the counts) is not in this build."
+              "scope": "Windows 0.1.162, 4-core PC, 7:35 AM Eastern: the Dashboard Library card said Movies 35 and TV Shows 2 (4 episodes) while the sidebar said Movies 36 and TV Shows 2, so Movies is off by one; neither screen says what its number counts. Retested on 0.1.162, still failing."
             }
           ]
         }
@@ -3651,10 +3659,10 @@
             {
               "id": "570",
               "name": "Media requests: the requester's note shows once on the request card",
-              "result": "Fail",
-              "build": "0.1.161",
-              "date": "Dec 9, 2026",
-              "scope": "Windows 0.1.161, Chrome: the requester's note appears twice on the request card, as two identical lines one under the other, straight after sending and again after a reload (the card has the same paragraph twice)."
+              "result": "Pending",
+              "build": "0.1.162",
+              "date": "Dec 10, 2026",
+              "scope": "Chrome on the 4-core PC's away address, signed in as 4core, 7:38 AM Eastern (host Windows 0.1.162): a request added with a note showed the note exactly once, and still once after the page's own Refresh button. Not run: a full page reload (a session on the away address does not survive a page load), which is how the double note appeared before, so the earlier failure is not cleared."
             }
           ]
         },
