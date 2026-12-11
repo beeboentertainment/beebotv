@@ -11,7 +11,10 @@
  * Used by tools/build-status-page.mjs (the section on release-evidence.html), site-data/build-what-we-offer.js (the
  * short callout on the home page) and scripts/check-evidence-tiers.cjs (assertions).
  */
+const P = require('./progress-score.js');
+// Not counted: a row marked scoreExcluded (retired, switched off or not submitted; Nick, Dec 11, 2026) or whose status starts with Retired.
 const RETIRED = /^Retired/i;
+const notCounted = (f) => P.isExcluded(f) || RETIRED.test(f.status || '');
 const NEED_MAX = 135;
 
 // The site's own tiers, folded into three plain groups: Ready = 100; almost there = 90 to 99; earlier = below 90.
@@ -28,8 +31,8 @@ function compute(d) {
   const platforms = (pp.platforms || []).map((p) => {
     const list = d.features.filter((f) => f.group === p.group);
     if (!list.length) problems.push(`${p.id}: no features in group "${p.group}"`);
-    const counted = list.filter((f) => !RETIRED.test(f.status || ''));
-    const retired = list.filter((f) => RETIRED.test(f.status || ''));
+    const counted = list.filter((f) => !notCounted(f));
+    const retired = list.filter((f) => notCounted(f));
     const by = (t) => counted.filter((f) => tierOf(f.percentComplete) === t);
     const ready = by('ready');
     const almost = by('almost').sort((a, b) => b.percentComplete - a.percentComplete);

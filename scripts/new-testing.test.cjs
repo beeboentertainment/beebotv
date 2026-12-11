@@ -8,16 +8,15 @@ const runs = JSON.parse(fs.readFileSync('site-data/ai-tested.json', 'utf8'));
 const documentFor = value => new JSDOM(render(value, runs)).window.document;
 const row = (doc, name) => doc.getElementById(featureId(name));
 
-test('Trip Journal retains the narrow owner pass, later partial export and unverified audio', () => {
+test('Trip Journal shows the 1080p S9+ export as a documented device fallback, not an open defect, and keeps the open privacy review', () => {
   const doc = documentFor(data);
   const trip = row(doc, 'Trip Journal (trips, recap, video export)');
   const text = trip.textContent;
-  assert.match(text, /Trip start, share and video export were not exercised; the export failure remains open/);
-  assert.match(text, /Oct 27, 2026, 11:32 to 11:48 AM Eastern/);
-  assert.match(text, /PARTIAL/);
-  assert.match(text, /1080p choice gave a 720p file/);
-  assert.match(text, /finished video was not played end to end/);
-  assert.match(text, /Not verified:.*audio/);
+  assert.match(text, /closed as a documented device fallback with an honest message, not a defect/);
+  assert.match(text, /Made at 720p on this phone/);
+  assert.match(text, /check 504/);
+  assert.match(text, /privacy review/);
+  assert.doesNotMatch(text, /export failure remains open/);
   assert.doesNotMatch(text, /Latest structured record/);
   assert.match(text, /Other dated checks below may be later/);
 });
@@ -65,7 +64,7 @@ test('Actual evidence contains no glued source identifiers or stale scoring inst
   const text = documentFor(data).body.textContent;
   assert.doesNotMatch(text, /[a-f0-9]{40,64}/i);
   assert.doesNotMatch(text, /If Nick wants the whole row|Earlier dated record \(kept\)/i);
-  assert.match(text, /1080p choice gave a 720p file/);
+  assert.match(text, /Made at 720p on this phone/);
 });
 
 test('Private labels fail closed while unchanged evidence renders', () => {

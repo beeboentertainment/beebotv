@@ -26,6 +26,7 @@ if (process.argv.includes('--write')) {
   data.features.forEach((f, i) => { f.percentComplete = r.percents[i]; });
   data.groupAveragePercent = r.groups;
   data.overallAveragePercent = r.overall;
+  data.scoredFeatureCount = r.scored;
   const text = JSON.stringify(data, null, 2) + '\n';
   fs.writeFileSync(file, crlf ? text.replace(/\n/g, '\r\n') : text);
   console.log(`testing-status.json refreshed: ${data.features.length} features, overall ${r.overall}%`);

@@ -61,7 +61,8 @@ const autoFeed = JSON.parse(read('downloads/auto-build.json'));
 const ts = JSON.parse(read('testing-status.json')); // the site's one testing-percentage system; read-only here
 const tsByName = new Map(ts.features.map((f) => [f.name, f]));
 // One scoring rule (site-data/progress-score.js): stop if testing-status.json disagrees with it.
-const scoreProblems = require('./progress-score.js').problems(ts);
+const PS = require('./progress-score.js');
+const scoreProblems = PS.problems(ts);
 if (scoreProblems.length) throw new Error('testing-status.json disagrees with the scoring rule:\n  ' + scoreProblems.join('\n  '));
 const PP = require('./platform-progress.js');
 const ppResult = PP.compute(ts);
@@ -122,7 +123,7 @@ function stats(rows) {
   const av = by.Available;
   const ab = av + by.Beta;
   // testing-evidence percentages come only from testing-status.json, once per distinct evidence-page feature
-  const names = [...new Set(rows.filter((r) => r.ts).map((r) => r.ts))];
+  const names = [...new Set(rows.filter((r) => r.ts).map((r) => r.ts))].filter((nm) => !PS.isExcluded(tsByName.get(nm))); // retired, switched-off or not-submitted rows are not counted (Nick, Dec 11, 2026)
   const pcts = names.map((nm) => tsByName.get(nm).percentComplete);
   const evAvg = pcts.length ? Math.round(pcts.reduce((a, b) => a + b, 0) / pcts.length) : null;
   return { listed: n, byStatus: by, available: av, availableOrBeta: ab, pctAvailable: pct(av, n), pctAvailableOrBeta: pct(ab, n), evidenceFeatures: names.length, evidenceAvg: evAvg };
@@ -139,7 +140,7 @@ const summary = {
   },
   overall,
   areas: perArea.map((a) => ({ id: a.id, name: a.name, ...pickStats(a) })),
-  evidencePage: { updatedEastern: ts.updatedEastern, overallAveragePercent: ts.overallAveragePercent, featureCount: ts.featureCount, groupAveragePercent: ts.groupAveragePercent },
+  evidencePage: { updatedEastern: ts.updatedEastern, overallAveragePercent: ts.overallAveragePercent, featureCount: ts.featureCount, scoredFeatureCount: ts.scoredFeatureCount, groupAveragePercent: ts.groupAveragePercent },
   labelDecisions,
   ideas: data.ideas.length,
   notCounted: data.notCounted.length,
@@ -199,7 +200,7 @@ function percentBlock(headingTag) {
 <p class="wwo-big"><strong>${o.pctAvailable}%</strong> of the ${o.listed} features we list are <em>Available</em>, <strong>${o.pctAvailableOrBeta}%</strong> are Available or Beta.</p>
 ${codeStatusBlock(h === 'h2' ? 'h3' : 'h4')}
 <p><a href="release-evidence.html#checklist-scores">See the latest test checklist scores, with build numbers and dates.</a></p>
-<p>The <a href="release-evidence.html#features">earlier weighted snapshot</a> from ${esc(ts.updatedEastern)} averaged <strong>${ts.overallAveragePercent}%</strong> across ${ts.featureCount} features using four evidence checks (${esc(WEIGHT_TEXT)}); a feature shows 100% when every check listed for it has a Pass as its newest result. The table’s last column averages the weighted scores of features that appear on both lists.</p>
+<p>The <a href="release-evidence.html#features">earlier weighted snapshot</a> from ${esc(ts.updatedEastern)} averaged <strong>${ts.overallAveragePercent}%</strong> across ${ts.scoredFeatureCount} features (${ts.featureCount} are listed; ${ts.featureCount - ts.scoredFeatureCount} retired, switched-off or not-submitted rows are not counted) using four evidence checks (${esc(WEIGHT_TEXT)}); a feature shows 100% when every check listed for it has a Pass as its newest result. The table’s last column averages the weighted scores of features that appear on both lists.</p>
 <p>By status: ${o.byStatus.Available} Available, ${o.byStatus.Beta} Beta, ${o.byStatus['In development']} In development, ${o.byStatus.Planned} Planned.</p>
 <p class="wwo-fine"><strong>How to read this.</strong> These percentages are share-of-list counts, not a promise or an audit. Every feature we list counts once, whether it is big or small, so a long list of small Beta items can move the number as much as one big feature. Features that were dropped or retired, and ideas, are not counted. Available means it is in a current download and a person has run its main use on a real device or PC. Beta means it is in a download or switchable today but is new, tested only by automatic tests, or had real problems. In development means it is being built, switched off, not in a download, or never tried on the real equipment it needs. Planned means intended, not built. The data file is <a href="site-data/what-we-offer.json">site-data/what-we-offer.json</a>; a script calculates the label counts from it and reads the testing numbers from <a href="testing-status.json">testing-status.json</a>.</p>
 <div class="wwo-tablewrap"><table class="wwo-table wwo-table-pct"><thead><tr><th scope="col">Area</th><th scope="col">Listed</th><th scope="col">Available</th><th scope="col">Available or Beta</th><th scope="col">Testing evidence page, average of matched features</th></tr></thead><tbody>

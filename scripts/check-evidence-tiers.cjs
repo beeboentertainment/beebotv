@@ -164,7 +164,7 @@ if(d.checksConfirmed){
  assert.ok(pb.includes(pp.updatedEastern),'progress stamp is shown');
  assert.equal(pp.platforms.length,2);
  for(const p of pp.platforms){
-  const list=d.features.filter(f=>f.group===p.group && !/^Retired/i.test(f.status||''));
+  const list=d.features.filter(f=>f.group===p.group && !/^Retired/i.test(f.status||'') && !P.isExcluded(f));
   const n={ready:0,almost:0,building:0}; for(const f of list) n[tierOf(f.percentComplete)]++;
   const total=list.length, is=k=>k===1?'is':'are';
   const sentence=p.name+': '+n.ready+' of '+total+' features '+is(n.ready)+' at 100% (every listed check passed); '+n.almost+' more '+is(n.almost)+' almost there (90 to 98%); '+n.building+' '+is(n.building)+' earlier on (below 90%).';

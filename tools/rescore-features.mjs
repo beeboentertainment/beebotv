@@ -104,6 +104,7 @@ if (next.platformMatrix) next.platformMatrix.updatedEastern = eastern;
 next.groupAveragePercent = after.groups;
 next.overallAveragePercent = after.overall;
 next.featureCount = next.features.length;
+next.scoredFeatureCount = after.scored; // retired, switched-off and not-submitted rows (scoreExcluded) are listed but not counted in the averages
 next.previousUpdatedEastern = J.updatedEastern;
 next.updatedEastern = eastern;
 next.updated = isoNow;
@@ -131,4 +132,4 @@ writeFileSync(join(root, 'testing-status.json'), JSON.stringify(next, null, 2) +
   console.log('readiness audit rows updated:', touched);
 }
 const count = (r, v) => r.percents.filter((x) => x === v).length;
-console.log(JSON.stringify({ liftedGenericLimit: lifted, eastern, overall: [before.overall, after.overall], groups: [before.groups, after.groups], at100: [count(before, 100), count(after, 100)], at99: [count(before, 99), count(after, 99)], at90: [count(before, 90), count(after, 90)] }));
+console.log(JSON.stringify({ liftedGenericLimit: lifted, eastern, overall: [before.overall, after.overall], groups: [before.groups, after.groups], scored: [before.scored, after.scored], at100: [count(before, 100), count(after, 100)], at99: [count(before, 99), count(after, 99)], at90: [count(before, 90), count(after, 90)] }));

@@ -30,7 +30,7 @@ export function platformProgressHtml(J, { esc, featureId, iso, requireStamp }) {
       ? `<ul class="pp-list pp-compact">${c.building.map((f) => `<li>${link(f)} <span class="pp-pct">${f.percentComplete}%</span></li>`).join('')}</ul>`
       : '<p>None right now.</p>';
     const blockers = `<ul class="pp-blockers-list">${c.blockers.map((b) => `<li><strong>${esc(b.title)}.</strong> ${esc(b.text)}</li>`).join('')}</ul>`;
-    const retired = c.retired.length ? `<p class="pp-notcounted">Not counted: ${c.retired.map((f) => esc(f.name)).join('; ')}. It is a retired button, not something we are building.</p>` : '';
+    const retired = c.retired.length ? `<p class="pp-notcounted"><strong>Retired or not offered (not counted):</strong> ${c.retired.map((f) => `${esc(f.name)} (${esc(f.scoreExcluded ? f.scoreExcluded.label : 'Retired')}, ${f.percentComplete}%)`).join('; ')}. These are not offered to customers, so they are left out of the counts and averages; they stay listed so nothing is hidden.</p>` : '';
     return `<article class="pp-card" id="platform-${esc(c.id)}" aria-labelledby="pp-${esc(c.id)}-title"><h3 id="pp-${esc(c.id)}-title">${esc(c.name)}</h3><p class="pp-scope">${esc(c.scope)}</p><p class="pp-sentence"><strong>${esc(c.sentence)}</strong></p>${bar}${legend}${retired}` +
       `<h4>Done (Ready)</h4>${done}<h4>Almost there: what is still needed</h4>${almost}<h4>Still being built</h4>${building}` +
       `<div class="pp-blockers"><h4>What stops us calling it 100%</h4>${blockers}</div></article>`;

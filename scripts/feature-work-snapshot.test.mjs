@@ -318,3 +318,25 @@ test('every newly displayed card link has a real destination and evidence surviv
   assert.ok(d.querySelector('#platform-matrix'));assert.equal(d.querySelector('#code-vs-human'),null);assert.ok(d.querySelector('#older-evidence #works-today'));assert.ok(d.querySelector('#works-today').closest('details'));
  }finally{dom.window.close();}
 });
+
+test('retired, switched-off and not-submitted rows stay listed but are not counted in any average (Nick, Dec 11, 2026)', () => {
+  const P = require('../site-data/progress-score.js');
+  const out = data.features.filter(f => P.isExcluded(f));
+  assert.deepEqual(out.map(f => f.name).sort(), ['Google Play version', 'Phone Help (show your screen to another phone)', 'Stream from my PC (old button)']);
+  assert.deepEqual(out.map(f => f.scoreExcluded.label).sort(), ['Not submitted', 'Retired', 'Switched off']);
+  assert.equal(data.scoredFeatureCount, data.features.length - out.length);
+  const scored = data.features.filter(f => !P.isExcluded(f));
+  const avg = list => Math.round(list.reduce((s, f) => s + f.percentComplete, 0) / list.length);
+  assert.equal(data.overallAveragePercent, avg(scored));
+  assert.equal(data.groupAveragePercent['Android phone app'], avg(scored.filter(f => f.group === 'Android phone app')));
+  // a row that is not excluded again counts again; an excluded row never moves an average
+  const copy = structuredClone(data);
+  copy.features.find(f => f.name === 'Stream from my PC (old button)').percentComplete = 100;
+  assert.equal(P.recompute(copy).groups['Android phone app'], data.groupAveragePercent['Android phone app']);
+  delete copy.features.find(f => f.name === 'Stream from my PC (old button)').scoreExcluded;
+  assert.notEqual(P.recompute(copy).overall + ':' + P.recompute(copy).scored, data.overallAveragePercent + ':' + data.scoredFeatureCount);
+  // nothing is hidden: the page names every excluded row with its status
+  const note = page.slice(page.indexOf('id="retired-or-not-offered"'));
+  for (const f of out) assert.ok(note.slice(0, 3000).includes(escape(f.name)) && note.slice(0, 3000).includes(f.scoreExcluded.label), f.name);
+  assert.ok(page.includes('Retired or not offered (not counted in the scores)'));
+});

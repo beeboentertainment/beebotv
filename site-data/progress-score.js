@@ -13,6 +13,10 @@
  *                since) and no breaking issue is open. Nick's separate "Ready to call Available" tick is no longer required.
  *   nextUpdate   optional { emulatorPassed, date, evidence }: newest main code passed on the emulator / test PC.
  *                Shows a tag only; never changes the percent. Cleared on release day.
+ *   scoreExcluded optional { label, note }. Nick, Dec 11, 2026: a feature that is retired, switched off or not submitted is not offered, so it is
+ *                NOT counted in its group average or the overall average. It stays listed (with its own percent) and is shown in a
+ *                "Retired or not offered" note with its status, so nothing is hidden. label is the short status shown (Retired, Switched off,
+ *                Not submitted); note is one plain sentence. Use this for any future retired or switched-off feature too.
  *   percentCap   optional whole number. An explicit upper limit that is explained by the feature's scoreNote.
  *
  * Works in Node (require) and in a browser (window.BeeboProgress). No dependencies.
@@ -35,6 +39,13 @@
     const minor = wholeNumber(feature.openIssuesMinor) ? Math.min(feature.openIssuesMinor, n) : 0;
     return n - minor;
   }
+
+  // Retired, switched-off or not-submitted features are listed but never counted in the averages (Nick, Dec 11, 2026).
+  function isExcluded(feature) {
+    const x = feature && feature.scoreExcluded;
+    return !!(x && typeof x === 'object' && String(x.label || '').trim() && String(x.note || '').trim());
+  }
+  const scoredFeatures = (data) => data.features.filter((f) => !isExcluded(f));
 
   // True when the feature lists at least one check and every listed check's newest result is a Pass.
   function allListedPass(feature) {
@@ -107,9 +118,14 @@
   function recompute(data) {
     const percents = data.features.map((f) => percentFor(f, data.scoring));
     const groups = {};
-    data.features.forEach((f, i) => { (groups[f.group] = groups[f.group] || []).push(percents[i]); });
+    const counted = [];
+    data.features.forEach((f, i) => {
+      if (isExcluded(f)) return;
+      counted.push(percents[i]);
+      (groups[f.group] = groups[f.group] || []).push(percents[i]);
+    });
     for (const g of Object.keys(groups)) groups[g] = average(groups[g]);
-    return { percents, groups, overall: average(percents) };
+    return { percents, groups, overall: average(counted), scored: counted.length };
   }
 
   // Everything that must agree with the rule. Used by the page builders and by the --check script.
@@ -148,6 +164,7 @@
         });
       }
       if (f.percentComplete === 100 && !allListedPass(f)) out.push(`${f.name}: 100% needs every listed check to be a Pass`);
+      if (f.scoreExcluded !== undefined && !isExcluded(f)) out.push(`${f.name}: scoreExcluded must be { label, note } with both filled in`);
       if (f.percentCap !== undefined && !wholeNumber(f.percentCap)) out.push(`${f.name}: percentCap must be a whole number, 0 or more`);
       if (f.percentCap !== undefined && !f.scoreNote) out.push(`${f.name}: percentCap needs a scoreNote that explains it`);
       if (breakingIssues(f) > 0 && !/open known issue/i.test(f.leftToReach100 || '')) {
@@ -161,9 +178,10 @@
     for (const g of Object.keys(r.groups)) {
       if ((data.groupAveragePercent || {})[g] !== r.groups[g]) out.push(`groupAveragePercent for ${g} is ${(data.groupAveragePercent || {})[g]}, the rule gives ${r.groups[g]}`);
     }
+    if (data.scoredFeatureCount !== r.scored) out.push(`scoredFeatureCount is ${data.scoredFeatureCount}, the rule gives ${r.scored} (retired or not offered features are not counted)`);
     if (data.overallAveragePercent !== r.overall) out.push(`overallAveragePercent is ${data.overallAveragePercent}, the rule gives ${r.overall}`);
     return out;
   }
 
-  return { breakingIssues, allListedPass, percentFor, labelFor, stepLabel, hasRealDevicePass, nextUpdateTag, tierFor, average, recompute, problems };
+  return { isExcluded, scoredFeatures, breakingIssues, allListedPass, percentFor, labelFor, stepLabel, hasRealDevicePass, nextUpdateTag, tierFor, average, recompute, problems };
 });
