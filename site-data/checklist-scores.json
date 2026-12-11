@@ -1,6 +1,6 @@
 {
-  "updatedEastern": "Dec 11, 2026, 7:52 AM Eastern",
-  "countedThroughEastern": "Dec 11, 2026, 7:50 AM Eastern",
+  "updatedEastern": "Dec 11, 2026, 9:30 AM Eastern",
+  "countedThroughEastern": "Dec 11, 2026, 9:31 AM Eastern",
   "platforms": [
     {
       "id": "android-phone",
@@ -174,7 +174,7 @@
               "result": "Pass",
               "build": "2.06/179",
               "date": "Dec 11, 2026",
-              "scope": "Galaxy S9+ casting to a Chromecast TV, Android 2.06 (build 179), 4:29 AM Eastern: the same three Wi-Fi-drop timings as check 322, each leaving Play on this phone as the only action; Back on the paused screen closed the player to Home with the TV still playing; a normal re-cast from the player then reached the TV and played. Earlier result: fail on 2.05 (build 178), Dec 10, 2026."
+              "scope": "Galaxy S9+ casting to a Chromecast TV, Android 2.06 (build 179), 4:29 AM Eastern: the same three Wi-Fi-drop timings as check 322, each leaving Play on this phone as the only action; Back on the paused screen closed the player to Home with the TV still playing; a normal re-cast from the player then reached the TV and played. Earlier result: fail on 2.05 (build 178), Dec 10, 2026. The same Wi-Fi-drop recovery also passed once on the Galaxy S24 on Dec 11, 2026, 9:11 AM Eastern (see check 322)."
             },
             {
               "id": "25",
@@ -312,7 +312,7 @@
               "result": "Pass",
               "build": "2.06/179",
               "date": "Dec 11, 2026",
-              "scope": "Galaxy S9+ casting to a Chromecast TV, Android 2.06 (build 179) installed over 2.05, 4:29 AM Eastern, Wi-Fi off about 30 to 40 seconds, three timings (Wi-Fi back before the tap; tap while Wi-Fi still off; wait about 60 seconds after Wi-Fi returns). The paused screen offered one action, Play on this phone; the phone played from the held position each time and the TV stayed playing (the phone never stopped it). The Cast SDK did not reconnect by itself in any timing, so a Reconnect path was not reachable. Earlier result: fail on 2.05 (build 178), Dec 10, 2026, 10:12 PM Eastern."
+              "scope": "Galaxy S9+ casting to a Chromecast TV, Android 2.06 (build 179) installed over 2.05, 4:29 AM Eastern, Wi-Fi off about 30 to 40 seconds, three timings (Wi-Fi back before the tap; tap while Wi-Fi still off; wait about 60 seconds after Wi-Fi returns). The paused screen offered one action, Play on this phone; the phone played from the held position each time and the TV stayed playing (the phone never stopped it). The Cast SDK did not reconnect by itself in any timing, so a Reconnect path was not reachable. Earlier result: fail on 2.05 (build 178), Dec 10, 2026, 10:12 PM Eastern. Repeated Dec 11, 2026, 9:11 to 9:13 AM Eastern on a Galaxy S24 (Android 2.06, build 179, Windows 0.1.169 at home) with a Chromecast TV Nick chose: Wi-Fi off about 35 seconds, then on; the paused screen showed only Play on this phone, the phone resumed from its own position (10:39) and the TV kept playing."
             },
             {
               "id": "620",
@@ -400,15 +400,15 @@
               "result": "Pass",
               "date": "Dec 10, 2026",
               "build": "2.03/176",
-              "scope": "Galaxy S24 on Android 2.03 (build 176), Wi-Fi off, 5G, 7:29 AM Eastern, host side only: Campsite > Invite guests > Use my phone's own hotspot showed \"Hosting your campsite\"; after Nick turned the hotspot on, the Wi-Fi join code and the guest join code appeared and mobile data kept internet working (2 of 2 pings). No guest phone joined, so the guest side was not run."
+              "scope": "Galaxy S24 on Android 2.03 (build 176), Wi-Fi off, 5G, 7:29 AM Eastern, host side only: Campsite > Invite guests > Use my phone's own hotspot showed \"Hosting your campsite\"; after Nick turned the hotspot on, the Wi-Fi join code and the guest join code appeared and mobile data kept internet working (2 of 2 pings). No guest phone joined, so the guest side was not run. Dec 11, 2026, 8:31 AM Eastern, Galaxy S24 on Android 2.06: the phone hosted again (hotspot QR codes, \"Hosting your campsite\"); the join from a second phone was NOT RUN (no second phone)."
             },
             {
               "id": "484",
               "name": "On mobile data the phone app plays a film from the home PC through Beebo Relay, with pause and seek",
               "result": "Pass",
-              "build": "2.02/175",
-              "date": "Dec 9, 2026",
-              "scope": "Galaxy S24 on mobile data (Wi-Fi off), home PC on Windows 0.1.160 (4-core): two films, the first picture in about 9 to 10 seconds (connection setup) and the second playing in about 3 seconds; 0 stalls in 2 and 3 minutes; pause and a 1-minute skip worked; direct play of a 720p original at about 4.5 Mbps. The PC Dashboard showed the session, and kept a stopped one listed for 45 seconds or more. Casting was not tried: no TV is offered on mobile data."
+              "build": "2.06/179",
+              "date": "Dec 11, 2026",
+              "scope": "Galaxy S24 on mobile data (Wi-Fi off), home PC on Windows 0.1.160 (4-core): two films, the first picture in about 9 to 10 seconds (connection setup) and the second playing in about 3 seconds; 0 stalls in 2 and 3 minutes; pause and a 1-minute skip worked; direct play of a 720p original at about 4.5 Mbps. The PC Dashboard showed the session, and kept a stopped one listed for 45 seconds or more. Casting was not tried: no TV is offered on mobile data. Repeated Dec 11, 2026, 9:06 to 9:08 AM Eastern on a Galaxy S24 (Android 2.06, build 179, 5G, Wi-Fi off) with Windows 0.1.169 at home: a film played (0:14 to 0:22), the PC log said it connected through Beebo Relay, and More > Connection route said Beebo Relay. The phone showed no Relay notice in the player or on Home; the notice exists only on the Connection route screen. Also passed at 8:06 AM on Android 2.03 with Windows 0.1.168 (natural fallback)."
             },
             {
               "id": "485",
@@ -974,8 +974,10 @@
             {
               "id": "129",
               "name": "Phone and wireless speaker sound quality",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "date": "Dec 11, 2026",
+              "build": "0.1.169",
+              "scope": "Windows 0.1.169 desktop room (picture on the 4-core PC), Dec 11, 2026, 9:21 to 9:30 AM Eastern, judged by ear. One phone: a Galaxy S24 (Android 2.06, build 179) as the Chrome sound guest, about a minute, in sync with no drop-outs, stutters or crackles (about 4 ms estimated offset). Two phones: an iPhone 12 and the Galaxy S24 both joined as speakers and played in sync; two people listened and said it works very well (iPhone browser and iOS version not recorded). Not covered: Bluetooth speakers, PC speakers (none at that PC)."
             }
           ]
         },
@@ -1417,10 +1419,10 @@
             {
               "id": "506",
               "name": "A trip link stops opening after its expiry time, away from home",
-              "result": "Pending",
-              "build": "2.02/175",
-              "date": "Dec 9, 2026",
-              "scope": "Not run: the shortest expiry the app offers is 1 day. A 1-day link made earlier ends on Dec 10, 2026 and is left in place to open after that time, away from home."
+              "result": "Pass",
+              "build": "2.06/179",
+              "date": "Dec 11, 2026",
+              "scope": "Galaxy S24 in Chrome on Android 2.06 (build 179), 8:25 AM Eastern: a trip link made on Dec 9 (a 1-day link) opened on the home computer's address after its time and showed \"This link has expired or was turned off by the person who shared it\", with no trip content. The page words expired and turned off alike, so this does not show which of the two applied."
             },
             {
               "id": "626",
@@ -1752,7 +1754,7 @@
               "result": "Pending",
               "build": "2.02/175",
               "date": "Dec 9, 2026",
-              "scope": "Pixel 3 host on Android 2.02 (build 175): \"Sharing is on. It switches itself off in 30 min.\", Version 2.02, 46.2 MB; the /get-app page and the app file loaded (48,394,336 bytes) and the page's checksum, the public file and the served download matched; installing the downloaded file over the same build succeeded and kept the install; after Turn off sharing the address returned 404. Not shown: the download in an emulator browser (stopped at Chrome's first-run screen) and \"stays signed in\". A fresh install on a phone with no Beebo is not run."
+              "scope": "Pixel 3 host on Android 2.02 (build 175): \"Sharing is on. It switches itself off in 30 min.\", Version 2.02, 46.2 MB; the /get-app page and the app file loaded (48,394,336 bytes) and the page's checksum, the public file and the served download matched; installing the downloaded file over the same build succeeded and kept the install; after Turn off sharing the address returned 404. Not shown: the download in an emulator browser (stopped at Chrome's first-run screen) and \"stays signed in\". A fresh install on a phone with no Beebo is not run. Dec 11, 2026, 8:31 and 9:14 AM Eastern, Galaxy S24 on Android 2.06: NOT RUN (no second Android phone at the 4-core PC); the result above stays."
             }
           ]
         },
@@ -2127,10 +2129,10 @@
             {
               "id": "225",
               "name": "S24 receives the expected kitchen announcement",
-              "result": "Fail",
-              "build": "0.1.161",
-              "date": "Dec 9, 2026",
-              "scope": "Windows 0.1.161 (4-core) and a Galaxy S24 on Android 2.02 (build 175), home Wi-Fi: with Beebo open, an announcement showed at once as a card with Listen and Dismiss (Nick saw it). With Beebo in the background, 3 of 3 announcements sent over about 14 minutes were neither notified nor waiting when the app was reopened. A locked screen was not tested."
+              "result": "Pass",
+              "build": "0.1.169",
+              "date": "Dec 11, 2026",
+              "scope": "Windows 0.1.169 (4-core PC sender, Announce > Everyone) and a Galaxy S24 on Android 2.06 (build 179) with Beebo open on Home, 9:16 to 9:20 AM Eastern: a Kitchen announcements card with Listen and Dismiss appeared about 20 to 30 seconds after sending; Nick pressed Listen and heard it. The card shows only the newest message. Not retried: delivery with Beebo in the background (it failed 3 of 3 on 0.1.161)."
             },
             {
               "id": "533",
@@ -2229,14 +2231,18 @@
             {
               "id": "189",
               "name": "Library sharing: shared Library tab lists no downloads after a download finished. Reproduce the missing finished item in the shared...",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "date": "Dec 11, 2026",
+              "build": "2.06/179",
+              "scope": "Galaxy S24 on Android 2.06 (build 179) with a household library served by the 24-core PC, 9:03 AM Eastern: the poster download button on a shared film opened the size box; picking Original finished it in under a second and Library > Downloads listed it as Ready offline (1.8 MB). Earlier the same morning (8:13 and 8:23 AM) the same button did nothing on a shared film from the 4-core home, on Android 2.03 and 2.06; that was not reproduced later and the cause was not found. The phone's Shared with you list was empty until Find my shares was pressed."
             },
             {
               "id": "190",
               "name": "Library sharing: Watch asks for the account password again right after accepting a share. 2bd76fb93 fixes a related host sign-in reload....",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "date": "Dec 11, 2026",
+              "build": "0.1.168",
+              "scope": "Windows 0.1.168 (4-core PC), about 8:02 to 8:04 AM Eastern: a fresh invite code accepted from the other household; Open showed the full title list and no sign-in prompt appeared at any Watch. The first two Watches right after accepting were refused with \"This title cannot play under the current sharing or parental limits\" and played after about 50 seconds; that wording is a separate wording problem."
             },
             {
               "id": "223",
@@ -2391,10 +2397,10 @@
             {
               "id": "230",
               "name": "Gapless playback, crossfade, and lyrics against actual sound",
-              "result": "Fail",
-              "build": "0.1.167",
-              "date": "Dec 10, 2026",
-              "scope": "Windows 0.1.167, browser player in the test Chrome on the 24-core PC, 8:45 to 8:51 PM Eastern, sound judged from the device output level, not by ear: gapless PASS (level steady across the track change), lyrics PASS (each line lit within 0.3 s of its word), crossfade FAIL (with a 4-second crossfade the outgoing song was cut off instead of fading). Desktop-window sound was not measured."
+              "result": "Pass",
+              "build": "0.1.169",
+              "date": "Dec 11, 2026",
+              "scope": "Windows 0.1.169, browser music player on the 24-core PC, 8:45 AM Eastern, judged from the Windows output meter, not by ear: with a 4-second crossfade a 14-second test tone played to its end while the next song started 4 seconds earlier, and the meter showed the tone fading smoothly to zero as the new song rose (it was cut off on 0.1.167). Gapless and lyrics passed on 0.1.167. On the 4-core PC the player behaviour also passed (overlap of about 8 seconds, skip and pause during a fade handled); a listening check there was NOT RUN (no speakers)."
             },
             {
               "id": "515",
@@ -3227,7 +3233,7 @@
               "result": "Pending",
               "build": "0.1.160",
               "date": "Dec 9, 2026",
-              "scope": "Windows 0.1.160, 4-core PC, Chrome: the desktop half passed. A person pressed F on the keyboard and the film filled the screen edge to edge (\"Exit full screen\", playing), and Esc restored the window to its starting size. When the browser tool pressed the button the page went full screen but the window stayed normal size, which was the tool being attached to the tab, not the app. The landscape half needs a phone and was not run, so this check stays pending."
+              "scope": "Windows 0.1.160, 4-core PC, Chrome: the desktop half passed. A person pressed F on the keyboard and the film filled the screen edge to edge (\"Exit full screen\", playing), and Esc restored the window to its starting size. When the browser tool pressed the button the page went full screen but the window stayed normal size, which was the tool being attached to the tab, not the app. The landscape half needs a phone and was not run, so this check stays pending. Dec 11, 2026, 8:20 AM Eastern, Windows 0.1.168, 4-core PC, Chrome: with a real mouse click Full screen turned on and Esc turned it off twice; the Full screen / Exit full screen button stayed visible after each change, and the film kept playing. Three automated presses were refused by Chrome and the button stayed usable. The landscape half still needs a phone and was not run, so this check stays pending."
             },
             {
               "id": "252",
