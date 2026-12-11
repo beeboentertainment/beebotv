@@ -1,6 +1,6 @@
 {
-  "updatedEastern": "Dec 10, 2026, 2:46 PM Eastern",
-  "countedThroughEastern": "Dec 10, 2026, 2:38 PM Eastern",
+  "updatedEastern": "Dec 10, 2026, 9:34 PM Eastern",
+  "countedThroughEastern": "Dec 10, 2026, 9:30 PM Eastern",
   "platforms": [
     {
       "id": "android-phone",
@@ -21,8 +21,13 @@
               "id": "342",
               "name": "Larger text at 150% keeps the five tabs and the film player readable (Galaxy S9+)",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Dec 8, 2026"
+              "earlierPass": {
+                "build": "2.01/174",
+                "date": "Dec 8, 2026"
+              },
+              "build": "2.05/178",
+              "date": "Dec 10, 2026",
+              "scope": "Galaxy S9+ on the public Android 2.05 (build 178), 6:38 PM Eastern: with Larger text at 150% the film player title, time and controls were readable and not clipped; the player resumed directly. Font scale put back to 1.0. The five tabs were not re-checked on this run. Earlier pass (2.01/174, Dec 8, 2026)."
             },
             {
               "id": "343",
@@ -1563,7 +1568,7 @@
               "result": "Pass",
               "build": "2.04/177",
               "date": "Dec 10, 2026",
-              "scope": "Android 2.04 (build 177), Galaxy S9+ host and Pixel 3 passenger, 2:26 to 2:28 PM Eastern. Watch button: the host started a Car party and switched on Watch along (Campsite on, same Wi-Fi); the passenger typed the 6-digit code on the car page and saw \"Watch this movie\", and tapping it opened the host's Campsite watch page for the film. The film itself did not start on the guest in about 35 seconds (\"Getting the next part from your host's phone...\"), so playback after the tap is not proven. Code fresh: with the sheet closed for about 2.5 minutes the Pixel joined with the code, and a web guest joined a minute later. End the party: Stop for everyone made the host sheet read \"Not in a party\", the Pixel's room list was gone within 40 seconds, and the old code said \"No party with that code\". Seen: the first Start after Watch along said \"Couldn't reach Beebo\" once and the retry worked; after leaving and reopening the player the sheet showed Start again and gave back the same code. Earlier result: fail on 2.03 (build 176), Dec 9, 2026."
+              "scope": "Android 2.04 (build 177), Galaxy S9+ host and Pixel 3 passenger, 2:26 to 2:28 PM Eastern. Watch button: the host started a Car party and switched on Watch along (Campsite on, same Wi-Fi); the passenger typed the 6-digit code on the car page and saw \"Watch this movie\", and tapping it opened the host's Campsite watch page for the film. The film itself did not start on the guest in about 35 seconds (\"Getting the next part from your host's phone...\"), so playback after the tap is not proven. Code fresh: with the sheet closed for about 2.5 minutes the Pixel joined with the code, and a web guest joined a minute later. End the party: Stop for everyone made the host sheet read \"Not in a party\", the Pixel's room list was gone within 40 seconds, and the old code said \"No party with that code\". Seen: the first Start after Watch along said \"Couldn't reach Beebo\" once and the retry worked; after leaving and reopening the player the sheet showed Start again and gave back the same code. Earlier result: fail on 2.03 (build 176), Dec 9, 2026. Later the same day (3:47 PM Eastern, same build): after Watch along the passenger's Watch button started the film in about 10 seconds, with the picture at 854 by 480 and about 41 seconds of playback, in step with the host (minus 5 ms)."
             }
           ]
         },
@@ -1919,10 +1924,10 @@
             {
               "id": "512",
               "name": "Film cards: every film can be reached with the Tab key and shows a focus ring",
-              "result": "Fail",
-              "build": "0.1.162",
+              "result": "Pass",
+              "build": "0.1.166",
               "date": "Dec 10, 2026",
-              "scope": "Windows 0.1.162, 4-core PC, 7:35 AM Eastern, Movies page in the Posters view (one poster per letter row): the Tab half passed (Tab from the search box reaches each poster's action buttons; 30 Tabs reached \"Jack and Jill\", well below the first screenful, and the page scrolled with it), but the arrow-key half failed: Down and Up only scroll the page, Right and Left scroll it sideways, and no arrow key moved focus between films (3 tries)."
+              "scope": "Windows 0.1.166 on the 24-core PC, 7:50 PM Eastern, real keys: in the Movies grid Tab went from the toolbar through to the last film, and from a film or its small buttons the arrow keys moved to the next film with a visible ring. Tab positions were sampled at intervals, not watched on each of the 34 films."
             },
             {
               "id": "513",
@@ -1935,18 +1940,18 @@
             {
               "id": "612",
               "name": "On Home shelves the arrow keys move the highlight and Enter opens the highlighted film",
-              "result": "Fail",
-              "build": "0.1.161",
-              "date": "Dec 9, 2026",
-              "scope": "Desktop Home, Gallery Flow layout, shelf \"Fresh in Movies\", 3 tries: Tab reached each card but Left and Right only scrolled the row while the ring stayed on the card it was on (which slid out of view); Enter then opened the off-screen ringed card, not the film in view. Enter on a shelf card also started playback in the Windows default player (VLC on this PC) instead of opening the film page. The with-a-dialog-open part and the covered-window focus part were not run. Focus never went to another window."
+              "result": "Pass",
+              "build": "0.1.166",
+              "date": "Dec 10, 2026",
+              "scope": "Windows 0.1.166 on the 24-core PC, 7:49 PM Eastern: on Home (Gallery Flow) Continue Watching, Right, Right, Left, Right moved the highlight and Enter opened the highlighted film in the Media Player."
             },
             {
               "id": "613",
               "name": "At the narrowest window (640 px) Settings text and controls are not clipped, and the window cannot shrink below the sidebar",
-              "result": "Fail",
-              "build": "0.1.161",
-              "date": "Dec 9, 2026",
-              "scope": "Window resized by a Windows call asking for 400 px: Windows kept it at the app's 640 px minimum, so the sidebar always fits (that part passes). At 640 px Library & folders, Appearance & language and Playback & media wrap cleanly and Tab shows a visible ring. Broken: Settings > Playback & media > Playback > Hardware acceleration, the encoder row (its label \"Use\" wrapped onto two lines and its drop-down ran past the right edge, seen on 2 passes); and on Home at 640 px the \"Home layout\" control sat on top of the TV-claimed-room banner text. Not every collapsed subsection in all 9 sections was opened."
+              "result": "Pass",
+              "build": "0.1.166",
+              "date": "Dec 10, 2026",
+              "scope": "Windows 0.1.166 on the 24-core PC, 7:51 PM Eastern: dragged far past the minimum, the window stopped at 626 by 793 with the sidebar intact; Library and folders and the Playback panel (encoder dropdown included) were not clipped. The other Settings sections were not opened."
             }
           ]
         },
@@ -2383,8 +2388,10 @@
             {
               "id": "230",
               "name": "Gapless playback, crossfade, and lyrics against actual sound",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Fail",
+              "build": "0.1.167",
+              "date": "Dec 10, 2026",
+              "scope": "Windows 0.1.167, browser player in the test Chrome on the 24-core PC, 8:45 to 8:51 PM Eastern, sound judged from the device output level, not by ear: gapless PASS (level steady across the track change), lyrics PASS (each line lit within 0.3 s of its word), crossfade FAIL (with a 4-second crossfade the outgoing song was cut off instead of fading). Desktop-window sound was not measured."
             },
             {
               "id": "515",
@@ -2413,10 +2420,10 @@
             {
               "id": "530",
               "name": "Browser music: the album and artist line in the player opens the album or artist, and search finds songs",
-              "result": "Fail",
-              "build": "0.1.161",
-              "date": "Dec 9, 2026",
-              "scope": "Windows 0.1.161, 4-core PC, Chrome as a household member, Music page, 11:21 PM Eastern, 3 tries each: the \"artist - album\" line in the player bar is plain text; clicking the artist once and the album twice opened nothing. The only search box says \"Search albums and artists\": a song-title word and the full song name found no albums, while an album-name word found 2 albums, so it searches albums and artists only. No other search box on the page."
+              "result": "Pass",
+              "build": "0.1.167",
+              "date": "Dec 10, 2026",
+              "scope": "Windows 0.1.167 on the 24-core PC, browser Music page, 8:31 PM Eastern: searching two song titles showed their album, a made-up word showed no match, and the artist and album lines in the player open the artist and the album. It failed on 0.1.166 (7:30 PM, search did not find songs)."
             },
             {
               "id": "588",
@@ -2712,10 +2719,10 @@
             {
               "id": "531",
               "name": "Desktop host and a browser guest: join, pause, play, leave and rejoin and end stay in step, and the host's seek is followed",
-              "result": "Pending",
-              "build": "0.1.161",
-              "date": "Dec 9, 2026",
-              "scope": "Windows 0.1.161, host in the desktop app, guest in Chrome muted: the guest joined within about 6 seconds at the host's spot, a host pause reached the guest within 2 seconds, play followed within 3 seconds, the guest rejoined by itself after leaving the film page, and \"End room for everyone\" closed the guest within 3 seconds (live-region proxy). Not shown: the guest following a host seek; three tries on the host's seek bar in the desktop window did not move it (possibly missed clicks)."
+              "result": "Pass",
+              "build": "0.1.165",
+              "date": "Dec 10, 2026",
+              "scope": "Windows 0.1.165 on the 24-core PC with a second account in a local browser, 5:09 PM Eastern: the guest joined (2 in the room); Pause matched at 0:34 on both and Play resumed both; a host seek was followed (5:20 on both); the guest left (host showed 1) and rejoined (2, in step); End room showed \"You ended the room.\" on the host and \"The room was closed.\" on the guest, which stopped."
             }
           ]
         },
@@ -3023,10 +3030,10 @@
             {
               "id": "542",
               "name": "The Home featured card and the film page show the same watchlist state",
-              "result": "Pending",
-              "build": "0.1.161",
-              "date": "Dec 9, 2026",
-              "scope": "Windows 0.1.161 desktop: the film page for the featured film showed \"On watchlist\" (it changed to that during the test) while the Home \"Featured\" card still showed \"+ Add to watchlist\" at 5:27 AM, after leaving and reopening Home. Either Home does not refresh the watchlist state or the two read it differently. Neither button was pressed."
+              "result": "Pass",
+              "build": "0.1.167",
+              "date": "Dec 10, 2026",
+              "scope": "Windows 0.1.167 on the 24-core PC, real mouse, Home (Focus & Queue), 8:39 PM Eastern: added on the film page, Home showed \"On watchlist\", one press on Home removed it and the film page agreed; added on Home, one press on the film page removed it and Home agreed; still off after closing and reopening the window. It failed on 0.1.165 and 0.1.166."
             },
             {
               "id": "601",
@@ -3334,10 +3341,10 @@
             {
               "id": "571",
               "name": "Guest QR panel lists only addresses a guest can reach",
-              "result": "Fail",
-              "build": "0.1.161",
-              "date": "Dec 9, 2026",
-              "scope": "Windows 0.1.161, browser player, Guest QR: the \"Can't scan?\" line gives the PC's real Wi-Fi address on port 8099, but the panel lists four addresses: the Wi-Fi one plus three virtual-adapter addresses (VirtualBox host-only, Hyper-V Default Switch and WSL) that a guest phone can never reach. The 0.1.161 fix for the real Wi-Fi address does not cover this list."
+              "result": "Pass",
+              "build": "0.1.164",
+              "date": "Dec 10, 2026",
+              "scope": "Windows 0.1.164 on the 24-core PC, owner session in the test Chrome, 3:43 PM Eastern: on a test film page the Guest QR panel listed one address, the PC's Wi-Fi one. The virtual adapter that has an address on this PC was not listed, and no other virtual address was active that day. Guest access was stopped afterwards."
             },
             {
               "id": "591",
@@ -3533,9 +3540,9 @@
               "id": "557",
               "name": "Browser: a finished film shows a Watched mark that can be cleared",
               "result": "Pending",
-              "build": "0.1.160",
-              "date": "Dec 9, 2026",
-              "scope": "Windows 0.1.160, Chrome: there is no visible Watched mark anywhere in the browser for a finished film (not on the Movies card, not in the player), and no \"mark as not watched\" control. The mark may exist only in the desktop app or the phone; not run there."
+              "build": "0.1.167",
+              "date": "Dec 10, 2026",
+              "scope": "Windows 0.1.167 on the 24-core PC, 8:33 PM Eastern: the Watched mark half passes (a second account finished a film in the browser and its Movies card then showed \"Watched\"; the owner profile was not marked). The \"can be cleared\" half was NOT RUN: the browser has no per-film clear, only a bulk \"Clear watched marks\" button that was not pressed. So the check is not complete. It failed on 0.1.166 (no mark shown)."
             },
             {
               "id": "558",
@@ -3548,10 +3555,10 @@
             {
               "id": "559",
               "name": "A file replaced by a different file of the same name does not inherit the old file's Resume point",
-              "result": "Fail",
-              "build": "0.1.160",
-              "date": "Dec 9, 2026",
-              "scope": "Windows 0.1.160, Chrome: a 15-second file that replaced a 60-second file of the same name offered \"Resume from 0:35?\" (3 of 3 opens), Continue Watching listed it at \"59% - 1 min left\" (the old numbers) and Resume jumped straight to the end. A different name started fresh; the same name in a new folder started fresh but its old point had just been cleared, so that case proves little."
+              "result": "Pass",
+              "build": "0.1.166",
+              "date": "Dec 10, 2026",
+              "scope": "Windows 0.1.166 on the 24-core PC, 7:33 PM Eastern: a film offered \"Resume from 1:03?\"; after the file was replaced by a different, smaller 90-second clip with the same name there was no Resume offer, it was not in Continue Watching, and it played from the start."
             },
             {
               "id": "625",
@@ -3782,10 +3789,10 @@
             {
               "id": "568",
               "name": "Owner dashboard wording uses the right singular and plural",
-              "result": "Fail",
-              "build": "0.1.160",
-              "date": "Dec 9, 2026",
-              "scope": "Windows 0.1.160, 3 of 3 loads: Admin > Settings > Login protection says \"Lockout lasts 1 minutes\" (should be \"1 minute\"), and Admin > Markers says \"intro found in 0 and credits in 0 of 1 episodes\" on every film row (films are shown with a TV icon, lowercase titles and called episodes)."
+              "result": "Pending",
+              "build": "0.1.165",
+              "date": "Dec 10, 2026",
+              "scope": "Windows 0.1.164, 3:43 PM Eastern: the Admin > Markers wording passes (shows read \"of 8 / 2 / 7 episodes\" and \"of 1 episode\", films one line, \"credits found in 0 of 34 films\", no TV wording on films). The Login protection \"1 minute\" singular line was NOT RUN on 0.1.164 or 0.1.165: it needs the lockout set to 1 minute, which is a security setting the tester did not change (it shows \"5 minutes\", correct). So the check is not complete."
             }
           ]
         },
