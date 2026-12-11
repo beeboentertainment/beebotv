@@ -1,6 +1,6 @@
 {
-  "updatedEastern": "Dec 10, 2026, 9:34 PM Eastern",
-  "countedThroughEastern": "Dec 10, 2026, 9:30 PM Eastern",
+  "updatedEastern": "Dec 11, 2026, 7:52 AM Eastern",
+  "countedThroughEastern": "Dec 11, 2026, 7:50 AM Eastern",
   "platforms": [
     {
       "id": "android-phone",
@@ -171,10 +171,10 @@
             {
               "id": "24",
               "name": "Same movie and receiver recover across three Wi-Fi drops on the corrected build",
-              "result": "Fail",
-              "build": "2.03/176",
-              "date": "Dec 9, 2026",
-              "scope": "Pixel 3 and the Living Room TV on Android 2.03 (build 176), Dec 9, 2026, 10:15 PM Eastern: the first of the three Wi-Fi drops already fails as in check 322, so drops 2 and 3 were not run."
+              "result": "Pass",
+              "build": "2.06/179",
+              "date": "Dec 11, 2026",
+              "scope": "Galaxy S9+ casting to a Chromecast TV, Android 2.06 (build 179), 4:29 AM Eastern: the same three Wi-Fi-drop timings as check 322, each leaving Play on this phone as the only action; Back on the paused screen closed the player to Home with the TV still playing; a normal re-cast from the player then reached the TV and played. Earlier result: fail on 2.05 (build 178), Dec 10, 2026."
             },
             {
               "id": "25",
@@ -236,9 +236,10 @@
             {
               "id": "131",
               "name": "TV volume slider changes audible volume",
-              "result": "Fail",
-              "date": "Nov 26, 2026",
-              "scope": "A later attempt was blocked."
+              "result": "Blocked",
+              "build": "2.05/178",
+              "date": "Dec 10, 2026",
+              "scope": "Pixel 3 casting to a Google TV on the public Android 2.05 (build 178), 10:12 PM Eastern: the cast worked, but the cast controls showed no TV volume slider and the TV stayed at volume 25 (it reports fixed volume). An audible change cannot be judged without a listener."
             },
             {
               "id": "132",
@@ -308,10 +309,10 @@
             {
               "id": "322",
               "name": "Same-home handset recovers control of the same receiver after a short phone-only Wi-Fi drop",
-              "result": "Fail",
-              "build": "2.03/176",
-              "date": "Dec 9, 2026",
-              "scope": "Pixel 3 (24core1) and the Living Room TV on Android 2.03 (build 176), one retry, Dec 9, 2026, 10:15 PM Eastern: Big Buck Bunny cast to the TV (TV playing), Pixel Wi-Fi off 15 seconds then on. At 20, 40, 60 and 90 seconds the phone said \"Your phone is paused. The TV could not confirm this movie.\" with only PLAY ON THIS PHONE, while the TV kept playing (position moving). Same as the earlier runs."
+              "result": "Pass",
+              "build": "2.06/179",
+              "date": "Dec 11, 2026",
+              "scope": "Galaxy S9+ casting to a Chromecast TV, Android 2.06 (build 179) installed over 2.05, 4:29 AM Eastern, Wi-Fi off about 30 to 40 seconds, three timings (Wi-Fi back before the tap; tap while Wi-Fi still off; wait about 60 seconds after Wi-Fi returns). The paused screen offered one action, Play on this phone; the phone played from the held position each time and the TV stayed playing (the phone never stopped it). The Cast SDK did not reconnect by itself in any timing, so a Reconnect path was not reachable. Earlier result: fail on 2.05 (build 178), Dec 10, 2026, 10:12 PM Eastern."
             },
             {
               "id": "620",
@@ -791,10 +792,10 @@
             {
               "id": "333",
               "name": "Shared-home second video after Back",
-              "result": "Fail",
+              "result": "Pass",
+              "build": "0.1.167",
               "date": "Dec 10, 2026",
-              "scope": "Windows 0.1.161 desktop as the guest home, 6:38 to 6:41 AM Eastern, in one open shared-library window: the first film played, sought and paused fine, but every other title picked was refused with \"This title cannot play under the current sharing or parental limits.\" Re-picking the first film restarted it from 0:00. After closing the window and waiting 60 seconds, another title played. The one allowed screen looks held by the first film while its window is open.",
-              "build": "0.1.161"
+              "scope": "Windows 0.1.167, a second PC as guest of the household library, 10:24 to 10:25 PM Eastern, one open shared-library window: two test clips and a sample film were played one after another and the first clip again; 4 of 4 switches played with no sharing or parental-limit refusal. The host build was not read."
             }
           ]
         },
@@ -1896,8 +1897,10 @@
             {
               "id": "202",
               "name": "Film card focus ring and actual screen reader behavior",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "build": "0.1.167",
+              "date": "Dec 10, 2026",
+              "scope": "Windows 0.1.167 on the 24-core PC, 10:06 PM Eastern, Narrator switched on and then off: on 7 of 7 Tab moves across film card controls Narrator produced speech and Windows exposed each name, with a visible focus box. Speech was judged from the output level, not heard by a person. The small card buttons do not say which film."
             },
             {
               "id": "215",
@@ -2611,8 +2614,10 @@
             {
               "id": "185",
               "name": "Remote Desktop: the viewer disconnects about 1 second after approval with no picture, 5 of 5 tries. Start Sharing has a source repair at...",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Fail",
+              "build": "0.1.167",
+              "date": "Dec 11, 2026",
+              "scope": "Windows 0.1.167 on the 24-core PC, 3:39 AM Eastern: the app's step 1 says to open the name address with /remote-desktop; a typed visit returns \"Page not found\" (404), and the viewer page cannot show inside the library frame. Picture and control were not run. (The web menu Remote tap itself works; the typed address is the problem.)"
             }
           ]
         },
@@ -3539,10 +3544,10 @@
             {
               "id": "557",
               "name": "Browser: a finished film shows a Watched mark that can be cleared",
-              "result": "Pending",
-              "build": "0.1.167",
-              "date": "Dec 10, 2026",
-              "scope": "Windows 0.1.167 on the 24-core PC, 8:33 PM Eastern: the Watched mark half passes (a second account finished a film in the browser and its Movies card then showed \"Watched\"; the owner profile was not marked). The \"can be cleared\" half was NOT RUN: the browser has no per-film clear, only a bulk \"Clear watched marks\" button that was not pressed. So the check is not complete. It failed on 0.1.166 (no mark shown)."
+              "result": "Pass",
+              "build": "0.1.168",
+              "date": "Dec 11, 2026",
+              "scope": "Windows 0.1.168 on the 24-core PC, browser player, 7:24 AM Eastern: a watched film's player showed \"Mark as not watched\"; pressing it returned to Home, the card no longer said Watched (14 to 13 marks) and the button was not offered on reopening. Marked watched again afterwards."
             },
             {
               "id": "558",
@@ -3789,10 +3794,10 @@
             {
               "id": "568",
               "name": "Owner dashboard wording uses the right singular and plural",
-              "result": "Pending",
-              "build": "0.1.165",
+              "result": "Pass",
+              "build": "0.1.167",
               "date": "Dec 10, 2026",
-              "scope": "Windows 0.1.164, 3:43 PM Eastern: the Admin > Markers wording passes (shows read \"of 8 / 2 / 7 episodes\" and \"of 1 episode\", films one line, \"credits found in 0 of 34 films\", no TV wording on films). The Login protection \"1 minute\" singular line was NOT RUN on 0.1.164 or 0.1.165: it needs the lockout set to 1 minute, which is a security setting the tester did not change (it shows \"5 minutes\", correct). So the check is not complete."
+              "scope": "Windows 0.1.167 on the 24-core PC, browser Admin, Settings, 10:03 PM Eastern: with the lockout set to 1 the line read \"Lockout lasts: 1 minute\", then \"5 minutes\" again after the setting was restored. The 0.1.164 wording check had already passed."
             }
           ]
         },
@@ -3909,8 +3914,10 @@
             {
               "id": "103",
               "name": "TV labels itself TV rather than phone",
-              "result": "Fail",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "build": "2.05/178",
+              "date": "Dec 10, 2026",
+              "scope": "Google TV on the public Android 2.05 (build 178), 10:07 PM Eastern: the More menu was read in full; Switch profile says \"on this TV\", Library health says \"low TV storage\", Read It To Me says \"Read text aloud.\"; no phone wording."
             },
             {
               "id": "104",
@@ -3958,9 +3965,9 @@
               "id": "622",
               "name": "After watching a film on the TV, Beebo appears in the Google TV launcher's Continue watching (Watch Next) row",
               "result": "Fail",
-              "build": "2.03/176",
-              "date": "Dec 9, 2026",
-              "scope": "Living Room TV (Google TV) on 2.03 (build 176): a film played for over 2 minutes in Beebo, then back to the Google TV Home: no Continue watching or Watch Next row on the launcher at all and no Beebo title in any row, checked at once and 3 minutes later. Beebo's own Home has its Continue watching list. The TV profile has no test films, so one of the TV's own library films was used."
+              "build": "2.05/178",
+              "date": "Dec 10, 2026",
+              "scope": "Google TV on the public Android 2.05 (build 178), 10:07 PM Eastern: a film from Continue watching played about 45 seconds (progress 50% to 51%), then Back and Home to the Google TV launcher: no Beebo Continue watching row on the launcher, and the system Watch Next list was still empty 60 seconds later."
             },
             {
               "id": "623",

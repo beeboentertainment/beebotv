@@ -71,7 +71,6 @@ function checkStamps(Jd) {
   requireStamp('updatedEastern', Jd.updatedEastern);
   requireStamp('previousUpdatedEastern', Jd.previousUpdatedEastern);
   requireIso('updated', Jd.updated);
-  requireStamp('codeVsHuman.updatedEastern', Jd.codeVsHuman?.updatedEastern);
   requireStamp('fullProgress.updatedEastern', Jd.fullProgress?.updatedEastern);
   if (Jd.hero) { requireStamp('hero.lastTested', Jd.hero.lastTested); requireIso('hero.lastTestedIso', Jd.hero.lastTestedIso); }
   for (const f of Jd.features || []) {
@@ -247,7 +246,7 @@ const upd = J.updatedEastern || '';
 const THEAD = '<thead><tr><th scope="col">Feature</th><th scope="col">Status</th><th scope="col" aria-label="Progress">Done</th><th scope="col">Checks<span class="feature-check-legend"> (Built / Automated tests / Real device / Real-world check)</span></th><th scope="col">Last tested</th></tr></thead>';
 
 let sec = `<section class="evidence-section" id="features" aria-labelledby="features-title">
-<span class="evidence-kicker">Weighted snapshot${upd ? ` · ${esc(upd)}` : ''}</span><h2 id="features-title">Earlier readiness scores by feature</h2>
+<span class="evidence-kicker">Weighted snapshot${upd ? ` · ${esc(upd)}` : ''}</span><h2 id="features-title">Readiness scores for all ${features.length} features</h2>
 <p><a href="#checklist-scores">See the latest test checklist scores and dated pass records.</a></p>
 <p><strong>How the percentage works.</strong> ${esc(J.scoring.rule)} The Emulator step (98%) counts only a recorded emulator or test-PC run of the public build; the separate tag &ldquo;Fixed in next update &ndash; emulator passed&rdquo; is about newer, not yet public code and never changes the percentage. Realistic AI checks on real devices may count toward Real-world when the evidence covers actual use. Muted or state-only checks cannot prove behavior they did not judge. A feature shows 100% when every one of its listed checks has a Pass as its newest result, on any build, with no Fail since; each row lists those checks with the build and date of each pass (the build is the app version that was tested, which can be a test build that is not public yet). An open known issue caps a feature at 90% only when it breaks the feature. Each row lists its limits; all listed checks passing does not mean a feature can never fail.</p>
 `;
@@ -372,36 +371,10 @@ html = html.replace(/<!--CHECKED-TODAY-->[\s\S]*?<!--\/CHECKED-TODAY-->/, '');
 const releaseChanges = releaseChangesSection(J.releaseChanges);
 const releaseChangesRe = /<!--RELEASE-CHANGES-->[\s\S]*?<!--\/RELEASE-CHANGES-->/;
 html = html.replace(releaseChangesRe, '');
-if (!html.includes('<!--CODE-VS-HUMAN-->')) throw new Error('CODE-VS-HUMAN marker not found');
-html = html.replace('<!--CODE-VS-HUMAN-->', () => `<!--CHECKED-TODAY-->${checkedToday}<!--/CHECKED-TODAY--><!--RELEASE-CHANGES-->${releaseChanges}<!--/RELEASE-CHANGES--><!--CODE-VS-HUMAN-->`);
+if (!html.includes('<!--/PLATFORM-MATRIX-->')) throw new Error('PLATFORM-MATRIX marker not found');
+html = html.replace('<!--/PLATFORM-MATRIX-->', () => `<!--/PLATFORM-MATRIX--><!--CHECKED-TODAY-->${checkedToday}<!--/CHECKED-TODAY--><!--RELEASE-CHANGES-->${releaseChanges}<!--/RELEASE-CHANGES-->`);
 
-// This short comparison deliberately reads only the published JSON summary.  It
-// keeps the public wording simple while leaving the detailed evidence below.
-function codeVsHumanSection(data) {
-  if (!data?.groups?.length) return '';
-  const bar = (label, percent, extra = '') => `<div class="code-human-meter" role="img" aria-label="${esc(label)}: ${percent}%.${extra ? ` ${esc(extra)}` : ''}"><div class="code-human-meter-label"><strong>${esc(label)}</strong><span>${percent}%</span></div><span class="code-human-bar" aria-hidden="true"><i style="width:${percent}%"></i></span></div>`;
-  const countText = counts => `${counts.CODE} code, ${counts.DEVICE} device, ${counts.NICK} Nick and ${counts.BLOCKED} blocked`;
-  const featureRow = feature => {
-    const original = features.find(f => f.name === feature.name);
-    const unverified = original && codeEstimate(original);
-    const codeText = `Built: ${original?.checks.Built ? 'recorded' : 'not recorded'}; automated tests: ${original?.checks['Automated tests'] ? 'recorded' : 'not recorded'}. Code completion: not yet verified.`;
-    const note = unverified || (feature.codeItemsLeft
-      ? `${feature.codeItemsLeft} code item${feature.codeItemsLeft === 1 ? '' : 's'} still listed.`
-      : 'No code item is still listed.');
-    return `<tr><th scope="row">${esc(feature.name)}</th><td data-label="Build and automated-test records">${esc(codeText)}</td><td data-label="Device/world checklist left">${feature.humanTestingLeft}%</td><td data-label="What is left">${note}</td></tr>`;
-  };
-  let out = `<section class="evidence-section code-vs-human" id="code-vs-human" aria-labelledby="code-vs-human-title"><span class="evidence-kicker">Checklist view · updated ${esc(data.updatedEastern || '')}</span><h2 id="code-vs-human-title">Recorded checks and remaining work</h2>${data.evidenceLimit ? `<p><strong>Evidence limit:</strong> ${esc(data.evidenceLimit)}</p>` : ''}<p>Numbers come from our own test list (last updated ${esc(J.updatedEastern || '')}) and were worked out on ${esc(data.updatedEastern || '')}. They count recorded checks, not the share of code finished or the chance of trouble-free use. Code completion has not yet been verified, so it has no percentage bar. Historical code estimates remain in the dated records and data; they are not current completion figures. The main feature scores and their issue caps remain the readiness measure.</p><p>${esc(data.method || '')}</p><div class="code-vs-human-groups">`;
-  for (const group of data.groups) {
-    const humanDone = 100 - group.humanTestingLeft;
-    out += `<article class="code-vs-human-group"><h3>${esc(group.name)}</h3><p><strong>Code completion:</strong> Not yet verified.</p>${bar('Device and real-world checks recorded', humanDone, `${group.humanTestingLeft}% of this checklist remains.`)}<p class="code-vs-human-left"><strong>What is left:</strong> ${esc(countText(group.remaining))}.</p><details><summary>See feature-by-feature numbers</summary><div class="evidence-table-wrap" role="region" aria-label="${esc(group.name)} recorded checks table"><table class="evidence-table code-vs-human-table"><caption>${esc(group.name)}: recorded checks and remaining work</caption><thead><tr><th scope="col">Feature</th><th scope="col">Build and automated-test records</th><th scope="col">Device/world checklist left</th><th scope="col">What is left</th></tr></thead><tbody>${group.features.map(featureRow).join('')}</tbody></table></div></details></article>`;
-  }
-  return out + '</div></section>';
-}
-const codeVsHuman = codeVsHumanSection(J.codeVsHuman);
-if (!codeVsHuman) throw new Error('codeVsHuman data is missing from testing-status.json');
-const codeVsHumanRe = /<!--CODE-VS-HUMAN-->[\s\S]*?<!--\/CODE-VS-HUMAN-->/;
-if (!codeVsHumanRe.test(html)) throw new Error('CODE-VS-HUMAN marker not found');
-html = html.replace(codeVsHumanRe, () => `<!--CODE-VS-HUMAN-->${codeVsHuman}<!--/CODE-VS-HUMAN-->`);
+// The old "Recorded checks and remaining work" (codeVsHuman) section is retired (Dec 11, 2026): it used the Nov 26 checklist and contradicted the current feature scores. The data key stays in testing-status.json for the other pages.
 
 // Hero block, built from the JSON "hero" plus the real release feeds.
 if (J.hero) {
@@ -412,7 +385,7 @@ if (J.hero) {
   const hr = J.hero;
   const newer = hr.newerText.replaceAll('{desktop}', hv.version).replaceAll('{android}', `${ab.versionName} (build ${ab.versionCode})`);
   html = html.replace(/<!--HERO-NEWER-->[\s\S]*?<!--\/HERO-NEWER-->/, () => `<!--HERO-NEWER--><p><strong>Newer:</strong> ${newer}</p><!--/HERO-NEWER-->`);
-  html = html.replace(/<!--HERO-LEDGER-->[\s\S]*?<!--\/HERO-LEDGER-->/, () => `<!--HERO-LEDGER--><header><span class="evidence-label">Current record</span><h2>${esc(hr.recordName)}</h2></header>
+  html = html.replace(/<!--HERO-LEDGER-->[\s\S]*?<!--\/HERO-LEDGER-->/, () => `<!--HERO-LEDGER--><header><span class="evidence-label">Record of Nov 25–26, 2026 (kept)</span><h2>${esc(hr.recordName)}</h2></header>
         <dl>
           <div><dt>Review scope</dt><dd>${esc(hr.scope)}</dd></div><div><dt>Builds</dt><dd>Published: ${esc(desk)}, ${esc(andr)}</dd></div><div><dt>Broader testing</dt><dd>${esc(hr.broader)}</dd></div><div><dt>Last tested</dt><dd><time datetime="${esc(hr.lastTestedIso)}">${esc(hr.lastTested)}</time> (previous: ${esc(hr.previousTested)}, see history)</dd></div>
         </dl><!--/HERO-LEDGER-->`);
@@ -424,6 +397,17 @@ const checklistAt = checklist.updatedEastern;
 const stampHtml = `<!--STATUS-STAMP--><p class="site-stamp" id="site-updated"><strong>Site last updated:</strong> <time datetime="${iso(checklistAt)}">${esc(checklistAt)}</time> · <a href="#checklist-scores">See the latest scores</a></p><!--/STATUS-STAMP-->`;
 if (html.includes('<!--STATUS-STAMP-->')) html = html.replace(/<!--STATUS-STAMP-->[\s\S]*?<!--\/STATUS-STAMP-->/, () => stampHtml);
 else html = html.replace('<section class="evidence-hero"', () => `${stampHtml}\n    <section class="evidence-hero"`);
+
+// Current downloads strip (Dec 11, 2026): read from the real feeds so it can never go stale.
+{
+  const hv = JSON.parse(readFileSync(join(root, 'desktop-version.json'), 'utf8'));
+  const ab = JSON.parse(readFileSync(join(root, 'downloads', 'app-build.json'), 'utf8'));
+  const au = JSON.parse(readFileSync(join(root, 'downloads', 'auto-build.json'), 'utf8'));
+  const when = v => v ? ` (published <time${iso(v) ? ` datetime="${iso(v)}"` : ''}>${esc(v)}</time>)` : '';
+  const block = `<!--CURRENT-DOWNLOADS--><section class="current-downloads" id="current-downloads" aria-labelledby="current-downloads-title"><h2 id="current-downloads-title">Current downloads</h2><ul><li><strong>Windows</strong> ${esc(hv.version)}${when(hv.publishedAtEastern)}</li><li><strong>Android phone</strong> ${esc(ab.versionName)} (build ${esc(ab.versionCode)})${when(ab.publishedAtEastern)}</li><li><strong>Beebo Auto</strong> ${esc(au.versionName)} (build ${esc(au.versionCode)})${when(au.publishedAtEastern)}</li></ul><p>The scores below are for the ${features.length} features as of the stamp above. Test results older than December 2026 are kept under <a href="#older-evidence">Older evidence (October to November 2026)</a> at the bottom of this page.</p></section><!--/CURRENT-DOWNLOADS-->`;
+  if (html.includes('<!--CURRENT-DOWNLOADS-->')) html = html.replace(/<!--CURRENT-DOWNLOADS-->[\s\S]*?<!--\/CURRENT-DOWNLOADS-->/, () => block);
+  else html = html.replace('<!--/STATUS-STAMP-->', () => `<!--/STATUS-STAMP-->\n${block}`);
+}
 
 
 // Gold banner at the very top: how many features are Ready (100%), generated from the data so it can never go stale.
@@ -480,12 +464,8 @@ function worksTodaySection(d) {
   }
 }
 
-const csRe = /<!--CODE-STATUS-SUMMARY-->[\s\S]*?<!--\/CODE-STATUS-SUMMARY-->/;
-if (csRe.test(html)) {
- const o=J.codeVsHuman.overall;
- const groups=Object.entries(J.realWorldStatusLabels).map(([key,label])=>'<details class="cs-list"><summary>'+esc(label)+' ('+o.counts[key]+')</summary><ul>'+features.filter(f=>f.realWorldStatus===key).map(f=>'<li>'+esc(f.name)+'</li>').join('')+'</ul></details>').join('');
- html=html.replace(csRe,()=>'<!--CODE-STATUS-SUMMARY--><section class="evidence-section code-status-summary" id="code-status" aria-labelledby="code-status-title"><p>Where Beebo stands · updated '+esc(upd)+'</p><h2 id="code-status-title">Code completion: not yet verified. Device and real-world checks recorded: '+o.humanTestingDone+'%.</h2><p>'+o.features+' features; '+o.codeItemsLeft+' code items remain. The recorded-check percentage is not a code-completion estimate. Use the feature scores and evidence for readiness.</p>'+groups+'</section><!--/CODE-STATUS-SUMMARY-->');
-}
+// The Code-status summary ("Code completion: not yet verified. Device and real-world checks recorded: N%") is retired too: the section and its hero line are removed.
+html = html.replace(/<!--CODE-STATUS-SUMMARY-->[\s\S]*?<!--\/CODE-STATUS-SUMMARY-->/, '');
 
 const checklistBlock = checklistMarkup(checklist, checklistScore, esc);
 html = html.replace(/\s*<!--CHECKLIST-SCORES-->[\s\S]*?<!--\/CHECKLIST-SCORES-->/, '');

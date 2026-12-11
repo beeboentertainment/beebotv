@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-10T21:34:57-05:00",
-  "updatedEastern": "Dec 10, 2026, 9:34 PM Eastern",
+  "updatedAt": "2026-12-11T07:52:54-05:00",
+  "updatedEastern": "Dec 11, 2026, 7:52 AM Eastern",
   "method": "Compared all 70 current score rows with the Nov 19 published record using the existing public-build rule. The private Android and source-fixture checks add dated observations. Seven earlier evidence gaps remain. Nov 24, 2026, 1:05 AM Eastern: Nov 23 night results on the published Windows 0.1.141 and Android 1.91 and 1.92 were added; two rows moved down for new open known issues, none moved up. Nov 24, 2026, 2:05 AM Eastern: Android 1.93 phone checks were added; Shared photos and videos returned to 98% after its known problem was fixed and checked. Nov 24, 2026, 8:20 AM Eastern: Windows 0.1.142 and Android 1.94 device checks were added; Live TV returned to 98% after its known problem was fixed and checked; Campsite games and picture-in-picture records added, scores unchanged. Nov 24, 2026, 9:35 AM Eastern: Windows 0.1.142 and Android 1.94 results were added; eight rows moved up for closed known problems (seven to 99% or 98%, Surprise me with its Ready tick removed), none moved down, and one new known problem was recorded. Nov 24, 2026, 9:45 AM Eastern: Android 1.95 PiP record and close-on-record items added. Closed on record with commits, automated tests and reviews (not seen on an installed PC): Posters and info 90% to 99% with its Ready tick removed (Nick’s word awaited); Installer and self-update stays 90% under its record limit with 0 open known issues. Nov 26 refresh: dated Nov 25–26 receipts were reviewed using the same Nov 19 comparison baseline. The separate last-update markers compare directly with Nov 24. Current public-build real-device evidence is required for 99% or higher. The prior scores and owner decisions remain in dated history. The Nov 26 Windows 0.1.144 follow-up added the exact signed installer, retained Home and one fresh 480p Resume receipt. The in-app updater, independent sound and configured Live TV were not run. No feature score changed.",
   "features": [
     {
@@ -95,7 +95,7 @@
     {
       "featureId": "feature-android-phone-app-library-health",
       "scoreBefore": 100,
-      "scoreAfter": 98,
+      "scoreAfter": 90,
       "outcome": "reviewed",
       "evidenceDates": [
         "Nov 25–26, 2026 receipt review",
@@ -103,7 +103,7 @@
         "Nov 14, 2026, 12:30 AM Eastern",
         "Nov 13–14, 2026 evidence audit"
       ],
-      "summary": "Nov 26 review: Score 100% to 98%. This feature needs a matching real-device retest on the current public build. Earlier test and owner records are kept. Earlier review (kept): No new device record for this feature since Nov 14, 2026, 4:04 AM Eastern. Nov 14, 2026, 12:30 AM Eastern: 100% to 100%; 0 open known issues (0 newly recorded on this feature). The installed desktop Library Health title and read-only description appeared in German and fitted the standard width; the original language was restored. Not tried: security-event translations, repairs and a whole storage audit; existing owner acceptance is not expanded. Latest audit: no new whole-feature readiness credit or issue closure established through Nov 14, 2026, 3:43 AM Eastern."
+      "summary": "Nov 26 review: Score 100% to 98%. This feature needs a matching real-device retest on the current public build. Earlier test and owner records are kept. Earlier review (kept): No new device record for this feature since Nov 14, 2026, 4:04 AM Eastern. Nov 14, 2026, 12:30 AM Eastern: 100% to 100%; 0 open known issues (0 newly recorded on this feature). The installed desktop Library Health title and read-only description appeared in German and fitted the standard width; the original language was restored. Not tried: security-event translations, repairs and a whole storage audit; existing owner acceptance is not expanded. Latest audit: no new whole-feature readiness credit or issue closure established through Nov 14, 2026, 3:43 AM Eastern. Dec 11, 2026: rescored to 90% under the new score rule (every listed check has a Pass as its newest result, on any build)."
     },
     {
       "featureId": "feature-android-phone-app-surprise-me-playlists-watchlist-favourites",
@@ -572,7 +572,7 @@
     {
       "featureId": "feature-windows-desktop-app-live-tv-tuner-and-own-playlist",
       "scoreBefore": 98,
-      "scoreAfter": 99,
+      "scoreAfter": 74,
       "outcome": "reviewed",
       "evidenceDates": [
         "Nov 26, 2026 Windows 0.1.144 physical-device receipt",
@@ -585,7 +585,7 @@
         "Nov 10, 2026",
         "Nov 13–14, 2026 evidence audit"
       ],
-      "summary": "Windows 0.1.144 release evidence: Current Windows guide and channel acceptance remain NOT RUN until a configured source is available. Earlier review (kept): Nov 26 review: 1 scoped TV navigation case; Windows real channel check not run. Native Free TV navigation reached one provider control. It did not cover a Windows tuner, a user playlist, an actual channel with sound, or casting on the current desktop release. Earlier review (kept): Nov 24 update: the known problem on Windows 0.1.141 (no message when a channel stops) is fixed in Windows 0.1.142 and checked on the 6-core PC (the app shows “The channel stopped. Try again.” and Try again restarts the channel), so the row returns to 98% with no open known issue. 99 still needs the real-world check (a real tuner or provider playlist, sound heard by a person, Live TV casting). Earlier dated review: Nov 24 update: a new open known issue on the published Windows 0.1.141 (no message when a channel stops; the phone on 1.92 does show it) removes the 98% real-device step, so the row shows 74% until the fix passes on a published build. A fix is written and is not in a published download yet. Earlier dated review: No new device record for this feature since Nov 14, 2026, 4:04 AM Eastern. HTTP and restriction checks plus installed playback of a two-channel test playlist support the recorded checks. A real tuner/provider, guide, recording, Live TV casting and listening remain open. Nov 8 update: the own-playlist panel keeps its buttons off until the rights box is ticked (view only); nothing loaded; no score change. Nov 10, 2026, 7:18 AM Eastern: Stays 74%. Pixel 3 on the published Android 1.56 showed two test channels live; a possible no-sound problem on live channels is recorded and waits for a check by ear before it is counted. Nov 10, 2026, 7:29 PM Eastern: Stays 74%. 11 of 11 new automated Live TV tests passed; the possible no-sound problem still waits for a check by ear. Nov 12, 2026, 11:27 AM Eastern: 74% to 98% from the new Emulator step. The row already had a Real device tick and a dated PASS on a real device, which now also counts for the 98 step. No new test was run and nothing was ticked. Latest audit: no new whole-feature readiness credit or issue closure established through Nov 14, 2026, 3:43 AM Eastern. Record update Nov 17, 2026, 3:10 AM Eastern: 1 actual-channel playback case incomplete. Existing score retained; no whole-feature check or final acceptance added. Current open known issues: 0. Dec 9, 2026: rescored to 99% under the new score rule (every listed check has a Pass as its newest result, on any build)."
+      "summary": "Windows 0.1.144 release evidence: Current Windows guide and channel acceptance remain NOT RUN until a configured source is available. Earlier review (kept): Nov 26 review: 1 scoped TV navigation case; Windows real channel check not run. Native Free TV navigation reached one provider control. It did not cover a Windows tuner, a user playlist, an actual channel with sound, or casting on the current desktop release. Earlier review (kept): Nov 24 update: the known problem on Windows 0.1.141 (no message when a channel stops) is fixed in Windows 0.1.142 and checked on the 6-core PC (the app shows “The channel stopped. Try again.” and Try again restarts the channel), so the row returns to 98% with no open known issue. 99 still needs the real-world check (a real tuner or provider playlist, sound heard by a person, Live TV casting). Earlier dated review: Nov 24 update: a new open known issue on the published Windows 0.1.141 (no message when a channel stops; the phone on 1.92 does show it) removes the 98% real-device step, so the row shows 74% until the fix passes on a published build. A fix is written and is not in a published download yet. Earlier dated review: No new device record for this feature since Nov 14, 2026, 4:04 AM Eastern. HTTP and restriction checks plus installed playback of a two-channel test playlist support the recorded checks. A real tuner/provider, guide, recording, Live TV casting and listening remain open. Nov 8 update: the own-playlist panel keeps its buttons off until the rights box is ticked (view only); nothing loaded; no score change. Nov 10, 2026, 7:18 AM Eastern: Stays 74%. Pixel 3 on the published Android 1.56 showed two test channels live; a possible no-sound problem on live channels is recorded and waits for a check by ear before it is counted. Nov 10, 2026, 7:29 PM Eastern: Stays 74%. 11 of 11 new automated Live TV tests passed; the possible no-sound problem still waits for a check by ear. Nov 12, 2026, 11:27 AM Eastern: 74% to 98% from the new Emulator step. The row already had a Real device tick and a dated PASS on a real device, which now also counts for the 98 step. No new test was run and nothing was ticked. Latest audit: no new whole-feature readiness credit or issue closure established through Nov 14, 2026, 3:43 AM Eastern. Record update Nov 17, 2026, 3:10 AM Eastern: 1 actual-channel playback case incomplete. Existing score retained; no whole-feature check or final acceptance added. Current open known issues: 0. Dec 9, 2026: rescored to 99% under the new score rule (every listed check has a Pass as its newest result, on any build). Dec 11, 2026: rescored to 74% under the new score rule (every listed check has a Pass as its newest result, on any build)."
     },
     {
       "featureId": "feature-windows-desktop-app-story-studio",
@@ -651,7 +651,7 @@
     {
       "featureId": "feature-windows-desktop-app-keyboard-and-screen-reader-support",
       "scoreBefore": 74,
-      "scoreAfter": 98,
+      "scoreAfter": 100,
       "outcome": "reviewed",
       "evidenceDates": [
         "Nov 25–26, 2026 receipt review",
@@ -665,7 +665,7 @@
         "Nov 14, 2026, 12:30 AM Eastern",
         "Nov 13–14, 2026 evidence audit"
       ],
-      "summary": "Nov 26 review: 1 scoped film-card focus check. The focused film card had a visible keyboard focus ring in the tested desktop window. Screen-reader, full keyboard navigation and all window sizes remain unchecked. 6 open known issues. Earlier review (kept): No new device record for this feature since Nov 14, 2026, 4:04 AM Eastern. Settings search with one result says '1 matching subsections'. One shared copy problem in Keyboard and Languages. At1264px Audiobooks search hints clip in English/German and all four additional translated sweeps; Podcasts Find hint clips in French/Italian/Brazilian Portuguese. Treat as one shared search-placeholder layout problem, distinct from Notifications column clipping and narrow-window layout. Draft mentions Audiobooks in prose but did not add a separate problem/count. Source-headless photo viewer Tab reached underlying photos. Potential overlap with existing focus-behind-overlays issue, no native keyboard/screenreader tested. Record as source observation and deduplicate; public-source equivalence not established. 48 dialog keyboard/focus observations at390x740 passed. Does not prove native keyboard or screen-reader speech, full accessibility, or public-install equivalence. Score on Nov 14, 2026: 74%; now 74%; open known issues: 6. Earlier dated limits remain unless explicitly closed by a matching public-build retest. Dec 10, 2026: rescored to 98% under the new score rule (every listed check has a Pass as its newest result, on any build)."
+      "summary": "Nov 26 review: 1 scoped film-card focus check. The focused film card had a visible keyboard focus ring in the tested desktop window. Screen-reader, full keyboard navigation and all window sizes remain unchecked. 6 open known issues. Earlier review (kept): No new device record for this feature since Nov 14, 2026, 4:04 AM Eastern. Settings search with one result says '1 matching subsections'. One shared copy problem in Keyboard and Languages. At1264px Audiobooks search hints clip in English/German and all four additional translated sweeps; Podcasts Find hint clips in French/Italian/Brazilian Portuguese. Treat as one shared search-placeholder layout problem, distinct from Notifications column clipping and narrow-window layout. Draft mentions Audiobooks in prose but did not add a separate problem/count. Source-headless photo viewer Tab reached underlying photos. Potential overlap with existing focus-behind-overlays issue, no native keyboard/screenreader tested. Record as source observation and deduplicate; public-source equivalence not established. 48 dialog keyboard/focus observations at390x740 passed. Does not prove native keyboard or screen-reader speech, full accessibility, or public-install equivalence. Score on Nov 14, 2026: 74%; now 74%; open known issues: 6. Earlier dated limits remain unless explicitly closed by a matching public-build retest. Dec 10, 2026: rescored to 98% under the new score rule (every listed check has a Pass as its newest result, on any build). Dec 11, 2026: rescored to 100% under the new score rule (every listed check has a Pass as its newest result, on any build)."
     },
     {
       "featureId": "feature-windows-desktop-app-languages-5-translated-with-machine-help-3-previews",
@@ -686,7 +686,7 @@
     {
       "featureId": "feature-windows-desktop-app-posters-and-info-tmdb",
       "scoreBefore": 90,
-      "scoreAfter": 99,
+      "scoreAfter": 90,
       "outcome": "reviewed",
       "evidenceDates": [
         "Nov 25–26, 2026 receipt review",
@@ -696,7 +696,7 @@
         "Nov 10, 2026",
         "Nov 13–14, 2026 evidence audit"
       ],
-      "summary": "Nov 26 review: Score 99% to 98%. This feature needs a matching real-device retest on the current public build. Earlier test and owner records are kept. Earlier review (kept): Nov 24 update: 90% to 99%, 0 open known issues. All three Nov 10 poster problems are fixed and published in Windows 0.1.142 (automated tests and code reviews, not seen on an installed PC). The Ready tick is removed for now; Nick’s Ready word is awaited. Earlier review: Record only (stays 90%): five films showed the right poster, year, rating and genres, and the By Actor lists matched, on Windows 0.1.121. Score on Nov 14, 2026: 90%; now 90%; open known issues: 3. Dec 8, 2026: rescored to 99% under the new score rule (every listed check has a Pass as its newest result, on any build)."
+      "summary": "Nov 26 review: Score 99% to 98%. This feature needs a matching real-device retest on the current public build. Earlier test and owner records are kept. Earlier review (kept): Nov 24 update: 90% to 99%, 0 open known issues. All three Nov 10 poster problems are fixed and published in Windows 0.1.142 (automated tests and code reviews, not seen on an installed PC). The Ready tick is removed for now; Nick’s Ready word is awaited. Earlier review: Record only (stays 90%): five films showed the right poster, year, rating and genres, and the By Actor lists matched, on Windows 0.1.121. Score on Nov 14, 2026: 90%; now 90%; open known issues: 3. Dec 8, 2026: rescored to 99% under the new score rule (every listed check has a Pass as its newest result, on any build). Dec 11, 2026: rescored to 90% under the new score rule (every listed check has a Pass as its newest result, on any build)."
     },
     {
       "featureId": "feature-windows-desktop-app-remote-desktop-see-and-control-the-pc",

@@ -75,7 +75,15 @@ test('count summaries distinguish automated checks from device/world runs', () =
 test('long evidence is collapsed below prominent charts and feature cards', () => {
   assert.match(page, /<details class="feature-evidence" id="feature-evidence">/);
   assert.ok(page.indexOf('id="platform-matrix"') < page.indexOf('id="feature-work-groups"'));
-  assert.ok(page.indexOf('id="feature-work-groups"') < page.indexOf('id="release-changes"'));
+  // Dec 11, 2026: the current downloads and what is new in them come before the cards; every October and November section sits in ONE
+  // collapsed archive at the bottom, and no retired code-completion boxes remain.
+  assert.ok(page.indexOf('id="release-changes"') < page.indexOf('id="feature-work-groups"'));
+  assert.ok(page.indexOf('id="feature-work-groups"') < page.indexOf('id="older-evidence"'));
+  assert.match(page, /<details class="evidence-archive evidence-older" id="older-evidence" data-evidence-older="">\s*<summary>Older evidence \(October to November 2026\)<\/summary>/);
+  for (const id of ['checked-today', 'needs-device', 'source-merges', 'oct26-open-failures', 'oct29-bounded-update', 'download-device-checks', 'progress', 'history', 'desktop-checks', 'current-pass', 'browser-checks', 'server-checks', 'works-today', 'oct24-runs', 'oct22-runs'])
+    assert.ok(page.indexOf('id="' + id + '"') > page.indexOf('id="older-evidence"'), id + ' belongs in the older archive');
+  assert.equal((page.match(/id="older-evidence"/g) || []).length, 1);
+  assert.doesNotMatch(page, /code-vs-human|id="code-status"|Recorded checks and remaining work|Device and real-world checks recorded/);
 });
 test('card and activity styles include narrow-screen wrapping and visible focus', () => {
   assert.match(css, /\.feature-work-card/);
@@ -196,7 +204,6 @@ test('legacy 100% code estimates with outstanding required work are visibly qual
  const contradicted=data.features.filter(f=>codeEstimate(f));
  assert.ok(contradicted.length>0); // Nov 10, 2026: rows with a 100% code estimate gained open issues (one in the review, three by Nick's decision, one in the daytime record: Android TV and Fire TV screens)
  for(const f of contradicted){const card=cards.find(c=>c.includes(`data-feature-name="${escape(f.name)}"`));assert.ok(card.includes('Legacy code estimate is unverified'),f.name);}
- assert.ok(page.includes(`${contradicted.length} rows retain a 100% code estimate`));
  const method=data.codeVsHuman.method;
  for(const fact of ['Built and Automated tests checks','Real device, Real-world check and Ready to call Available','Group figures are the average of their features and are never rounded up to 100','Remaining counts are open road-to-100 items','All 70 features are counted, including those that are planned or on hold'])assert.ok(method.includes(fact),fact);
  const generator=readFileSync(new URL('../site-data/build-what-we-offer.js',import.meta.url),'utf8');
@@ -220,11 +227,8 @@ test('all recorded device/world percentages and summary averages follow their ac
 });
 
 test('current summaries show code completion as unknown and preserve the dated progress report',()=>{
- const start=page.indexOf('id="code-status"'),end=page.indexOf('<!--/CODE-STATUS-SUMMARY-->');
- assert.ok(start>0&&end>start);
- assert.match(page.slice(start,end),/Code completion: not yet verified/);
- const codeBlock=page.slice(page.indexOf('id="code-vs-human"'),page.indexOf('<!--/CODE-VS-HUMAN-->'));
- assert.doesNotMatch(codeBlock,/Legacy code-check estimate<\/strong><span>\d+%/);
+ // The Nov 26 code-completion boxes are retired from release-evidence.html (Dec 11, 2026); the data key stays for the other pages.
+ assert.ok(!page.includes('id="code-status"')&&!page.includes('id="code-vs-human"')&&!page.includes('<!--CODE-STATUS-SUMMARY-->'));
  for(const feature of data.features)assert.equal(feature.codeCompletionPercent,null,feature.name);
  const report=readFileSync(new URL('../progress-update.html',import.meta.url),'utf8');
  assert.equal((report.match(/<!--CURRENT-EVIDENCE-->/g)||[]).length,1);
@@ -305,12 +309,12 @@ test('every newly displayed card link has a real destination and evidence surviv
   assert.equal(aboutLinks.length,70);assert.equal(new Set(aboutLinks).size,70);
   const baseline=new JSDOM(execFileSync('git',['show','debf65d2c47fb8900dbaa0d71994c3dba473e8aa:release-evidence.html'],{cwd:new URL('..',import.meta.url),encoding:'utf8',maxBuffer:10*1024*1024,windowsHide:true}));
   try{
-   for(const el of baseline.window.document.querySelectorAll('section[id]'))assert.ok(d.getElementById(el.id),'retained section '+el.id);
+   for(const el of baseline.window.document.querySelectorAll('section[id]'))if(!['code-status','code-vs-human'].includes(el.id))assert.ok(d.getElementById(el.id),'retained section '+el.id);
    const links=new Set([...d.querySelectorAll('a[href]')].map(a=>a.getAttribute('href')));
    for(const a of baseline.window.document.querySelectorAll('a[href]'))assert.ok(links.has(a.getAttribute('href')),'retained evidence link '+a.getAttribute('href'));
    const normalized=el=>el.textContent.replace(/\s+/g,' ').trim();
    for(const id of ['oct22-runs','release-checks-oct19','release-checks-oct18','published-run','oct29-bounded-update'])assert.equal(normalized(d.getElementById(id)),normalized(baseline.window.document.getElementById(id)),'retained evidence text '+id);
   }finally{baseline.window.close();}
-  assert.ok(d.querySelector('#platform-matrix'));assert.ok(d.querySelector('#code-vs-human'));assert.ok(d.querySelector('#works-today').closest('details'));
+  assert.ok(d.querySelector('#platform-matrix'));assert.equal(d.querySelector('#code-vs-human'),null);assert.ok(d.querySelector('#older-evidence #works-today'));assert.ok(d.querySelector('#works-today').closest('details'));
  }finally{dom.window.close();}
 });

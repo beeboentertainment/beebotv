@@ -159,6 +159,12 @@ export function compactEvidenceLayout(input) {
   const main = find(n => n.tagName === 'main');
   if (!main) throw new Error('Evidence main element missing.');
   // Unwrap only wrappers introduced by this function so generation remains idempotent.
+  // The one "Older evidence" wrapper goes first, so the inner archives below are found again.
+  for (const older of all(document, n => n.tagName === 'details' && attr(n, 'data-evidence-older') !== undefined)) {
+    const retained = older.childNodes.filter(n => n.tagName !== 'summary' && attr(n, 'class') !== 'evidence-older-note');
+    const parent = older.parentNode, at = parent.childNodes.indexOf(older);
+    retained.forEach(detach); parent.childNodes.splice(at, 1, ...retained); retained.forEach(n => { n.parentNode = parent; });
+  }
   for (const wrapper of all(document, n => n.tagName === 'details' && attr(n, 'data-evidence-archive'))) {
     const retained = wrapper.childNodes.filter(n => n.tagName !== 'summary');
     if (!retained.some(n => n.tagName === 'section')) { detach(wrapper); continue; }
@@ -175,19 +181,23 @@ export function compactEvidenceLayout(input) {
     return [start, node, end].map(detach);
   };
   const charts = [];
-  for (const [id, marker] of [['platform-progress','PLATFORM-PROGRESS'], ['platform-matrix','PLATFORM-MATRIX'], ['code-vs-human','CODE-VS-HUMAN']]) {
+  for (const [id, marker] of [['platform-progress','PLATFORM-PROGRESS'], ['platform-matrix','PLATFORM-MATRIX']]) {
     const node = find(n => attr(n, 'id') === id);
     if (node) charts.push(...moveBlock(node, marker));
   }
+  { const rc = find(n => n.tagName === 'section' && attr(n, 'id') === 'release-changes'); if (rc) charts.unshift(...moveBlock(rc, 'RELEASE-CHANGES')); }
   detach(features);
   const archives = [];
-  const ids = ['works-today', 'oct22-retest-stage2', 'code-status', 'oct26-second-household', 'oct26-latest', 'oct26-runs', 'oct25-runs', 'oct24-runs', 'oct22-runs', 'release-checks-oct19', 'release-checks-oct18', 'published-run', 'release-changes'];
+  const ids = ['works-today', 'oct22-retest-stage2', 'oct26-second-household', 'oct26-latest', 'oct26-runs', 'oct25-runs', 'oct24-runs', 'oct22-runs', 'release-checks-oct19', 'release-checks-oct18', 'published-run',
+    // Added Dec 11, 2026: every other section whose data is from October or November joins the one "Older evidence" archive.
+    'checked-today', 'needs-device', 'source-merges', 'oct26-open-failures', 'oct29-bounded-update', 'download-device-checks', 'progress', 'history', 'desktop-checks', 'current-pass', 'browser-checks', 'server-checks'];
+  const MARKED = { 'works-today': 'WORKS-TODAY', 'checked-today': 'CHECKED-TODAY', 'needs-device': 'NEEDS-DEVICE', 'source-merges': 'SOURCE-MERGES' };
   for (const id of ids) {
     const node = find(n => n.tagName === 'section' && attr(n, 'id') === id);
     if (!node) continue;
     const heading = all(node, n => n.tagName === 'h2')[0];
     const wrapper = fragment(`<details class="evidence-archive" data-evidence-archive="${id}"><summary>${escapeHtml(heading ? text(heading) : 'Earlier evidence and release records')}</summary></details>`);
-    const contents = id === 'works-today' ? moveBlock(node, 'WORKS-TODAY') : id === 'code-status' ? moveBlock(node, 'CODE-STATUS-SUMMARY') : id === 'release-changes' ? moveBlock(node, 'RELEASE-CHANGES') : [node];
+    const contents = MARKED[id] ? moveBlock(node, MARKED[id]) : [node];
     contents.forEach(n => append(wrapper,n)); archives.push(wrapper);
   }
   const hero = find(n => n.tagName === 'section' && attr(n, 'class')?.split(' ').includes('evidence-hero'));
@@ -203,7 +213,11 @@ export function compactEvidenceLayout(input) {
   const position = ready >= 0 ? ready + 1 : 1;
   main.childNodes.splice(position,0,...charts,features);
   for (const n of [...charts,features]) n.parentNode=main;
-  for (const n of archives) append(main,n);
+  if (archives.length) {
+    const older = fragment('<details class="evidence-archive evidence-older" id="older-evidence" data-evidence-older=""><summary>Older evidence (October to November 2026)</summary><p class="evidence-older-note">Everything in this fold is dated history from October and November 2026 or earlier. It is kept as it was written; the current scores are above.</p></details>');
+    for (const n of archives) append(older, n);
+    append(main, older);
+  }
   const significant = main.childNodes.filter(n => n.nodeName !== '#text' || n.value.trim());
   main.childNodes = significant.flatMap(n => [{ nodeName: '#text', value: '\n', parentNode: main }, n]);
   return serialize(document).replace(/[ \t]+(?=\r?\n)/g, '');
