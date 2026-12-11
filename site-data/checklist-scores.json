@@ -1,6 +1,6 @@
 {
-  "updatedEastern": "Dec 11, 2026, 9:30 AM Eastern",
-  "countedThroughEastern": "Dec 11, 2026, 9:31 AM Eastern",
+  "updatedEastern": "Dec 11, 2026, 12:40 PM Eastern",
+  "countedThroughEastern": "Dec 11, 2026, 9:56 AM Eastern",
   "platforms": [
     {
       "id": "android-phone",
@@ -1645,11 +1645,11 @@
             },
             {
               "id": "413",
-              "name": "A guest sees a shared photo and saves an identical copy",
+              "name": "A guest sees a shared photo and can save an identical copy as a file",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Dec 8, 2026",
-              "scope": "Host Galaxy S9+, guest in Chrome on a Pixel 3. Photos are free to save by design, and the host is told so before adding them."
+              "build": "2.06/179",
+              "date": "Dec 11, 2026",
+              "scope": "Galaxy S9+ host and a Pixel 3 guest in Chrome on the same home Wi-Fi, Android 2.06 (build 179), 9:54 AM Eastern: the guest opened the host's slides page with nothing typed, joined as a guest and saw the photo (1 / 1) with the note \"Guests can view and save copies of these files while connected\". There is no Save button and no host approval step for photos: the guest long-pressed the photo, Chrome offered \"Download image\" and saved a file within about 2 seconds with no prompt on the host. The saved file was named file.jpeg (not the original name), the same size (869 bytes) and checksum as the original, a real jpeg. Photos are free to save by design and the host is told so before adding them (seen Dec 8, 2026). Approval by the host applies to saving shared videos only (check 350)."
             },
             {
               "id": "414",
@@ -1702,9 +1702,10 @@
             {
               "id": "427",
               "name": "Camp Jobs and the star chart over three days",
-              "result": "Pending",
-              "date": "Dec 9, 2026",
-              "scope": "Started Dec 9, 2026 on a Galaxy S9+ (Android 2.01, build 174): day 1 of 3 done (one job ticked, the star chart went from 6 to 7 stars). Days 2 and 3 are still to run."
+              "result": "Pass",
+              "date": "Dec 11, 2026",
+              "scope": "Galaxy S9+ test profile, three days. Day 1 Dec 9, 2026, 2:25 AM Eastern (Android 2.01, build 174): one job ticked, stars 6 to 7. Day 2 Dec 10, 1:02 AM (Android 2.03, build 176): the data survived the update, a new round was spun, one job ticked, stars 7 to 8. Day 3 Dec 11, 9:49 AM (Android 2.06, build 179): found as left (8 stars, the person and the job still listed, nothing lost across the updates 2.01 to 2.03 to 2.06); \"New round: spin for the next jobs\" gave 7 jobs, 0 of 7 done, stars still 8; ticking one job gave 1 of 7 done and exactly one more star (9). Nothing was cleared or removed. Camp Jobs has no per-day schedule, so one new round per calendar day stood in for each day.",
+              "build": "2.06/179"
             }
           ]
         },
