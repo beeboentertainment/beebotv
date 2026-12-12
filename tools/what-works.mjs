@@ -39,6 +39,7 @@ export function privacyProblems(text) {
 
 // "2.01/174" -> "2.01 (build 174)", "0.1.157" -> "0.1.157", "Build unrecorded" -> "build not recorded".
 export function buildLabel(build) {
+  if (build === 'Website build unknown') return 'website build unknown';
   if (!build || /^build unrecorded$/i.test(build)) return 'build not recorded';
   const m = /^(\d+\.\d+)\/(\d+)$/.exec(build);
   return m ? `${m[1]} (build ${m[2]})` : build;
@@ -131,7 +132,7 @@ const openIssueLine = (f) => {
 function card(f) {
   const recordLink = f.id ? `<a class="text-link" href="/release-evidence.html#${esc(f.id)}">See this feature&rsquo;s full record, including what is not tested yet <span aria-hidden="true">&rarr;</span></a>` : '';
   const checks = f.checks.map((c) =>
-    `<li><span class="works-what">${esc(c.name)}</span><span class="works-when">Passed on ${esc(buildLabel(c.build))}, ${esc(c.date)} &middot; ${esc(c.platform)}</span></li>`).join('');
+    `<li><span class="works-what">${esc(c.name)}</span><span class="works-when">${c.build === 'Website build unknown' ? 'Passed · ' : 'Passed on '}${esc(buildLabel(c.build))}, ${esc(c.date)} &middot; ${esc(c.platform)}</span></li>`).join('');
   return `<article class="panel works-card" id="works-${esc(f.id || f.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'))}">` +
     `<h3>${esc(f.name)}</h3>` +
     `<p class="small works-where">Tested on: ${f.platforms.map(esc).join(', ')}</p>` +
@@ -147,7 +148,7 @@ export function whatWorksMarkup(d) {
     ? `<section class="shell section works-section" aria-labelledby="${id}"><div class="section-heading"><p class="eyebrow">${kicker}</p><h2 id="${id}">${title}</h2></div>${intro}<div class="works-grid">\n${list.map(card).join('\n')}\n</div></section>`
     : '';
   const plural = (n) => `${n} ${n === 1 ? 'feature' : 'features'}`;
-  const summary = `<section class="shell section works-section" aria-label="Summary"><p class="small">Showing ${d.shown.length} of ${d.totalFeatures} features. The others have a check that failed, is blocked or has not been run, or have no listed checks yet. Checklist updated ${esc(d.updatedEastern)}. Dates are Eastern time.</p></section>`;
+  const summary = `<section class="shell section works-section" aria-label="Summary"><p class="small">Showing ${d.shown.length} of ${d.totalFeatures} features. The others have a check that failed, is blocked or has not been run, or have no listed checks yet. Checklist updated ${esc(d.updatedEastern)}. Dates are Eastern time. These are checklist results. A feature with open issues or a missing build cannot earn full credit.</p></section>`;
   const empty = d.shown.length ? '' : '<section class="shell section"><div class="note"><p>No feature has every one of its listed checks passed yet. This list fills in as tests pass.</p></div></section>';
   return START + summary + empty +
     group('works-full', 'Checked and passed', `${plural(full.length)} where every check we list has passed`, full, '') +

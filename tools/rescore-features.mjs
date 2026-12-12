@@ -1,10 +1,8 @@
 #!/usr/bin/env node
-// Applies the Dec 8, 2026 score rule to testing-status.json from the listed checks.
+// Applies the score rule to testing-status.json from the listed checks.
 //   node tools/rescore-features.mjs            write listedChecks, percentComplete, group and overall averages
 //   node tools/rescore-features.mjs --check    exit 1 when listedChecks do not match site-data/checklist-scores.json
-// Rule (Nick, Dec 8, 2026): a feature shows 100% when every one of its listed checks has a Pass as its newest result (any build,
-// no Fail since), with the build and date of each pass shown. An open known issue caps a feature at 90 only when it breaks the
-// feature (openIssuesMinor marks the minor ones). Which checks belong to which feature: site-data/feature-check-map.json.
+// The shared reducer requires dated passes, recorded builds and zero open issues for 100.
 // Changed rows get previousPercent, changedEastern and changeNote; this tool never touches a row's evidence text.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -55,7 +53,7 @@ for (const f of next.features) {
 const GENERIC_LIMIT = /^Earlier device checks remain in the record. A score of 99% or higher needs a matching real-device pass and the remaining scope below/;
 const lifted = [];
 if (!process.argv.includes('--check')) for (const f of next.features) {
-  if (P.allListedPass(f) && f.percentCap !== undefined && GENERIC_LIMIT.test(f.scoreNote || '')) { lifted.push(f.name); delete f.percentCap; delete f.scoreNote; }
+  if (P.eligibleForFullScore({ ...f, percentCap: undefined }) && f.percentCap !== undefined && GENERIC_LIMIT.test(f.scoreNote || '')) { lifted.push(f.name); delete f.percentCap; delete f.scoreNote; }
 }
 if (process.argv.includes('--check')) {
   const bad = J.features.filter((f, i) => JSON.stringify(f.listedChecks || null) !== JSON.stringify(next.features[i].listedChecks || null));
@@ -80,7 +78,7 @@ if (noChange) {
   console.log('Nothing changed (scores, listed checks and limits are the same): testing-status.json and its stamps are left as they are.');
   process.exit(0);
 }
-const NOTE = 'New score rule (Nick, Dec 8, 2026): a feature shows 100% when every one of its listed checks has a Pass as its newest result, on any build, with the build and date of each pass shown.';
+const NOTE = 'Full credit requires every listed check to pass with its build and date recorded, no open issues and no lower limit.';
 next.features.forEach((f, i) => {
   f.percentComplete = after.percents[i];
   const was = J.features[i].percentComplete; // what the page showed (a hand-edited percentCap can differ from a recompute of the old rows)
@@ -121,7 +119,7 @@ writeFileSync(join(root, 'testing-status.json'), JSON.stringify(next, null, 2) +
     const row = audit.features.find((r) => r.featureId === idOf(f.name));
     if (!row || row.scoreAfter === f.percentComplete) continue;
     row.scoreAfter = f.percentComplete;
-    row.summary = String(row.summary) + ` ${day}: rescored to ${f.percentComplete}% under the new score rule (every listed check has a Pass as its newest result, on any build).`;
+    row.summary = String(row.summary) + ` ${day}: rescored to ${f.percentComplete}% after reviewing the listed checks, recorded builds, open issues and score limits.`;
     touched++;
   }
   if (touched) {

@@ -190,7 +190,7 @@ function listedChecksBlock(f) {
   if (!list.length) return '<div class="th-sec listed-checks"><h4 class="th-h">Listed checks</h4><p>' + listedScore(f, J.scoring) + ' No checks are listed for this feature yet.</p></div>';
   const pass = list.filter(c => c.result === 'Pass').length;
   const words = { Pass: 'Pass', Fail: 'Failed, still open', Blocked: 'Not run: blocked', Pending: 'No conclusive result' };
-  const items = list.map(c => '<li>' + (c.result === 'Pass' ? '<strong>Pass</strong>' : esc(words[c.result] || c.result)) + ' &mdash; ' + esc(c.name) + (c.result === 'Pass' ? ' <span class="lc-when">(' + esc(listedBuildLabel(c.build)) + ', ' + esc(c.date) + ')</span>' : c.date ? ' <span class="lc-when">(' + esc(c.date) + ')</span>' : '') + listedIssue(f, c, esc) + '</li>').join('');
+  const items = list.map(c => '<li>' + (c.result === 'Pass' ? '<strong>Pass</strong>' : esc(words[c.result] || c.result)) + ' &mdash; ' + esc(c.name) + (c.build && c.date ? ' <span class="lc-when">(' + esc(listedBuildLabel(c.build)) + ', ' + esc(c.date) + ')</span>' : c.date ? ' <span class="lc-when">(' + esc(c.date) + ')</span>' : '') + listedIssue(f, c, esc) + '</li>').join('');
   return '<div class="th-sec listed-checks"><h4 class="th-h">Listed checks (' + pass + ' of ' + list.length + ' passed)</h4><p>' + listedScore(f, J.scoring) + ' The build is the app version that was tested, which can be a test build that is not public yet.</p><ul class="lc-list">' + items + '</ul></div>';
 }
 function testHistory(f, note) {
@@ -215,10 +215,7 @@ function row(f) {
   const ch = isChanged(f);
   const prev = ch && Number.isFinite(f.previousPercent) ? f.previousPercent : null;
   let delta = '', prevTick = '', note = '', badge = '';
-  // Keep the original dated note in the data, but qualify its build claim for missing labels.
-  const changeNote = f.listedChecks?.some(c => c.build === 'Build unrecorded')
-    ? f.changeNote?.replace('with the build and date of each pass shown', 'with pass dates and build labels where recorded')
-    : f.changeNote;
+  const changeNote = f.changeNote;
   if (ch) {
     badge = '<span class="upd-badge">Updated</span>';
     if (f.previousPercent === null) delta = '<span class="upd-delta">New row</span>';
@@ -256,14 +253,14 @@ const THEAD = '<thead><tr><th scope="col">Feature</th><th scope="col">Status</th
 let sec = `<section class="evidence-section" id="features" aria-labelledby="features-title">
 <span class="evidence-kicker">Weighted snapshot${upd ? ` · ${esc(upd)}` : ''}</span><h2 id="features-title">Readiness scores for all ${features.length} features</h2>
 <p><a href="#checklist-scores">See the latest test checklist scores and dated pass records.</a></p>
-<p><strong>How the percentage works.</strong> ${esc(J.scoring.rule.replace('; each pass is shown with its build and date', ''))} The Emulator step (98%) counts only a recorded emulator or test-PC run of the public build; the separate tag &ldquo;Fixed in next update &ndash; emulator passed&rdquo; is about newer, not yet public code and never changes the percentage. Realistic AI checks on real devices may count toward Real-world when the evidence covers actual use. Muted or state-only checks cannot prove behavior they did not judge. Rows show pass dates and build labels where recorded. Passing every listed check can still leave the feature below 100% if a breaking issue or a separate score limit applies.</p>
+<p><strong>How the percentage works.</strong> ${esc(J.scoring.rule)} Rows show pass dates and build labels where recorded. The Dec 9, 2026 website build is unknown for 3 game checks and 2 website checks in the Windows list. The browser and download versions do not identify the deployed website.</p>
 `;
 if (markers) {
   sec += `<p class="upd-summary"><span class="upd-badge">Updated</span> <strong>${changedCount} of ${features.length} features changed since the previous update${J.previousUpdatedEastern ? ` (${esc(J.previousUpdatedEastern)})` : ''}.</strong> Highlighted rows (only those changed in this latest update) show the old and new percentage (the small mark on the bar is the old position), what changed in one sentence, and the date and time in Eastern. Older changes stay in each row&rsquo;s notes as &ldquo;Earlier update&rdquo; notes. This temporary marker is shown while testing is under way.</p>\n`;
 }
 if (withRoad) {
   const t = kindTotals;
-  sec += `<aside class="road-intro" aria-labelledby="road-intro-title"><h3 id="road-intro-title">How to read the &ldquo;Left to reach 100%&rdquo; column</h3><p><strong>100% means all five checks passed for the whole feature.</strong> Each row has a one-line summary and an expandable box, &ldquo;What 100% means and what is left&rdquo;, with what is already done and what is still to do. The remaining work comes in four kinds:</p><ul class="road-kinds"><li class="road-code"><span aria-hidden="true">${KINDS[0][1]}</span> <strong>Build or fix (we can do this):</strong> code or tests that a developer or AI helper can write.</li><li class="road-device"><span aria-hidden="true">${KINDS[1][1]}</span> <strong>Test on a real device:</strong> needs a real phone, PC, TV or car; a computer test cannot replace it.</li><li class="road-nick"><span aria-hidden="true">${KINDS[2][1]}</span> <strong>Needs Nick:</strong> his decision, an account, money or a legal question.</li><li class="road-blocked"><span aria-hidden="true">${KINDS[3][1]}</span> <strong>Blocked:</strong> waiting on something else, such as a careful security review or a decision.</li></ul><p class="road-totals"><strong>Remaining items across all ${withRoad} features:</strong> ${t.CODE} to build or fix, ${t.DEVICE} real-device tests, ${t.NICK} for Nick, ${t.BLOCKED} blocked.</p></aside>\n`;
+  sec += `<aside class="road-intro" aria-labelledby="road-intro-title"><h3 id="road-intro-title">How to read the &ldquo;Left to reach 100%&rdquo; column</h3><p><strong>A full score applies only to the listed checks and requires no open issues.</strong> Each row has a one-line summary and an expandable box, &ldquo;What 100% means and what is left&rdquo;, with what is already done and what is still to do. The remaining work comes in four kinds:</p><ul class="road-kinds"><li class="road-code"><span aria-hidden="true">${KINDS[0][1]}</span> <strong>Build or fix (we can do this):</strong> code or tests that a developer or AI helper can write.</li><li class="road-device"><span aria-hidden="true">${KINDS[1][1]}</span> <strong>Test on a real device:</strong> needs a real phone, PC, TV or car; a computer test cannot replace it.</li><li class="road-nick"><span aria-hidden="true">${KINDS[2][1]}</span> <strong>Needs Nick:</strong> his decision, an account, money or a legal question.</li><li class="road-blocked"><span aria-hidden="true">${KINDS[3][1]}</span> <strong>Blocked:</strong> waiting on something else, such as a careful security review or a decision.</li></ul><p class="road-totals"><strong>Remaining items across all ${withRoad} features:</strong> ${t.CODE} to build or fix, ${t.DEVICE} real-device tests, ${t.NICK} for Nick, ${t.BLOCKED} blocked.</p></aside>\n`;
 }
 // Tier boundaries, names and colours all come from J.scoring.tiers (the same list progress-score.js uses for the row colours).
 // Each key chip is a real button; its feature list is generated here with the same P.tierFor() as every row, so the numbers can never drift.
@@ -291,7 +288,7 @@ function checksLine(f) {
   return 'Checks passed: ' + (ok.join(', ') || 'none yet') + (no.length ? '. Not yet: ' + no.join(', ') : '') + '.';
 }
 const workCards = renderCards(J, workSnapshot, { featureId, tierFor: P.tierFor, checksLine, leftLine, cardExtra: f => aiTestedBlock(f, J, AIT) });
-sec += '<aside class="meaning-box" aria-labelledby="meaning-score-title"><h3 id="meaning-score-title">What the tiers mean</h3><p>Green is reserved for 90–98%. At 90%, the listed runnable checks may have passed while an open issue caps the score at 90%; an explicit record limit can also hold it below 99. Teal 80–89% means nearly there. The percentage still follows the recorded checks, never a colour choice.</p><p>98% means the public build also passed on an emulator or the test PC (&ldquo;Emulator passed &ndash; phone test next&rdquo;); a real phone is still to come. 99% and 100% keep their existing meanings. An open issue always caps the score at 90%. Colour never replaces words.</p></aside>';
+sec += '<aside class="meaning-box" aria-labelledby="meaning-score-title"><h3 id="meaning-score-title">What the tiers mean</h3><p>Green covers 90–98%. A breaking issue caps the score at 90%. A recorded test on a public build can support 98% on an emulator, test PC or real device. Teal covers 80–89%.</p><p>At 99%, a further check, an open issue or a separate limit still stands in the way. A full score requires dated passes on recorded builds for all listed checks and no open issues or lower limit.</p></aside>';
 const workLegend = '<div class="status-legend" role="group" aria-label="Colour key and filter"><strong>Colour key</strong><div class="tier-chips">'+tierKey+'</div><p class="tier-result-count" role="status" aria-live="polite">Showing all '+features.length+' features.</p><span class="legend-note">Every feature keeps its percentage and recorded checks. Activity icons are separate from passed-check ticks.<span class="legend-hint"> Select a colour to filter the cards and detailed tables; select it again or choose &ldquo;All features&rdquo; to see every feature.</span></span></div>';
 // "Checks confirmed working": individual passed checks (with build, date, device and limits), generated from J.checksConfirmed so the
 // list cannot drift from the feature tables. Each entry must name a real feature row (linked by its row id), carry a real Eastern
@@ -420,14 +417,10 @@ else html = html.replace('<section class="evidence-hero"', () => `${stampHtml}\n
 
 // Gold banner at the very top: how many features are Ready (100%), generated from the data so it can never go stale.
 {
-  const ready = features.filter(f => f.percentComplete === 100 && P.allListedPass(f));
-  const list = ready.map(f => {
-    const missing = f.listedChecks.filter(c => c.build === 'Build unrecorded').length;
-    const gap = missing ? ` — ${missing} ${missing === 1 ? 'pass' : 'passes'} without a recorded build` : '';
-    return `<li><a href="#${featureId(f)}">${esc(f.name)}</a>${gap}${f.openIssues ? ' — minor issues still open' : ''}</li>`;
-  }).join('');
+  const ready = features.filter(f => f.percentComplete === 100 && P.eligibleForFullScore(f));
+  const list = ready.map(f => `<li><a href="#${featureId(f)}">${esc(f.name)}</a></li>`).join('');
   const bannerHtml = ready.length
-    ? `<!--READY-BANNER--><section class="ready-banner" aria-labelledby="ready-banner-title"><i class="glit" aria-hidden="true"></i><p class="ready-banner-star" aria-hidden="true">&#9733; &#9733; &#9733;</p><h2 id="ready-banner-title">${ready.length} feature${ready.length === 1 ? ' is' : 's are'} 100%: every listed check passed</h2><p>Each row shows pass dates and build labels where recorded. These scores include earlier builds. Features with open issues still need verification on the current build.</p><ul class="ready-banner-list">${list}</ul></section><!--/READY-BANNER-->`
+    ? `<!--READY-BANNER--><section class="ready-banner" aria-labelledby="ready-banner-title"><i class="glit" aria-hidden="true"></i><p class="ready-banner-star" aria-hidden="true">&#9733; &#9733; &#9733;</p><h2 id="ready-banner-title">${ready.length} feature${ready.length === 1 ? ' is' : 's are'} 100%: every listed check passed</h2><p>Each row shows pass dates and build labels where recorded. These features have no recorded open issues. Their passes include earlier builds and do not establish that every check passed on the current release.</p><ul class="ready-banner-list">${list}</ul></section><!--/READY-BANNER-->`
     : '<!--READY-BANNER--><!--/READY-BANNER-->';
   if (html.includes('<!--READY-BANNER-->')) html = html.replace(/<!--READY-BANNER-->[\s\S]*?<!--\/READY-BANNER-->/, () => bannerHtml);
   else html = html.replace('<section class="evidence-hero"', () => `${bannerHtml}\n    <section class="evidence-hero"`);
@@ -574,7 +567,7 @@ if (process.argv.includes('--check')) {
 // historical body is preserved; only this generated summary follows the data.
 const progressPath = join(root, 'progress-update.html');
 const progressBefore = readFileSync(progressPath, 'utf8');
-const currentProgress = `<!--CURRENT-EVIDENCE--><aside class="progress-note" aria-label="Current evidence summary"><p><strong>${checklistScore.headline}.</strong> Checklist updated ${esc(checklist.updatedEastern)}. <a href="release-evidence.html#checklist-scores">See the scores, builds and dates by platform and feature</a>.</p><p>Code completion: not yet verified.</p><p>The ${esc(upd)} weighted snapshot averaged ${overall}% across ${features.length} features. Device and real-world checklist records: ${J.codeVsHuman.overall.humanTestingDone}%. The report below is dated history.</p></aside><!--/CURRENT-EVIDENCE-->`;
+const currentProgress = `<!--CURRENT-EVIDENCE--><aside class="progress-note" aria-label="Current evidence summary"><p><strong>${checklistScore.headline}.</strong> Checklist updated ${esc(checklist.updatedEastern)}. <a href="release-evidence.html#checklist-scores">See the scores, builds and dates by platform and feature</a>.</p><p>Code completion: not yet verified.</p><p>The ${esc(upd)} weighted snapshot averaged ${overall}% across ${J.scoredFeatureCount} of ${features.length} features. Device and real-world checklist records: ${J.codeVsHuman.overall.humanTestingDone}%. The report below is dated history.</p></aside><!--/CURRENT-EVIDENCE-->`;
 const progressOut = progressBefore.includes('<!--CURRENT-EVIDENCE-->')
   ? progressBefore.replace(/<!--CURRENT-EVIDENCE-->[\s\S]*?<!--\/CURRENT-EVIDENCE-->/, () => currentProgress)
   : progressBefore.replace(/(<main\b[^>]*>)/, (_, tag) => tag + '\n' + currentProgress);

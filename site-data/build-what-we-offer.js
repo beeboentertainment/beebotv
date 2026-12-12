@@ -200,7 +200,7 @@ function percentBlock(headingTag) {
 <p class="wwo-big"><strong>${o.pctAvailable}%</strong> of the ${o.listed} features we list are <em>Available</em>, <strong>${o.pctAvailableOrBeta}%</strong> are Available or Beta.</p>
 ${codeStatusBlock(h === 'h2' ? 'h3' : 'h4')}
 <p><a href="release-evidence.html#checklist-scores">See the latest test checklist scores, with build numbers and dates.</a></p>
-<p>The <a href="release-evidence.html#features">earlier weighted snapshot</a> from ${esc(ts.updatedEastern)} averaged <strong>${ts.overallAveragePercent}%</strong> across ${ts.scoredFeatureCount} features (${ts.featureCount} are listed; ${ts.featureCount - ts.scoredFeatureCount} retired, switched-off or not-submitted rows are not counted) using four evidence checks (${esc(WEIGHT_TEXT)}); a feature shows 100% when every check listed for it has a Pass as its newest result. The table’s last column averages the weighted scores of features that appear on both lists.</p>
+<p>The <a href="release-evidence.html#features">earlier weighted snapshot</a> from ${esc(ts.updatedEastern)} averaged <strong>${ts.overallAveragePercent}%</strong> across ${ts.scoredFeatureCount} features (${ts.featureCount} are listed; ${ts.featureCount - ts.scoredFeatureCount} retired, switched-off or not-submitted rows are not counted) using four evidence checks (${esc(WEIGHT_TEXT)}); a full score requires dated passes with recorded builds for all listed checks and no open issues or lower limits. The table’s last column averages the weighted scores of features that appear on both lists.</p>
 <p>By status: ${o.byStatus.Available} Available, ${o.byStatus.Beta} Beta, ${o.byStatus['In development']} In development, ${o.byStatus.Planned} Planned.</p>
 <p class="wwo-fine"><strong>How to read this.</strong> These percentages are share-of-list counts, not a promise or an audit. Every feature we list counts once, whether it is big or small, so a long list of small Beta items can move the number as much as one big feature. Features that were dropped or retired, and ideas, are not counted. Available means it is in a current download and a person has run its main use on a real device or PC. Beta means it is in a download or switchable today but is new, tested only by automatic tests, or had real problems. In development means it is being built, switched off, not in a download, or never tried on the real equipment it needs. Planned means intended, not built. The data file is <a href="site-data/what-we-offer.json">site-data/what-we-offer.json</a>; a script calculates the label counts from it and reads the testing numbers from <a href="testing-status.json">testing-status.json</a>.</p>
 <div class="wwo-tablewrap"><table class="wwo-table wwo-table-pct"><thead><tr><th scope="col">Area</th><th scope="col">Listed</th><th scope="col">Available</th><th scope="col">Available or Beta</th><th scope="col">Testing evidence page, average of matched features</th></tr></thead><tbody>
@@ -226,7 +226,7 @@ function codeStatusBlock(tag) {
    so it always matches the full section on the testing evidence page. */
 function platformCallout(tag) {
   if (!ppResult) return '';
-  const items = ppResult.platforms.map((c) => `<li><strong>${esc(c.name)}:</strong> ${c.ready.length} of ${c.stats.total} features Ready (100%), ${c.almost.length} almost there (90 to 98%), ${c.building.length} earlier on (below 90%).</li>`).join('');
+  const items = ppResult.platforms.map((c) => `<li><strong>${esc(c.name)}:</strong> ${c.ready.length} of ${c.stats.total} features Ready (100%), ${c.almost.length} almost there (90 to 99%), ${c.building.length} earlier on (below 90%).</li>`).join('');
   return `<aside class="wwo-platforms" aria-labelledby="wwo-platforms-title"><${tag} id="wwo-platforms-title">${esc(ts.platformProgress.title)}</${tag}><ul>${items}</ul><p>Both apps are still in testing, and the Android app is a test download that is not on Google Play yet. <a href="release-evidence.html#platform-progress">See, for each app, what is done and what is still needed</a>.</p></aside>`;
 }
 
@@ -237,7 +237,7 @@ function whoBlock() {
 
 function featureLine(f) {
   const pct = f.ts ? tsByName.get(f.ts).percentComplete : null;
-  return `<li>${esc(f.name)} ${chip(f.status)}${f.ts ? (pct === 100 ? ' <span class="wwo-test">100% Ready (Nick confirmed; limits are on the full page)</span>' : ` <span class="wwo-test">${tsInfo(f).split(' on the')[0]} tested</span>`) : ''}</li>`;
+  return `<li>${esc(f.name)} ${chip(f.status)}${f.ts ? (pct === 100 ? ' <span class="wwo-test">100% of listed checks passed, with no open issues</span>' : ` <span class="wwo-test">${tsInfo(f).split(' on the')[0]} tested</span>`) : ''}</li>`;
 }
 
 function homeBody() {

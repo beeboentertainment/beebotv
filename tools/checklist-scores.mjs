@@ -3,7 +3,7 @@ import progress from '../site-data/progress-score.js';
 const PASS = 'Pass';
 const RESULTS = new Set([PASS, 'Fail', 'Blocked', 'Partial', 'Pending']);
 const SCORED = new Set(['android-phone', 'windows', 'chrome', 'google-tv']);
-const BUILD = /^(?:\d+\.\d+(?:\.\d+|\/\d+)|Build unrecorded)$/;
+const BUILD = /^(?:\d+\.\d+(?:\.\d+|\/\d+)|Build unrecorded|Website build unknown)$/;
 const DATE = /^[A-Z][a-z]{2} \d{1,2}, \d{4}$/;
 
 // Both views use the score from the same reducer as the progress bar.
@@ -13,14 +13,18 @@ export function listedScore(feature, scoring) {
   const parts = [`Feature score <strong>${score}%</strong>.`];
   if (progress.breakingIssues(feature)) parts.push(`A known problem caps the score at ${scoring.openIssuesCap}%.`);
   if (Number.isInteger(feature.percentCap) && feature.percentCap < 100) parts.push(`This feature has a separate limit of ${feature.percentCap}%.`);
-  if (score === 100 && feature.openIssues) {
+  if (feature.openIssues && !progress.breakingIssues(feature)) {
     parts.push(feature.openIssues === 1 ? 'One minor open issue remains.' : 'Minor open issues remain.');
-    parts.push('The recorded passes do not confirm that these problems are fixed on the current build.');
+    parts.push('Full credit requires resolving all open issues.');
+  }
+  if (feature.listedChecks?.some(c => c.build === 'Website build unknown')) {
+    parts.push('The website build for these checks is unknown.');
   }
   return parts.join(' ');
 }
 
 export function listedBuildLabel(build) {
+  if (build === 'Website build unknown') return 'website build unknown';
   return build === 'Build unrecorded' ? 'build not recorded' : 'build ' + build;
 }
 
@@ -60,7 +64,7 @@ export function checklistSummary(data) {
 }
 
 export function checklistMarkup(data, summary, esc) {
-  const passRecord = ({build, date}) => `${esc(build)} · ${esc(date)}`;
+  const passRecord = ({build, date}) => `${esc(build === 'Website build unknown' ? listedBuildLabel(build) : build)} · ${esc(date)}`;
   const checkRow = check => {
     const record = check.result === PASS ? passRecord(check) : esc(check.date || '');
     const earlier = check.earlierPass ? ` Earlier pass: ${passRecord(check.earlierPass)}.` : '';
@@ -78,7 +82,7 @@ export function checklistMarkup(data, summary, esc) {
 <span class="evidence-kicker">Checklist updated <time>${esc(data.updatedEastern)}</time></span>
 <h2 id="checklist-scores-title">Latest test checklist scores</h2>
 <p><strong>${summary.headline}</strong> across Android phone, Windows app, Chrome player and Google TV. Results counted through ${esc(data.countedThroughEastern)}.</p>
-<p>Each score uses the newest conclusive result for each listed check across the builds we tested. A failed check stays open until it passes. A blocked, partial or unrun attempt adds no pass. A 100% feature score requires a pass for every listed check, no later failure and no breaking issue or lower score limit. Older build results describe the builds and test setups shown; a build label is the app version that was tested, which can be a test build that is not public yet. One check that Nick deferred (captions on a TV) is left out of the lists.</p>
+<p>Each score uses the newest conclusive result for each listed check across the builds we tested. A failed check stays open until it passes. A blocked, partial or unrun attempt adds no pass. A 100% feature score requires a dated pass with a recorded build for each listed check, no later failure, no open issues and no lower score limit. Older build results describe the builds and test setups shown; a build label is the app version that was tested, which can be a test build that is not public yet. One check that Nick deferred (captions on a TV) is left out of the lists.</p>
 <p>Some website checks in the Windows and Chrome lists have no recorded website build. The browser version does not identify the website build. Earlier dated passes with a recorded build are shown where available. Android Auto and other TV checks are listed separately from the four-platform total.</p>
 ${platformRows}
 </section><!--/CHECKLIST-SCORES-->`;

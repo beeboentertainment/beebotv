@@ -26,7 +26,7 @@ assert.equal(P.percentFor({checks},d.scoring),99);
  assert.equal(P.percentFor({checks,listedChecks:[]},sc),99,'an empty list cannot reach 100');
  assert.equal(P.percentFor({checks,listedChecks:[pass(1)],openIssues:1},sc),90,'an open issue (breaking by default) caps even when every listed check passed');
  assert.equal(P.percentFor({checks,listedChecks:[pass(1)],openIssues:2,openIssuesMinor:1},sc),90,'one breaking issue left still caps');
- assert.equal(P.percentFor({checks,listedChecks:[pass(1)],openIssues:2,openIssuesMinor:2},sc),100,'minor issues do not cap');
+ assert.equal(P.percentFor({checks,listedChecks:[pass(1)],openIssues:2,openIssuesMinor:2},sc),99,'minor issues prevent full credit but preserve the four evidence steps');
  assert.equal(P.percentFor({checks,openIssues:3,openIssuesMinor:3},sc),99,'minor issues do not cap the evidence steps either');
  assert.equal(P.percentFor({checks,listedChecks:[pass(1)],percentCap:98},sc),98,'an explicit record limit still applies');
  assert.equal(P.labelFor(100,sc).text,'Every listed check passed');
@@ -35,7 +35,7 @@ assert.equal(P.percentFor({checks},d.scoring),99);
  const bad2=JSON.parse(JSON.stringify(d)); bad2.features[0].listedChecks=[{id:'1',name:'x',result:'Pass'}];
  assert.ok(P.problems(bad2).some(x=>/no build and date/.test(x)),'a listed pass needs its build and date');
  for(const f of d.features) for(const c of f.listedChecks||[]) if(c.result==='Pass') assert.ok(c.build&&c.date,'pass has build and date: '+f.name+' '+c.id);
- for(const f of d.features) if(f.percentComplete===100) assert.ok(P.allListedPass(f)&&!P.breakingIssues(f),'100 needs all listed passes and no breaking issue: '+f.name);
+ for(const f of d.features) if(f.percentComplete===100) assert.ok(P.eligibleForFullScore(f)&&!f.openIssues,'100 needs recorded passes and no open issue: '+f.name);
 }
 // Emulator step (98) and the "Fixed in next update" tag.
 {
@@ -167,7 +167,7 @@ if(d.checksConfirmed){
   const list=d.features.filter(f=>f.group===p.group && !/^Retired/i.test(f.status||'') && !P.isExcluded(f));
   const n={ready:0,almost:0,building:0}; for(const f of list) n[tierOf(f.percentComplete)]++;
   const total=list.length, is=k=>k===1?'is':'are';
-  const sentence=p.name+': '+n.ready+' of '+total+' features '+is(n.ready)+' at 100% (every listed check passed); '+n.almost+' more '+is(n.almost)+' almost there (90 to 98%); '+n.building+' '+is(n.building)+' earlier on (below 90%).';
+  const sentence=p.name+': '+n.ready+' of '+total+' features '+is(n.ready)+' at 100% (every listed check passed); '+n.almost+' more '+is(n.almost)+' almost there (90 to 99%); '+n.building+' '+is(n.building)+' earlier on (below 90%).';
   assert.ok(pb.includes('<p class="pp-sentence"><strong>'+sentence+'</strong></p>'),'sentence counts equal the data for '+p.name+': '+sentence);
   assert.ok(pb.includes('aria-label="'+p.name+': '+n.ready+' Ready, '+n.almost+' almost there, '+n.building+' earlier on, out of '+total+' features."'),'bar aria-label for '+p.name);
   const card=pb.slice(pb.indexOf('id="platform-'+p.id+'"'));

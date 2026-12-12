@@ -6,11 +6,9 @@
  *   openIssues   whole number, default 0. Known errors that are still open.
  *   openIssuesMinor  optional whole number, at most openIssues, default 0. How many of those open issues are MINOR (they do not
  *                break the feature). Only an open issue that breaks the feature caps the score (scoring.openIssuesCap, 90), so
- *                a feature with an open breaking issue can never reach 99. Nick, Dec 8, 2026: a minor issue does not cap.
- *   listedChecks optional list of { id, name, result, build, date }: the checks listed for this feature (site-data/feature-check-map.json,
- *                from site-data/checklist-scores.json). Result is Pass, Fail, Blocked or Pending. A Pass needs its build and date.
- *                Nick, Dec 8, 2026: a feature shows 100% when every listed check's newest result is a Pass (any build, no Fail
- *                since) and no breaking issue is open. Nick's separate "Ready to call Available" tick is no longer required.
+ *                minor issues block full credit without changing the weighted steps.
+ *   listedChecks optional dated check results. A full score needs a nonempty list of
+ *                passes, all with recorded builds and dates, and no open issues.
  *   nextUpdate   optional { emulatorPassed, date, evidence }: newest main code passed on the emulator / test PC.
  *                Shows a tag only; never changes the percent. Cleared on release day.
  *   scoreExcluded optional { label, note }. Nick, Dec 11, 2026: a feature that is retired, switched off or not submitted is not offered, so it is
@@ -53,6 +51,18 @@
     return Array.isArray(list) && list.length > 0 && list.every((c) => c && c.result === 'Pass');
   }
 
+  // Checklist completion, eligibility for full credit and the lower evidence steps
+  // are distinct. An unknown build is a real historical gap, not a version number.
+  function qualifiesForListedScore(feature) {
+    return !isExcluded(feature) && (feature.openIssues ?? 0) === 0 &&
+      allListedPass(feature) && feature.listedChecks.every(c =>
+        /^\d+\.\d+(?:\.\d+|\/\d+)$/.test(c.build) && /^[A-Z][a-z]{2} \d{1,2}, \d{4}$/.test(c.date));
+  }
+
+  function eligibleForFullScore(feature) {
+    return qualifiesForListedScore(feature) && (feature.percentCap === undefined || feature.percentCap >= 100);
+  }
+
   // The Real device tick only counts for the 98 step when a dated PASS on a real (non-emulator) device with a PUBLIC (published) build is recorded in the
   // feature's own device or owner tests. A tick with no such record gets no new credit (it keeps what it had).
   function hasRealDevicePass(feature) {
@@ -65,23 +75,19 @@
     const checks = feature.checks || {};
     let p = 0;
     for (const name of Object.keys(weights)) if (checks[name] === true) p += weights[name];
-    // Emulator step (added Nov 12, 2026): Built + Automated tests + a recorded emulator (Android) or test-PC
-    // (Windows / browser) pass of the PUBLIC build lifts the score to 98. A pass on a real phone (the existing Real device tick, rule
-    // unchanged, plus a recorded PASS on a real device) also counts for this step. Only rows with no open known problem get the step;
-    // a row with openIssues above 0 keeps its plain added-up score (the 90 cap still applies), so an emulator pass is never ranked above a real-device pass. It is a
-    // floor, never a deduction; Real-world check on top still gives 99.
+    // A minor issue blocks 100 but does not remove an earned 98 or 99.
     const em = scoring.emulator;
-    const noOpenIssues = breakingIssues(feature) === 0;
-    if (em && noOpenIssues && (checks[em.check] === true || (checks['Real device'] === true && hasRealDevicePass(feature))) && checks.Built === true && checks['Automated tests'] === true) p = Math.max(p, em.percent);
+    const noBreakingIssues = breakingIssues(feature) === 0;
+    if (em && noBreakingIssues && (checks[em.check] === true || (checks['Real device'] === true && hasRealDevicePass(feature))) && checks.Built === true && checks['Automated tests'] === true) p = Math.max(p, em.percent);
     if (breakingIssues(feature) > 0) p = Math.min(p, scoring.openIssuesCap);
-    // 100 (Nick, Dec 8, 2026): every listed check's newest result is a Pass and nothing that breaks the feature is open.
-    if (allListedPass(feature) && breakingIssues(feature) === 0) p = scoring.readyPercent;
+    // Apply the explicit limit after awarding the listed-check step.
+    if (qualifiesForListedScore(feature)) p = scoring.readyPercent;
     if (wholeNumber(feature.percentCap)) p = Math.min(p, feature.percentCap);
     return p;
   }
 
   // Label shown beside the bar. Only 99 and 100 get a special label; everything else shows its colour tier.
-  // 100 = every listed check passed; 99 = the four evidence steps are done but not every listed check has passed yet.
+  // 99 can also reflect an issue or a separate score limit after all listed checks passed.
   function labelFor(percent, scoring) {
     if (percent >= scoring.readyPercent) return { id: 'ready', text: scoring.readyLabel };
     if (percent === scoring.waitingPercent) return { id: 'waiting', text: scoring.waitingLabel };
@@ -164,6 +170,7 @@
         });
       }
       if (f.percentComplete === 100 && !allListedPass(f)) out.push(`${f.name}: 100% needs every listed check to be a Pass`);
+      if (f.percentComplete === 100 && !eligibleForFullScore(f)) out.push(`${f.name}: full score needs dated builds, no open issue and no lower limit`);
       if (f.scoreExcluded !== undefined && !isExcluded(f)) out.push(`${f.name}: scoreExcluded must be { label, note } with both filled in`);
       if (f.percentCap !== undefined && !wholeNumber(f.percentCap)) out.push(`${f.name}: percentCap must be a whole number, 0 or more`);
       if (f.percentCap !== undefined && !f.scoreNote) out.push(`${f.name}: percentCap needs a scoreNote that explains it`);
@@ -183,5 +190,5 @@
     return out;
   }
 
-  return { isExcluded, scoredFeatures, breakingIssues, allListedPass, percentFor, labelFor, stepLabel, hasRealDevicePass, nextUpdateTag, tierFor, average, recompute, problems };
+  return { isExcluded, scoredFeatures, breakingIssues, allListedPass, eligibleForFullScore, percentFor, labelFor, stepLabel, hasRealDevicePass, nextUpdateTag, tierFor, average, recompute, problems };
 });

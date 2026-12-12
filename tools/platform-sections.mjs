@@ -19,7 +19,7 @@ export function platformProgressHtml(J, { esc, featureId, iso, requireStamp }) {
     const seg = (cls, n, label) => (n ? `<span class="pp-seg ${cls}" style="flex-grow:${n}" title="${esc(label)}: ${n}"></span>` : '');
     const aria = `${c.name}: ${c.ready.length} Ready, ${c.almost.length} almost there, ${c.building.length} earlier on, out of ${total} features.`;
     const bar = `<div class="pp-bar" role="img" aria-label="${esc(aria)}">${seg('pp-ready', c.ready.length, 'Ready')}${seg('pp-almost', c.almost.length, 'Almost there')}${seg('pp-building', c.building.length, 'Earlier on')}</div>`;
-    const legend = `<ul class="pp-legend"><li><span class="pp-sw pp-ready" aria-hidden="true"></span><strong>${c.ready.length}</strong> Ready (100%)</li><li><span class="pp-sw pp-almost" aria-hidden="true"></span><strong>${c.almost.length}</strong> Almost there (90 to 98%)</li><li><span class="pp-sw pp-building" aria-hidden="true"></span><strong>${c.building.length}</strong> Earlier on (below 90%)</li></ul>`;
+    const legend = `<ul class="pp-legend"><li><span class="pp-sw pp-ready" aria-hidden="true"></span><strong>${c.ready.length}</strong> Ready (100%)</li><li><span class="pp-sw pp-almost" aria-hidden="true"></span><strong>${c.almost.length}</strong> Almost there (90 to 99%)</li><li><span class="pp-sw pp-building" aria-hidden="true"></span><strong>${c.building.length}</strong> Earlier on (below 90%)</li></ul>`;
     const done = c.ready.length
       ? `<ul class="pp-list">${c.ready.map((f) => `<li>${link(f)} <span class="pp-pct">100%</span></li>`).join('')}</ul>`
       : '<p>None yet.</p>';
