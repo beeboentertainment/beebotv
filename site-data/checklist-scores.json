@@ -1,6 +1,6 @@
 {
-  "updatedEastern": "Dec 11, 2026, 6:17 PM Eastern",
-  "countedThroughEastern": "Dec 11, 2026, 6:11 PM Eastern",
+  "updatedEastern": "Dec 12, 2026, 5:43 PM Eastern",
+  "countedThroughEastern": "Dec 12, 2026, 5:30 PM Eastern",
   "platforms": [
     {
       "id": "android-phone",
@@ -109,8 +109,13 @@
               "id": "162",
               "name": "Phone movie/show search, genre/sort and A-Z browse",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Nov 30, 2026"
+              "build": "2.07/180",
+              "date": "Dec 12, 2026",
+              "earlierPass": {
+                "build": "2.01/174",
+                "date": "Nov 30, 2026"
+              },
+              "scope": "Pixel 3 and Galaxy S24 separated films from shows in search and supported genre filters, sorting and letter jumps."
             },
             {
               "id": "313",
@@ -153,7 +158,7 @@
               "name": "Guest clock resync after Campsite seek",
               "result": "Fail",
               "date": "Dec 2, 2026",
-              "scope": "A later attempt was blocked."
+              "scope": "A later attempt was blocked. Dec 12, 2026. In a simulation with the Android 2.09 guest player code, overlapping replies with identical host timestamps briefly reversed a seek in 6 of 8 runs. All 8 runs with timestamps one millisecond apart passed. This was not a two-phone test."
             },
             {
               "id": "618",
@@ -239,7 +244,7 @@
               "result": "Blocked",
               "build": "2.05/178",
               "date": "Dec 10, 2026",
-              "scope": "Pixel 3 casting to a Google TV on the public Android 2.05 (build 178), 10:12 PM Eastern: the cast worked, but the cast controls showed no TV volume slider and the TV stayed at volume 25 (it reports fixed volume). An audible change cannot be judged without a listener."
+              "scope": "Pixel 3 casting to a Google TV on the public Android 2.05 (build 178), 10:12 PM Eastern: the cast worked, but the cast controls showed no TV volume slider and the TV stayed at volume 25 (it reports fixed volume). An audible change cannot be judged without a listener. On Dec 12, 2026 a Galaxy S9+ on Android 2.07 (build 180) directed the viewer to the TV remote. In-app volume and mute remained untested."
             },
             {
               "id": "132",
@@ -280,8 +285,9 @@
               "id": "318",
               "name": "Away Music Cast reaches the selected local TV",
               "result": "Fail",
-              "date": "Nov 26, 2026",
-              "scope": "A later attempt was blocked."
+              "date": "Dec 12, 2026",
+              "scope": "Android 2.09 (build 182), tested before release. On a Galaxy S24 Ultra, choosing the TV before starting music failed. The app reported an away connection and said playback would stay on the phone. The TV showed the Cast icon. The notice disappeared quickly. Starting music first gave an inconclusive result. The phone advanced to the next track while the TV showed the receiver without visible music progress. Both Stop actions disconnected and returned the TV to its prior screen. The audio source and exact connection route were unverified. Earlier failure on Nov 26, 2026. A later attempt was blocked.",
+              "build": "2.09/182"
             },
             {
               "id": "319",
@@ -492,8 +498,13 @@
               "id": "36",
               "name": "Bingo gives no hint that Card 2 exists when the phone is sideways. Landscape card count fixed in 5e048093b. Retest with both cards.",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Nov 30, 2026"
+              "build": "2.07/180",
+              "date": "Dec 12, 2026",
+              "earlierPass": {
+                "build": "2.01/174",
+                "date": "Nov 30, 2026"
+              },
+              "scope": "Galaxy S9+ in landscape showed the card count and both Classic Bingo cards after a swipe and scrolling."
             },
             {
               "id": "37",
@@ -518,8 +529,13 @@
               "id": "44",
               "name": "Checkers and Reversi: keyboard focus can look like a move hint. Focus vs. legal-move styling is in 7cce8996c. Retest both boards.",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Dec 2, 2026"
+              "build": "2.07/180",
+              "date": "Dec 12, 2026",
+              "earlierPass": {
+                "build": "2.01/174",
+                "date": "Dec 2, 2026"
+              },
+              "scope": "Keyboard focus was distinct from legal moves in Checkers on a Galaxy S24 and Reversi on a Galaxy S9+."
             },
             {
               "id": "45",
@@ -532,8 +548,13 @@
               "id": "86",
               "name": "Checkers board contrast and distinct focus from legal move hints",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Nov 30, 2026"
+              "build": "2.07/180",
+              "date": "Dec 12, 2026",
+              "earlierPass": {
+                "build": "2.01/174",
+                "date": "Nov 30, 2026"
+              },
+              "scope": "Galaxy S24 showed a clear Checkers grid with visible legal moves."
             },
             {
               "id": "87",
@@ -547,19 +568,24 @@
               "name": "Patience never shows null and board fits viewport",
               "result": "Pass",
               "earlierPass": {
-                "build": "2.01/174",
-                "date": "Nov 30, 2026"
+                "build": "2.03/176",
+                "date": "Dec 10, 2026"
               },
-              "build": "2.03/176",
-              "date": "Dec 10, 2026",
-              "scope": "Pixel 3 on the public Android 2.03 (build 176), 9:26 AM Eastern: the Patience board fits the width and the status line read \"0:00 Moves 0 Score 0\", then \"0:02 Moves 2 Score 0\" after two draws, with no \"null\". A full game and other screen sizes were not run."
+              "build": "2.07/180",
+              "date": "Dec 12, 2026",
+              "scope": "Galaxy S9+ reopened a landscape game with all seven columns, controls and move count visible. Earlier record. Pixel 3 on the public Android 2.03 (build 176), 9:26 AM Eastern: the Patience board fits the width and the status line read \"0:00 Moves 0 Score 0\", then \"0:02 Moves 2 Score 0\" after two draws, with no \"null\". A full game and other screen sizes were not run. An earlier pass on 2.01/174 was recorded on Nov 30, 2026."
             },
             {
               "id": "89",
               "name": "Snakes and Ladders reaches square 100 and resolves the winner",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Nov 30, 2026"
+              "build": "2.07/180",
+              "date": "Dec 12, 2026",
+              "earlierPass": {
+                "build": "2.01/174",
+                "date": "Nov 30, 2026"
+              },
+              "scope": "Galaxy S24 climbed a ladder to 100 and showed the win. Overshooting was not tested."
             },
             {
               "id": "90",
@@ -579,8 +605,13 @@
               "id": "92",
               "name": "Reversi keeps the board stable and focus distinct",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Nov 30, 2026"
+              "build": "2.07/180",
+              "date": "Dec 12, 2026",
+              "earlierPass": {
+                "build": "2.01/174",
+                "date": "Nov 30, 2026"
+              },
+              "scope": "Galaxy S9+ kept the Reversi board steady during a move and reply. Keyboard focus and legal moves had distinct outlines."
             },
             {
               "id": "93",
@@ -606,8 +637,13 @@
               "id": "96",
               "name": "Songbook text contrast in the actual installed UI",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Nov 30, 2026"
+              "build": "2.07/180",
+              "date": "Dec 12, 2026",
+              "earlierPass": {
+                "build": "2.01/174",
+                "date": "Nov 30, 2026"
+              },
+              "scope": "The current line and controls were legible in Songbook on a Galaxy S9+ in campfire mode."
             },
             {
               "id": "97",
@@ -621,19 +657,24 @@
               "name": "Car Bingo keeps full words within squares",
               "result": "Pass",
               "earlierPass": {
-                "build": "2.01/174",
-                "date": "Nov 30, 2026"
+                "build": "2.03/176",
+                "date": "Dec 10, 2026"
               },
-              "build": "2.03/176",
-              "date": "Dec 10, 2026",
-              "scope": "Pixel 3 on the public Android 2.03 (build 176), 9:26 AM Eastern, default text size: License plates and Out the window squares kept every word whole (wrapped on spaces only). Larger text sizes were not run."
+              "build": "2.07/180",
+              "date": "Dec 12, 2026",
+              "scope": "Galaxy S24 kept words intact on the five-by-five board against the computer. Earlier record. Pixel 3 on the public Android 2.03 (build 176), 9:26 AM Eastern, default text size: License plates and Out the window squares kept every word whole (wrapped on spaces only). Larger text sizes were not run. An earlier pass on 2.01/174 was recorded on Nov 30, 2026."
             },
             {
               "id": "149",
               "name": "Wrapped Songbook lyrics have enough line spacing",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Nov 30, 2026"
+              "build": "2.07/180",
+              "date": "Dec 12, 2026",
+              "earlierPass": {
+                "build": "2.01/174",
+                "date": "Nov 30, 2026"
+              },
+              "scope": "On a Galaxy S9+, wrapped lyrics and the group label stayed separate as the reader advanced four lines."
             },
             {
               "id": "154",
@@ -653,8 +694,13 @@
               "id": "159",
               "name": "Sea Battle displays immediate shot feedback",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Nov 30, 2026"
+              "build": "2.07/180",
+              "date": "Dec 12, 2026",
+              "earlierPass": {
+                "build": "2.01/174",
+                "date": "Nov 30, 2026"
+              },
+              "scope": "Galaxy S24 Ultra showed a miss immediately. Ending the match by hand incorrectly showed a defeat. Android 2.09 (build 182) showed the correct stopped message on a repeat test. Sound was not checked."
             },
             {
               "id": "621",
@@ -856,8 +902,13 @@
               "id": "116",
               "name": "Music, film takeover, then Home shows a paused Resume strip at saved position",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Nov 30, 2026"
+              "build": "2.07/180",
+              "date": "Dec 12, 2026",
+              "earlierPass": {
+                "build": "2.01/174",
+                "date": "Nov 30, 2026"
+              },
+              "scope": "Galaxy S24 Ultra showed Resume after the film closed and resumed the song near 19 seconds. A separate Pixel 3 test on Android 2.09 (build 182) found that the search keyboard covered Pause. That test did not repeat the film handoff."
             },
             {
               "id": "117",
@@ -919,8 +970,13 @@
               "id": "161",
               "name": "Pixel 3 starts, loads Home and plays a film",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Nov 30, 2026"
+              "build": "2.07/180",
+              "date": "Dec 12, 2026",
+              "earlierPass": {
+                "build": "2.01/174",
+                "date": "Nov 30, 2026"
+              },
+              "scope": "Pixel 3 reopened Home from the launcher and resumed a film. This was a warm start. Sound was not checked."
             },
             {
               "id": "336",
@@ -1080,8 +1136,13 @@
               "id": "30",
               "name": "Up next and Playback finished never overlap at natural end",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Nov 30, 2026"
+              "build": "2.07/180",
+              "date": "Dec 12, 2026",
+              "earlierPass": {
+                "build": "2.01/174",
+                "date": "Nov 30, 2026"
+              },
+              "scope": "Galaxy S24 Ultra showed Up next alone at one episode ending and Playback finished alone at the last ending."
             },
             {
               "id": "39",
@@ -1115,8 +1176,13 @@
               "id": "66",
               "name": "Landscape after returning from PiP",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Nov 30, 2026"
+              "build": "2.07/180",
+              "date": "Dec 12, 2026",
+              "earlierPass": {
+                "build": "2.01/174",
+                "date": "Nov 30, 2026"
+              },
+              "scope": "Galaxy S9+ returned from active picture-in-picture to landscape with the film advancing. Paused picture-in-picture remains unverified."
             },
             {
               "id": "67",
@@ -1129,9 +1195,13 @@
               "id": "68",
               "name": "Subtitles after seek",
               "result": "Pass",
-              "build": "2.02/175",
-              "date": "Dec 9, 2026",
-              "scope": "Pixel 3 on Android 2.02 (build 175): a 6-minute test film with English subtitles (one cue every 5 seconds). After 4 seeks forward and back, the cue shown matched the player clock each time, with no stale line. Each seek re-buffered first; one took about 14 seconds to resume."
+              "build": "2.07/180",
+              "date": "Dec 12, 2026",
+              "scope": "Galaxy S9+ showed English cues matching the film clock after forward and backward seeks. Earlier record. Pixel 3 on Android 2.02 (build 175): a 6-minute test film with English subtitles (one cue every 5 seconds). After 4 seeks forward and back, the cue shown matched the player clock each time, with no stale line. Each seek re-buffered first; one took about 14 seconds to resume.",
+              "earlierPass": {
+                "build": "2.02/175",
+                "date": "Dec 9, 2026"
+              }
             },
             {
               "id": "69",
@@ -1174,9 +1244,13 @@
               "id": "523",
               "name": "Phone Home: Continue watching resumes mid-film",
               "result": "Pass",
-              "build": "2.02/175",
-              "date": "Dec 9, 2026",
-              "scope": "Galaxy S24 on Android 2.02 (build 175): the Continue watching card (30%) started at about 0:54, not 0:00; after leaving at 1:32 it showed first at 77%; a later card from 33% resumed at 0:40 within a second, with no Resume box."
+              "build": "2.09/182",
+              "date": "Dec 12, 2026",
+              "scope": "Galaxy S24 Ultra on the pre-release build resumed a film at 4:05 of 10:34 from 38% and advanced to 40%. This covers that entry only. Earlier record. Galaxy S24 on Android 2.02 (build 175): the Continue watching card (30%) started at about 0:54, not 0:00; after leaving at 1:32 it showed first at 77%; a later card from 33% resumed at 0:40 within a second, with no Resume box.",
+              "earlierPass": {
+                "build": "2.02/175",
+                "date": "Dec 9, 2026"
+              }
             },
             {
               "id": "524",
@@ -1448,8 +1522,13 @@
               "id": "166",
               "name": "Phone Add a video and Upload requests screens open",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Nov 30, 2026"
+              "build": "2.07/180",
+              "date": "Dec 12, 2026",
+              "earlierPass": {
+                "build": "2.01/174",
+                "date": "Nov 30, 2026"
+              },
+              "scope": "Pixel 3 opened the video chooser options and empty Upload requests screen. No file was uploaded."
             }
           ]
         },
