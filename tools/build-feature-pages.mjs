@@ -1,4 +1,4 @@
-import { listedIssue, listedScore } from './checklist-scores.mjs';
+import { listedBuildLabel, listedIssue, listedScore } from './checklist-scores.mjs';
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,7 +18,7 @@ function listedChecksSection(f) {
   if (!list.length) return '<section><h2>Listed checks</h2><p>' + listedScore(f, data.scoring) + ' No checks are listed for this feature yet.</p></section>';
   const pass = list.filter(c => c.result === 'Pass').length;
   const words = { Fail: 'Failed, still open', Blocked: 'Not run: blocked', Pending: 'No conclusive result' };
-  const items = list.map(c => `<li><strong>${c.result === 'Pass' ? 'Pass' : esc(words[c.result] || c.result)}</strong> — ${esc(c.name)}${c.result === 'Pass' ? ` (build ${esc(c.build)}, ${esc(c.date)})` : c.date ? ` (${esc(c.date)})` : ''}${listedIssue(f, c, esc)}</li>`).join('');
+  const items = list.map(c => `<li><strong>${c.result === 'Pass' ? 'Pass' : esc(words[c.result] || c.result)}</strong> — ${esc(c.name)}${c.result === 'Pass' ? ` (${esc(listedBuildLabel(c.build))}, ${esc(c.date)})` : c.date ? ` (${esc(c.date)})` : ''}${listedIssue(f, c, esc)}</li>`).join('');
   return `<section><h2>Listed checks: ${pass} of ${list.length} passed</h2><p>${listedScore(f, data.scoring)} The build is the app version that was tested, which can be a test build that is not public yet.</p><ul>${items}</ul></section>`;
 }
 export function renderFeature(f, entry) {

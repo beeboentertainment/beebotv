@@ -426,3 +426,42 @@ test('listed score keeps the keyboard failure distinct from album search, album 
     assert.match(line, /2\.01\/174.*Nov 30, 2026.*Dec 12, 2026.*keyboard.*Pause/);
   }
 });
+
+
+test('listed pass provenance distinguishes recorded builds from dated website checks without a build', () => {
+  const games = data.features.find(f => f.name === 'Website and browser games');
+  const missing = games.listedChecks.filter(c => c.result === 'Pass' && c.build === 'Build unrecorded');
+  assert.deepEqual(missing.map(c => c.id), ['511', '572', '573']);
+  const views = f => {
+    const id = featureId(f);
+    const summary = page.split('<tr id="' + id + '"')[1].split('<tr id="')[0];
+    const detail = readFileSync(new URL('../features/' + id + '.html', import.meta.url), 'utf8');
+    return [summary, detail];
+  };
+  for (const html of views(games)) {
+    const section = html.match(/<[^>]+>Listed checks[\s\S]*?<\/ul>/)[0];
+    assert.doesNotMatch(section, /build build/i);
+    assert.equal(section.match(/\(build not recorded, Dec 9, 2026\)/g)?.length, 3);
+    for (const c of missing) {
+      const item = section.split(escape(c.name))[1].split('</li>')[0];
+      assert.ok(item.includes('(build not recorded, ' + c.date + ')'), c.id);
+    }
+  }
+  const music = data.features.find(f => f.name.startsWith('Music on the phone'));
+  for (const html of views(music)) {
+    const item = html.split('Music search, playback, Next, pause, queue and Start radio')[1].split('</li>')[0];
+    assert.match(item, /\(build 2\.01\/174, Nov 30, 2026\)/);
+    assert.doesNotMatch(item, /build not recorded/i);
+  }
+  const banner = page.split('<!--READY-BANNER-->')[1].split('<!--/READY-BANNER-->')[0];
+  const guide = page.split('How the percentage works.</strong>')[1].split('</p>')[0];
+  for (const text of [banner, guide]) {
+    assert.doesNotMatch(text, /build and date of each pass|each pass is shown with its build and date/i);
+    assert.match(text, /build labels where recorded/i);
+  }
+  assert.match(banner, /Website and browser games.*3 passes.*without a recorded build/);
+  const works = readFileSync(new URL('../what-works.html', import.meta.url), 'utf8');
+  assert.doesNotMatch(works.split('<!--WHAT-WORKS-->')[0], /build and date of each pass|on which build, and when/i);
+  const card = works.split('id="works-' + featureId(games) + '"')[1].split('</article>')[0];
+  assert.equal(card.match(/build not recorded, Dec 9, 2026/g)?.length, 3);
+});

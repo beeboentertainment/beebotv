@@ -18,7 +18,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const P = require('../site-data/progress-score.js');
 import { platformProgressHtml, platformMatrixHtml } from './platform-sections.mjs';
-import { checklistMarkup, checklistSummary, listedScore, listedIssue } from './checklist-scores.mjs';
+import { checklistMarkup, checklistSummary, listedBuildLabel, listedScore, listedIssue } from './checklist-scores.mjs';
 import { featureId, activityDirectoryMarkup } from './feature-directory.mjs';
 import { readinessAuditMarkup, validateReadinessAudit } from './readiness-audit.mjs';
 import { renderCards, compactEvidenceLayout, codeEstimate, renderRecentEvidence, knownIssueWording } from './feature-work-snapshot.mjs';
@@ -190,7 +190,7 @@ function listedChecksBlock(f) {
   if (!list.length) return '<div class="th-sec listed-checks"><h4 class="th-h">Listed checks</h4><p>' + listedScore(f, J.scoring) + ' No checks are listed for this feature yet.</p></div>';
   const pass = list.filter(c => c.result === 'Pass').length;
   const words = { Pass: 'Pass', Fail: 'Failed, still open', Blocked: 'Not run: blocked', Pending: 'No conclusive result' };
-  const items = list.map(c => '<li>' + (c.result === 'Pass' ? '<strong>Pass</strong>' : esc(words[c.result] || c.result)) + ' &mdash; ' + esc(c.name) + (c.result === 'Pass' ? ' <span class="lc-when">(build ' + esc(c.build) + ', ' + esc(c.date) + ')</span>' : c.date ? ' <span class="lc-when">(' + esc(c.date) + ')</span>' : '') + listedIssue(f, c, esc) + '</li>').join('');
+  const items = list.map(c => '<li>' + (c.result === 'Pass' ? '<strong>Pass</strong>' : esc(words[c.result] || c.result)) + ' &mdash; ' + esc(c.name) + (c.result === 'Pass' ? ' <span class="lc-when">(' + esc(listedBuildLabel(c.build)) + ', ' + esc(c.date) + ')</span>' : c.date ? ' <span class="lc-when">(' + esc(c.date) + ')</span>' : '') + listedIssue(f, c, esc) + '</li>').join('');
   return '<div class="th-sec listed-checks"><h4 class="th-h">Listed checks (' + pass + ' of ' + list.length + ' passed)</h4><p>' + listedScore(f, J.scoring) + ' The build is the app version that was tested, which can be a test build that is not public yet.</p><ul class="lc-list">' + items + '</ul></div>';
 }
 function testHistory(f, note) {
@@ -215,6 +215,10 @@ function row(f) {
   const ch = isChanged(f);
   const prev = ch && Number.isFinite(f.previousPercent) ? f.previousPercent : null;
   let delta = '', prevTick = '', note = '', badge = '';
+  // Keep the original dated note in the data, but qualify its build claim for missing labels.
+  const changeNote = f.listedChecks?.some(c => c.build === 'Build unrecorded')
+    ? f.changeNote?.replace('with the build and date of each pass shown', 'with pass dates and build labels where recorded')
+    : f.changeNote;
   if (ch) {
     badge = '<span class="upd-badge">Updated</span>';
     if (f.previousPercent === null) delta = '<span class="upd-delta">New row</span>';
@@ -222,10 +226,10 @@ function row(f) {
     else delta = `<span class="upd-delta">details updated (still ${f.percentComplete}%)</span>`;
     if (prev !== null && prev !== f.percentComplete) prevTick = `<b class="bar-prev" style="left:${prev}%" title="Previous: ${prev}%"></b>`;
     const dt = iso(f.changedEastern);
-    note = `<p class="upd-note">${badge} <time${dt ? ` datetime="${dt}"` : ''}>${esc(f.changedEastern)}</time>${f.changeNote ? `<br>${esc(f.changeNote)}` : ''}</p>`;
+    note = `<p class="upd-note">${badge} <time${dt ? ` datetime="${dt}"` : ''}>${esc(f.changedEastern)}</time>${f.changeNote ? `<br>${esc(changeNote)}` : ''}</p>`;
   } else if (markers && f.changedEastern) {
     const dt = iso(f.changedEastern);
-    note = `<p class="upd-note upd-old">Earlier update: <time${dt ? ` datetime="${dt}"` : ''}>${esc(f.changedEastern)}</time>${f.changeNote ? ` &mdash; ${esc(f.changeNote)}` : ''}</p>`;
+    note = `<p class="upd-note upd-old">Earlier update: <time${dt ? ` datetime="${dt}"` : ''}>${esc(f.changedEastern)}</time>${f.changeNote ? ` &mdash; ${esc(changeNote)}` : ''}</p>`;
   }
   const id = esc(featureId(f));
   return `<tr id="${id}" class="feat tier-${t}${f.percentComplete === 99 ? ' is-99' : f.percentComplete === 100 ? ' is-100' : ''}${ch ? ' is-updated' : ''}"><th id="${id}-name" scope="row">${esc(f.name)}${ch ? `<br>${badge}` : ''}</th><td>${esc(f.status)}</td>` +
@@ -252,7 +256,7 @@ const THEAD = '<thead><tr><th scope="col">Feature</th><th scope="col">Status</th
 let sec = `<section class="evidence-section" id="features" aria-labelledby="features-title">
 <span class="evidence-kicker">Weighted snapshot${upd ? ` · ${esc(upd)}` : ''}</span><h2 id="features-title">Readiness scores for all ${features.length} features</h2>
 <p><a href="#checklist-scores">See the latest test checklist scores and dated pass records.</a></p>
-<p><strong>How the percentage works.</strong> ${esc(J.scoring.rule)} The Emulator step (98%) counts only a recorded emulator or test-PC run of the public build; the separate tag &ldquo;Fixed in next update &ndash; emulator passed&rdquo; is about newer, not yet public code and never changes the percentage. Realistic AI checks on real devices may count toward Real-world when the evidence covers actual use. Muted or state-only checks cannot prove behavior they did not judge. Each row shows the build and date of each pass. Passing every listed check can still leave the feature below 100% if a breaking issue or a separate score limit applies.</p>
+<p><strong>How the percentage works.</strong> ${esc(J.scoring.rule.replace('; each pass is shown with its build and date', ''))} The Emulator step (98%) counts only a recorded emulator or test-PC run of the public build; the separate tag &ldquo;Fixed in next update &ndash; emulator passed&rdquo; is about newer, not yet public code and never changes the percentage. Realistic AI checks on real devices may count toward Real-world when the evidence covers actual use. Muted or state-only checks cannot prove behavior they did not judge. Rows show pass dates and build labels where recorded. Passing every listed check can still leave the feature below 100% if a breaking issue or a separate score limit applies.</p>
 `;
 if (markers) {
   sec += `<p class="upd-summary"><span class="upd-badge">Updated</span> <strong>${changedCount} of ${features.length} features changed since the previous update${J.previousUpdatedEastern ? ` (${esc(J.previousUpdatedEastern)})` : ''}.</strong> Highlighted rows (only those changed in this latest update) show the old and new percentage (the small mark on the bar is the old position), what changed in one sentence, and the date and time in Eastern. Older changes stay in each row&rsquo;s notes as &ldquo;Earlier update&rdquo; notes. This temporary marker is shown while testing is under way.</p>\n`;
@@ -417,9 +421,13 @@ else html = html.replace('<section class="evidence-hero"', () => `${stampHtml}\n
 // Gold banner at the very top: how many features are Ready (100%), generated from the data so it can never go stale.
 {
   const ready = features.filter(f => f.percentComplete === 100 && P.allListedPass(f));
-  const list = ready.map(f => `<li><a href="#${featureId(f)}">${esc(f.name)}</a>${f.openIssues ? ' — minor issues still open' : ''}</li>`).join('');
+  const list = ready.map(f => {
+    const missing = f.listedChecks.filter(c => c.build === 'Build unrecorded').length;
+    const gap = missing ? ` — ${missing} ${missing === 1 ? 'pass' : 'passes'} without a recorded build` : '';
+    return `<li><a href="#${featureId(f)}">${esc(f.name)}</a>${gap}${f.openIssues ? ' — minor issues still open' : ''}</li>`;
+  }).join('');
   const bannerHtml = ready.length
-    ? `<!--READY-BANNER--><section class="ready-banner" aria-labelledby="ready-banner-title"><i class="glit" aria-hidden="true"></i><p class="ready-banner-star" aria-hidden="true">&#9733; &#9733; &#9733;</p><h2 id="ready-banner-title">${ready.length} feature${ready.length === 1 ? ' is' : 's are'} 100%: every listed check passed</h2><p>Each one has a Pass as the newest result of every check listed for it, with the build and date of each pass in its row. These scores include earlier builds. Features with open issues still need verification on the current build.</p><ul class="ready-banner-list">${list}</ul></section><!--/READY-BANNER-->`
+    ? `<!--READY-BANNER--><section class="ready-banner" aria-labelledby="ready-banner-title"><i class="glit" aria-hidden="true"></i><p class="ready-banner-star" aria-hidden="true">&#9733; &#9733; &#9733;</p><h2 id="ready-banner-title">${ready.length} feature${ready.length === 1 ? ' is' : 's are'} 100%: every listed check passed</h2><p>Each row shows pass dates and build labels where recorded. These scores include earlier builds. Features with open issues still need verification on the current build.</p><ul class="ready-banner-list">${list}</ul></section><!--/READY-BANNER-->`
     : '<!--READY-BANNER--><!--/READY-BANNER-->';
   if (html.includes('<!--READY-BANNER-->')) html = html.replace(/<!--READY-BANNER-->[\s\S]*?<!--\/READY-BANNER-->/, () => bannerHtml);
   else html = html.replace('<section class="evidence-hero"', () => `${bannerHtml}\n    <section class="evidence-hero"`);

@@ -20,6 +20,10 @@ export function listedScore(feature, scoring) {
   return parts.join(' ');
 }
 
+export function listedBuildLabel(build) {
+  return build === 'Build unrecorded' ? 'build not recorded' : 'build ' + build;
+}
+
 export function listedIssue(feature, check, esc) {
   const issues = feature.issueReview?.breaking || [];
   return issues.filter(i => i.checkId === check.id).map(i => ' <strong>Separate failure.</strong> ' + esc(i.issue)).join('');
@@ -74,8 +78,8 @@ export function checklistMarkup(data, summary, esc) {
 <span class="evidence-kicker">Checklist updated <time>${esc(data.updatedEastern)}</time></span>
 <h2 id="checklist-scores-title">Latest test checklist scores</h2>
 <p><strong>${summary.headline}</strong> across Android phone, Windows app, Chrome player and Google TV. Results counted through ${esc(data.countedThroughEastern)}.</p>
-<p>Each score uses the newest conclusive result for each listed check across the builds we tested. A failed check stays open until it passes. A blocked, partial or unrun attempt adds no pass. A 100% feature score requires a pass for every listed check on a recorded build, no later failure and no breaking issue or lower score limit. Older build results describe the builds and test setups shown; a build label is the app version that was tested, which can be a test build that is not public yet. One check that Nick deferred (captions on a TV) is left out of the lists.</p>
-<p>Some Chrome results were reported without the tested build number. Earlier dated passes with a recorded build are shown where available. Android Auto and other TV checks are listed separately from the four-platform total.</p>
+<p>Each score uses the newest conclusive result for each listed check across the builds we tested. A failed check stays open until it passes. A blocked, partial or unrun attempt adds no pass. A 100% feature score requires a pass for every listed check, no later failure and no breaking issue or lower score limit. Older build results describe the builds and test setups shown; a build label is the app version that was tested, which can be a test build that is not public yet. One check that Nick deferred (captions on a TV) is left out of the lists.</p>
+<p>Some website checks in the Windows and Chrome lists have no recorded website build. The browser version does not identify the website build. Earlier dated passes with a recorded build are shown where available. Android Auto and other TV checks are listed separately from the four-platform total.</p>
 ${platformRows}
 </section><!--/CHECKLIST-SCORES-->`;
 }
