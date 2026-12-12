@@ -936,7 +936,8 @@
               "name": "Music search, playback, Next, pause, queue and Start radio",
               "result": "Pass",
               "build": "2.01/174",
-              "date": "Nov 30, 2026"
+              "date": "Nov 30, 2026",
+              "scope": "The earlier controls check did not specify keeping the keyboard open. Separate test with the keyboard open failed. Dec 12, 2026. On a Pixel 3 in portrait with Android 2.09 (build 182), the search keyboard covered Pause after a song started. Pause worked after the keyboard closed. This failure caps the feature score at 90%."
             },
             {
               "id": "339",

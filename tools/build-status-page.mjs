@@ -18,7 +18,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const P = require('../site-data/progress-score.js');
 import { platformProgressHtml, platformMatrixHtml } from './platform-sections.mjs';
-import { checklistMarkup, checklistSummary } from './checklist-scores.mjs';
+import { checklistMarkup, checklistSummary, listedScore, listedIssue } from './checklist-scores.mjs';
 import { featureId, activityDirectoryMarkup } from './feature-directory.mjs';
 import { readinessAuditMarkup, validateReadinessAudit } from './readiness-audit.mjs';
 import { renderCards, compactEvidenceLayout, codeEstimate, renderRecentEvidence, knownIssueWording } from './feature-work-snapshot.mjs';
@@ -187,11 +187,11 @@ function lastTestedCell(f) {
 // Listed checks (Nick, Dec 8, 2026): the checks behind the 100% rule, each with its newest result, and for a pass its build and date.
 function listedChecksBlock(f) {
   const list = f.listedChecks || [];
-  if (!list.length) return '<div class="th-sec listed-checks"><h4 class="th-h">Listed checks</h4><p>No checks are listed for this feature yet, so it cannot show 100%.</p></div>';
+  if (!list.length) return '<div class="th-sec listed-checks"><h4 class="th-h">Listed checks</h4><p>' + listedScore(f, J.scoring) + ' No checks are listed for this feature yet.</p></div>';
   const pass = list.filter(c => c.result === 'Pass').length;
   const words = { Pass: 'Pass', Fail: 'Failed, still open', Blocked: 'Not run: blocked', Pending: 'No conclusive result' };
-  const items = list.map(c => '<li>' + (c.result === 'Pass' ? '<strong>Pass</strong>' : esc(words[c.result] || c.result)) + ' &mdash; ' + esc(c.name) + (c.result === 'Pass' ? ' <span class="lc-when">(build ' + esc(c.build) + ', ' + esc(c.date) + ')</span>' : c.date ? ' <span class="lc-when">(' + esc(c.date) + ')</span>' : '') + '</li>').join('');
-  return '<div class="th-sec listed-checks"><h4 class="th-h">Listed checks (' + pass + ' of ' + list.length + ' passed)</h4><p>' + (pass === list.length ? 'Every listed check has a Pass as its newest result, so this row shows 100%. This does not mean nothing can fail: it covers only these checks.' : 'The row shows 100% only when every listed check has a Pass as its newest result, on any build.') + ' The build is the app version that was tested, which can be a test build that is not public yet.</p><ul class="lc-list">' + items + '</ul></div>';
+  const items = list.map(c => '<li>' + (c.result === 'Pass' ? '<strong>Pass</strong>' : esc(words[c.result] || c.result)) + ' &mdash; ' + esc(c.name) + (c.result === 'Pass' ? ' <span class="lc-when">(build ' + esc(c.build) + ', ' + esc(c.date) + ')</span>' : c.date ? ' <span class="lc-when">(' + esc(c.date) + ')</span>' : '') + listedIssue(f, c, esc) + '</li>').join('');
+  return '<div class="th-sec listed-checks"><h4 class="th-h">Listed checks (' + pass + ' of ' + list.length + ' passed)</h4><p>' + listedScore(f, J.scoring) + ' The build is the app version that was tested, which can be a test build that is not public yet.</p><ul class="lc-list">' + items + '</ul></div>';
 }
 function testHistory(f, note) {
   const entries = splitHistory(f.lastTested);
@@ -252,7 +252,7 @@ const THEAD = '<thead><tr><th scope="col">Feature</th><th scope="col">Status</th
 let sec = `<section class="evidence-section" id="features" aria-labelledby="features-title">
 <span class="evidence-kicker">Weighted snapshot${upd ? ` · ${esc(upd)}` : ''}</span><h2 id="features-title">Readiness scores for all ${features.length} features</h2>
 <p><a href="#checklist-scores">See the latest test checklist scores and dated pass records.</a></p>
-<p><strong>How the percentage works.</strong> ${esc(J.scoring.rule)} The Emulator step (98%) counts only a recorded emulator or test-PC run of the public build; the separate tag &ldquo;Fixed in next update &ndash; emulator passed&rdquo; is about newer, not yet public code and never changes the percentage. Realistic AI checks on real devices may count toward Real-world when the evidence covers actual use. Muted or state-only checks cannot prove behavior they did not judge. A feature shows 100% when every one of its listed checks has a Pass as its newest result, on any build, with no Fail since; each row lists those checks with the build and date of each pass (the build is the app version that was tested, which can be a test build that is not public yet). An open known issue caps a feature at 90% only when it breaks the feature. Each row lists its limits; all listed checks passing does not mean a feature can never fail.</p>
+<p><strong>How the percentage works.</strong> ${esc(J.scoring.rule)} The Emulator step (98%) counts only a recorded emulator or test-PC run of the public build; the separate tag &ldquo;Fixed in next update &ndash; emulator passed&rdquo; is about newer, not yet public code and never changes the percentage. Realistic AI checks on real devices may count toward Real-world when the evidence covers actual use. Muted or state-only checks cannot prove behavior they did not judge. Each row shows the build and date of each pass. Passing every listed check can still leave the feature below 100% if a breaking issue or a separate score limit applies.</p>
 `;
 if (markers) {
   sec += `<p class="upd-summary"><span class="upd-badge">Updated</span> <strong>${changedCount} of ${features.length} features changed since the previous update${J.previousUpdatedEastern ? ` (${esc(J.previousUpdatedEastern)})` : ''}.</strong> Highlighted rows (only those changed in this latest update) show the old and new percentage (the small mark on the bar is the old position), what changed in one sentence, and the date and time in Eastern. Older changes stay in each row&rsquo;s notes as &ldquo;Earlier update&rdquo; notes. This temporary marker is shown while testing is under way.</p>\n`;
@@ -417,9 +417,9 @@ else html = html.replace('<section class="evidence-hero"', () => `${stampHtml}\n
 // Gold banner at the very top: how many features are Ready (100%), generated from the data so it can never go stale.
 {
   const ready = features.filter(f => f.percentComplete === 100 && P.allListedPass(f));
-  const list = ready.map(f => `<li><a href="#${featureId(f)}">${esc(f.name)}</a></li>`).join('');
+  const list = ready.map(f => `<li><a href="#${featureId(f)}">${esc(f.name)}</a>${f.openIssues ? ' — minor issues still open' : ''}</li>`).join('');
   const bannerHtml = ready.length
-    ? `<!--READY-BANNER--><section class="ready-banner" aria-labelledby="ready-banner-title"><i class="glit" aria-hidden="true"></i><p class="ready-banner-star" aria-hidden="true">&#9733; &#9733; &#9733;</p><h2 id="ready-banner-title">${ready.length} feature${ready.length === 1 ? ' is' : 's are'} 100%: every listed check passed</h2><p>Each one has a Pass as the newest result of every check listed for it, with the build and date of each pass in its row. The row for each says what was not tested.</p><ul class="ready-banner-list">${list}</ul></section><!--/READY-BANNER-->`
+    ? `<!--READY-BANNER--><section class="ready-banner" aria-labelledby="ready-banner-title"><i class="glit" aria-hidden="true"></i><p class="ready-banner-star" aria-hidden="true">&#9733; &#9733; &#9733;</p><h2 id="ready-banner-title">${ready.length} feature${ready.length === 1 ? ' is' : 's are'} 100%: every listed check passed</h2><p>Each one has a Pass as the newest result of every check listed for it, with the build and date of each pass in its row. These scores include earlier builds. Features with open issues still need verification on the current build.</p><ul class="ready-banner-list">${list}</ul></section><!--/READY-BANNER-->`
     : '<!--READY-BANNER--><!--/READY-BANNER-->';
   if (html.includes('<!--READY-BANNER-->')) html = html.replace(/<!--READY-BANNER-->[\s\S]*?<!--\/READY-BANNER-->/, () => bannerHtml);
   else html = html.replace('<section class="evidence-hero"', () => `${bannerHtml}\n    <section class="evidence-hero"`);

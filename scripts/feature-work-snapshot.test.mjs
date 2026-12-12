@@ -340,3 +340,89 @@ test('retired, switched-off and not-submitted rows stay listed but are not count
   for (const f of out) assert.ok(note.slice(0, 3000).includes(escape(f.name)) && note.slice(0, 3000).includes(f.scoreExcluded.label), f.name);
   assert.ok(page.includes('Retired or not offered (not counted in the scores)'));
 });
+
+test('listed score and pass fraction agree with the reducer on every summary and detail page', () => {
+  const P = require('../site-data/progress-score.js');
+  const failures = [];
+  const cases = new Set();
+  const banner = page.split('<!--READY-BANNER-->')[1].split('<!--/READY-BANNER-->')[0];
+  assert.equal(data.features.length, 70);
+  for (const f of data.features) {
+    const id = featureId(f);
+    const score = P.percentFor(f, data.scoring);
+    assert.equal(f.percentComplete, score, id);
+    const list = f.listedChecks || [];
+    const passed = list.filter(c => c.result === 'Pass').length;
+    const start = page.indexOf('<tr id="' + id + '"');
+    assert.ok(start >= 0, id);
+    const summary = page.slice(start, page.indexOf('</tr>', page.indexOf('<tr class="feature-notes"', start)));
+    const detail = readFileSync(new URL('../features/' + id + '.html', import.meta.url), 'utf8');
+    assert.equal(summary.match(/class="done-cell"[^>]*><strong>(\d+)%/)?.[1], String(score), id);
+    assert.ok(detail.includes('aria-label="Recorded readiness">' + score + '%</progress>'), id);
+    const sections = [
+      summary.match(/<div class="th-sec listed-checks">([\s\S]*?)<\/div>/)?.[1],
+      detail.match(/<section><h2>Listed checks([\s\S]*?)<\/section>/)?.[1],
+    ];
+    for (const [i, section] of sections.entries()) {
+      assert.ok(section, id);
+      if (list.length) assert.ok(section.includes(passed + ' of ' + list.length + ' passed'), id);
+      else assert.match(section, /No checks are listed/);
+      const text = section.match(/<p>(.*?)<\/p>/)?.[1];
+      if (!text?.includes('Feature score <strong>' + score + '%</strong>') ||
+          (score < 100 && text.includes('100%'))) failures.push(id + (i ? ' detail' : ' summary'));
+      if (score === 100 && f.openIssues) assert.match(text, /open issues remain|open issue remains/);
+    }
+    if (score === 100) {
+      const item = banner.split('href="#' + id + '"')[1].split('</li>')[0];
+      assert.equal(item.includes('minor issues still open'), Boolean(f.openIssues), id);
+    }
+    if (list.length && passed === list.length) {
+      if (score === 100) cases.add('full');
+      if (score === 99 && f.percentCap === 99) cases.add('99 cap');
+      if (score < 90 && f.percentCap === score) cases.add('lower cap');
+      if (passed === 8 && P.breakingIssues(f) === 1 && score === 90) cases.add('8 passes with failure');
+    }
+  }
+  assert.deepEqual(cases, new Set(['full', '99 cap', 'lower cap', '8 passes with failure']));
+  assert.deepEqual(failures, []);
+});
+
+test('listed score distinguishes the November audit from the immediately preceding Music score', () => {
+  const m = data.features.find(f => f.name.startsWith('Music on the phone'));
+  const id = featureId(m);
+  const detail = readFileSync(new URL('../features/' + id + '.html', import.meta.url), 'utf8');
+  const audit = page.split('id="percentage-audit"')[1].split('href="features/' + id + '.html"')[1].split('</li>')[0];
+  for (const text of [audit, detail]) {
+    assert.match(text, /Nov 19, 2026 baseline 90% · Current score 90%/);
+    assert.match(text, /Dec 11, 2026.*100%.*Dec 12, 2026.*90%/);
+    assert.doesNotMatch(text, /90% retained/);
+  }
+});
+
+test('listed score keeps the keyboard failure distinct from album search, album controls and film resume', () => {
+  const m = data.features.find(f => f.name.startsWith('Music on the phone'));
+  const id = featureId(m);
+  const works = readFileSync(new URL('../what-works.html', import.meta.url), 'utf8').split('id="works-' + id + '"')[1].split('</article>')[0];
+  assert.equal(m.openIssues, 2);
+  assert.equal(m.openIssuesMinor, 1);
+  assert.equal(m.issueReview.minor.length, 1);
+  assert.match(m.issueReview.minor[0].issue, /Dec 11, 2026.*album/);
+  assert.doesNotMatch(JSON.stringify(m.issueReview.minor), /keyboard|Pause|Cast/);
+  assert.match(works, /Minor issue\. Dec 11, 2026[^<]*album/);
+  assert.match(works, /Breaking issue\. Dec 12, 2026[^<]*keyboard[^<]*Pause[^<]*90%/);
+  assert.match(m.issueReview.history[0].minor[0].issue, /Away Cast/);
+  const checklist = JSON.parse(readFileSync(new URL('../site-data/checklist-scores.json', import.meta.url)));
+  const checks = checklist.platforms.flatMap(p => p.features.flatMap(g => g.checks));
+  for (const [number, build] of [['116','2.07/180'], ['163','2.01/174'], ['579','2.02/175']]) {
+    const check = checks.find(c => c.id === number);
+    assert.deepEqual([check.result, check.build], ['Pass', build]);
+    if (number === '163') assert.match(check.scope, /Dec 12, 2026.*keyboard.*Pause/);
+    if (number === '579') assert.match(check.scope, /Long Album/);
+    if (number === '116') assert.match(check.scope, /Resume.*film/);
+  }
+  const detail = readFileSync(new URL('../features/' + id + '.html', import.meta.url), 'utf8');
+  for (const html of [page.split('<tr id="' + id + '"')[1], detail]) {
+    const line = html.split('Music search, playback, Next, pause, queue and Start radio')[1].split('</li>')[0];
+    assert.match(line, /2\.01\/174.*Nov 30, 2026.*Dec 12, 2026.*keyboard.*Pause/);
+  }
+});

@@ -12307,8 +12307,8 @@
       ],
       "openIssuesMinor": 1,
       "issueReview": {
-        "reviewedEastern": "Dec 10, 2026, 2:46 PM Eastern",
-        "openBefore": 2,
+        "reviewedEastern": "Dec 12, 2026, 5:43 PM Eastern",
+        "openBefore": 1,
         "closed": [
           {
             "issue": "After a film took over, Music showed no retained mini-player or resume control (Nov 14).",
@@ -12325,8 +12325,26 @@
         ],
         "minor": [
           {
-            "issue": "A search for a song title missed the album on Android 2.06. Separately, the keyboard blocked Pause on a Pixel 3 running Android 2.09 (build 182) on Dec 12, 2026.",
-            "evidence": "Only the album search issue is minor. Music transfer to a TV is tracked under Chromecast. Earlier classification. Away Cast: music played from the phone while the TV kept the earlier picture. Belongs to the Chromecast row (check 318, retest blocked). Local Music Cast passes (checks 315 and 319). The phone music player is not affected."
+            "issue": "Dec 11, 2026. On a Galaxy S24 with Android 2.06 (build 179), searching by song title showed the song but omitted its album.",
+            "evidence": "Searching by album or artist worked. The song-title result remains a minor issue."
+          }
+        ],
+        "history": [
+          {
+            "reviewedEastern": "Dec 10, 2026, 2:46 PM Eastern",
+            "openBefore": 2,
+            "minor": [
+              {
+                "issue": "Away Cast: music played from the phone while the TV kept the earlier picture.",
+                "evidence": "Belongs to the Chromecast row (check 318, retest blocked). Local Music Cast passes (checks 315 and 319). The phone music player is not affected."
+              }
+            ]
+          }
+        ],
+        "breaking": [
+          {
+            "checkId": "163",
+            "issue": "Dec 12, 2026. On a Pixel 3 in portrait with Android 2.09 (build 182), the search keyboard covered Pause after a song started. Pause worked after the keyboard closed. This failure caps the feature score at 90%."
           }
         ]
       }
