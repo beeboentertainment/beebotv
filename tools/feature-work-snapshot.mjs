@@ -158,6 +158,8 @@ export function compactEvidenceLayout(input) {
   const fragment = html => parseFragment(html).childNodes[0];
   const main = find(n => n.tagName === 'main');
   if (!main) throw new Error('Evidence main element missing.');
+  // An earlier layout left a copy of the archive note above the current review.
+  for (const note of main.childNodes.filter(n => attr(n, 'class') === 'evidence-older-note')) detach(note);
   // Unwrap only wrappers introduced by this function so generation remains idempotent.
   // The one "Older evidence" wrapper goes first, so the inner archives below are found again.
   for (const older of all(document, n => n.tagName === 'details' && attr(n, 'data-evidence-older') !== undefined)) {
@@ -214,7 +216,7 @@ export function compactEvidenceLayout(input) {
   main.childNodes.splice(position,0,...charts,features);
   for (const n of [...charts,features]) n.parentNode=main;
   if (archives.length) {
-    const older = fragment('<details class="evidence-archive evidence-older" id="older-evidence" data-evidence-older=""><summary>Older evidence (October to November 2026)</summary><p class="evidence-older-note">Everything in this fold is dated history from October and November 2026 or earlier. It is kept as it was written; the current scores are above.</p></details>');
+    const older = fragment('<details class="evidence-archive evidence-older" id="older-evidence" data-evidence-older=""><summary>Older evidence (October to December 2026 and earlier)</summary><p class="evidence-older-note">This archive includes the Dec 10, 2026 scoreboard and earlier test records. The scoreboard uses the rules in effect on that date. Current scores appear above.</p></details>');
     for (const n of archives) append(older, n);
     append(main, older);
   }

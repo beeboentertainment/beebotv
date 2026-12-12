@@ -79,12 +79,49 @@ test('long evidence is collapsed below prominent charts and feature cards', () =
   // collapsed archive at the bottom, and no retired code-completion boxes remain.
   assert.ok(page.indexOf('id="release-changes"') < page.indexOf('id="feature-work-groups"'));
   assert.ok(page.indexOf('id="feature-work-groups"') < page.indexOf('id="older-evidence"'));
-  assert.match(page, /<details class="evidence-archive evidence-older" id="older-evidence" data-evidence-older="">\s*<summary>Older evidence \(October to November 2026\)<\/summary>/);
+  assert.ok(page.includes('<details class="evidence-archive evidence-older" id="older-evidence" data-evidence-older="">'));
   for (const id of ['checked-today', 'needs-device', 'source-merges', 'oct26-open-failures', 'oct29-bounded-update', 'download-device-checks', 'progress', 'history', 'desktop-checks', 'current-pass', 'browser-checks', 'server-checks', 'works-today', 'oct24-runs', 'oct22-runs'])
     assert.ok(page.indexOf('id="' + id + '"') > page.indexOf('id="older-evidence"'), id + ' belongs in the older archive');
   assert.equal((page.match(/id="older-evidence"/g) || []).length, 1);
   assert.doesNotMatch(page, /code-vs-human|id="code-status"|Recorded checks and remaining work|Device and real-world checks recorded/);
 });
+test('testing FAQ separates full score eligibility from checkmarks and final acceptance', () => {
+  const testing = readFileSync(new URL('../testing.html', import.meta.url), 'utf8');
+  const faq = JSDOM.fragment(testing).querySelectorAll('.faq-list details');
+  const matches = [...faq].filter(item => item.querySelector('summary').textContent === 'Why can a feature have checkmarks and open issues?');
+  assert.equal(matches.length, 1);
+  const answer = matches[0].querySelector('p').textContent;
+  const rule = 'A feature reaches 100% only with at least one listed check, a dated pass with a recorded build for each check, no later failures, no open issues and no lower limit.';
+  assert.ok(data.scoring.rule.includes(rule));
+  assert.ok(answer.includes(rule), answer);
+  assert.match(answer, /covers only the listed checks/);
+  assert.match(answer, /Nick’s final acceptance is separate/);
+  assert.doesNotMatch(answer, /on any build/i);
+});
+
+test('older evidence heading and link include the December scoreboard without misdating the current review', () => {
+  const link = page.split('<!--CURRENT-DOWNLOADS-->')[1].split('<!--/CURRENT-DOWNLOADS-->')[0];
+  const archive = page.split('id="older-evidence"')[1];
+  assert.ok(link.includes('href="#older-evidence"'));
+  assert.ok(link.includes('scoreboard'));
+  assert.equal(archive.match(/<summary>(.*?)<\/summary>/)[1], 'Older evidence (October to December 2026 and earlier)');
+  const note = archive.match(/<p class="evidence-older-note">([^<]+)<\/p>/)[1];
+  assert.match(note, /Dec 10, 2026 scoreboard/);
+  assert.equal((page.match(/class="evidence-older-note"/g) || []).length, 1);
+  assert.ok(!page.includes('October to November 2026') && !page.includes('October and November 2026 or earlier'));
+  assert.ok(archive.includes('Scoreboard history · <time>' + data.scoreboardHistory.at + '</time>'));
+});
+
+test('confirmed checks label the original rules separately from current scores', () => {
+  const { updatedEastern, intro, lists } = data.checksConfirmed;
+  const section = page.split('<!--CHECKS-CONFIRMED-->')[1].split('<!--/CHECKS-CONFIRMED-->')[0];
+  assert.ok(section.includes('Each “Row score today” uses the current <a href="#meaning-score-title">scoring rules</a>'));
+  assert.ok(section.includes('Original guidance (' + updatedEastern + ')</strong> ' + escape(intro)));
+  for (const {rule, id} of lists) {
+    assert.ok(section.includes('Historical rule (' + updatedEastern + ')</strong> ' + escape(rule)), id);
+  }
+});
+
 test('card and activity styles include narrow-screen wrapping and visible focus', () => {
   assert.match(css, /\.feature-work-card/);
   assert.match(css, /\.activity-toggle:focus-visible/);
