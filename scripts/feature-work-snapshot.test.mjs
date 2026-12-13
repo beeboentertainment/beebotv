@@ -425,7 +425,8 @@ test('listed score and pass fraction agree with the reducer on every summary and
       if (list.length) assert.ok(section.includes(passed + ' of ' + list.length + ' passed'), id);
       else assert.match(section, /No checks are listed/);
       const text = section.match(/<p>(.*?)<\/p>/)?.[1];
-      if (!text?.includes('Feature score <strong>' + score + '%</strong>') ||
+      if (P.isNotTested(f)) assert.ok(text?.includes('Not tested, so no feature score is shown.') && !/\d%/.test(text), id);
+      else if (!text?.includes('Feature score <strong>' + score + '%</strong>') ||
           (score < 100 && text.includes('100%'))) failures.push(id + (i ? ' detail' : ' summary'));
       if (score === 100) assert.equal(P.breakingIssues(f), 0, id);
     }

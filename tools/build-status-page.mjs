@@ -547,7 +547,7 @@ function sourceMerges(page) {
 
 html = sourceMerges(html);
 html = html.replace(/<!--READINESS-AUDIT-->[\s\S]*?<!--\/READINESS-AUDIT-->/g, '');
-html = html.replace('</main>', readinessAuditMarkup() + '</main>');
+html = html.replace('</main>', readinessAuditMarkup(J) + '</main>');
 html = html.replace(/<script id="feature-activity-ids" type="application\/json">[\s\S]*?<\/script>/g, '');
 html = html.replace(/<script src="\/assets\/feature-activity\.js" defer(?:="")?><\/script>/g, '');
 html = html.replace(/<link rel="stylesheet" href="\/assets\/feature-detail\.css">/g, '');

@@ -16,17 +16,18 @@ export function validateReadinessAudit(data, audit = readinessAudit) {
   }
 }
 // scoreBefore is the fixed audit reference, not the last published percentage.
-function baselineComparison(row) {
+function baselineComparison(row, feature) {
+  if (progress.isNotTested(feature)) return 'Not tested, so no score is shown';
   return `Nov 19, 2026 baseline ${row.scoreBefore}% · Current score ${row.scoreAfter}%`;
 }
-export function featureAuditMarkup(id) {
+export function featureAuditMarkup(id, feature) {
   const row = readinessAudit.features.find(f => f.featureId === id);
   if (!row) throw Error('Missing readiness audit record: ' + id);
-  return `<section class="feature-detail-panel feature-score-audit" aria-label="Percentage audit"><h2>Percentage review</h2><p><time datetime="${esc(readinessAudit.updatedAt)}">${esc(readinessAudit.updatedEastern)}</time> · ${baselineComparison(row)}${row.outcome === 'evidence-gap' ? ' · evidence gap remains' : ''}.</p><p>${esc(row.summary)}</p><p>Dated records considered: ${esc(row.evidenceDates.join('; '))}. Reviewing a record is not a new test or final acceptance.</p></section>`;
+  return `<section class="feature-detail-panel feature-score-audit" aria-label="Percentage audit"><h2>Percentage review</h2><p><time datetime="${esc(readinessAudit.updatedAt)}">${esc(readinessAudit.updatedEastern)}</time> · ${baselineComparison(row, feature)}${row.outcome === 'evidence-gap' ? ' · evidence gap remains' : ''}.</p><p>${esc(row.summary)}</p><p>Dated records considered: ${esc(row.evidenceDates.join('; '))}. Reviewing a record is not a new test or final acceptance.</p></section>`;
 }
-export function readinessAuditMarkup() {
+export function readinessAuditMarkup(data) {
   const gaps = readinessAudit.features.filter(f => f.outcome === 'evidence-gap');
   const moved = readinessAudit.features.filter(f => f.scoreBefore !== f.scoreAfter);
   const gapNames = gaps.map(f => featureDirectory.find(e => e.id === f.featureId).name);
-  return `<!--READINESS-AUDIT--><section class="evidence-section" id="percentage-audit"><h2>Latest percentage review</h2><p><time datetime="${esc(readinessAudit.updatedAt)}">${esc(readinessAudit.updatedEastern)}</time>: all ${readinessAudit.features.length} feature records examined. ${moved.length ? `${moved.length} scores differ from the Nov 19, 2026 baseline.` : 'All scores match the Nov 19, 2026 baseline.'} ${gaps.length ? `${gaps.length} evidence gap${gaps.length === 1 ? '' : 's'} remain: ${esc(gapNames.join('; '))}. Those scores are retained pending the missing proof.` : 'No row was left unaudited.'} No new final acceptance was added.</p><p>This review checks the dated evidence supporting the existing marks. It does not mean every feature was retested today. Coding, reviews and work activity do not add readiness credit.</p><details><summary>Read the outcome for all ${readinessAudit.features.length} features</summary><ul>${readinessAudit.features.map(row => { const entry = featureDirectory.find(e => e.id === row.featureId); return `<li><a href="features/${esc(entry.id)}.html">${esc(entry.name)}</a>: ${baselineComparison(row)}${row.outcome === 'evidence-gap' ? ' (evidence gap)' : ''}. ${esc(row.summary)} Dated records: ${esc(row.evidenceDates.join('; '))}.</li>`; }).join('')}</ul></details></section><!--/READINESS-AUDIT-->`;
+  return `<!--READINESS-AUDIT--><section class="evidence-section" id="percentage-audit"><h2>Latest percentage review</h2><p><time datetime="${esc(readinessAudit.updatedAt)}">${esc(readinessAudit.updatedEastern)}</time>: all ${readinessAudit.features.length} feature records examined. ${moved.length ? `${moved.length} scores differ from the Nov 19, 2026 baseline.` : 'All scores match the Nov 19, 2026 baseline.'} ${gaps.length ? `${gaps.length} evidence gap${gaps.length === 1 ? '' : 's'} remain: ${esc(gapNames.join('; '))}. Those scores are retained pending the missing proof.` : 'No row was left unaudited.'} No new final acceptance was added.</p><p>This review checks the dated evidence supporting the existing marks. It does not mean every feature was retested today. Coding, reviews and work activity do not add readiness credit.</p><details><summary>Read the outcome for all ${readinessAudit.features.length} features</summary><ul>${readinessAudit.features.map(row => { const entry = featureDirectory.find(e => e.id === row.featureId); return `<li><a href="features/${esc(entry.id)}.html">${esc(entry.name)}</a>: ${baselineComparison(row, data.features.find(f => f.name === entry.name))}${row.outcome === 'evidence-gap' ? ' (evidence gap)' : ''}. ${esc(row.summary)} Dated records: ${esc(row.evidenceDates.join('; '))}.</li>`; }).join('')}</ul></details></section><!--/READINESS-AUDIT-->`;
 }

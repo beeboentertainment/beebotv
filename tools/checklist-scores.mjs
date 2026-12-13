@@ -10,6 +10,7 @@ const DATE = /^[A-Z][a-z]{2} \d{1,2}, \d{4}$/;
 // Both views use the score from the same reducer as the progress bar.
 // A complete checklist can coexist with a breaking issue or a lower limit.
 export function listedScore(feature, scoring) {
+  if (progress.isNotTested(feature)) return 'Not tested, so no feature score is shown.';
   const score = progress.percentFor(feature, scoring);
   const parts = [`Feature score <strong>${score}%</strong>.`];
   if (progress.breakingIssues(feature)) parts.push(`A known problem caps the score at ${scoring.openIssuesCap}%.`);
