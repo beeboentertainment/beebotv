@@ -509,7 +509,7 @@ test('open issues block full scores without erasing scoped passes or changing se
   const rows = [
     ['Opening the app and the five tabs', 1, 99], ['Podcasts and radio', 2, 99],
     ['Audiobooks', 4, 90, 5], ['Campsite games', 3, 99],
-    ['Keyboard and screen-reader support', 1, 98], ['Beebo Relay (fallback connection)', 1, 99],
+    ['Keyboard and screen-reader support', 1, 74, 2], ['Beebo Relay (fallback connection)', 1, 99],
     ['Website and browser games', 1, 99],
   ];
   const banner = page.split('<!--READY-BANNER-->')[1].split('<!--/READY-BANNER-->')[0];
@@ -520,7 +520,7 @@ test('open issues block full scores without erasing scoped passes or changing se
     assert.ok(P.allListedPass(f), name);
     assert.equal(P.percentFor(f, data.scoring), score);
     assert.ok(!banner.includes(featureId(f)), name);
-    assert.equal(P.percentFor({...f, openIssuesMinor: 0}, data.scoring), score === 98 ? 74 : 90);
+    assert.equal(P.percentFor({...f, openIssuesMinor: 0}, data.scoring), Math.min(90, score));
   }
   assert.equal(data.features.filter(f => f.percentComplete === 100).length, 18);
   assert.doesNotMatch(page, /An open issue always caps the score at 90%/);
@@ -538,6 +538,51 @@ test('open issues block full scores without erasing scoped passes or changing se
   assert.equal(P.percentFor({...dated, percentCap: 98}, data.scoring), 98);
   assert.equal(P.percentFor({...dated, openIssues: 1, openIssuesMinor: 1}, data.scoring), 99);
   assert.equal(P.percentFor({...dated, openIssues: 1}, data.scoring), 90);
+});
+
+test('Movies resize counts once and leaves the installed keyboard navigation pass intact', () => {
+  const P = require('../site-data/progress-score.js');
+  const f = data.features.find(row => row.name === 'Keyboard and screen-reader support');
+  assert.deepEqual([f.previousPercent, f.percentComplete, f.openIssues, f.openIssuesMinor], [98, 74, 2, 1]);
+  assert.equal(f.issueReview.breaking.length, 1);
+  assert.equal(f.issueReview.minor.length, 1);
+  assert.equal(P.breakingIssues(f), 1);
+  assert.equal(P.percentFor(f, data.scoring), 74);
+  assert.equal(P.percentFor({...f, openIssues: 1}, data.scoring), 98);
+  assert.ok(P.allListedPass(f));
+  assert.equal(f.listedChecks.length, 8);
+  assert.ok(!data.platformProgress.platforms.some(p => p.almostNeeds.some(n => n.feature === f.name)));
+  const check = f.listedChecks.find(c => c.id === '512');
+  assert.deepEqual([check.result, check.build, check.date], ['Pass', '0.1.166', 'Dec 10, 2026']);
+  assert.match(f.lastTested, /Windows 0\.1\.166.*PASS for the Movies grid Tab and arrow keys/);
+  assert.match(f.changeHistory[0].changeNote, /100% to 98%/);
+  assert.match(f.changeNote, /98% to 74%/);
+  assert.ok(!JSON.stringify([f.deviceTests, f.ownerTests, f.latestCheck]).includes('Edge 159'));
+});
+
+test('Movies resize distinguishes offscreen focus from lost focus on all evidence views', () => {
+  const f = data.features.find(row => row.name === 'Keyboard and screen-reader support');
+  const [{checkId, issue}] = f.issueReview.breaking;
+  assert.equal(checkId, '512');
+  assert.match(issue, /Dec 12, 2026.*Edge 159.*real Movies component.*synthetic films/);
+  assert.match(issue, /four columns to two.*180 films.*lost keyboard focus.*Down.*24 films.*offscreen.*kept focus.*Down.*Enter/);
+  assert.match(issue, /No installed Beebo app was tested for this resize/);
+  const id = featureId(f);
+  const row = page.split('<tr id="' + id + '"')[1].split('</tbody>')[0];
+  const detail = readFileSync(new URL('../features/' + id + '.html', import.meta.url), 'utf8');
+  const check = f.listedChecks.find(c => c.id === '512');
+  for (const html of [row, detail]) {
+    const item = html.split(escape(check.name))[1].split('</li>')[0];
+    assert.ok(item.includes('0.1.166, Dec 10, 2026') && item.includes('Separate failure.') && item.includes(escape(issue)));
+    assert.ok(html.includes('Feature score <strong>74%</strong>'));
+  }
+  const entry = page.split('<!--CHECKLIST-SCORES-->')[1].split(escape(check.name))[1].split('</li>')[0];
+  assert.match(entry, /Pass · 0\.1\.166 · Dec 10, 2026.*Tab positions were sampled/);
+  assert.ok(entry.includes(escape(issue)));
+  const works = readFileSync(new URL('../what-works.html', import.meta.url), 'utf8');
+  const card = works.split('id="works-' + id + '"')[1].split('</article>')[0];
+  assert.ok(card.includes('Breaking issue. ' + escape(issue)));
+  assert.ok(card.includes('2 problems are still open for this feature, 1 marked minor'));
 });
 
 test('modeled sign-out issues are distinct from recorded device checks and earlier passes', () => {
