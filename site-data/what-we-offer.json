@@ -1,7 +1,7 @@
 {
   "meta": {
-    "updatedEastern": "Dec 12, 2026, 5:43 PM Eastern",
-    "updatedIso": "2026-12-12T17:43:19-05:00",
+    "updatedEastern": "Dec 13, 2026, 12:16 PM Eastern",
+    "updatedIso": "2026-12-13T12:16:44-05:00",
     "title": "Everything Beebo Entertainment is and offers",
     "how": "Each feature has an availability label and evidence limits. Testing percentages refer to the dated checks in testing-status.json; published download versions and times come from the release feeds.",
     "statusRules": {
@@ -223,7 +223,7 @@
       "area": "windows",
       "name": "Kitchen announcements (messages to phones)",
       "status": "In development",
-      "evidence": "FAIL recorded Oct 26, 2026, 6:18 AM Eastern: on a real household PC the Enable box did not switch on after three attempts, so nothing was sent. Last PASS Oct 24, 2026, 1:39:42 AM Eastern (carried without rerun). The PC service sent a message to Pixel, S9 and S24 browser banners, which cleared after 15 seconds. Quiet hours suppressed the restricted test member; normal members still saw the message. A real test guest was refused. The installed sender panel, native notifications and a person hearing Listen remain untested. Development server 0.1.99; installed Windows application never launched. Final ledgers reconciled, no new whole-feature checkmark. Update Oct 26, 2026 (evening): the PC sender worked and logged two messages, but a Galaxy S24 showed nothing (no banner, notification or sound); the phone receiver issue is open. Update Oct 28, 2026, 10:29 AM Eastern: Oct 28, 2026: code, Oct 28, 2026, 10:29 AM Eastern: Kitchen announcements keep an unsent draft; merged after Windows 0.1.108, so in no published build; automated tests and code review only; not tried on a device.",
+      "evidence": "FAIL recorded Oct 26, 2026, 6:18 AM Eastern: on a real household PC the Enable box did not switch on after three attempts, so nothing was sent. Last PASS Oct 24, 2026, 1:39:42 AM Eastern (carried without rerun). The PC service sent a message to Pixel, S9 and S24 browser banners, which cleared after 15 seconds. Quiet hours suppressed the restricted test member; normal members still saw the message. A real test guest was refused. The installed sender panel, native notifications and a person hearing Listen remain untested. Development server 0.1.99; installed Windows application never launched. Final ledgers reconciled, no new whole-feature checkmark. Update Oct 26, 2026 (evening): the PC sender worked and logged two messages, but a Galaxy S24 showed nothing (no banner, notification or sound); the phone receiver issue is open. Update Oct 28, 2026, 10:29 AM Eastern: Oct 28, 2026: code, Oct 28, 2026, 10:29 AM Eastern: Kitchen announcements keep an unsent draft; merged after Windows 0.1.108, so in no published build; automated tests and code review only; not tried on a device. Update Dec 11, 2026: on Windows 0.1.169 and Android 2.06 a message arrived on a Galaxy S24 with Beebo open, and Nick heard it. Update Dec 13, 2026: Nick decided that messages reach a phone only while Beebo is open on it. That is how it works for now.",
       "realTest": "no"
     },
     {
@@ -1337,6 +1337,13 @@
     "In development, off by default: Remote Desktop keyboard helper; never run on a real PC."
   ],
   "knownProblems": [
+    "Dec 13, 2026, Android 2.09 (build 182). On a Pixel 3 on home Wi-Fi, “Keep me signed in” could not be confirmed with beebo.tv. Try again asked for a new sign-in. The phone says it will ask to sign in again after Dec 16, 2026.",
+    "Dec 13, 2026, Android 2.09 (build 182). In Watch Together with the phones sideways, the right half of the chat Send button did nothing while the keyboard was up (Galaxy S24 Ultra). On a Galaxy S9+ the message box was below the screen.",
+    "Dec 13, 2026, Windows 0.1.173, Chrome on a Galaxy S24 Ultra. After a switch between Wi-Fi and 5G about 10 seconds into a film, the film kept its place but stayed paused (3 of 3). After at least a minute of playing it carried on (2 of 2).",
+    "Dec 13, 2026, Android 2.09 (build 182) on an Android TV emulator, not a real TV. The Browse search box trapped the remote after the keyboard closed. In the player, the seek bar showed no focus mark and the settings gear could not be reached.",
+    "Dec 13, 2026, Android 2.09 (build 182). After a Galaxy S24 Ultra lost Wi-Fi while casting, the TV froze on one picture. On the phone, a Wi-Fi message stayed over the film until Try again was pressed.",
+    "Dec 13, 2026, Android 2.09 (build 182). In Pack for a trip, X on a film removed the row but did not stop its download (Pixel 3). In online Car Bingo on two phones, each player saw only their own claims. Continue Watching offered a film whose file was gone from the PC.",
+    "Dec 13, 2026, Windows 0.1.173. On a PC with no working sound output, the music player says “Now playing” at 0:00 and gives no message. Old installers (about 4 GB) were left in the temporary folder. In Chrome on a phone held sideways, the seek bar runs through the Play button.",
     "Dec 12, 2026, Android 2.09 (build 182). On a Galaxy S24 Ultra, choosing the TV before starting music failed. The app reported an away connection and said playback would stay on the phone. The TV showed the Cast icon. The notice disappeared quickly. Starting music first gave an inconclusive result. The phone advanced to the next track while the TV showed the receiver without visible music progress. Both Stop actions disconnected and returned the TV to its prior screen. The audio source and exact connection route were unverified.",
     "Dec 12, 2026, Android 2.09 (build 182). On a Pixel 3 in portrait, the search keyboard covered the entire Pause button after a song started. Dismissing the keyboard made Pause work at the same spot.",
     "On a phone, sound stops when the screen turns off unless the \"Keep playing when the screen turns off\" switch (in the Quality & audio sheet) is on; real screen-off sound with the switch on has not been tested.",

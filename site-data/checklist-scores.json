@@ -1,6 +1,6 @@
 {
-  "updatedEastern": "Dec 12, 2026, 8:19 PM Eastern",
-  "countedThroughEastern": "Dec 12, 2026, 5:30 PM Eastern",
+  "updatedEastern": "Dec 13, 2026, 12:16 PM Eastern",
+  "countedThroughEastern": "Dec 13, 2026, 12:05 PM Eastern",
   "platforms": [
     {
       "id": "android-phone",
@@ -150,15 +150,17 @@
               "id": "62",
               "name": "Guest clock resync after Campsite reload",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Nov 30, 2026"
+              "build": "2.09/182",
+              "date": "Dec 13, 2026",
+              "scope": "Galaxy S24 Ultra host and Galaxy S9+ guest, same Wi-Fi: after a reload the guest came back at 1:16 while the host was at 1:17. Earlier pass: 2.01/174, Nov 30, 2026."
             },
             {
               "id": "63",
               "name": "Guest clock resync after Campsite seek",
-              "result": "Fail",
-              "date": "Dec 2, 2026",
-              "scope": "A later attempt was blocked. Dec 12, 2026. In a simulation with the Android 2.09 guest player code, overlapping replies with identical host timestamps briefly reversed a seek in 6 of 8 runs. All 8 runs with timestamps one millisecond apart passed. This was not a two-phone test."
+              "result": "Pass",
+              "date": "Dec 13, 2026",
+              "scope": "Galaxy S24 Ultra host and Galaxy S9+ guest, same Wi-Fi, three jumps: 7:38 and 7:38, 2:04 and 2:04, 9:20 and 9:20. Read from the screens after 10 seconds. Earlier: A later attempt was blocked. Dec 12, 2026. In a simulation with the Android 2.09 guest player code, overlapping replies with identical host timestamps briefly reversed a seek in 6 of 8 runs. All 8 runs with timestamps one millisecond apart passed. This was not a two-phone test.",
+              "build": "2.09/182"
             },
             {
               "id": "618",
@@ -244,7 +246,7 @@
               "result": "Blocked",
               "build": "2.05/178",
               "date": "Dec 10, 2026",
-              "scope": "Pixel 3 casting to a Google TV on the public Android 2.05 (build 178), 10:12 PM Eastern: the cast worked, but the cast controls showed no TV volume slider and the TV stayed at volume 25 (it reports fixed volume). An audible change cannot be judged without a listener. On Dec 12, 2026 a Galaxy S9+ on Android 2.07 (build 180) directed the viewer to the TV remote. In-app volume and mute remained untested."
+              "scope": "Dec 13, 2026, Android 2.09 (build 182): a decision, not a pass. This TV does not accept volume from the app, and the app says to use the TV remote. Nick accepts that. No volume change was heard or tested. Earlier: Pixel 3 casting to a Google TV on the public Android 2.05 (build 178), 10:12 PM Eastern: the cast worked, but the cast controls showed no TV volume slider and the TV stayed at volume 25 (it reports fixed volume). An audible change cannot be judged without a listener. On Dec 12, 2026 a Galaxy S9+ on Android 2.07 (build 180) directed the viewer to the TV remote. In-app volume and mute remained untested."
             },
             {
               "id": "132",
@@ -404,9 +406,9 @@
               "id": "137",
               "name": "Campsite host #1 using mobile data",
               "result": "Pass",
-              "date": "Dec 10, 2026",
-              "build": "2.03/176",
-              "scope": "Galaxy S24 on Android 2.03 (build 176), Wi-Fi off, 5G, 7:29 AM Eastern, host side only: Campsite > Invite guests > Use my phone's own hotspot showed \"Hosting your campsite\"; after Nick turned the hotspot on, the Wi-Fi join code and the guest join code appeared and mobile data kept internet working (2 of 2 pings). No guest phone joined, so the guest side was not run. Dec 11, 2026, 8:31 AM Eastern, Galaxy S24 on Android 2.06: the phone hosted again (hotspot QR codes, \"Hosting your campsite\"); the join from a second phone was NOT RUN (no second phone)."
+              "date": "Dec 13, 2026",
+              "build": "2.09/182",
+              "scope": "Galaxy S24 Ultra host on mobile data with its own hotspot, Galaxy S9+ guest: the guest joined and followed play, pause and a jump. Earlier: Galaxy S24 on Android 2.03 (build 176), Wi-Fi off, 5G, 7:29 AM Eastern, host side only: Campsite > Invite guests > Use my phone's own hotspot showed \"Hosting your campsite\"; after Nick turned the hotspot on, the Wi-Fi join code and the guest join code appeared and mobile data kept internet working (2 of 2 pings). No guest phone joined, so the guest side was not run. Dec 11, 2026, 8:31 AM Eastern, Galaxy S24 on Android 2.06: the phone hosted again (hotspot QR codes, \"Hosting your campsite\"); the join from a second phone was NOT RUN (no second phone)."
             },
             {
               "id": "484",
@@ -1348,9 +1350,10 @@
             {
               "id": "73",
               "name": "\"Keep me signed in\" said not available on 3 of 3 phones",
-              "result": "Pass",
-              "build": "2.01/174",
-              "date": "Nov 30, 2026"
+              "result": "Fail",
+              "build": "2.09/182",
+              "date": "Dec 13, 2026",
+              "scope": "Pixel 3 on home Wi-Fi: beebo.tv could not confirm it, and Try again asked for a new sign-in. Earlier pass: 2.01/174, Nov 30, 2026."
             },
             {
               "id": "74",
@@ -1569,9 +1572,9 @@
               "id": "22",
               "name": "Full member can host and join the same room",
               "result": "Pass",
-              "build": "2.00/173",
-              "date": "Nov 30, 2026",
-              "scope": "Phone and emulator"
+              "build": "2.09/182",
+              "date": "Dec 13, 2026",
+              "scope": "Galaxy S24 Ultra and Galaxy S9+, two members in one room, with chat and jumps. Earlier pass: 2.00/173, Nov 30, 2026, on a phone and an emulator."
             },
             {
               "id": "153",
@@ -2139,9 +2142,11 @@
             },
             {
               "id": "323",
-              "name": "Install matching signed Windows 0.1.143 and pass startup and update acceptance",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "name": "Install the current signed Windows version and pass startup and update",
+              "result": "Pass",
+              "date": "Dec 13, 2026",
+              "build": "0.1.173",
+              "scope": "A Windows 10 PC updated itself from 0.1.170 to 0.1.173, kept its sign-in, passed its own start-up test and played a film. A Windows 11 PC was installed by hand and opened signed in. This check was first written for 0.1.143. The Windows permission box and the update button were not tested."
             },
             {
               "id": "347",
@@ -2174,7 +2179,8 @@
               "id": "196",
               "name": "Jellyfin Media Player shows Beebo's page and cannot play films. Installed Jellyfin Media Player needs approved control and sign-in. receipt",
               "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "date": "Dec 2, 2026",
+              "scope": "Nick decided on Dec 11, 2026 that Jellyfin Media Player is not supported. This is a decision, not a pass."
             },
             {
               "id": "213",
@@ -2213,7 +2219,7 @@
               "result": "Pass",
               "build": "0.1.169",
               "date": "Dec 11, 2026",
-              "scope": "Windows 0.1.169 (4-core PC sender, Announce > Everyone) and a Galaxy S24 on Android 2.06 (build 179) with Beebo open on Home, 9:16 to 9:20 AM Eastern: a Kitchen announcements card with Listen and Dismiss appeared about 20 to 30 seconds after sending; Nick pressed Listen and heard it. The card shows only the newest message. Not retried: delivery with Beebo in the background (it failed 3 of 3 on 0.1.161)."
+              "scope": "Nick decided on Dec 13, 2026 that messages reach a phone only while Beebo is open on it. That is how it works for now. Earlier: Windows 0.1.169 (4-core PC sender, Announce > Everyone) and a Galaxy S24 on Android 2.06 (build 179) with Beebo open on Home, 9:16 to 9:20 AM Eastern: a Kitchen announcements card with Listen and Dismiss appeared about 20 to 30 seconds after sending; Nick pressed Listen and heard it. The card shows only the newest message. Not retried: delivery with Beebo in the background (it failed 3 of 3 on 0.1.161)."
             },
             {
               "id": "533",
@@ -3320,9 +3326,9 @@
               "id": "252",
               "name": "Away #1/#3 Chrome playback resumes from retained position on Wi-Fi-to-mobile switch",
               "result": "Fail",
-              "build": "0.1.160",
-              "date": "Dec 9, 2026",
-              "scope": "Chrome on a Galaxy S24 on the home’s public address, home PC on Windows 0.1.160 (4-core), 3 tries: switching from Wi-Fi to mobile data kept the position within 10 seconds, but the player reloaded and stayed paused until tapped. In one try the connection ended after 60 seconds. Dec 9, 2026, 11:15 PM Eastern, Galaxy S24 Android 2.03 (build 176) Chrome with Windows 0.1.161, 1 try stopped on purpose: Wi-Fi turned off 2 minutes into a film; the page went back to the start with a loading ring and after about 80 seconds said the video format cannot play. It did not continue and the position was lost."
+              "build": "0.1.173",
+              "date": "Dec 13, 2026",
+              "scope": "Chrome on a Galaxy S24 Ultra, five switches between Wi-Fi and 5G: two after at least a minute of playing carried on; three after about 10 seconds kept the place but stayed paused. Earlier: Chrome on a Galaxy S24 on the home’s public address, home PC on Windows 0.1.160 (4-core), 3 tries: switching from Wi-Fi to mobile data kept the position within 10 seconds, but the player reloaded and stayed paused until tapped. In one try the connection ended after 60 seconds. Dec 9, 2026, 11:15 PM Eastern, Galaxy S24 Android 2.03 (build 176) Chrome with Windows 0.1.161, 1 try stopped on purpose: Wi-Fi turned off 2 minutes into a film; the page went back to the start with a loading ring and after about 80 seconds said the video format cannot play. It did not continue and the position was lost."
             },
             {
               "id": "254",
@@ -4004,7 +4010,7 @@
               "result": "Pass",
               "build": "2.05/178",
               "date": "Dec 10, 2026",
-              "scope": "Google TV on the public Android 2.05 (build 178), 10:07 PM Eastern: the More menu was read in full; Switch profile says \"on this TV\", Library health says \"low TV storage\", Read It To Me says \"Read text aloud.\"; no phone wording."
+              "scope": "Dec 13, 2026, Android 2.09 on an Android TV emulator: the film page still said “Saved on this phone”. This check covers the More menu only. Earlier: Google TV on the public Android 2.05 (build 178), 10:07 PM Eastern: the More menu was read in full; Switch profile says \"on this TV\", Library health says \"low TV storage\", Read It To Me says \"Read text aloud.\"; no phone wording."
             },
             {
               "id": "104",
@@ -4059,10 +4065,10 @@
             {
               "id": "623",
               "name": "TV search: the D-pad moves focus out of the search box after the keyboard is closed, and Back goes up one screen at a time",
-              "result": "Pass",
-              "build": "2.03/176",
-              "date": "Dec 9, 2026",
-              "scope": "Living Room TV on 2.03 (build 176): typed a letter with the on-screen keyboard, Back closed the keyboard, D-pad Down moved focus to the filter chips and into the results grid, Right and Down moved between posters, and Back went results, Filters, Beebo Home, Google TV Home one screen at a time."
+              "result": "Fail",
+              "build": "2.09/182",
+              "date": "Dec 13, 2026",
+              "scope": "Android TV emulator, not a real TV: after the keyboard closed in Browse, the remote could not leave the search box. Passed earlier on a real Google TV with 2.03/176, Dec 9, 2026. Earlier: Living Room TV on 2.03 (build 176): typed a letter with the on-screen keyboard, Back closed the keyboard, D-pad Down moved focus to the filter chips and into the results grid, Right and Down moved between posters, and Back went results, Filters, Beebo Home, Google TV Home one screen at a time."
             }
           ]
         }

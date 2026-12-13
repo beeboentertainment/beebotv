@@ -238,11 +238,11 @@ function row(f) {
 
 const features = J.features || [];
 const groups = [...new Set(features.map(f => f.group))];
-// Retired, switched-off and not-submitted rows (scoreExcluded) stay listed but are never counted in an average (Nick, Dec 11, 2026).
+// Retired, switched-off, not-ready and not-submitted rows (scoreExcluded) stay listed but are never counted in an average (Nick, Dec 11 and Dec 13, 2026).
 const scoredOf = a => a.filter(f => !P.isExcluded(f));
 const avg = a => { const l = scoredOf(a); return l.length ? Math.round(l.reduce((s, f) => s + f.percentComplete, 0) / l.length) : 0; };
 const notOffered = features.filter(f => P.isExcluded(f));
-const notOfferedNote = notOffered.length ? `<aside class="not-offered-note" id="retired-or-not-offered" aria-labelledby="not-offered-title"><h3 id="not-offered-title">Retired or not offered (not counted in the scores)</h3><p>These ${notOffered.length === 1 ? 'row is' : notOffered.length + ' rows are'} listed so nothing is hidden, but customers cannot use ${notOffered.length === 1 ? 'it' : 'them'} today, so ${notOffered.length === 1 ? 'it is' : 'they are'} left out of every group average and the overall average (Nick, Dec 11, 2026). The averages count ${scoredOf(features).length} of the ${features.length} features.</p><ul>${notOffered.map(f => `<li><strong>${esc(f.name)}</strong> &mdash; ${esc(f.scoreExcluded.label)}. Status on its row: ${esc(f.status)}; the row itself reads ${f.percentComplete}%. ${esc(f.scoreExcluded.note)}</li>`).join('')}</ul></aside>` : '';
+const notOfferedNote = notOffered.length ? `<aside class="not-offered-note" id="retired-or-not-offered" aria-labelledby="not-offered-title"><h3 id="not-offered-title">Listed but not counted in the scores</h3><p>${notOffered.length === 1 ? 'This row is' : `These ${notOffered.length} rows are`} listed so nothing is hidden. None of this is offered as a finished feature: it is retired, switched off, not ready or not submitted. Nick decided on Dec 11 and Dec 13, 2026 to leave ${notOffered.length === 1 ? 'it' : 'them'} out of every group average and the overall average. The averages count ${scoredOf(features).length} of the ${features.length} features.</p><ul>${notOffered.map(f => `<li><strong>${esc(f.name)}</strong> &mdash; ${esc(f.scoreExcluded.label)}. Status on its row: ${esc(f.status)}; the row itself reads ${f.percentComplete}%. ${esc(f.scoreExcluded.note)}</li>`).join('')}</ul></aside>` : '';
 const overall = Number.isFinite(J.overallAveragePercent) ? J.overallAveragePercent : avg(features);
 const kindTotals = Object.fromEntries(['CODE', 'DEVICE', 'NICK', 'BLOCKED'].map(k => [k, features.reduce((n, f) => n + (f.roadTo100?.remaining || []).filter(x => x.kind === k).length, 0)]));
 const withRoad = features.filter(f => f.roadTo100).length;
@@ -250,6 +250,8 @@ const changedCount = features.filter(isChanged).length;
 const upd = J.updatedEastern || '';
 const THEAD = '<thead><tr><th scope="col">Feature</th><th scope="col">Status</th><th scope="col" aria-label="Progress">Done</th><th scope="col">Checks<span class="feature-check-legend"> (Built / Automated tests / Real device / Real-world check)</span></th><th scope="col">Last tested</th></tr></thead>';
 
+// How many features the scores count, and how many are listed but not counted: shown open, right under the heading.
+const countLine = notOffered.length ? `<p class="feature-count-line"><strong>${scoredOf(features).length} of the ${features.length} features are counted in the scores. ${notOffered.length} ${notOffered.length === 1 ? 'is' : 'are'} listed but not counted</strong>, because ${notOffered.length === 1 ? 'it is' : 'they are'} retired, switched off, not ready or not submitted. <a href="#retired-or-not-offered">See which ones</a>.${J.countNote ? ` ${esc(J.countNote)}` : ''}</p>\n` : '';
 let sec = `<section class="evidence-section" id="features" aria-labelledby="features-title">
 <span class="evidence-kicker">Weighted snapshot${upd ? ` · ${esc(upd)}` : ''}</span><h2 id="features-title">Readiness scores for all ${features.length} features</h2>
 <p><a href="#checklist-scores">See the latest test checklist scores and dated pass records.</a></p>
@@ -345,15 +347,15 @@ sec += '<div id="tier-results">';
 for (const g of groups) {
   const list = features.filter(f => f.group === g);
   const gAvg = Number.isFinite(J.groupAveragePercent?.[g]) ? J.groupAveragePercent[g] : avg(list);
-  sec += `<div class="feature-group"><h3>${esc(g)} · average ${gAvg}% across ${scoredOf(list).length} features${scoredOf(list).length !== list.length ? ` (${list.length - scoredOf(list).length} retired or not offered, not counted)` : ''}</h3>\n<div class="notes-toolbar" hidden><button type="button" class="notes-toggle" aria-expanded="false">Show all notes</button></div>\n<div class="evidence-table-wrap" role="region" aria-label="Progress for ${esc(g)}"><table class="evidence-table feature-progress-table">\n<caption>${esc(g)}: progress by feature</caption>\n${THEAD}\n${list.map(f => `<tbody class="feature-entry" data-tier="${P.tierFor(f.percentComplete,J.scoring).id}">${row(f)}</tbody>`).join('\n')}\n</table></div></div>\n`;
+  sec += `<div class="feature-group"><h3>${esc(g)} · average ${gAvg}% across ${scoredOf(list).length} features${scoredOf(list).length !== list.length ? ` (${list.length - scoredOf(list).length} listed but not counted)` : ''}</h3>\n<div class="notes-toolbar" hidden><button type="button" class="notes-toggle" aria-expanded="false">Show all notes</button></div>\n<div class="evidence-table-wrap" role="region" aria-label="Progress for ${esc(g)}"><table class="evidence-table feature-progress-table">\n<caption>${esc(g)}: progress by feature</caption>\n${THEAD}\n${list.map(f => `<tbody class="feature-entry" data-tier="${P.tierFor(f.percentComplete,J.scoring).id}">${row(f)}</tbody>`).join('\n')}\n</table></div></div>\n`;
 }
 sec += '</div>';
 const top = features.filter(f => f.percentComplete >= 100).length;
-sec += `<p><strong>The weighted snapshot averaged ${overall}% across ${scoredOf(features).length} features${notOffered.length ? ` (${features.length} are listed; ${notOffered.length} retired or not offered ${notOffered.length === 1 ? 'is' : 'are'} not counted)` : ''}.</strong> ${top} showed 100% (every listed check passed).</p>\n`;
+sec += `<p><strong>The weighted snapshot averaged ${overall}% across ${scoredOf(features).length} features${notOffered.length ? ` (${features.length} are listed; ${notOffered.length} ${notOffered.length === 1 ? 'is' : 'are'} not counted)` : ''}.</strong> ${top} showed 100% (every listed check passed).</p>\n`;
 sec += '<p id="data-download">Machine-readable copy of this progress data: <a href="/testing-status.json">testing-status.json</a> (feature, status, percent, the checks, last tested date, what is left and, while markers are on, what changed and when). Search engines and tools can read it.</p>\n    </section>';
 const workHeaderEnd = sec.indexOf('</h2>') + '</h2>'.length;
 const workFooterStart = sec.indexOf('<p id="data-download">');
-sec = sec.slice(0, workHeaderEnd) + workLegend + '<div id="tier-key-panel" class="tier-key-panel">' + workCards + '</div>' + notOfferedNote +
+sec = sec.slice(0, workHeaderEnd) + countLine + workLegend + '<div id="tier-key-panel" class="tier-key-panel">' + workCards + '</div>' + notOfferedNote +
   '<details class="feature-evidence" id="feature-evidence"><summary>Detailed checks, explanations and test history for all 70 features</summary>' +
   sec.slice(workHeaderEnd, workFooterStart) + '</details>' + sec.slice(workFooterStart);
 
