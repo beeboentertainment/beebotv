@@ -4,17 +4,21 @@
  * testing-status.json is the single source of truth. It holds a "scoring" block (the weights, the cap, the
  * labels, the colour tiers) and, per feature, the five "checks" plus two optional numbers:
  *   openIssues   whole number, default 0. Known errors that are still open.
- *   openIssuesMinor  optional whole number, at most openIssues, default 0. How many of those open issues are MINOR (they do not
- *                break the feature). Only an open issue that breaks the feature caps the score (scoring.openIssuesCap, 90), so
- *                minor issues block full credit without changing the weighted steps.
- *   listedChecks optional dated check results. A full score needs a nonempty list of
- *                passes, all with recorded builds and dates, and no open issues.
+ *   openIssuesMinor  optional whole number, at most openIssues, default 0. How many of those open issues are SMALL. Nick, Dec 13, 2026:
+ *                a small issue no longer holds a feature below 100%, but it must stay visible on the feature's entry. So each one
+ *                must be written out in issueReview.minor with its text ("issue") and the reason it is small ("evidence").
+ *                An issue counted as minor without both is treated as IMPORTANT, so an unclear issue can never pass as small.
+ *                Important means a person cannot use the feature, loses data, or a limit or privacy rule fails; when in doubt it
+ *                is important. One important open issue caps the score (scoring.openIssuesCap, 90).
+ *   listedChecks optional dated check results. A full score needs a nonempty list of passes, all with recorded builds and dates,
+ *                no important open issue and no hold (percentCap) on the row. The build is an app version, or for a check of
+ *                the website itself the commit the site was on ("Website commit 1234abcd").
  *   nextUpdate   optional { emulatorPassed, date, evidence }: newest main code passed on the emulator / test PC.
  *                Shows a tag only; never changes the percent. Cleared on release day.
- *   scoreExcluded optional { label, note }. Nick, Dec 11, 2026: a feature that is retired, switched off or not submitted is not offered, so it is
- *                NOT counted in its group average or the overall average. It stays listed (with its own percent) and is shown in a
+ *   scoreExcluded optional { label, note }. Nick, Dec 11 and Dec 13, 2026: a feature that is retired, switched off, not submitted or not tested is
+ *                NOT counted in its group average or the overall average (a "Not tested" row shows those words instead of its percent). It stays listed (with its own percent) and is shown in a
  *                "Retired or not offered" note with its status, so nothing is hidden. label is the short status shown (Retired, Switched off,
- *                Not submitted); note is one plain sentence. Use this for any future retired or switched-off feature too.
+ *                Not submitted, Not tested); note is one plain sentence. Use this for any future retired or switched-off feature too.
  *   percentCap   optional whole number. An explicit upper limit that is explained by the feature's scoreNote.
  *
  * Works in Node (require) and in a browser (window.BeeboProgress). No dependencies.
@@ -31,18 +35,32 @@
 
   function wholeNumber(v) { return typeof v === 'number' && Number.isInteger(v) && v >= 0; }
 
-  // Open issues that break the feature (the ones that cap the score). Minor issues are counted apart and never cap.
-  function breakingIssues(feature) {
+  // The small open issues that are written out with their text and the reason they are small. These are shown on the feature's entry.
+  function smallIssues(feature) {
     const n = wholeNumber(feature.openIssues) ? feature.openIssues : 0;
     const minor = wholeNumber(feature.openIssuesMinor) ? Math.min(feature.openIssuesMinor, n) : 0;
-    return n - minor;
+    const list = feature.issueReview && Array.isArray(feature.issueReview.minor) ? feature.issueReview.minor : [];
+    return list.filter((i) => i && String(i.issue || '').trim() && String(i.evidence || '').trim()).slice(0, minor);
   }
 
-  // Retired, switched-off or not-submitted features are listed but never counted in the averages (Nick, Dec 11, 2026).
+  // Open issues that break the feature (the ones that cap the score). An issue only counts as small when its text and reason are
+  // recorded; everything else is important.
+  function breakingIssues(feature) {
+    return (wholeNumber(feature.openIssues) ? feature.openIssues : 0) - smallIssues(feature).length;
+  }
+
+  // A recorded build: an app version ("0.1.173", "2.09/182"), or for a check of the website itself the commit it was on.
+  function isRecordedBuild(build) {
+    return /^\d+\.\d+(?:\.\d+|\/\d+)$/.test(build) || /^Website commit [0-9a-f]{8}$/.test(build);
+  }
+
+  // Retired, switched-off, not-submitted or not-tested features are listed but never counted in the averages (Nick, Dec 11 and Dec 13, 2026).
   function isExcluded(feature) {
     const x = feature && feature.scoreExcluded;
     return !!(x && typeof x === 'object' && String(x.label || '').trim() && String(x.note || '').trim());
   }
+  // A feature nobody could run yet (no such machine here): the pages say "Not tested" instead of showing its percent.
+  const isNotTested = (feature) => isExcluded(feature) && feature.scoreExcluded.label === 'Not tested';
   const scoredFeatures = (data) => data.features.filter((f) => !isExcluded(f));
 
   // True when the feature lists at least one check and every listed check's newest result is a Pass.
@@ -54,9 +72,9 @@
   // Checklist completion, eligibility for full credit and the lower evidence steps
   // are distinct. An unknown build is a real historical gap, not a version number.
   function qualifiesForListedScore(feature) {
-    return !isExcluded(feature) && (feature.openIssues ?? 0) === 0 &&
+    return !isExcluded(feature) && breakingIssues(feature) === 0 &&
       allListedPass(feature) && feature.listedChecks.every(c =>
-        /^\d+\.\d+(?:\.\d+|\/\d+)$/.test(c.build) && /^[A-Z][a-z]{2} \d{1,2}, \d{4}$/.test(c.date));
+        isRecordedBuild(c.build) && /^[A-Z][a-z]{2} \d{1,2}, \d{4}$/.test(c.date));
   }
 
   function eligibleForFullScore(feature) {
@@ -75,7 +93,7 @@
     const checks = feature.checks || {};
     let p = 0;
     for (const name of Object.keys(weights)) if (checks[name] === true) p += weights[name];
-    // A minor issue blocks 100 but does not remove an earned 98 or 99.
+    // Small issues never lower a score (Nick, Dec 13, 2026); the pages list them on the feature's entry.
     const em = scoring.emulator;
     const noBreakingIssues = breakingIssues(feature) === 0;
     if (em && noBreakingIssues && (checks[em.check] === true || (checks['Real device'] === true && hasRealDevicePass(feature))) && checks.Built === true && checks['Automated tests'] === true) p = Math.max(p, em.percent);
@@ -87,7 +105,7 @@
   }
 
   // Label shown beside the bar. Only 99 and 100 get a special label; everything else shows its colour tier.
-  // 99 can also reflect an issue or a separate score limit after all listed checks passed.
+  // 99 can also reflect a missing build or a separate score limit after all listed checks passed.
   function labelFor(percent, scoring) {
     if (percent >= scoring.readyPercent) return { id: 'ready', text: scoring.readyLabel };
     if (percent === scoring.waitingPercent) return { id: 'waiting', text: scoring.waitingLabel };
@@ -161,6 +179,8 @@
       }
       if (f.openIssues !== undefined && !wholeNumber(f.openIssues)) out.push(`${f.name}: openIssues must be a whole number, 0 or more`);
       if (f.openIssuesMinor !== undefined && (!wholeNumber(f.openIssuesMinor) || f.openIssuesMinor > (f.openIssues || 0))) out.push(`${f.name}: openIssuesMinor must be a whole number no larger than openIssues`);
+      const reviewed = f.issueReview && Array.isArray(f.issueReview.minor) ? f.issueReview.minor.length : 0;
+      if (reviewed !== (f.openIssuesMinor || 0) || smallIssues(f).length !== reviewed) out.push(`${f.name}: every small issue needs its text and the reason it is small in issueReview.minor (${f.openIssuesMinor || 0} counted, ${reviewed} listed)`);
       if (f.listedChecks !== undefined) {
         if (!Array.isArray(f.listedChecks) || !f.listedChecks.length) out.push(`${f.name}: listedChecks must be a non-empty list (leave it out when no checks are listed)`);
         else f.listedChecks.forEach((c) => {
@@ -170,7 +190,7 @@
         });
       }
       if (f.percentComplete === 100 && !allListedPass(f)) out.push(`${f.name}: 100% needs every listed check to be a Pass`);
-      if (f.percentComplete === 100 && !eligibleForFullScore(f)) out.push(`${f.name}: full score needs dated builds, no open issue and no lower limit`);
+      if (f.percentComplete === 100 && !eligibleForFullScore(f)) out.push(`${f.name}: full score needs dated builds, no important open issue and no lower limit`);
       if (f.scoreExcluded !== undefined && !isExcluded(f)) out.push(`${f.name}: scoreExcluded must be { label, note } with both filled in`);
       if (f.percentCap !== undefined && !wholeNumber(f.percentCap)) out.push(`${f.name}: percentCap must be a whole number, 0 or more`);
       if (f.percentCap !== undefined && !f.scoreNote) out.push(`${f.name}: percentCap needs a scoreNote that explains it`);
@@ -185,10 +205,10 @@
     for (const g of Object.keys(r.groups)) {
       if ((data.groupAveragePercent || {})[g] !== r.groups[g]) out.push(`groupAveragePercent for ${g} is ${(data.groupAveragePercent || {})[g]}, the rule gives ${r.groups[g]}`);
     }
-    if (data.scoredFeatureCount !== r.scored) out.push(`scoredFeatureCount is ${data.scoredFeatureCount}, the rule gives ${r.scored} (retired or not offered features are not counted)`);
+    if (data.scoredFeatureCount !== r.scored) out.push(`scoredFeatureCount is ${data.scoredFeatureCount}, the rule gives ${r.scored} (retired, not offered or not tested features are not counted)`);
     if (data.overallAveragePercent !== r.overall) out.push(`overallAveragePercent is ${data.overallAveragePercent}, the rule gives ${r.overall}`);
     return out;
   }
 
-  return { isExcluded, scoredFeatures, breakingIssues, allListedPass, eligibleForFullScore, percentFor, labelFor, stepLabel, hasRealDevicePass, nextUpdateTag, tierFor, average, recompute, problems };
+  return { isExcluded, isNotTested, isRecordedBuild, scoredFeatures, smallIssues, breakingIssues, allListedPass, eligibleForFullScore, percentFor, labelFor, stepLabel, hasRealDevicePass, nextUpdateTag, tierFor, average, recompute, problems };
 });

@@ -44,11 +44,11 @@ test('each card preserves its exact score, name and real evidence anchor', () =>
   for (const f of data.features) {
     const card = cards.find(c => c.includes(`data-feature-name="${escape(f.name)}"`));
     assert.ok(card, f.name);
-    assert.ok(card.includes(`${f.percentComplete}%`), f.name + ' score');
+    assert.ok(card.includes(f.scoreExcluded?.label === 'Not tested' ? '<strong class="feature-work-percent">Not tested</strong>' : `${f.percentComplete}%`), f.name + ' score');
     const target = /class="feature-work-link" href="#([^"]+)"/.exec(card)?.[1];
     assert.ok(target && page.includes(`id="${target}"`), f.name + ' evidence anchor');
     assert.ok(card.includes(escape(f.status)), f.name + ' status');
-    if (f.openIssues) assert.match(card, /(open|minor) known issue/);
+    if (f.openIssues) assert.match(card, /open known issue|Small things still open: \d/);
   }
 });
 test('green and lower-percentage sections are adjacent and include every tier', () => {
@@ -91,7 +91,7 @@ test('testing FAQ separates full score eligibility from checkmarks and final acc
   const matches = [...faq].filter(item => item.querySelector('summary').textContent === 'Why can a feature have checkmarks and open issues?');
   assert.equal(matches.length, 1);
   const answer = matches[0].querySelector('p').textContent;
-  const rule = 'A feature reaches 100% only with at least one listed check, a dated pass with a recorded build for each check, no later failures, no open issues and no lower limit.';
+  const rule = 'Since Dec 13, 2026, a feature shows 100% when the newest result of every listed check is a pass and nothing important is broken; small things that are still open stay listed on the feature.';
   assert.ok(data.scoring.rule.includes(rule));
   assert.ok(answer.includes(rule), answer);
   assert.match(answer, /covers only the listed checks/);
@@ -356,12 +356,12 @@ test('every newly displayed card link has a real destination and evidence surviv
  }finally{dom.window.close();}
 });
 
-test('retired, switched-off, not-ready and not-submitted rows stay listed but are not counted in any average (Nick, Dec 11 and Dec 13, 2026)', () => {
+test('retired, switched-off, not-ready, not-submitted and not-tested rows stay listed but are not counted in any average (Nick, Dec 11 and Dec 13, 2026)', () => {
   const P = require('../site-data/progress-score.js');
   const out = data.features.filter(f => P.isExcluded(f));
-  assert.deepEqual(out.map(f => f.name).sort(), ['3D characters and story videos', 'Beebo Play (hosted game servers)', 'Google Assistant and Alexa', 'Google Play version', 'Managed hosting', 'Phone Help (show your screen to another phone)', 'Portrait Party (turn a photo into a card)', 'Rewards, ads and credit', 'Stream from my PC (old button)', 'Walkie-talkie from anywhere']);
-  assert.deepEqual(out.map(f => f.scoreExcluded.label).sort(), ['Not ready', 'Not ready', 'Not ready', 'Not ready', 'Not submitted', 'Retired', 'Switched off', 'Switched off', 'Switched off', 'Switched off']);
-  for (const f of out) assert.ok(f.percentComplete < 90 && !/^(Available|Beta)/.test(f.status), f.name);
+  assert.deepEqual(out.map(f => f.name).sort(), ['3D characters and story videos', 'Beebo Play (hosted game servers)', 'Google Assistant and Alexa', 'Google Play version', 'Linux desktop app', 'Linux server (headless, Docker)', 'Managed hosting', 'Phone Help (show your screen to another phone)', 'Portrait Party (turn a photo into a card)', 'Rewards, ads and credit', 'Stream from my PC (old button)', 'Walkie-talkie from anywhere', 'macOS desktop']);
+  assert.deepEqual(out.map(f => f.scoreExcluded.label).sort(), ['Not ready', 'Not ready', 'Not ready', 'Not ready', 'Not submitted', 'Not tested', 'Not tested', 'Not tested', 'Retired', 'Switched off', 'Switched off', 'Switched off', 'Switched off']);
+  for (const f of out) assert.ok(f.percentComplete < 90 && (P.isNotTested(f) || !/^(Available|Beta)/.test(f.status)), f.name);
   assert.equal(data.scoredFeatureCount, data.features.length - out.length);
   const scored = data.features.filter(f => !P.isExcluded(f));
   const avg = list => Math.round(list.reduce((s, f) => s + f.percentComplete, 0) / list.length);
@@ -380,11 +380,19 @@ test('retired, switched-off, not-ready and not-submitted rows stay listed but ar
   for (const f of out) assert.ok(cards.find(c => c.includes('data-feature-name="' + escape(f.name) + '"')).includes('<strong>' + f.scoreExcluded.label + '. Listed, but not counted in the scores.</strong>'), f.name);
   assert.ok(page.includes('Listed but not counted in the scores'));
   assert.ok(page.indexOf('class="feature-count-line"') < page.indexOf('class="status-legend"'));
-  assert.ok(page.includes('60 of the 70 features are counted in the scores. 10 are listed but not counted'));
+  assert.ok(page.includes('57 of the 70 features are counted in the scores. 13 are listed but not counted'));
   // the rise of the average is explained by the count, not by passes
   const oldCount = structuredClone(data);
   for (const f of oldCount.features) if (f.scoreExcluded && !['Google Play version', 'Phone Help (show your screen to another phone)', 'Stream from my PC (old button)'].includes(f.name)) delete f.scoreExcluded;
-  assert.ok(page.includes('Counted the old way, the average would be ' + P.recompute(oldCount).overall + '%.'));
+  assert.ok(page.includes('If those ten rows still counted, the average would be ' + P.recompute(oldCount).overall + '%.'));
+  // the three platforms nobody here can run show words, not a percentage, and their group claims no average
+  for (const f of out.filter(P.isNotTested)) {
+    assert.match(f.scoreExcluded.note, /we have no (Linux computer|Mac)/, f.name);
+    const row = page.split('<tr id="' + featureId(f) + '"')[1].split('</tr>')[0];
+    assert.ok(row.includes('<strong>Not tested</strong>') && !row.includes('<strong>' + f.percentComplete + '%'), f.name);
+  }
+  assert.equal(data.groupAveragePercent['Other systems'], undefined);
+  assert.match(page, /<h3>Other systems · no feature counted \(3 listed but not counted\)<\/h3>/);
 });
 
 test('listed score and pass fraction agree with the reducer on every summary and detail page', () => {
@@ -403,8 +411,11 @@ test('listed score and pass fraction agree with the reducer on every summary and
     assert.ok(start >= 0, id);
     const summary = page.slice(start, page.indexOf('</tr>', page.indexOf('<tr class="feature-notes"', start)));
     const detail = readFileSync(new URL('../features/' + id + '.html', import.meta.url), 'utf8');
-    assert.equal(summary.match(/class="done-cell"[^>]*><strong>(\d+)%/)?.[1], String(score), id);
-    assert.ok(detail.includes('aria-label="Recorded readiness">' + score + '%</progress>'), id);
+    if (P.isNotTested(f)) assert.ok(summary.includes('<strong>Not tested</strong>') && detail.includes('<strong>Not tested</strong>'), id);
+    else {
+      assert.equal(summary.match(/class="done-cell"[^>]*><strong>(\d+)%/)?.[1], String(score), id);
+      assert.ok(detail.includes('aria-label="Recorded readiness">' + score + '%</progress>'), id);
+    }
     const sections = [
       summary.match(/<div class="th-sec listed-checks">([\s\S]*?)<\/div>/)?.[1],
       detail.match(/<section><h2>Listed checks([\s\S]*?)<\/section>/)?.[1],
@@ -416,7 +427,7 @@ test('listed score and pass fraction agree with the reducer on every summary and
       const text = section.match(/<p>(.*?)<\/p>/)?.[1];
       if (!text?.includes('Feature score <strong>' + score + '%</strong>') ||
           (score < 100 && text.includes('100%'))) failures.push(id + (i ? ' detail' : ' summary'));
-      if (score === 100) assert.equal(f.openIssues || 0, 0, id);
+      if (score === 100) assert.equal(P.breakingIssues(f), 0, id);
     }
     if (score === 100) {
       const item = banner.split('href="#' + id + '"')[1].split('</li>')[0];
@@ -456,9 +467,9 @@ test('listed score keeps the keyboard failure distinct from album search, album 
   assert.match(m.issueReview.closed[0].issue, /album/);
   assert.match(m.issueReview.closed[0].evidence, /Passed on a Pixel 3 on the public Android 2\.09 \(build 182\), Dec 13, 2026/);
   assert.doesNotMatch(JSON.stringify(m.issueReview.minor), /keyboard|Pause|Cast/);
-  assert.match(works, /Minor issue\. Dec 13, 2026[^<]*cut off/);
-  assert.doesNotMatch(works, /Minor issue\.[^<]*album/);
-  assert.match(works, /Breaking issue\. Dec 12, 2026[^<]*keyboard[^<]*Pause[^<]*90%/);
+  assert.match(works, /Small issue\. Dec 13, 2026[^<]*cut off/);
+  assert.doesNotMatch(works, /Small issue\.[^<]*album/);
+  assert.match(works, /Important issue\. Dec 12, 2026[^<]*keyboard[^<]*Pause[^<]*90%/);
   assert.match(m.issueReview.history[0].minor[0].issue, /Dec 11, 2026.*album/);
   assert.match(m.issueReview.history[1].minor[0].issue, /Away Cast/);
   const checklist = JSON.parse(readFileSync(new URL('../site-data/checklist-scores.json', import.meta.url)));
@@ -481,7 +492,10 @@ test('listed score keeps the keyboard failure distinct from album search, album 
 test('listed pass provenance distinguishes recorded builds from dated website checks without a build', () => {
   const games = data.features.find(f => f.name === 'Website and browser games');
   const missing = games.listedChecks.filter(c => c.result === 'Pass' && c.build === 'Website build unknown');
-  assert.deepEqual(missing.map(c => c.id), ['511', '572', '573']);
+  // 572 and 573 have a later pass whose proof names the website commit; 511 (Firefox) still has none, so the row cannot show 100%.
+  assert.deepEqual(missing.map(c => c.id), ['511']);
+  assert.deepEqual(games.listedChecks.filter(c => /^Website commit /.test(c.build)).map(c => [c.id, c.build, c.date]), [['572', 'Website commit f2370886', 'Dec 13, 2026'], ['573', 'Website commit f2370886', 'Dec 13, 2026']]);
+  assert.equal(games.percentComplete, 99);
   const views = f => {
     const id = featureId(f);
     const summary = page.split('<tr id="' + id + '"')[1].split('<tr id="')[0];
@@ -491,7 +505,8 @@ test('listed pass provenance distinguishes recorded builds from dated website ch
   for (const html of views(games)) {
     const section = html.match(/<[^>]+>Listed checks[\s\S]*?<\/ul>/)[0];
     assert.doesNotMatch(section, /build build/i);
-    assert.equal(section.match(/\(website build unknown, Dec 9, 2026\)/g)?.length, 3);
+    assert.equal(section.match(/\(website build unknown, Dec 9, 2026\)/g)?.length, 1);
+    assert.equal(section.match(/\(website commit f2370886, Dec 13, 2026\)/g)?.length, 2);
     for (const c of missing) {
       const item = section.split(escape(c.name))[1].split('</li>')[0];
       assert.ok(item.includes('(website build unknown, ' + c.date + ')'), c.id);
@@ -510,36 +525,51 @@ test('listed pass provenance distinguishes recorded builds from dated website ch
     assert.match(text, /build labels where recorded/i);
   }
   assert.ok(!banner.includes(featureId(games)));
-  assert.match(guide, /3 game checks and 2 website checks in the Windows list/);
+  assert.match(guide, /website build is unknown for 1 game check and 2 website checks of Dec 9, 2026/);
   const works = readFileSync(new URL('../what-works.html', import.meta.url), 'utf8');
   assert.doesNotMatch(works.split('<!--WHAT-WORKS-->')[0], /build and date of each pass|on which build, and when/i);
   const card = works.split('id="works-' + featureId(games) + '"')[1].split('</article>')[0];
-  assert.equal(card.match(/website build unknown, Dec 9, 2026/g)?.length, 3);
+  assert.equal(card.match(/website build unknown, Dec 9, 2026/g)?.length, 1);
+  assert.equal(card.match(/Passed on website commit f2370886, Dec 13, 2026/g)?.length, 2);
 });
 
-test('open issues block full scores without erasing scoped passes or changing severity', () => {
+test('important open issues cap a score; small ones stay listed and no longer hold it (Nick, Dec 13, 2026)', () => {
   const P = require('../site-data/progress-score.js');
   const rows = [
-    ['Playing films, seeking, picture-in-picture', 1, 99], ['Podcasts and radio', 2, 99],
-    ['Audiobooks', 4, 90, 5], ['Campsite games', 3, 99],
-    ['Keyboard and screen-reader support', 1, 74, 2], ['Beebo Relay (fallback connection)', 1, 99],
-    ['Campsite host start and stop', 4, 99],
+    ['Playing films, seeking, picture-in-picture', 1, 90, 3], ['Podcasts and radio', 0, 90, 2],
+    ['Audiobooks', 0, 90, 5], ['Campsite games', 3, 100],
+    ['Packing List (shared between phones)', 0, 90, 1],
+    ['Keyboard and screen-reader support', 1, 74, 2], ['Beebo Relay (fallback connection)', 2, 100],
+    ['Campsite host start and stop', 4, 100], ['Music on the PC (library, mixes, desktop player)', 1, 100],
     ['Website and browser games', 1, 99],
   ];
   const banner = page.split('<!--READY-BANNER-->')[1].split('<!--/READY-BANNER-->')[0];
-  assert.equal(rows.reduce((sum, [, minor]) => sum + minor, 0), 17);
-  const pcMusic = data.features.find(f => f.name.startsWith('Music on the PC'));
-  assert.deepEqual([pcMusic.openIssues, pcMusic.openIssuesMinor, pcMusic.previousPercent, pcMusic.percentComplete], [1, 1, 100, 98]);
-  assert.ok(P.allListedPass(pcMusic));
   for (const [name, minor, score, total = minor] of rows) {
     const f = data.features.find(x => x.name === name);
-    assert.deepEqual([f.openIssues, f.openIssuesMinor, f.percentComplete], [total, minor, score], name);
+    assert.deepEqual([f.openIssues, f.openIssuesMinor || 0, f.percentComplete], [total, minor, score], name);
     assert.ok(P.allListedPass(f), name);
     assert.equal(P.percentFor(f, data.scoring), score);
-    assert.ok(!banner.includes(featureId(f)), name);
-    assert.equal(P.percentFor({...f, openIssuesMinor: 0}, data.scoring), Math.min(90, score));
+    assert.equal(banner.includes(featureId(f)), score === 100, name);
+    assert.ok(P.percentFor({...f, openIssuesMinor: 0}, data.scoring) <= Math.min(90, score), name);
   }
-  assert.equal(data.features.filter(f => f.percentComplete === 100).length, 16);
+  // every small issue is on the feature's row, card and own page, with the plain count line and its text
+  for (const f of data.features.filter(x => x.openIssuesMinor > 0)) {
+    const id = featureId(f), line = 'Small things still open: ' + f.openIssuesMinor;
+    const card = cards.find(c => c.includes(`data-feature-name="${escape(f.name)}"`));
+    const row = page.split('<tr id="' + id + '"')[1].split('</tbody>')[0];
+    const own = readFileSync(new URL('../features/' + id + '.html', import.meta.url), 'utf8');
+    for (const html of [card, row, own]) {
+      assert.ok(html.includes(line), id);
+      for (const i of f.issueReview.minor) assert.ok(html.includes(escape(i.issue)) && html.includes('Why it is small: ' + escape(i.evidence)), id + ': ' + i.issue);
+    }
+    assert.doesNotMatch(JSON.stringify(f.issueReview.minor), /#\d{3}|[0-9a-f]{9,}|github|\.js\b|@|\b\d{1,3}(?:\.\d{1,3}){3}\b/, id);
+  }
+  assert.equal(data.features.filter(f => f.percentComplete === 100).length, 19);
+  // today's known failures: none of these features may show 100%
+  for (const [name, text] of [['Chromecast', /Subtitles chosen on the phone never appeared on the TV/], ['Pack for a trip', /still missing from Continue Watching/], ['Opening the app', /Keep me signed in/], ['Playing films', /Four listed films could not be played/], ['Library, player and web player', /black picture and no message/]]) {
+    const f = data.features.find(x => x.name.startsWith(name));
+    assert.ok(f.percentComplete <= 90 && f.issueReview.breaking.some(i => text.test(i.issue)), name);
+  }
   // Dec 13, 2026: a newer failure on a listed check, or a new breaking issue, takes a row down to the cap.
   const opening = data.features.find(f => f.name === 'Opening the app and the five tabs');
   assert.deepEqual([opening.previousPercent, opening.percentComplete, opening.openIssues, opening.openIssuesMinor], [99, 90, 1, 0]);
@@ -559,7 +589,13 @@ test('open issues block full scores without erasing scoped passes or changing se
   assert.equal(P.percentFor(dated, data.scoring), 100);
   assert.equal(P.percentFor({...dated, listedChecks: []}, data.scoring), 99);
   assert.equal(P.percentFor({...dated, percentCap: 98}, data.scoring), 98);
-  assert.equal(P.percentFor({...dated, openIssues: 1, openIssuesMinor: 1}, data.scoring), 99);
+  const small = {issueReview: {minor: [{issue: 'A label is cut off.', evidence: 'Looks only.'}]}};
+  assert.equal(P.percentFor({...dated, openIssues: 1, openIssuesMinor: 1, ...small}, data.scoring), 100);
+  // counted as small but not written out, or with no reason: important
+  assert.equal(P.percentFor({...dated, openIssues: 1, openIssuesMinor: 1, issueReview: {}}, data.scoring), 90);
+  assert.equal(P.percentFor({...dated, openIssues: 1, openIssuesMinor: 1, issueReview: {minor: [{issue: 'A label is cut off.', evidence: ''}]}}, data.scoring), 90);
+  assert.equal(P.percentFor({...dated, openIssues: 2, openIssuesMinor: 1, ...small}, data.scoring), 90);
+  for (const [build, ok] of [['Website commit f2370886', true], ['Website build unknown', false], ['Build unrecorded', false], ['Website commit', false], ['commit f2370886', false]]) assert.equal(P.percentFor({...dated, listedChecks: [{...dated.listedChecks[0], build}]}, data.scoring), ok ? 100 : 99, build);
   assert.equal(P.percentFor({...dated, openIssues: 1}, data.scoring), 90);
 });
 
@@ -571,7 +607,7 @@ test('Movies resize counts once and leaves the installed keyboard navigation pas
   assert.equal(f.issueReview.minor.length, 1);
   assert.equal(P.breakingIssues(f), 1);
   assert.equal(P.percentFor(f, data.scoring), 74);
-  assert.equal(P.percentFor({...f, openIssues: 1}, data.scoring), 98);
+  assert.equal(P.percentFor({...f, openIssues: 1}, data.scoring), 100);
   assert.ok(P.allListedPass(f));
   assert.equal(f.listedChecks.length, 8);
   assert.ok(!data.platformProgress.platforms.some(p => p.almostNeeds.some(n => n.feature === f.name)));
@@ -604,16 +640,16 @@ test('Movies resize distinguishes offscreen focus from lost focus on all evidenc
   assert.ok(entry.includes(escape(issue)));
   const works = readFileSync(new URL('../what-works.html', import.meta.url), 'utf8');
   const card = works.split('id="works-' + id + '"')[1].split('</article>')[0];
-  assert.ok(card.includes('Breaking issue. ' + escape(issue)));
-  assert.ok(card.includes('2 problems are still open for this feature, 1 marked minor'));
+  assert.ok(card.includes('Important issue. ' + escape(issue)));
+  assert.ok(card.includes('2 problems are still open for this feature, 1 of them small'));
 });
 
 test('modeled sign-out issues are distinct from recorded device checks and earlier passes', () => {
   const progress = require('../site-data/progress-score.js');
   const books = data.features.find(f => f.name === 'Audiobooks');
   const cast = data.features.find(f => f.name === 'Chromecast');
-  for (const [f, total, minor, before] of [[books, 5, 4, 99], [cast, 8, 2, 90]]) {
-    assert.deepEqual([f.openIssues, f.openIssuesMinor, f.previousPercent, f.percentComplete], [total, minor, before, 90]);
+  for (const [f, total, minor, before] of [[books, 5, 0, 90], [cast, 12, 2, 90]]) {
+    assert.deepEqual([f.openIssues, f.openIssuesMinor || 0, f.previousPercent, f.percentComplete], [total, minor, before, 90]);
     assert.equal(progress.breakingIssues(f), total - minor);
     assert.equal(progress.percentFor(f, data.scoring), 90);
     const finding = f.issueReview.breaking.at(-1);
@@ -626,7 +662,7 @@ test('modeled sign-out issues are distinct from recorded device checks and earli
     const detail = readFileSync(new URL('../features/' + id + '.html', import.meta.url), 'utf8');
     for (const html of [row, detail]) {
       assert.ok(html.includes(escape(finding.issue)), id);
-      assert.ok(html.includes(total + ' open known issues, ' + minor + ' of them minor'), id);
+      assert.ok(html.includes(total + ' open known issues' + (minor ? ', ' + minor + ' of them small' : '')), id);
       assert.ok(html.includes('Feature score <strong>90%</strong>. A known problem caps the score at 90%.'), id);
     }
   }
@@ -634,9 +670,9 @@ test('modeled sign-out issues are distinct from recorded device checks and earli
   assert.ok(progress.allListedPass(books));
   const resume = books.listedChecks.find(c => c.id === '487');
   assert.deepEqual([resume.result, resume.build, resume.date], ['Pass','2.02/175','Dec 9, 2026']);
-  assert.equal(progress.percentFor({...books, openIssues: 4}, data.scoring), 99);
+  assert.equal(progress.percentFor({...books, openIssues: 0}, data.scoring), 100);
   assert.equal(cast.listedChecks.find(c => c.id === '318').result, 'Fail');
-  assert.match(cast.changeHistory[1].changeNote, /choosing the TV before starting music failed/);
+  assert.match(cast.changeHistory[2].changeNote, /choosing the TV before starting music failed/);
 });
 
 test('modeled playback risks explain the limits of earlier audiobook and Cast results', () => {
@@ -644,22 +680,22 @@ test('modeled playback risks explain the limits of earlier audiobook and Cast re
   const cast = data.features.find(f => f.name === 'Chromecast');
   const works = readFileSync(new URL('../what-works.html', import.meta.url), 'utf8');
   const card = works.split('id="works-' + featureId(books) + '"')[1].split('</article>')[0];
-  assert.ok(card.includes('5 problems are still open for this feature, 4 marked minor'));
-  assert.ok(card.includes(escape(books.issueReview.breaking[0].issue)));
+  assert.ok(card.includes('5 problems are still open for this feature.'));
+  assert.ok(card.includes(escape(books.issueReview.breaking.at(-1).issue)));
   assert.match(card, /actual server.*modeled Android events.*137 seconds.*Mark finished.*Mark not started.*sign-out.*background/i);
-  assert.doesNotMatch(card, /Minor known issues:|all marked minor/);
+  assert.doesNotMatch(card, /Small things still open|of them small/);
   assert.match(cast.issueReview.breaking.at(-1).issue, /simulated receiver.*no Stop.*real TV.*unverified/i);
   assert.match(cast.changeNote, /separate from the music transfer failure/i);
   assert.match(cast.changeHistory[0].changeNote, /separate from the music transfer failure/i);
-  assert.equal(books.changeHistory[0].previousPercent, 100);
-  assert.match(books.changeHistory[0].changeNote, /100% to 99%/);
+  assert.equal(books.changeHistory[1].previousPercent, 100);
+  assert.match(books.changeHistory[1].changeNote, /100% to 99%/);
 });
 
 test('website gaps keep their dates, Cast music stays failed and the scoreboard stays historical', () => {
   const checklist = JSON.parse(readFileSync(new URL('../site-data/checklist-scores.json', import.meta.url)));
   const checks = checklist.platforms.flatMap(p => p.features.flatMap(g => g.checks));
   const gaps = checks.filter(c => c.build === 'Website build unknown');
-  assert.deepEqual(gaps.map(c => c.id).sort(), ['511','553','554','572','573']);
+  assert.deepEqual(gaps.map(c => c.id).sort(), ['511','553','554']);
   const rendered = page.split('<!--CHECKLIST-SCORES-->')[1].split('<!--/CHECKLIST-SCORES-->')[0];
   for (const c of gaps) {
     assert.deepEqual([c.result,c.date], ['Pass','Dec 9, 2026']);

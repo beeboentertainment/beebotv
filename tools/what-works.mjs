@@ -16,6 +16,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import progress from '../site-data/progress-score.js';
 
 const here = dirname(dirname(fileURLToPath(import.meta.url)));
 export const PAGE = 'what-works.html';
@@ -40,6 +41,7 @@ export function privacyProblems(text) {
 // "2.01/174" -> "2.01 (build 174)", "0.1.157" -> "0.1.157", "Build unrecorded" -> "build not recorded".
 export function buildLabel(build) {
   if (build === 'Website build unknown') return 'website build unknown';
+  if (/^Website commit /.test(build)) return 'website commit ' + build.slice(15);
   if (!build || /^build unrecorded$/i.test(build)) return 'build not recorded';
   const m = /^(\d+\.\d+)\/(\d+)$/.exec(build);
   return m ? `${m[1]} (build ${m[2]})` : build;
@@ -87,13 +89,13 @@ export function whatWorksData({ status, checklist, map, directory, wording = {} 
       if (bad.length) throw new Error(`Check ${c.id} ("${c.name}") would show ${bad.join(', ')} on the public page`);
     }
     const open = Number.isInteger(f.openIssues) ? f.openIssues : 0;
-    const minor = Number.isInteger(f.openIssuesMinor) ? Math.min(f.openIssuesMinor, open) : 0;
+    const minor = progress.smallIssues(f).length; // only issues written out with their text and reason count as small
     const capped = Number.isInteger(f.percentCap) && f.percentCap < 100;
     if (capped && !f.scoreNote) throw new Error(`${f.name}: percentCap needs a scoreNote to print on the page`);
     const breaking = f.issueReview?.breaking || [];
     const issueLines = [
-      ...breaking.map(i => 'Breaking issue. ' + i.issue),
-      ...(f.issueReview?.minor || []).map(i => breaking.length ? 'Minor issue. ' + i.issue : i.issue),
+      ...breaking.map(i => 'Important issue. ' + i.issue),
+      ...(f.issueReview?.minor || []).map(i => breaking.length ? 'Small issue. ' + i.issue : i.issue),
     ];
     // Text printed from the row (the held-at note and the open-issue lines) gets the same privacy scan as the check names.
     for (const [what, text] of [...(capped ? [['scoreNote', f.scoreNote]] : []), ...issueLines.map((t) => ['issue line', t])]) {
@@ -124,7 +126,7 @@ export function whatWorksData({ status, checklist, map, directory, wording = {} 
 const openIssueLine = (f) => {
   if (!f.openIssues) return '';
   const n = f.openIssues;
-  const head = f.openIssuesMinor === n ? `<strong>Minor known ${n === 1 ? 'issue' : 'issues'}:</strong> ${n} minor known ${n === 1 ? "issue (doesn't stop the feature working)" : "issues (they don't stop the feature working)"}.` : `<strong>Open known ${n === 1 ? 'issue' : 'issues'}:</strong> ${n} ${n === 1 ? 'problem is' : 'problems are'} still open for this feature${f.openIssuesMinor ? (f.openIssuesMinor === n ? (n === 1 ? ', marked minor' : ', all marked minor') : `, ${f.openIssuesMinor} marked minor`) : ''}.`;
+  const head = f.openIssuesMinor === n ? `<strong>Small things still open: ${n}.</strong> ${n === 1 ? 'It does' : 'They do'} not stop the feature working.` : `<strong>Open known ${n === 1 ? 'issue' : 'issues'}:</strong> ${n} ${n === 1 ? 'problem is' : 'problems are'} still open for this feature${f.openIssuesMinor ? `, ${f.openIssuesMinor} of them small` : ''}.`;
   if (!f.issueLines.length) return `<p class="works-open">${head} Details are on the <a href="/testing.html#known-problems">testing page</a>.</p>`;
   return `<div class="works-open"><p>${head}</p><ul>${f.issueLines.map((l) => `<li>${esc(l)}</li>`).join('')}</ul></div>`;
 };
@@ -148,7 +150,7 @@ export function whatWorksMarkup(d) {
     ? `<section class="shell section works-section" aria-labelledby="${id}"><div class="section-heading"><p class="eyebrow">${kicker}</p><h2 id="${id}">${title}</h2></div>${intro}<div class="works-grid">\n${list.map(card).join('\n')}\n</div></section>`
     : '';
   const plural = (n) => `${n} ${n === 1 ? 'feature' : 'features'}`;
-  const summary = `<section class="shell section works-section" aria-label="Summary"><p class="small">Showing ${d.shown.length} of ${d.totalFeatures} features. The others have a check that failed, is blocked or has not been run, or have no listed checks yet. Checklist updated ${esc(d.updatedEastern)}. Dates are Eastern time. These are checklist results. A feature with open issues or a missing build cannot earn full credit.</p></section>`;
+  const summary = `<section class="shell section works-section" aria-label="Summary"><p class="small">Showing ${d.shown.length} of ${d.totalFeatures} features. The others have a check that failed, is blocked or has not been run, or have no listed checks yet. Checklist updated ${esc(d.updatedEastern)}. Dates are Eastern time. These are checklist results. A feature with an important open issue or a missing build does not get the full score. Small open issues are listed on its card.</p></section>`;
   const empty = d.shown.length ? '' : '<section class="shell section"><div class="note"><p>No feature has every one of its listed checks passed yet. This list fills in as tests pass.</p></div></section>';
   return START + summary + empty +
     group('works-full', 'Checked and passed', `${plural(full.length)} where every check we list has passed`, full, '') +

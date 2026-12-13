@@ -65,8 +65,12 @@ test('open known issues are shown as plain lines, or point to the testing page',
   f.status.features[0].openIssuesMinor = 2;
   f.status.features[0].issueReview = { minor: [{ issue: 'First open problem.', evidence: 'x' }, { issue: 'Second open problem.', evidence: 'y' }] };
   const html = whatWorksMarkup(whatWorksData(f));
-  assert.match(html, /<strong>Minor known issues:<\/strong> 2 minor known issues \(they don't stop the feature working\)\./);
+  assert.match(html, /<strong>Small things still open: 2\.<\/strong> They do not stop the feature working\./);
   assert.match(html, /<li>First open problem\.<\/li><li>Second open problem\.<\/li>/);
+  // counted as small but with no text: shown as an open issue, never as small
+  const unclear = fixture({ a: [check('1', 'Pass')] });
+  Object.assign(unclear.status.features[0], { openIssues: 1, openIssuesMinor: 1 });
+  assert.doesNotMatch(whatWorksMarkup(whatWorksData(unclear)), /Small things still open/);
   const noReview = fixture({ a: [check('1', 'Pass')] });
   noReview.status.features[0].openIssues = 1;
   assert.match(whatWorksMarkup(whatWorksData(noReview)), /Details are on the <a href="\/testing\.html#known-problems">testing page<\/a>/);
@@ -154,7 +158,7 @@ test('what-works.html is up to date with the checklist and keeps its markers', (
 test('the generator repairs a stale page, and --check fails on it first', () => {
   const dir = mkdtempSync(join(tmpdir(), 'beebo-what-works-'));
   try {
-    for (const f of ['what-works.html', 'testing-status.json', 'site-data/checklist-scores.json', 'site-data/feature-check-map.json', 'site-data/feature-directory.json', 'tools/what-works.mjs']) {
+    for (const f of ['what-works.html', 'testing-status.json', 'site-data/checklist-scores.json', 'site-data/feature-check-map.json', 'site-data/feature-directory.json', 'site-data/progress-score.js', 'tools/what-works.mjs']) {
       mkdirSync(dirname(join(dir, f)), { recursive: true });
       cpSync(join(root, f), join(dir, f));
     }

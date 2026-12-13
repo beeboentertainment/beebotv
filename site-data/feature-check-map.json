@@ -1,5 +1,5 @@
 {
-  "_note": "Which listed checks (site-data/checklist-scores.json) belong to which feature row in testing-status.json. 'platform/Name' takes every check of that checklist group; 'id:N' adds one check; '-id:N' removes one. A feature with no entry here has no listed checks yet and cannot reach 100%. The 100% rule (Nick, Dec 8, 2026): every listed check's newest result is a Pass, on any build, with no Fail since. Written by tools/rescore-features.mjs; edit here, then run it.",
+  "_note": "Which listed checks (site-data/checklist-scores.json) belong to which feature row in testing-status.json. 'platform/Name' takes every check of that checklist group; 'id:N' adds one check; '-id:N' removes one. A feature with no entry here has no listed checks yet and cannot reach 100%. The 100% rule (Nick, Dec 8, 2026): every listed check's newest result is a Pass, on any build, with no Fail since, and (Dec 13, 2026) nothing important is broken; small open issues stay listed but do not hold the score. Written by tools/rescore-features.mjs; edit here, then run it.",
   "map": {
     "Opening the app and the five tabs": ["android-phone/Opening the app", "id:72", "id:73", "id:74"],
     "Playing films, seeking, picture-in-picture": ["android-phone/Playback"],

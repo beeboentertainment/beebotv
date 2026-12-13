@@ -18,7 +18,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const P = require('../site-data/progress-score.js');
 import { platformProgressHtml, platformMatrixHtml } from './platform-sections.mjs';
-import { checklistMarkup, checklistSummary, listedBuildLabel, listedScore, listedIssue } from './checklist-scores.mjs';
+import { checklistMarkup, checklistSummary, listedBuildLabel, listedScore, listedIssue, smallIssuesMarkup } from './checklist-scores.mjs';
 import { featureId, activityDirectoryMarkup } from './feature-directory.mjs';
 import { readinessAuditMarkup, validateReadinessAudit } from './readiness-audit.mjs';
 import { renderCards, compactEvidenceLayout, codeEstimate, renderRecentEvidence, knownIssueWording } from './feature-work-snapshot.mjs';
@@ -201,7 +201,7 @@ function testHistory(f, note) {
   h += listedChecksBlock(f);
   if (f.leftToReach100) h += `<div class="th-sec feature-left"><h4 class="th-h">Left to reach 100%</h4><p>${esc(f.leftToReach100)}</p></div>`;
   if (f.scoreNote) h += `<div class="th-sec score-note"><h4 class="th-h">Record limit</h4><p>${esc(f.scoreNote)}</p></div>`;
-  if (n > 0) h += `<div class="th-sec"><h4 class="th-h">${Number(f.openIssuesMinor) >= n ? 'Minor known issues recorded' : 'Open issues recorded'}</h4><p>${Number(f.openIssuesMinor) > 0 ? `${knownIssueWording(f)} recorded for this feature.` : `${n} open issue${n === 1 ? '' : 's'} recorded for this feature.`}</p></div>`;
+  if (n > 0) h += `<div class="th-sec"><h4 class="th-h">${!P.breakingIssues(f) ? 'Small issues recorded' : 'Open issues recorded'}</h4>${P.breakingIssues(f) ? `<p>${P.smallIssues(f).length ? knownIssueWording(f) : `${n} open issue${n === 1 ? '' : 's'}`} recorded for this feature.</p>` : ''}${smallIssuesMarkup(f, esc, 'h5')}</div>`;
   if (note || f.roadTo100) h += `<div class="th-sec">${note}${road(f)}</div>`;
   return `<details class="feature-details test-history"><summary>Test history and notes (${entries.length})</summary><div class="feature-details-body">${h}</div></details>`;
 }
@@ -230,8 +230,8 @@ function row(f) {
   }
   const id = esc(featureId(f));
   return `<tr id="${id}" class="feat tier-${t}${f.percentComplete === 99 ? ' is-99' : f.percentComplete === 100 ? ' is-100' : ''}${ch ? ' is-updated' : ''}"><th id="${id}-name" scope="row">${esc(f.name)}${ch ? `<br>${badge}` : ''}</th><td>${esc(f.status)}</td>` +
-    `<td class="done-cell"><strong>${f.percentComplete}%</strong> <span class="tier-tag tier-${t}">${label}</span>${P.isExcluded(f) ? ` <span class="tier-tag not-counted-tag" title="${esc(f.scoreExcluded.note)}">Not counted: ${esc(f.scoreExcluded.label)}</span>` : ''}${P.nextUpdateTag(f, J.scoring) ? ` <span class="tier-tag next-update-tag" title="${esc(f.nextUpdate.evidence)} (${esc(f.nextUpdate.date)}). This tag does not change the percentage.">${esc(P.nextUpdateTag(f, J.scoring))}</span>` : ''}${delta ? `<br>${delta}` : ''}` +
-    `<span class="bar" aria-hidden="true"><i style="width:${f.percentComplete}%"></i>${prevTick}</span></td>` +
+    `<td class="done-cell">${P.isNotTested(f) ? '<strong>Not tested</strong>' : `<strong>${f.percentComplete}%</strong> <span class="tier-tag tier-${t}">${label}</span>`}${P.isExcluded(f) ? ` <span class="tier-tag not-counted-tag" title="${esc(f.scoreExcluded.note)}">Not counted${P.isNotTested(f) ? '' : `: ${esc(f.scoreExcluded.label)}`}</span>` : ''}${P.nextUpdateTag(f, J.scoring) ? ` <span class="tier-tag next-update-tag" title="${esc(f.nextUpdate.evidence)} (${esc(f.nextUpdate.date)}). This tag does not change the percentage.">${esc(P.nextUpdateTag(f, J.scoring))}</span>` : ''}${delta ? `<br>${delta}` : ''}` +
+    (P.isNotTested(f) ? '' : `<span class="bar" aria-hidden="true"><i style="width:${f.percentComplete}%"></i>${prevTick}</span>`) + '</td>' +
     `<td class="chk-cell" aria-label="${aria}">${chips}</td>${lastTestedCell(f)}</tr>` +
     `<tr class="feature-notes"><td colspan="5" headers="${id}-name"><div class="feature-notes-content"><p class="feature-left-short"><strong>Left to reach 100%:</strong> ${esc(leftLine(f))}</p>${testHistory(f, note)}</div></td></tr>`;
 }
@@ -242,7 +242,7 @@ const groups = [...new Set(features.map(f => f.group))];
 const scoredOf = a => a.filter(f => !P.isExcluded(f));
 const avg = a => { const l = scoredOf(a); return l.length ? Math.round(l.reduce((s, f) => s + f.percentComplete, 0) / l.length) : 0; };
 const notOffered = features.filter(f => P.isExcluded(f));
-const notOfferedNote = notOffered.length ? `<aside class="not-offered-note" id="retired-or-not-offered" aria-labelledby="not-offered-title"><h3 id="not-offered-title">Listed but not counted in the scores</h3><p>${notOffered.length === 1 ? 'This row is' : `These ${notOffered.length} rows are`} listed so nothing is hidden. None of this is offered as a finished feature: it is retired, switched off, not ready or not submitted. Nick decided on Dec 11 and Dec 13, 2026 to leave ${notOffered.length === 1 ? 'it' : 'them'} out of every group average and the overall average. The averages count ${scoredOf(features).length} of the ${features.length} features.</p><ul>${notOffered.map(f => `<li><strong>${esc(f.name)}</strong> &mdash; ${esc(f.scoreExcluded.label)}. Status on its row: ${esc(f.status)}; the row itself reads ${f.percentComplete}%. ${esc(f.scoreExcluded.note)}</li>`).join('')}</ul></aside>` : '';
+const notOfferedNote = notOffered.length ? `<aside class="not-offered-note" id="retired-or-not-offered" aria-labelledby="not-offered-title"><h3 id="not-offered-title">Listed but not counted in the scores</h3><p>${notOffered.length === 1 ? 'This row is' : `These ${notOffered.length} rows are`} listed so nothing is hidden. None of this is offered as a finished feature: it is retired, switched off, not ready, not submitted or not tested. “Not tested” means we have no such machine here yet. Nick decided on Dec 11 and Dec 13, 2026 to leave ${notOffered.length === 1 ? 'it' : 'them'} out of every group average and the overall average. The averages count ${scoredOf(features).length} of the ${features.length} features.</p><ul>${notOffered.map(f => `<li><strong>${esc(f.name)}</strong> &mdash; ${esc(f.scoreExcluded.label)}. Status on its row: ${esc(f.status)}; ${P.isNotTested(f) ? 'it shows no percentage' : `the row itself reads ${f.percentComplete}%`}. ${esc(f.scoreExcluded.note)}</li>`).join('')}</ul></aside>` : '';
 const overall = Number.isFinite(J.overallAveragePercent) ? J.overallAveragePercent : avg(features);
 const kindTotals = Object.fromEntries(['CODE', 'DEVICE', 'NICK', 'BLOCKED'].map(k => [k, features.reduce((n, f) => n + (f.roadTo100?.remaining || []).filter(x => x.kind === k).length, 0)]));
 const withRoad = features.filter(f => f.roadTo100).length;
@@ -250,19 +250,27 @@ const changedCount = features.filter(isChanged).length;
 const upd = J.updatedEastern || '';
 const THEAD = '<thead><tr><th scope="col">Feature</th><th scope="col">Status</th><th scope="col" aria-label="Progress">Done</th><th scope="col">Checks<span class="feature-check-legend"> (Built / Automated tests / Real device / Real-world check)</span></th><th scope="col">Last tested</th></tr></thead>';
 
+// Website checks whose proof names no website commit: counted from the checklist, never typed.
+function unknownWebsiteBuilds() {
+  const found = checklist.platforms.flatMap(p => p.features.flatMap(g => g.checks.filter(c => c.build === 'Website build unknown').map(c => ({ ...c, game: /^Website games/.test(g.name) }))));
+  if (!found.length) return 'Website checks name the website commit that was live.';
+  const n = game => found.filter(c => c.game === game).length;
+  const count = (k, what) => k ? `${k} ${what}${k === 1 ? '' : 's'}` : '';
+  return `The website build is unknown for ${[count(n(true), 'game check'), count(n(false), 'website check')].filter(Boolean).join(' and ')} of ${[...new Set(found.map(c => c.date))].join(' and ')}.`;
+}
 // How many features the scores count, and how many are listed but not counted: shown open, right under the heading.
-const countLine = notOffered.length ? `<p class="feature-count-line"><strong>${scoredOf(features).length} of the ${features.length} features are counted in the scores. ${notOffered.length} ${notOffered.length === 1 ? 'is' : 'are'} listed but not counted</strong>, because ${notOffered.length === 1 ? 'it is' : 'they are'} retired, switched off, not ready or not submitted. <a href="#retired-or-not-offered">See which ones</a>.${J.countNote ? ` ${esc(J.countNote)}` : ''}</p>\n` : '';
+const countLine = notOffered.length ? `<p class="feature-count-line"><strong>${scoredOf(features).length} of the ${features.length} features are counted in the scores. ${notOffered.length} ${notOffered.length === 1 ? 'is' : 'are'} listed but not counted</strong>, because ${notOffered.length === 1 ? 'it is' : 'they are'} retired, switched off, not ready, not submitted or not tested. <a href="#retired-or-not-offered">See which ones</a>.${J.countNote ? ` ${esc(J.countNote)}` : ''}</p>\n` : '';
 let sec = `<section class="evidence-section" id="features" aria-labelledby="features-title">
 <span class="evidence-kicker">Weighted snapshot${upd ? ` · ${esc(upd)}` : ''}</span><h2 id="features-title">Readiness scores for all ${features.length} features</h2>
 <p><a href="#checklist-scores">See the latest test checklist scores and dated pass records.</a></p>
-<p><strong>How the percentage works.</strong> ${esc(J.scoring.rule)} Rows show pass dates and build labels where recorded. The Dec 9, 2026 website build is unknown for 3 game checks and 2 website checks in the Windows list. The browser and download versions do not identify the deployed website.</p>
+<p><strong>How the percentage works.</strong> ${esc(J.scoring.rule)} Rows show pass dates and build labels where recorded. ${unknownWebsiteBuilds()} The browser and download versions do not identify the deployed website.</p>
 `;
 if (markers) {
   sec += `<p class="upd-summary"><span class="upd-badge">Updated</span> <strong>${changedCount} of ${features.length} features changed since the previous update${J.previousUpdatedEastern ? ` (${esc(J.previousUpdatedEastern)})` : ''}.</strong> Highlighted rows (only those changed in this latest update) show the old and new percentage (the small mark on the bar is the old position), what changed in one sentence, and the date and time in Eastern. Older changes stay in each row&rsquo;s notes as &ldquo;Earlier update&rdquo; notes. This temporary marker is shown while testing is under way.</p>\n`;
 }
 if (withRoad) {
   const t = kindTotals;
-  sec += `<aside class="road-intro" aria-labelledby="road-intro-title"><h3 id="road-intro-title">How to read the &ldquo;Left to reach 100%&rdquo; column</h3><p><strong>A full score applies only to the listed checks and requires no open issues.</strong> Each row has a one-line summary and an expandable box, &ldquo;What 100% means and what is left&rdquo;, with what is already done and what is still to do. The remaining work comes in four kinds:</p><ul class="road-kinds"><li class="road-code"><span aria-hidden="true">${KINDS[0][1]}</span> <strong>Build or fix (we can do this):</strong> code or tests that a developer or AI helper can write.</li><li class="road-device"><span aria-hidden="true">${KINDS[1][1]}</span> <strong>Test on a real device:</strong> needs a real phone, PC, TV or car; a computer test cannot replace it.</li><li class="road-nick"><span aria-hidden="true">${KINDS[2][1]}</span> <strong>Needs Nick:</strong> his decision, an account, money or a legal question.</li><li class="road-blocked"><span aria-hidden="true">${KINDS[3][1]}</span> <strong>Blocked:</strong> waiting on something else, such as a careful security review or a decision.</li></ul><p class="road-totals"><strong>Remaining items across all ${withRoad} features:</strong> ${t.CODE} to build or fix, ${t.DEVICE} real-device tests, ${t.NICK} for Nick, ${t.BLOCKED} blocked.</p></aside>\n`;
+  sec += `<aside class="road-intro" aria-labelledby="road-intro-title"><h3 id="road-intro-title">How to read the &ldquo;Left to reach 100%&rdquo; column</h3><p><strong>A full score applies only to the listed checks and requires that nothing important is broken. Small open issues stay listed on the row.</strong> Each row has a one-line summary and an expandable box, &ldquo;What 100% means and what is left&rdquo;, with what is already done and what is still to do. The remaining work comes in four kinds:</p><ul class="road-kinds"><li class="road-code"><span aria-hidden="true">${KINDS[0][1]}</span> <strong>Build or fix (we can do this):</strong> code or tests that a developer or AI helper can write.</li><li class="road-device"><span aria-hidden="true">${KINDS[1][1]}</span> <strong>Test on a real device:</strong> needs a real phone, PC, TV or car; a computer test cannot replace it.</li><li class="road-nick"><span aria-hidden="true">${KINDS[2][1]}</span> <strong>Needs Nick:</strong> his decision, an account, money or a legal question.</li><li class="road-blocked"><span aria-hidden="true">${KINDS[3][1]}</span> <strong>Blocked:</strong> waiting on something else, such as a careful security review or a decision.</li></ul><p class="road-totals"><strong>Remaining items across all ${withRoad} features:</strong> ${t.CODE} to build or fix, ${t.DEVICE} real-device tests, ${t.NICK} for Nick, ${t.BLOCKED} blocked.</p></aside>\n`;
 }
 // Tier boundaries, names and colours all come from J.scoring.tiers (the same list progress-score.js uses for the row colours).
 // Each key chip is a real button; its feature list is generated here with the same P.tierFor() as every row, so the numbers can never drift.
@@ -279,7 +287,8 @@ const tierKey = '<button type="button" class="tier-chip tier-chip-all" data-tier
 const REMAIN_WORDS = { CODE: ['to build or fix', 'to build or fix'], DEVICE: ['real-device test', 'real-device tests'], NICK: ['for Nick', 'for Nick'], BLOCKED: ['blocked', 'blocked'] };
 // One short line of "what is left", built only from the roadTo100 data already shown in each feature's own row.
 function leftLine(f) {
-  if (f.percentComplete >= 100) return 'no listed check is open; the row says what it does not cover.';
+  if (P.isNotTested(f)) return 'it has to run on a real machine first. ' + f.scoreExcluded.note;
+  if (f.percentComplete >= 100) { const k = P.smallIssues(f).length; return `no listed check is open; ${k ? `small things still open: ${k}, listed in the row; ` : ''}the row says what it does not cover.`; }
   const rem = f.roadTo100?.remaining || [];
   if (!rem.length) return 'see the full row.';
   return rem.length + (rem.length === 1 ? ' item' : ' items') + ': ' + Object.keys(REMAIN_WORDS).map(k => [k, rem.filter(x => x.kind === k).length]).filter(([, n]) => n).map(([k, n]) => n + ' ' + REMAIN_WORDS[k][n === 1 ? 0 : 1]).join(', ') + '.';
@@ -290,7 +299,7 @@ function checksLine(f) {
   return 'Checks passed: ' + (ok.join(', ') || 'none yet') + (no.length ? '. Not yet: ' + no.join(', ') : '') + '.';
 }
 const workCards = renderCards(J, workSnapshot, { featureId, tierFor: P.tierFor, checksLine, leftLine, cardExtra: f => aiTestedBlock(f, J, AIT) });
-sec += '<aside class="meaning-box" aria-labelledby="meaning-score-title"><h3 id="meaning-score-title">What the tiers mean</h3><p>Green covers 90–98%. A breaking issue caps the score at 90%. A recorded test on a public build can support 98% on an emulator, test PC or real device. Teal covers 80–89%.</p><p>At 99%, a further check, an open issue or a separate limit still stands in the way. A full score requires dated passes on recorded builds for all listed checks and no open issues or lower limit.</p></aside>';
+sec += '<aside class="meaning-box" aria-labelledby="meaning-score-title"><h3 id="meaning-score-title">What the tiers mean</h3><p>Green covers 90–98%. An important open issue caps the score at 90%. A recorded test on a public build can support 98% on an emulator, test PC or real device. Teal covers 80–89%.</p><p>At 99%, a further check, a missing build or a separate limit still stands in the way. A full score requires dated passes on recorded builds for all listed checks, no important open issue and no lower limit. Small open issues do not lower a score since Dec 13, 2026; each one is listed on its feature.</p></aside>';
 const workLegend = '<div class="status-legend" role="group" aria-label="Colour key and filter"><strong>Colour key</strong><div class="tier-chips">'+tierKey+'</div><p class="tier-result-count" role="status" aria-live="polite">Showing all '+features.length+' features.</p><span class="legend-note">Every feature keeps its percentage and recorded checks. Activity icons are separate from passed-check ticks.<span class="legend-hint"> Select a colour to filter the cards and detailed tables; select it again or choose &ldquo;All features&rdquo; to see every feature.</span></span></div>';
 // "Checks confirmed working": individual passed checks (with build, date, device and limits), generated from J.checksConfirmed so the
 // list cannot drift from the feature tables. Each entry must name a real feature row (linked by its row id), carry a real Eastern
@@ -307,7 +316,8 @@ function checksConfirmedBlock(d) {
   let total = 0;
   const scoreLine = f => {
     const p = f.percentComplete, n = Number(f.openIssues) || 0;
-    if (p >= 100) return `Row is at 100%: every listed check passed.`;
+    if (P.isNotTested(f)) return 'The row is not tested and shows no percentage.';
+    if (p >= 100) return `Row is at 100%: every listed check passed.${P.smallIssues(f).length ? ` Small things still open: ${P.smallIssues(f).length}.` : ''}`;
     if (n > 0) return `Row stays at ${p}%: ${n} open issue${n === 1 ? '' : 's'} recorded for this feature, and this check does not clear ${n === 1 ? 'it' : 'them'}.`;
     return `Row stays at ${p}%: other checks are still open (see its “Left to reach 100%”).`;
   };
@@ -331,7 +341,7 @@ function checksConfirmedBlock(d) {
       `<div><dt>Device</dt><dd>${esc(e.device)}</dd></div>` +
       `<div><dt>Does not cover</dt><dd>${esc(e.notCovered)}</dd></div>` +
       `<div><dt>Sound heard?</dt><dd>${esc(e.sound)}</dd></div>` +
-      `</dl><p class="cc-score"><strong>Row score today: ${f.percentComplete}%.</strong> ${esc(scoreLine(f))}${e.stays ? ' ' + esc(e.stays) : ''}</p></li>`;
+      `</dl><p class="cc-score"><strong>Row score today: ${P.isNotTested(f) ? 'not tested' : `${f.percentComplete}%`}.</strong> ${esc(scoreLine(f))}${e.stays ? ' ' + esc(e.stays) : ''}</p></li>`;
   };
   const blocks = d.lists.map((l, i) => {
     const items = l.entries.map(item).join('');
@@ -347,7 +357,7 @@ sec += '<div id="tier-results">';
 for (const g of groups) {
   const list = features.filter(f => f.group === g);
   const gAvg = Number.isFinite(J.groupAveragePercent?.[g]) ? J.groupAveragePercent[g] : avg(list);
-  sec += `<div class="feature-group"><h3>${esc(g)} · average ${gAvg}% across ${scoredOf(list).length} features${scoredOf(list).length !== list.length ? ` (${list.length - scoredOf(list).length} listed but not counted)` : ''}</h3>\n<div class="notes-toolbar" hidden><button type="button" class="notes-toggle" aria-expanded="false">Show all notes</button></div>\n<div class="evidence-table-wrap" role="region" aria-label="Progress for ${esc(g)}"><table class="evidence-table feature-progress-table">\n<caption>${esc(g)}: progress by feature</caption>\n${THEAD}\n${list.map(f => `<tbody class="feature-entry" data-tier="${P.tierFor(f.percentComplete,J.scoring).id}">${row(f)}</tbody>`).join('\n')}\n</table></div></div>\n`;
+  sec += `<div class="feature-group"><h3>${esc(g)} · ${scoredOf(list).length ? `average ${gAvg}% across ${scoredOf(list).length} features` : 'no feature counted'}${scoredOf(list).length !== list.length ? ` (${list.length - scoredOf(list).length} listed but not counted)` : ''}</h3>\n<div class="notes-toolbar" hidden><button type="button" class="notes-toggle" aria-expanded="false">Show all notes</button></div>\n<div class="evidence-table-wrap" role="region" aria-label="Progress for ${esc(g)}"><table class="evidence-table feature-progress-table">\n<caption>${esc(g)}: progress by feature</caption>\n${THEAD}\n${list.map(f => `<tbody class="feature-entry" data-tier="${P.tierFor(f.percentComplete,J.scoring).id}">${row(f)}</tbody>`).join('\n')}\n</table></div></div>\n`;
 }
 sec += '</div>';
 const top = features.filter(f => f.percentComplete >= 100).length;
@@ -420,9 +430,10 @@ else html = html.replace('<section class="evidence-hero"', () => `${stampHtml}\n
 // Gold banner at the very top: how many features are Ready (100%), generated from the data so it can never go stale.
 {
   const ready = features.filter(f => f.percentComplete === 100 && P.eligibleForFullScore(f));
-  const list = ready.map(f => `<li><a href="#${featureId(f)}">${esc(f.name)}</a></li>`).join('');
+  const readySmall = ready.filter(f => P.smallIssues(f).length).length;
+  const list = ready.map(f => `<li><a href="#${featureId(f)}">${esc(f.name)}</a>${P.smallIssues(f).length ? ` <span class="ready-small">Small things still open: ${P.smallIssues(f).length}</span>` : ''}</li>`).join('');
   const bannerHtml = ready.length
-    ? `<!--READY-BANNER--><section class="ready-banner" aria-labelledby="ready-banner-title"><i class="glit" aria-hidden="true"></i><p class="ready-banner-star" aria-hidden="true">&#9733; &#9733; &#9733;</p><h2 id="ready-banner-title">${ready.length} feature${ready.length === 1 ? ' is' : 's are'} 100%: every listed check passed</h2><p>Each row shows pass dates and build labels where recorded. These features have no recorded open issues. Their passes include earlier builds and do not establish that every check passed on the current release.</p><ul class="ready-banner-list">${list}</ul></section><!--/READY-BANNER-->`
+    ? `<!--READY-BANNER--><section class="ready-banner" aria-labelledby="ready-banner-title"><i class="glit" aria-hidden="true"></i><p class="ready-banner-star" aria-hidden="true">&#9733; &#9733; &#9733;</p><h2 id="ready-banner-title">${ready.length} feature${ready.length === 1 ? ' is' : 's are'} 100%: every listed check passed</h2><p>Each row shows pass dates and build labels where recorded. Nothing important is recorded as broken on them. ${readySmall ? `${readySmall} of them still ${readySmall === 1 ? 'has' : 'have'} small things open, shown here and listed on the row. ` : ''}Their passes include earlier builds and do not establish that every check passed on the current release.</p><ul class="ready-banner-list">${list}</ul></section><!--/READY-BANNER-->`
     : '<!--READY-BANNER--><!--/READY-BANNER-->';
   if (html.includes('<!--READY-BANNER-->')) html = html.replace(/<!--READY-BANNER-->[\s\S]*?<!--\/READY-BANNER-->/, () => bannerHtml);
   else html = html.replace('<section class="evidence-hero"', () => `${bannerHtml}\n    <section class="evidence-hero"`);
@@ -490,7 +501,7 @@ html = html.replace(/(<script type="application\/ld\+json" id="testing-ld">)([\s
   ld.mainEntity.numberOfItems = features.length;
   ld.mainEntity.itemListElement = features.map((f, i) => {
     const n = SCORED.filter(k => f.checks?.[k]).length;
-    let d = `${f.group}. Status: ${f.status}. Progress: ${f.percentComplete}% (${n} of 5 checks recorded). Last tested: ${f.lastTested}. Left to reach 100%: ${f.leftToReach100}${f.scoreNote ? ' Record limit: ' + f.scoreNote : ''}`;
+    let d = `${f.group}. Status: ${f.status}. Progress: ${P.isNotTested(f) ? 'not tested and not counted' : `${f.percentComplete}%`} (${n} of 5 checks recorded). Last tested: ${f.lastTested}. Left to reach 100%: ${f.leftToReach100}${f.scoreNote ? ' Record limit: ' + f.scoreNote : ''}`;
     if (isChanged(f)) d += ` Updated ${f.changedEastern}${Number.isFinite(f.previousPercent) && f.previousPercent !== f.percentComplete ? ` (was ${f.previousPercent}%)` : ''}.`;
     return { '@type': 'ListItem', position: i + 1, name: f.name, description: d };
   });

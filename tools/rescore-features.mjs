@@ -2,7 +2,7 @@
 // Applies the score rule to testing-status.json from the listed checks.
 //   node tools/rescore-features.mjs            write listedChecks, percentComplete, group and overall averages
 //   node tools/rescore-features.mjs --check    exit 1 when listedChecks do not match site-data/checklist-scores.json
-// The shared reducer requires dated passes, recorded builds and zero open issues for 100.
+// The shared reducer requires dated passes, recorded builds and no important open issue for 100. Small issues stay listed (Nick, Dec 13, 2026).
 // Changed rows get previousPercent, changedEastern and changeNote; this tool never touches a row's evidence text.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -78,7 +78,7 @@ if (noChange) {
   console.log('Nothing changed (scores, listed checks and limits are the same): testing-status.json and its stamps are left as they are.');
   process.exit(0);
 }
-const NOTE = 'Full credit requires every listed check to pass with its build and date recorded, no open issues and no lower limit.';
+const NOTE = 'Full credit requires every listed check to pass with its build and date recorded, no important open issue and no lower limit. Small open issues stay listed on the row (rule of Dec 13, 2026).';
 next.features.forEach((f, i) => {
   f.percentComplete = after.percents[i];
   const was = J.features[i].percentComplete; // what the page showed (a hand-edited percentCap can differ from a recompute of the old rows)
@@ -102,7 +102,7 @@ if (next.platformMatrix) next.platformMatrix.updatedEastern = eastern;
 next.groupAveragePercent = after.groups;
 next.overallAveragePercent = after.overall;
 next.featureCount = next.features.length;
-next.scoredFeatureCount = after.scored; // retired, switched-off and not-submitted rows (scoreExcluded) are listed but not counted in the averages
+next.scoredFeatureCount = after.scored; // retired, switched-off, not-submitted and not-tested rows (scoreExcluded) are listed but not counted in the averages
 next.previousUpdatedEastern = J.updatedEastern;
 next.updatedEastern = eastern;
 next.updated = isoNow;

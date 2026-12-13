@@ -1,6 +1,8 @@
 // Public, dated activity and recorded-test summaries. Activity never changes a score.
 import { parse, parseFragment, serialize } from 'parse5';
 import { activityMarkup } from './feature-directory.mjs';
+import progress from '../site-data/progress-score.js';
+import { smallIssuesMarkup } from './checklist-scores.mjs';
 const STAGES = new Set(['Implementation', 'Review', 'Testing', 'Not active', 'Unverified']);
 export const escapeHtml = value => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const safeText = value => typeof value === 'string' && value.length <= 600 && !/https?:\/\/|issuecomment|\/workspace\/|\b[a-f0-9]{32,40}\b|[\u0000-\u0008\u000b-\u001f]/i.test(value);
@@ -44,18 +46,16 @@ export function validateSnapshot(snapshot, features) {
   if (seen.size !== names.size) errors.push('Every feature needs an activity entry, including unverified entries.');
   return [...new Set(errors)];
 }
-// Known-issue wording (Nick, Dec 8, 2026: only issues that break a feature cap it). Minor items are named as minor so a 100% row
-// does not read as having open problems; breaking items keep the plain "open known issue" wording.
+// Known-issue wording. Nick, Dec 13, 2026: small issues do not lower a score but are always named ("Small things still open: 2", with
+// their text next to it); anything not written out as small keeps the plain "open known issue" wording.
 export function knownIssueWording(f) {
   const n = Number(f?.openIssues) || 0;
   if (n <= 0) return '';
-  const m = Math.min(Number(f.openIssuesMinor) || 0, n);
+  const m = progress.smallIssues(f).length;
   const open = k => `${k} open known issue${k === 1 ? '' : 's'}`;
-  const minor = k => `${k} minor known issue${k === 1 ? '' : 's'}`;
-  const stop = k => (k === 1 ? "doesn't stop the feature working" : "they don't stop the feature working");
   if (m === 0) return open(n);
-  if (m === n) return `${minor(m)} (${stop(m)})`;
-  return `${open(n)}, ${m} of them minor (${m === 1 ? "it doesn't" : "they don't"} stop the feature working)`;
+  if (m === n) return `Small things still open: ${m}`;
+  return `${open(n)}, ${m} of them small`;
 }
 export function activityState(row, snapshot, now = snapshot.capturedAt) {
   if (![now,snapshot.expiresAt,snapshot.capturedAt].every(t=>Number.isFinite(Date.parse(t))) || Date.parse(now) > Date.parse(snapshot.expiresAt) || Date.parse(now) < Date.parse(snapshot.capturedAt)) return 'unknown';
@@ -125,9 +125,9 @@ export function renderCards(data, snapshot, { featureId, tierFor, checksLine, le
   const byName = new Map(snapshot.features.map(row => [row.name, row]));
   const card = f => {
     const id = featureId(f), entry = byName.get(f.name), tier = tierFor(f.percentComplete, data.scoring);
-    const risk = f.openIssues ? `${knownIssueWording(f)}.` : 'No open issue recorded.';
+    const risk = progress.breakingIssues(f) ? `${knownIssueWording(f)}.` : f.openIssues ? 'No important open issue recorded.' : 'No open issue recorded.';
     const estimate = codeEstimate(f);
-    return `<article class="feature-work-card tier-${escapeHtml(tier.id)}" data-tier="${escapeHtml(tier.id)}" data-feature-id="${escapeHtml(id)}" data-feature-name="${escapeHtml(f.name)}"><div class="feature-work-heading"><h4><a class="feature-work-link" href="#${escapeHtml(id)}">${escapeHtml(f.name)}</a></h4><strong class="feature-work-percent">${f.percentComplete}%</strong></div><p class="feature-work-status">${escapeHtml(f.status)} · ${escapeHtml(f.group)}${f.scoreExcluded ? `<br><strong>${escapeHtml(f.scoreExcluded.label)}. Listed, but not counted in the scores.</strong>` : ''}</p><p class="feature-work-latest">${escapeHtml(latestCheckLine(f, data))}</p><p class="feature-work-risk">${escapeHtml(risk)}${f.scoreNote ? ' Scoped evidence; expand for tested coverage and limits.' : ''}</p><progress class="feature-card-progress" value="${f.percentComplete}" max="100" aria-label="Recorded readiness for ${escapeHtml(f.name)}">${f.percentComplete}%</progress>${cardExtra ? cardExtra(f) : ''}<a class="feature-about-link" href="features/${escapeHtml(id)}.html">See how it works<span class="sr-only">: ${escapeHtml(f.name)}</span></a>${activityMarkup(id)}<details class="earlier-activity"><summary>Older work-activity snapshot (not a test result)</summary>${renderActivity(entry, snapshot, id)}</details><p class="feature-work-counts"><span class="recorded-checks"><strong>Automated checks:</strong> ${escapeHtml(countSummary(entry, 'automated'))}</span><span class="recorded-device-runs"><strong>Device/world runs:</strong> ${escapeHtml(countSummary(entry, 'deviceWorld'))}</span></p>${estimate ? `<p class="feature-work-limit">${escapeHtml(estimate)}</p>` : ''}<details class="feature-work-details"><summary>Why this score, test records and next step</summary><p>${escapeHtml(checksLine(f))}</p>${f.scoreNote ? `<p><strong>Coverage limits:</strong> ${escapeHtml(f.scoreNote)}</p>` : ''}<p><strong>Next step:</strong> ${escapeHtml(leftLine(f))}</p>${renderRecentEvidence(f, entry.tests.automated)}<p><strong>Latest recorded test:</strong> ${escapeHtml(f.lastTested || 'Not recorded.')}</p><p><strong>Count coverage:</strong> ${escapeHtml(entry.tests.automated.note)} ${escapeHtml(entry.tests.deviceWorld.note)} Counts are partial unless explicitly marked complete; assertions are not device runs. Cutoff: <time datetime="${escapeHtml(snapshot.recordsCutoff)}">${escapeHtml(snapshot.recordsCutoff)}</time>.</p><p><a href="#${escapeHtml(id)}">Full evidence and test history for ${escapeHtml(f.name)}</a></p></details></article>`;
+    return `<article class="feature-work-card tier-${escapeHtml(tier.id)}" data-tier="${escapeHtml(tier.id)}" data-feature-id="${escapeHtml(id)}" data-feature-name="${escapeHtml(f.name)}"><div class="feature-work-heading"><h4><a class="feature-work-link" href="#${escapeHtml(id)}">${escapeHtml(f.name)}</a></h4><strong class="feature-work-percent">${progress.isNotTested(f) ? 'Not tested' : `${f.percentComplete}%`}</strong></div><p class="feature-work-status">${escapeHtml(f.status)} · ${escapeHtml(f.group)}${f.scoreExcluded ? `<br><strong>${escapeHtml(f.scoreExcluded.label)}. Listed, but not counted in the scores.</strong>` : ''}</p><p class="feature-work-latest">${escapeHtml(latestCheckLine(f, data))}</p><p class="feature-work-risk">${escapeHtml(risk)}${f.scoreNote ? ' Scoped evidence; expand for tested coverage and limits.' : ''}</p>${smallIssuesMarkup(f, escapeHtml, 'h5')}${progress.isNotTested(f) ? '' : `<progress class="feature-card-progress" value="${f.percentComplete}" max="100" aria-label="Recorded readiness for ${escapeHtml(f.name)}">${f.percentComplete}%</progress>`}${cardExtra ? cardExtra(f) : ''}<a class="feature-about-link" href="features/${escapeHtml(id)}.html">See how it works<span class="sr-only">: ${escapeHtml(f.name)}</span></a>${activityMarkup(id)}<details class="earlier-activity"><summary>Older work-activity snapshot (not a test result)</summary>${renderActivity(entry, snapshot, id)}</details><p class="feature-work-counts"><span class="recorded-checks"><strong>Automated checks:</strong> ${escapeHtml(countSummary(entry, 'automated'))}</span><span class="recorded-device-runs"><strong>Device/world runs:</strong> ${escapeHtml(countSummary(entry, 'deviceWorld'))}</span></p>${estimate ? `<p class="feature-work-limit">${escapeHtml(estimate)}</p>` : ''}<details class="feature-work-details"><summary>Why this score, test records and next step</summary><p>${escapeHtml(checksLine(f))}</p>${f.scoreNote ? `<p><strong>Coverage limits:</strong> ${escapeHtml(f.scoreNote)}</p>` : ''}<p><strong>Next step:</strong> ${escapeHtml(leftLine(f))}</p>${renderRecentEvidence(f, entry.tests.automated)}<p><strong>Latest recorded test:</strong> ${escapeHtml(f.lastTested || 'Not recorded.')}</p><p><strong>Count coverage:</strong> ${escapeHtml(entry.tests.automated.note)} ${escapeHtml(entry.tests.deviceWorld.note)} Counts are partial unless explicitly marked complete; assertions are not device runs. Cutoff: <time datetime="${escapeHtml(snapshot.recordsCutoff)}">${escapeHtml(snapshot.recordsCutoff)}</time>.</p><p><a href="#${escapeHtml(id)}">Full evidence and test history for ${escapeHtml(f.name)}</a></p></details></article>`;
   };
   const groups = [
     ['accepted', '99–100%: evidence steps done or every listed check passed', f => f.percentComplete >= 99],

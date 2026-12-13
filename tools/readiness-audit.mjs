@@ -12,7 +12,7 @@ export function validateReadinessAudit(data, audit = readinessAudit) {
     const feature = data.features.find(f => f.name === entry.name);
     if (!row || !feature || !['reviewed', 'evidence-gap'].includes(row.outcome) || !row.summary || !row.evidenceDates?.length ||
         row.scoreAfter !== feature.percentComplete || !Number.isInteger(row.scoreBefore) || row.scoreBefore < 0 || row.scoreBefore > 100) throw Error('Invalid audit record for ' + entry.name);
-    if (row.scoreAfter === 100 && !progress.eligibleForFullScore(feature)) throw Error('Full credit requires recorded passes and no open issues for ' + entry.name);
+    if (row.scoreAfter === 100 && !progress.eligibleForFullScore(feature)) throw Error('Full credit requires recorded passes and no important open issue for ' + entry.name);
   }
 }
 // scoreBefore is the fixed audit reference, not the last published percentage.

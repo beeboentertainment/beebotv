@@ -197,7 +197,7 @@ export function needsDeviceSection(J, data, { featureId }) {
       `<div><dt>Tell Nick</dt><dd><a href="${esc(nd.contactHref)}">${esc(nd.contactText)}</a></dd></div></dl>` +
       emu +
       `<div class="nd-confirm"><p class="ait-head"><span class="ait-label">Tried by a person on a real device</span><span class="ait-tally">${conf ? '' : 'Nobody yet'}</span></p>${conf ? `<ul>${conf}</ul>` : ''}</div>` +
-      (f ? `<p class="nd-link"><a href="#${esc(featureId(f))}">Full record for “${esc(f.name)}” (${f.percentComplete}%)</a></p>` : '') + '</article>';
+      (f ? `<p class="nd-link"><a href="#${esc(featureId(f))}">Full record for “${esc(f.name)}” (${f.scoreExcluded?.label === 'Not tested' ? 'not tested' : `${f.percentComplete}%`})</a></p>` : '') + '</article>';
   };
   return `<!--NEEDS-DEVICE--><section class="evidence-section needs-device" id="needs-device" aria-labelledby="needs-device-title"><span class="evidence-kicker">Needs a real-device tester · updated ${esc(nd.updatedEastern)}</span><h2 id="needs-device-title">${esc(nd.title)}</h2>` +
     nd.intro.map(p => `<p class="nd-intro">${esc(p)}</p>`).join('') +
