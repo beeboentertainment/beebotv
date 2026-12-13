@@ -508,14 +508,15 @@ test('open issues block full scores without erasing scoped passes or changing se
   const P = require('../site-data/progress-score.js');
   const rows = [
     ['Opening the app and the five tabs', 1, 99], ['Podcasts and radio', 2, 99],
-    ['Audiobooks', 4, 99], ['Campsite games', 3, 99],
+    ['Audiobooks', 4, 90, 5], ['Campsite games', 3, 99],
     ['Keyboard and screen-reader support', 1, 98], ['Beebo Relay (fallback connection)', 1, 99],
     ['Website and browser games', 1, 99],
   ];
   const banner = page.split('<!--READY-BANNER-->')[1].split('<!--/READY-BANNER-->')[0];
-  for (const [name, count, score] of rows) {
+  assert.equal(rows.reduce((sum, [, minor]) => sum + minor, 0), 13);
+  for (const [name, minor, score, total = minor] of rows) {
     const f = data.features.find(x => x.name === name);
-    assert.deepEqual([f.openIssues, f.openIssuesMinor, f.percentComplete], [count, count, score], name);
+    assert.deepEqual([f.openIssues, f.openIssuesMinor, f.percentComplete], [total, minor, score], name);
     assert.ok(P.allListedPass(f), name);
     assert.equal(P.percentFor(f, data.scoring), score);
     assert.ok(!banner.includes(featureId(f)), name);
@@ -537,6 +538,52 @@ test('open issues block full scores without erasing scoped passes or changing se
   assert.equal(P.percentFor({...dated, percentCap: 98}, data.scoring), 98);
   assert.equal(P.percentFor({...dated, openIssues: 1, openIssuesMinor: 1}, data.scoring), 99);
   assert.equal(P.percentFor({...dated, openIssues: 1}, data.scoring), 90);
+});
+
+test('modeled sign-out issues are distinct from recorded device checks and earlier passes', () => {
+  const progress = require('../site-data/progress-score.js');
+  const books = data.features.find(f => f.name === 'Audiobooks');
+  const cast = data.features.find(f => f.name === 'Chromecast');
+  for (const [f, total, minor, before] of [[books, 5, 4, 99], [cast, 6, 1, 90]]) {
+    assert.deepEqual([f.openIssues, f.openIssuesMinor, f.previousPercent, f.percentComplete], [total, minor, before, 90]);
+    assert.equal(progress.breakingIssues(f), total - minor);
+    assert.equal(progress.percentFor(f, data.scoring), 90);
+    const [finding] = f.issueReview.breaking;
+    assert.equal(finding.checkId, undefined);
+    assert.match(finding.issue, /Dec 12, 2026.*Android Web 2\.09 \(build 182\)/);
+    assert.match(finding.issue, /No device sign-out was tested/);
+    assert.ok(!JSON.stringify([f.deviceTests, f.ownerTests, f.latestCheck, f.listedChecks]).includes(finding.issue));
+    const id = featureId(f);
+    const row = page.split('<tr id="' + id + '"')[1].split('</tbody>')[0];
+    const detail = readFileSync(new URL('../features/' + id + '.html', import.meta.url), 'utf8');
+    for (const html of [row, detail]) {
+      assert.ok(html.includes(escape(finding.issue)), id);
+      assert.ok(html.includes(total + ' open known issues, ' + minor + ' of them minor'), id);
+      assert.ok(html.includes('Feature score <strong>90%</strong>. A known problem caps the score at 90%.'), id);
+    }
+  }
+  assert.equal(books.listedChecks.length, 6);
+  assert.ok(progress.allListedPass(books));
+  const resume = books.listedChecks.find(c => c.id === '487');
+  assert.deepEqual([resume.result, resume.build, resume.date], ['Pass','2.02/175','Dec 9, 2026']);
+  assert.equal(progress.percentFor({...books, openIssues: 4}, data.scoring), 99);
+  assert.equal(cast.latestCheck.result, 'FAIL');
+  assert.match(cast.changeHistory[0].changeNote, /choosing the TV before starting music failed/);
+});
+
+test('modeled playback risks explain the limits of earlier audiobook and Cast results', () => {
+  const books = data.features.find(f => f.name === 'Audiobooks');
+  const cast = data.features.find(f => f.name === 'Chromecast');
+  const works = readFileSync(new URL('../what-works.html', import.meta.url), 'utf8');
+  const card = works.split('id="works-' + featureId(books) + '"')[1].split('</article>')[0];
+  assert.ok(card.includes('5 problems are still open for this feature, 4 marked minor'));
+  assert.ok(card.includes(escape(books.issueReview.breaking[0].issue)));
+  assert.match(card, /actual server.*modeled Android events.*137 seconds.*Mark finished.*Mark not started.*sign-out.*background/i);
+  assert.doesNotMatch(card, /Minor known issues:|all marked minor/);
+  assert.match(cast.issueReview.breaking[0].issue, /simulated receiver.*no Stop.*real TV.*unverified/i);
+  assert.match(cast.changeNote, /separate from the music transfer failure/i);
+  assert.equal(books.changeHistory[0].previousPercent, 100);
+  assert.match(books.changeHistory[0].changeNote, /100% to 99%/);
 });
 
 test('website gaps keep their dates, Cast music stays failed and the scoreboard stays historical', () => {
