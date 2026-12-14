@@ -65,7 +65,7 @@
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Android TV, Google TV",
   "softwareRequirements": "A running Beebo server on a Windows PC and the Beebo Android app, installed manually because it is not yet listed for TVs on Google Play.",
-  "description": "Beta. The Beebo Android app has a TV layout with remote-control navigation for Android TV and Google TV. It is installed manually for now and has not been tested on a real TV yet."
+  "description": "Beta. The Beebo Android app has a TV layout with remote-control navigation for Android TV and Google TV. It is installed manually for now. It has passed some checks on one real Google TV."
 }
 </script>
 
@@ -160,7 +160,7 @@ body .beebo-site-header a[aria-current="page"]{color:#e8cd99;text-decoration:und
   <img class="page-campaign-art" src="assets/home-evening.webp" alt="A couple watching television together at home" width="1672" height="941" loading="lazy">
 
   <div class="callout safe">
-    <p><strong>Status: Beta, through the Android app (sideloaded).</strong> You install it yourself, because Beebo is not yet listed for TVs on Google Play. The TV layout is built into the app, but we have no recorded test on a real Android TV or Google TV device yet, so nothing on this page is confirmed on a TV. If you would rather not install anything on the TV, <a href="cast-to-tv.html">casting from your phone</a> works with a Chromecast or Google TV.</p>
+    <p><strong>Status: Beta, through the Android app (sideloaded).</strong> You install it yourself, because Beebo is not yet listed for TVs on Google Play. The TV layout is built into the app, and other TV models have not been tested. Between November 29 and December 2, 2026 the app passed checks on one real Google TV (Android 2.00, build 173): the home screen, a long film to its end, search with the remote, and audiobooks. Two newer checks failed: the film did not appear in the TV’s own Continue watching row (Android 2.05, on the real TV), and in a TV emulator the remote got stuck in the search box (Android 2.09). If you would rather not install anything on the TV, <a href="cast-to-tv.html">casting from your phone</a> works with a Chromecast or Google TV.</p>
   </div>
 
   <h2 id="requirements">Requirements</h2>
@@ -193,7 +193,7 @@ body .beebo-site-header a[aria-current="page"]{color:#e8cd99;text-decoration:und
   <h2 id="how">What you get on the TV</h2>
   <ul class="plain">
     <li>Your library, with navigation designed for a TV remote: a menu rail down the left side and the remote&rsquo;s directional pad for moving around and seeking.</li>
-    <li>Voice search. Once you are signed in, press the microphone button on the remote and say a title, and matching films and shows from your Beebo library appear in the TV&rsquo;s search results.</li>
+    <li>Voice search with the remote&rsquo;s microphone button is in the app, but we have no test of it on a TV. Search with the on-screen keyboard is the way we have tried.</li>
     <li>A Continue watching row on the TV&rsquo;s home screen. It is kept on the TV itself.</li>
     <li><span class="tag live">Beta</span> Device profiles for Android TV and Fire TV devices, first in Android 1.40. The app tells your server more about what the TV device can play, for better direct play. HDR and surround are asked for only when the TV reports them. It has not been checked on real TVs, and the Fire TV tester build is In development and has not been tested on a real Fire TV yet.</li>
   </ul>
@@ -201,7 +201,7 @@ body .beebo-site-header a[aria-current="page"]{color:#e8cd99;text-decoration:und
   <h2 id="limits">Honest limits</h2>
   <ul class="plain">
     <li><strong>Not listed for TVs on Google Play yet.</strong> That is why you install the file yourself.</li>
-    <li><strong>Link a TV is a Beta.</strong> Signing in with a code approved on your phone is built, but it has not been tested on a real TV yet. If it does not work, sign in by typing with the remote.</li>
+    <li><strong>Link a TV is a Beta.</strong> Signing in with a code approved on your phone worked on a real Google TV on November 25, 2026 (Android 1.97). One small part still fails: the waiting message can stay after the setup has ended. If it does not work, sign in by typing with the remote.</li>
     <li><strong>Some phone features are hidden on a TV:</strong> Campsite Mode, Star Chart, Nearby, Scavenger Hunt, Space Saver and offline Downloads. Buying or subscribing is not available on a TV.</li>
     <li><strong>There is no published list of tested TV models.</strong> If something does not work on your TV, <a href="mailto:testers@beeboentertainment.com?subject=Beebo%20on%20Android%20TV%3A%20a%20problem">tell us which TV you have</a>.</li>
     <li><strong>Amazon Fire TV devices are not covered on this page.</strong> A Fire TV tester build is In development, with its own <a href="fire-tv-install.html">Fire TV install guide</a>. It has not been tested on a real Fire device yet.</li>

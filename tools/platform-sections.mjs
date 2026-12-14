@@ -46,7 +46,7 @@ export function platformProgressHtml(J, { esc, featureId, iso, requireStamp }) {
 export function platformMatrixHtml(J, { esc, featureId, iso, requireStamp }) {
   const m = J.platformMatrix;
   if (!m) return '';
-  const M = PM.compute(J);
+  const M = PM.compute({ ...J, features: J.features.map((f) => ({ ...f, id: f.id || featureId(f) })) });
   if (M.problems.length) throw new Error('platformMatrix problems:\n  ' + M.problems.join('\n  '));
   requireStamp('platformMatrix.updatedEastern', m.updatedEastern);
   const colName = (id) => M.columns.find((c) => c.id === id).name;

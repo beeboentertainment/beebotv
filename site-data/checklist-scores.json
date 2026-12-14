@@ -1,6 +1,6 @@
 {
-  "updatedEastern": "Dec 13, 2026, 9:53 PM Eastern",
-  "countedThroughEastern": "Dec 13, 2026, 12:05 PM Eastern",
+  "updatedEastern": "Dec 13, 2026, 10:11 PM Eastern",
+  "countedThroughEastern": "Dec 13, 2026, 10:08 PM Eastern",
   "platforms": [
     {
       "id": "android-phone",
@@ -1937,10 +1937,10 @@
             {
               "id": "177",
               "name": "Media-only and paired TV denied admin and uploads",
-              "result": "Fail",
-              "build": "0.1.160",
-              "date": "Dec 9, 2026",
-              "scope": "The admin half failed for a TV linked with Link a TV (Android TV emulator, TV app 2.02 build 175, home on Windows 0.1.160). The upload half: the TV app offers no upload entry."
+              "result": "Pass",
+              "build": "0.1.173",
+              "date": "Dec 13, 2026",
+              "scope": "Windows 0.1.173 code in a test home on a Windows 11 PC, not the signed installer. A made-up TV viewer could list films but was refused the admin page and uploads, at home and away. No real TV was used. Earlier: The admin half failed for a TV linked with Link a TV (Android TV emulator, TV app 2.02 build 175, home on Windows 0.1.160). The upload half: the TV app offers no upload entry."
             },
             {
               "id": "178",
@@ -1957,15 +1957,18 @@
             {
               "id": "180",
               "name": "Linked TV refused on /audiobooks-api, /audiobooks and /music-api/recordings. Verify all three paths.",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "date": "Dec 13, 2026",
+              "build": "0.1.173",
+              "scope": "Windows 0.1.173 code in a test home on a Windows 11 PC, not the signed installer. All three paths were refused for the viewer and for the linked TV. No real TV was used."
             },
             {
               "id": "184",
               "name": "Audiobooks sidebar still offers an unavailable page for media-only sessions. Two fixture checks reproduced it while direct route denial...",
-              "result": "Fail",
-              "date": "Dec 2, 2026",
-              "scope": "A later attempt was blocked."
+              "result": "Pass",
+              "date": "Dec 13, 2026",
+              "scope": "Windows 0.1.173 code in a test home on a Windows 11 PC, not the signed installer. Audiobooks was no longer shown in the menu for a viewer who may not open it, and the page itself was refused. Earlier: A later attempt was blocked.",
+              "build": "0.1.173"
             }
           ]
         },
@@ -2020,7 +2023,7 @@
               "result": "Pass",
               "build": "0.1.166",
               "date": "Dec 10, 2026",
-              "scope": "Windows 0.1.166 on the 24-core PC, 7:50 PM Eastern, real keys: in the Movies grid Tab went from the toolbar through to the last film, and from a film or its small buttons the arrow keys moved to the next film with a visible ring. Tab positions were sampled at intervals, not watched on each of the 34 films. Separate resize failure. Dec 12, 2026. On Windows, Edge 159 ran the real Movies component with synthetic films. The window narrowed from 1092 × 708 to 692 × 708 pixels, changing the grid from four columns to two. With 180 films, the sixth card moved out of view and lost keyboard focus. Down did nothing. With 24 films, the sixth card moved offscreen but kept focus. Down followed by Enter opened the eighth film. No installed Beebo app was tested for this resize."
+              "scope": "Dec 13, 2026, installed Windows 0.1.173: with 180 films the focused film stayed in view with its ring after the window was made narrower, and Down and Enter opened the right film. That answers the resize failure below. Windows 0.1.166 on the 24-core PC, 7:50 PM Eastern, real keys: in the Movies grid Tab went from the toolbar through to the last film, and from a film or its small buttons the arrow keys moved to the next film with a visible ring. Tab positions were sampled at intervals, not watched on each of the 34 films. Separate resize failure. Dec 12, 2026. On Windows, Edge 159 ran the real Movies component with synthetic films. The window narrowed from 1092 × 708 to 692 × 708 pixels, changing the grid from four columns to two. With 180 films, the sixth card moved out of view and lost keyboard focus. Down did nothing. With 24 films, the sixth card moved offscreen but kept focus. Down followed by Enter opened the eighth film. No installed Beebo app was tested for this resize."
             },
             {
               "id": "513",
@@ -2106,9 +2109,10 @@
             {
               "id": "84",
               "name": "Low-download notification in Windows Bell has a complete message",
-              "result": "Blocked",
-              "date": "Dec 2, 2026",
-              "scope": "Dec 13, 2026, Windows 0.1.174 code in a test home: the notice made one entry with a complete sentence. The bell in the installed app was not opened, so this check is still not run."
+              "result": "Pass",
+              "date": "Dec 13, 2026",
+              "scope": "Installed Windows 0.1.173, Windows 10 PC, 12:48 PM Eastern: the Bell listed 78 entries. All 3 “Downloads running low” entries had a title and a full sentence. Earlier: Dec 13, 2026, Windows 0.1.174 code in a test home: the notice made one entry with a complete sentence. The bell in the installed app was not opened, so this check is still not run.",
+              "build": "0.1.173"
             }
           ]
         },
@@ -2150,8 +2154,12 @@
               "name": "Install the current signed Windows version and pass startup and update",
               "result": "Pass",
               "date": "Dec 13, 2026",
-              "build": "0.1.173",
-              "scope": "Dec 13, 2026: Windows 0.1.174 was installed by hand over 0.1.173 on a Windows 11 PC and opened with the sign-in and library kept; its in-app update was not tried, so the pass below stays on 0.1.173. A Windows 10 PC updated itself from 0.1.170 to 0.1.173, kept its sign-in, passed its own start-up test and played a film. A Windows 11 PC was installed by hand and opened signed in. This check was first written for 0.1.143. The Windows permission box and the update button were not tested."
+              "build": "0.1.174",
+              "scope": "A Windows 10 PC set to “Download and install automatically” updated itself from 0.1.173 to 0.1.174, 9:47 to 9:51 PM Eastern. The server was away for about 45 seconds. The sign-in and library were kept, the start-up test passed, and a film and a song played. A Windows 11 PC was updated by hand and opened signed in. One PC updated itself; the Windows permission question was not seen there, and the update button was not pressed. Earlier, on 0.1.173: a Windows 10 PC updated itself from 0.1.170 to 0.1.173.",
+              "earlierPass": {
+                "build": "0.1.173",
+                "date": "Dec 13, 2026"
+              }
             },
             {
               "id": "347",
@@ -2177,21 +2185,25 @@
             {
               "id": "195",
               "name": "Jellyfin: add a test for each incompatibility found. Exercise exact installed Jellyfin replay to cover remaining incompatibilities....",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "date": "Dec 13, 2026",
+              "build": "0.1.173",
+              "scope": "Windows 0.1.173 code in a test home on a Windows 11 PC, not the signed installer. Scripted client tests passed for the modern and the older app style: 4 of 4 and 11 of 11, none skipped at the end. No real Jellyfin app was used."
             },
             {
               "id": "196",
               "name": "Jellyfin Media Player shows Beebo's page and cannot play films. Installed Jellyfin Media Player needs approved control and sign-in. receipt",
               "result": "Blocked",
               "date": "Dec 2, 2026",
-              "scope": "Nick decided on Dec 11, 2026 that Jellyfin Media Player is not supported. This is a decision, not a pass."
+              "scope": "Nick decided on Dec 11, 2026 that Jellyfin Media Player is not supported. On Dec 13, 2026 the installed Windows 0.1.173 said so in all six languages. The player itself was not tried, so this is a decision and not a pass."
             },
             {
               "id": "213",
               "name": "Jellyfin: a failed third-party playback queued a full conversion",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "date": "Dec 13, 2026",
+              "build": "0.1.173",
+              "scope": "Windows 0.1.173 code in a test home on a Windows 11 PC, not the signed installer. After an app reported a failed play, nothing was added to the Converter list: 4 of 4 tests. No real Jellyfin app was used."
             },
             {
               "id": "496",
@@ -2245,10 +2257,10 @@
             {
               "id": "598",
               "name": "A too-soon Announce press tells the person why",
-              "result": "Pending",
-              "build": "0.1.161",
-              "date": "Dec 9, 2026",
-              "scope": "Twice (2 of 2), pressing Announce within 10 seconds of the last message did nothing visible: no wait message, no greyed button, no toast. The rule is only in the panel's small top line."
+              "result": "Pass",
+              "build": "0.1.173",
+              "date": "Dec 13, 2026",
+              "scope": "Installed Windows 0.1.173, Windows 10 PC, 12:38 PM Eastern: pressing Announce twice quickly showed “Wait 10 seconds before another announcement.” The message went away by itself and the typed text stayed. Earlier: Twice (2 of 2), pressing Announce within 10 seconds of the last message did nothing visible: no wait message, no greyed button, no toast. The rule is only in the panel's small top line."
             },
             {
               "id": "599",
@@ -2577,7 +2589,7 @@
               "result": "Fail",
               "date": "Dec 9, 2026",
               "build": "0.1.160",
-              "scope": "Windows 0.1.160 desktop app, Users, Delete on a child profile with parental controls on: the screen shows only \"Delete <name>?\" with Yes, delete and Cancel, and no note about what deleting a child profile does. Cancel was pressed; nothing was deleted."
+              "scope": "Dec 13, 2026, installed Windows 0.1.173: the delete window listed what goes and what stays, and Cancel kept the profile. That was an ordinary test profile. A child profile was not tried again, so the failure stands. Windows 0.1.160 desktop app, Users, Delete on a child profile with parental controls on: the screen shows only \"Delete <name>?\" with Yes, delete and Cancel, and no note about what deleting a child profile does. Cancel was pressed; nothing was deleted."
             },
             {
               "id": "198",
@@ -3372,24 +3384,24 @@
               "name": "Get-app shows currently published Android version",
               "result": "Pass",
               "earlierPass": {
-                "build": "0.1.159",
-                "date": "Dec 8, 2026"
+                "build": "0.1.160",
+                "date": "Dec 9, 2026"
               },
-              "build": "0.1.160",
-              "date": "Dec 9, 2026",
-              "scope": "The browser Get the apps page showed the published phone version 2.02 (build 175) with its publish time, and the public file size matched the feed (4-core PC, Windows 0.1.160)."
+              "build": "0.1.173",
+              "date": "Dec 13, 2026",
+              "scope": "Windows 0.1.173 code in a test home on a Windows 11 PC, not the signed installer. The page showed the phone version that was public at that time, 2.09 (build 182), with its publish time. Earlier: The browser Get the apps page showed the published phone version 2.02 (build 175) with its publish time, and the public file size matched the feed (4-core PC, Windows 0.1.160)."
             },
             {
               "id": "258",
               "name": "Get-app shows currently published Auto version",
               "result": "Pass",
               "earlierPass": {
-                "build": "0.1.159",
-                "date": "Dec 8, 2026"
+                "build": "0.1.160",
+                "date": "Dec 9, 2026"
               },
-              "build": "0.1.160",
-              "date": "Dec 9, 2026",
-              "scope": "The browser Get the apps page showed the published Beebo Auto version 1.22 (build 23) with its publish time, and the public file size matched the feed (4-core PC, Windows 0.1.160)."
+              "build": "0.1.173",
+              "date": "Dec 13, 2026",
+              "scope": "Windows 0.1.173 code in a test home on a Windows 11 PC, not the signed installer. The page showed the public Beebo Auto version 1.22 (build 23) with its publish time. Earlier: The browser Get the apps page showed the published Beebo Auto version 1.22 (build 23) with its publish time, and the public file size matched the feed (4-core PC, Windows 0.1.160)."
             },
             {
               "id": "260",
@@ -3599,9 +3611,9 @@
               "id": "266",
               "name": "MPEG4 Original displays video or an explicit player message",
               "result": "Fail",
-              "build": "0.1.173",
+              "build": "0.1.174",
               "date": "Dec 13, 2026",
-              "scope": "Windows 0.1.173 code in a test home, Chrome: a film in an old video format, set to Original, ran with a black picture and no message. Sound was not judged. Earlier pass (0.1.160, Dec 9, 2026): Windows 0.1.160, 4-core PC, Chrome: a film made with the old MPEG-4 Part 2 format played at 720p with moving frames and no error, and on the long test film choosing Original gave the clear message \"This video's format can't play on this device\" while the converted stream kept playing, 3 of 3. No black picture or silent clock."
+              "scope": "Installed Windows 0.1.174, Chrome on a Windows 10 PC, 10:05 PM Eastern: half right. The quality menu says “This video's format can't play on this device”. After the menu is closed and Play is pressed, the time runs, the picture stays black and no message shows. One full run. Earlier failure: Windows 0.1.173 code in a test home, Chrome: a film in an old video format, set to Original, ran with a black picture and no message. Sound was not judged. Earlier pass (0.1.160, Dec 9, 2026): Windows 0.1.160, 4-core PC, Chrome: a film made with the old MPEG-4 Part 2 format played at 720p with moving frames and no error, and on the long test film choosing Original gave the clear message \"This video's format can't play on this device\" while the converted stream kept playing, 3 of 3. No black picture or silent clock."
             },
             {
               "id": "494",
@@ -3609,7 +3621,7 @@
               "result": "Pass",
               "build": "0.1.160",
               "date": "Dec 9, 2026",
-              "scope": "Windows 0.1.160, 4-core PC, Chrome with a test film (English and French audio, English file subtitles and Spanish subtitles): the English file and Spanish subtitles each showed their line and Off removed it; C cycled them; Space paused and played; French audio then English audio moved on by about 3 seconds in 3 seconds each, and the saved preferences were put back. The video was muted throughout."
+              "scope": "Dec 13, 2026, Windows 0.1.174 in Chrome on a Windows 10 PC, muted: the picked sound track and the English subtitles were right, also after a jump. The C key and Space were not part of that run. Windows 0.1.160, 4-core PC, Chrome with a test film (English and French audio, English file subtitles and Spanish subtitles): the English file and Spanish subtitles each showed their line and Off removed it; C cycled them; Space paused and played; French audio then English audio moved on by about 3 seconds in 3 seconds each, and the saved preferences were put back. The video was muted throughout."
             },
             {
               "id": "495",
@@ -3617,7 +3629,7 @@
               "result": "Pass",
               "build": "0.1.160",
               "date": "Dec 9, 2026",
-              "scope": "Windows 0.1.160, 4-core PC, Chrome with a 2-episode test show: the Up next card appeared with \"Playing in 8s\" and Cancel kept the episode; the countdown moved on to episode 2 by itself within 15 seconds (it waited on the Resume question when that episode had a saved spot); the last episode showed no card. Muted throughout."
+              "scope": "Dec 13, 2026, Windows 0.1.174 in Chrome on a Windows 10 PC, muted: the next episode started by itself after the countdown, and the Next episode button worked. Cancel and the last episode were not part of that run. Windows 0.1.160, 4-core PC, Chrome with a 2-episode test show: the Up next card appeared with \"Playing in 8s\" and Cancel kept the episode; the countdown moved on to episode 2 by itself within 15 seconds (it waited on the Resume question when that episode had a saved spot); the last episode showed no card. Muted throughout."
             },
             {
               "id": "555",
@@ -3625,7 +3637,7 @@
               "result": "Pass",
               "build": "0.1.160",
               "date": "Dec 9, 2026",
-              "scope": "Windows 0.1.160, Chrome, a 3-minute test film, muted, real clicks: play and a click on the picture paused and played; the seek track at 25, 50 and 75% landed within 1 second; Restart went to 1 second; speed 0.5 and 1.5 measured 0.50x and 1.46x (2.0 was not reached by a real pick); mute and the Quality panel (Esc closes it) worked; picture-in-picture opened and closed; the bar hid after about 5 seconds and returned on pointer move. 0 console errors. There are no skip back or forward buttons."
+              "scope": "Dec 13, 2026, Windows 0.1.174 in Chrome on a Windows 10 PC, muted: play, pause and the seek bar worked. The other controls were not part of that run. Windows 0.1.160, Chrome, a 3-minute test film, muted, real clicks: play and a click on the picture paused and played; the seek track at 25, 50 and 75% landed within 1 second; Restart went to 1 second; speed 0.5 and 1.5 measured 0.50x and 1.46x (2.0 was not reached by a real pick); mute and the Quality panel (Esc closes it) worked; picture-in-picture opened and closed; the bar hid after about 5 seconds and returned on pointer move. 0 console errors. There are no skip back or forward buttons."
             },
             {
               "id": "556",
@@ -3633,7 +3645,7 @@
               "result": "Pass",
               "build": "0.1.160",
               "date": "Dec 9, 2026",
-              "scope": "Windows 0.1.160, Chrome, a fresh 3-minute test film: after a real seek to about 0:41 and Back to library, Continue Watching listed it at 23% (bar 23%); reopening offered \"Resume from 0:41?\" and Resume moved on from there; \"Start over\" played from the start; a film let to end left Continue Watching and reopened at 0:00."
+              "scope": "Dec 13, 2026, Windows 0.1.174 in Chrome on a Windows 10 PC, muted: after the tab was closed at 1:31, a new tab offered “Resume from 1:31?” and went on from there. Windows 0.1.160, Chrome, a fresh 3-minute test film: after a real seek to about 0:41 and Back to library, Continue Watching listed it at 23% (bar 23%); reopening offered \"Resume from 0:41?\" and Resume moved on from there; \"Start over\" played from the start; a film let to end left Continue Watching and reopened at 0:00."
             },
             {
               "id": "557",
@@ -3790,10 +3802,10 @@
             {
               "id": "520",
               "name": "Media requests title search tells films of the same name apart",
-              "result": "Pending",
-              "build": "0.1.160",
-              "date": "Dec 9, 2026",
-              "scope": "Windows 0.1.160, browser: a search for a common title gave 12 results; the first said \"already in the library\", but the other 11 rows show only a name, with no year and no poster, so same-name films cannot be told apart before requesting. No request was made."
+              "result": "Pass",
+              "build": "0.1.174",
+              "date": "Dec 13, 2026",
+              "scope": "Windows 0.1.174, browser, 10:08 PM Eastern: a search for a title used by two films listed both apart, 1998 and 1961, each with its year and poster and both marked as already in the library. Two smaller results showed a year but no poster. No request was made. One run."
             },
             {
               "id": "569",
@@ -3806,10 +3818,10 @@
             {
               "id": "570",
               "name": "Media requests: the requester's note shows once on the request card",
-              "result": "Pending",
-              "build": "0.1.162",
-              "date": "Dec 10, 2026",
-              "scope": "Chrome on the 4-core PC's away address, signed in as 4core, 7:38 AM Eastern (host Windows 0.1.162): a request added with a note showed the note exactly once, and still once after the page's own Refresh button. Not run: a full page reload (a session on the away address does not survive a page load), which is how the double note appeared before, so the earlier failure is not cleared."
+              "result": "Pass",
+              "build": "0.1.174",
+              "date": "Dec 13, 2026",
+              "scope": "Windows 0.1.174, Chrome, 10:07 PM Eastern: the note on a test request shows exactly once after a fresh page load. That was the part still open from Dec 10, 2026, when the note also showed once after the page’s own Refresh button."
             }
           ]
         },
@@ -3827,10 +3839,10 @@
             {
               "id": "561",
               "name": "Continue Watching drops films whose files have been deleted",
-              "result": "Pending",
-              "build": "0.1.161",
-              "date": "Dec 9, 2026",
-              "scope": "Windows 0.1.161, Chrome: five Continue Watching cards point at test films that are no longer in the library (they show \"No poster\" and a Resume button that looks live). Whether a deleted file should leave the list by itself is not decided."
+              "result": "Pass",
+              "build": "0.1.174",
+              "date": "Dec 13, 2026",
+              "scope": "Windows 0.1.174, Chrome, 10:08 PM Eastern: a test copy of a film was watched to 44% and stood first in Continue Watching. Only that copy was deleted. About 20 seconds later it was gone from Continue Watching and from Movies. Web page only, one run. On 0.1.161 (Dec 9, 2026) cards for deleted films had stayed in the list."
             },
             {
               "id": "562",
@@ -4137,5 +4149,5 @@
       ]
     }
   ],
-  "countedAlso": "Also counted: results for Windows 0.1.174 and Android 2.11, and newer failures on Windows 0.1.173 and Android 2.09, through Dec 13, 2026, 9:33 PM Eastern. Later passes on replaced versions are not in this list yet."
+  "countedAlso": "A pass on a version that has since been replaced counts too, as long as nothing has failed after it. Each line shows its build and date (rule of Dec 1, 2026)."
 }

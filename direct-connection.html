@@ -161,7 +161,7 @@ body .beebo-site-header a[aria-current="page"]{color:#e8cd99;text-decoration:und
   <h2 data-listen="how-it-works" id="how">How it works</h2>
   <div class="feature">
     <h3>Straight from home to you</h3>
-    <p>Video goes over <strong>WebRTC</strong>, straight between your home computer and your phone or browser. It’s encrypted from end to end (WebRTC DTLS).</p>
+    <p>Video goes straight between your home computer and your phone or browser. It is encrypted all the way, so nobody in between can watch it. (The technical name is WebRTC.)</p>
     <p>Beebo’s service (<code>beebo.tv</code>) only helps your phone find the computer and signs people in. With a route the app labels Direct, your video goes straight from your computer to the viewer without passing through Beebo’s servers or a relay.</p>
   </div>
 
@@ -189,13 +189,13 @@ body .beebo-site-header a[aria-current="page"]{color:#e8cd99;text-decoration:und
   <div class="rl-two">
     <div class="feature">
       <h3>Did the router open the ports?</h3>
-      <p>Beebo asks your router to open its UDP ports automatically. It tries NAT-PMP first, then UPnP. You can see the result in <strong>Settings › Your Beebo address</strong>.</p>
+      <p>Beebo asks your router to let it through (to “open ports”). Many routers can do this by themselves. You can see the result in <strong>Settings › Your Beebo address</strong>.</p>
     </div>
     <div class="feature">
       <h3 data-listen="anything-in-the-way">Anything in the way?</h3>
       <ul>
-        <li><strong>Shared internet address (CGNAT):</strong> your provider shares one internet address between many homes. Direct connections from outside probably won’t work.</li>
-        <li><strong>Two routers in a row (double NAT).</strong></li>
+        <li><strong>A shared internet address:</strong> your provider shares one internet address between many homes. Direct connections from outside probably won’t work. Providers call this CGNAT.</li>
+        <li><strong>Two routers in a row.</strong> For example, your own router plugged into the box from your provider. This is also called double NAT.</li>
       </ul>
     </div>
   </div>
@@ -206,7 +206,7 @@ body .beebo-site-header a[aria-current="page"]{color:#e8cd99;text-decoration:und
   <h2 data-listen="if-the-router-didn-t-open" id="upnp">If the router didn’t open the ports</h2>
   <div class="feature">
     <h3>Switch on UPnP, or forward the ports by hand</h3>
-    <p>Some home routers have UPnP switched on. If the check says your router didn’t open the ports, you have two choices:</p>
+    <p>UPnP is the router setting that lets a program ask for this. Some home routers have it switched on. If the check says your router didn’t open the ports, you have two choices:</p>
     <ul>
       <li>Switch on UPnP in your router’s settings. It’s sometimes called <strong>UPnP IGD</strong> or <strong>NAT-PMP</strong>.</li>
       <li>Forward Beebo’s ports by hand. See <a href="open-ports.html">Open ports on your router</a>.</li>

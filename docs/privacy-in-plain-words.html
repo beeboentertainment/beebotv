@@ -176,7 +176,7 @@ body .beebo-site-header a[aria-current="page"]{color:#e8cd99;text-decoration:und
     <li>Who has watched what: watch history, viewing profiles and parental settings.</li>
     <li>Photo backups from your phone.</li>
     <li>Saved secrets such as your TMDB key, OpenSubtitles password and email app password. OS-backed secret storage is used when available; protection depends on the platform and an available keyring. Do not assume every host configuration encrypts every saved setting.</li>
-    <li>If you use a relay, your stream passes through that relay. Encryption endpoints depend on the route: do not assume that transport encryption makes every intermediary unable to read content.</li>
+    <li>If a direct connection is not possible, a relay can pass your video along. The video stays encrypted between your home computer and the device you watch on, so the relay cannot see it. The relay does see connection details, such as internet (IP) addresses. Beebo Relay keeps its connection records, including IP addresses, for 7 days to stop abuse. This is about Beebo’s own connection. A web proxy or tunnel you set up yourself can work differently.</li>
   </ul>
 
   <h2 id="service">What Beebo’s service handles</h2>
