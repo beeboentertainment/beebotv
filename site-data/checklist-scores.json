@@ -1,5 +1,5 @@
 {
-  "updatedEastern": "Dec 13, 2026, 3:47 PM Eastern",
+  "updatedEastern": "Dec 13, 2026, 9:53 PM Eastern",
   "countedThroughEastern": "Dec 13, 2026, 12:05 PM Eastern",
   "platforms": [
     {
@@ -207,10 +207,10 @@
             {
               "id": "46",
               "name": "Casting a film downloaded on the phone: the phone plays it offline, then Cast continues it on the TV and the controls work",
-              "result": "Pass",
-              "date": "Dec 9, 2026",
-              "scope": "Pixel 3 and the Living Room TV on Android 2.03 (build 176): a film downloaded to the phone (\"Ready offline\", 239.4 MB) played offline, then Cast to the TV continued from the same point (1:13); the TV media session showed it playing, phone pause and play moved the TV, and Stop casting returned the TV to its home screen.",
-              "build": "2.03/176"
+              "result": "Fail",
+              "date": "Dec 13, 2026",
+              "scope": "Galaxy S24 Ultra and a Cast TV on Android 2.09 (build 182): a film downloaded on the phone did not start on the TV, 0 of 2. The home computer was on. Earlier pass (2.03/176, Dec 9, 2026): Pixel 3 and a Cast TV on Android 2.03 (build 176): a film downloaded to the phone (\"Ready offline\", 239.4 MB) played offline, then Cast to the TV continued from the same point (1:13); the TV media session showed it playing, phone pause and play moved the TV, and Stop casting returned the TV to its home screen.",
+              "build": "2.09/182"
             },
             {
               "id": "56",
@@ -457,9 +457,13 @@
               "id": "146",
               "name": "Downloads screen Stop keeps the partial and offers Resume or Delete",
               "result": "Pass",
-              "date": "Dec 9, 2026",
-              "scope": "Pixel 3 and Galaxy S24 on Android 2.03 (build 176): Stop during a download kept the partial and offered Resume and Delete; Resume continued from the kept part, not from 0, and Delete removed only that row. Pixel 3: stopped at 217.4 MB of 239.4 MB, resumed, and the finished file played, including at 9:23 of 10:34; a second run stopped at 37.0 MB and Delete removed only that row. Galaxy S24 (Dec 9, 2026, 10:58 to 11:00 PM Eastern, home Wi-Fi, a 2.3 GB original-size download): the Stop box said the downloaded part is kept; the card then read \"Paused, 419.1 MB of 2.3 GB\" and did not grow or shrink for 12 seconds while phone free space went from 50.1 to 49.9 GB; Resume reached 453.4 MB after 5 seconds, not from 0; after a second Stop at 517.3 MB the bin asked \"Delete download?\" and Delete emptied the list and returned the free space. Wording note: after Stop the card says \"Paused\", the same word as Pause.",
-              "build": "2.03/176"
+              "date": "Dec 13, 2026",
+              "scope": "Pixel 3 on the public Android 2.11 (build 184): a large film download was stopped with 1.2 GB kept, then resumed, then deleted. Earlier pass: Pixel 3 and Galaxy S24 on Android 2.03 (build 176): Stop during a download kept the partial and offered Resume and Delete; Resume continued from the kept part, not from 0, and Delete removed only that row. Pixel 3: stopped at 217.4 MB of 239.4 MB, resumed, and the finished file played, including at 9:23 of 10:34; a second run stopped at 37.0 MB and Delete removed only that row. Galaxy S24 (Dec 9, 2026, 10:58 to 11:00 PM Eastern, home Wi-Fi, a 2.3 GB original-size download): the Stop box said the downloaded part is kept; the card then read \"Paused, 419.1 MB of 2.3 GB\" and did not grow or shrink for 12 seconds while phone free space went from 50.1 to 49.9 GB; Resume reached 453.4 MB after 5 seconds, not from 0; after a second Stop at 517.3 MB the bin asked \"Delete download?\" and Delete emptied the list and returned the free space. Wording note: after Stop the card says \"Paused\", the same word as Pause.",
+              "build": "2.11/184",
+              "earlierPass": {
+                "build": "2.03/176",
+                "date": "Dec 9, 2026"
+              }
             },
             {
               "id": "165",
@@ -910,7 +914,7 @@
                 "build": "2.01/174",
                 "date": "Nov 30, 2026"
               },
-              "scope": "Galaxy S24 Ultra showed Resume after the film closed and resumed the song near 19 seconds. A separate Pixel 3 test on Android 2.09 (build 182) found that the search keyboard covered Pause. That test did not repeat the film handoff."
+              "scope": "Galaxy S24 Ultra showed Resume after the film closed and resumed the song near 19 seconds. A separate Pixel 3 test on Android 2.09 (build 182) found that the search keyboard covered Pause. That test did not repeat the film handoff. Dec 13, 2026: the film handoff failed on a Pixel 3 with Android 2.09 (build 182); that result is listed under the check “Phone Music: after a film takes over, Resume shows and resumes at the saved position”."
             },
             {
               "id": "117",
@@ -939,7 +943,7 @@
               "result": "Pass",
               "build": "2.01/174",
               "date": "Nov 30, 2026",
-              "scope": "The earlier controls check did not specify keeping the keyboard open. Separate test with the keyboard open failed. Dec 12, 2026. On a Pixel 3 in portrait with Android 2.09 (build 182), the search keyboard covered Pause after a song started. Pause worked after the keyboard closed. This failure caps the feature score at 90%."
+              "scope": "The earlier controls check did not specify keeping the keyboard open. Separate test with the keyboard open failed. Dec 12, 2026. On a Pixel 3 in portrait with Android 2.09 (build 182), the search keyboard covered Pause after a song started. Pause worked after the keyboard closed. Dec 13, 2026, Pixel 3 on the public Android 2.11 (build 184): the keyboard no longer covers Pause. With a song playing and the keyboard open, Pause and Next stayed visible above it."
             },
             {
               "id": "339",
@@ -951,10 +955,10 @@
             {
               "id": "578",
               "name": "Phone Music: after a film takes over, Resume shows and resumes at the saved position",
-              "result": "Pass",
-              "build": "2.02/175",
-              "date": "Dec 9, 2026",
-              "scope": "Galaxy S24 on Android 2.02 (build 175): a song played to about 0:20, a film was started and replaced the music; back in Browse > Music \"Resume <song>\" showed at the top of Music and above the bottom bar, and tapping it resumed at about 0:31, not 0:00. The same happened with another song earlier. Heard overlap, manual track reselection and the Family viewing and sign-out cases were not tested."
+              "result": "Fail",
+              "build": "2.09/182",
+              "date": "Dec 13, 2026",
+              "scope": "Pixel 3 on Android 2.09 (build 182): a song was playing at 0:19 and a film took over. After the film the mini player was gone and Music offered an older song. On Android 2.11 (build 184) the same day a Resume button was shown again on Music and Home, but the song had been about to end, so the saved place was not proven. Earlier pass (2.02/175, Dec 9, 2026): Galaxy S24 on Android 2.02 (build 175): a song played to about 0:20, a film was started and replaced the music; back in Browse > Music \"Resume <song>\" showed at the top of Music and above the bottom bar, and tapping it resumed at about 0:31, not 0:00. The same happened with another song earlier. Heard overlap, manual track reselection and the Family viewing and sign-out cases were not tested."
             },
             {
               "id": "579",
@@ -2103,7 +2107,8 @@
               "id": "84",
               "name": "Low-download notification in Windows Bell has a complete message",
               "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "date": "Dec 2, 2026",
+              "scope": "Dec 13, 2026, Windows 0.1.174 code in a test home: the notice made one entry with a complete sentence. The bell in the installed app was not opened, so this check is still not run."
             }
           ]
         },
@@ -2146,7 +2151,7 @@
               "result": "Pass",
               "date": "Dec 13, 2026",
               "build": "0.1.173",
-              "scope": "A Windows 10 PC updated itself from 0.1.170 to 0.1.173, kept its sign-in, passed its own start-up test and played a film. A Windows 11 PC was installed by hand and opened signed in. This check was first written for 0.1.143. The Windows permission box and the update button were not tested."
+              "scope": "Dec 13, 2026: Windows 0.1.174 was installed by hand over 0.1.173 on a Windows 11 PC and opened with the sign-in and library kept; its in-app update was not tried, so the pass below stays on 0.1.173. A Windows 10 PC updated itself from 0.1.170 to 0.1.173, kept its sign-in, passed its own start-up test and played a film. A Windows 11 PC was installed by hand and opened signed in. This check was first written for 0.1.143. The Windows permission box and the update button were not tested."
             },
             {
               "id": "347",
@@ -2308,7 +2313,7 @@
               "result": "Fail",
               "build": "0.1.160",
               "date": "Dec 9, 2026",
-              "scope": "Windows 0.1.160, English: a picture dragged from Chrome onto the Upload box was refused with the generic \"Something went wrong. Please try again.\" instead of saying only video files can be uploaded, and nothing was added. In Spanish the same drag said Beebo could not find the file on this computer, also with \"try again\". An old Spanish error line stayed untranslated after switching back to English. A real video dragged from Chrome was not tried."
+              "scope": "Dec 13, 2026, Windows 0.1.174 code in a test home: the Spanish podcast error was fully translated. The Upload message was not tried again, so the failure stands. Windows 0.1.160, English: a picture dragged from Chrome onto the Upload box was refused with the generic \"Something went wrong. Please try again.\" instead of saying only video files can be uploaded, and nothing was added. In Spanish the same drag said Beebo could not find the file on this computer, also with \"try again\". An old Spanish error line stayed untranslated after switching back to English. A real video dragged from Chrome was not tried."
             }
           ]
         },
@@ -2346,11 +2351,11 @@
           "checks": [
             {
               "id": "192",
-              "name": "Movie Night: invite link points to the PC's own address and the away link says \"not found\". Use an approved away guest and host-generated...",
+              "name": "Movie Night guests join by QR on the host's home Wi-Fi. Opened from outside, the invite says so.",
               "result": "Fail",
               "build": "0.1.160",
               "date": "Dec 9, 2026",
-              "scope": "Windows 0.1.160 (4-core) with a Galaxy S24 on mobile data: the Movie Night invite (QR and link) uses the PC’s home-network address, so the away phone could not open it. On the home Wi-Fi the same link opens. The home’s public address does not carry Movie Night yet."
+              "scope": "This is the goal of the check since Dec 13, 2026 (Nick). It is not in a public build yet, so the result stays a failure until a public build has it. Last result, for the earlier wording of this check: Windows 0.1.160 (4-core) with a Galaxy S24 on mobile data: the Movie Night invite (QR and link) uses the PC’s home-network address, so the away phone could not open it. On the home Wi-Fi the same link opens. The home’s public address does not carry Movie Night yet."
             },
             {
               "id": "193",
@@ -2708,9 +2713,9 @@
               "id": "185",
               "name": "Remote Desktop: the viewer disconnects about 1 second after approval with no picture, 5 of 5 tries. Start Sharing has a source repair at...",
               "result": "Fail",
-              "build": "0.1.167",
-              "date": "Dec 11, 2026",
-              "scope": "Windows 0.1.167 on the 24-core PC, 3:39 AM Eastern: the app's step 1 says to open the name address with /remote-desktop; a typed visit returns \"Page not found\" (404), and the viewer page cannot show inside the library frame. Picture and control were not run. (The web menu Remote tap itself works; the typed address is the problem.)"
+              "build": "0.1.173",
+              "date": "Dec 13, 2026",
+              "scope": "Windows 0.1.173 on a Windows 10 PC with Chrome on a Galaxy S24 Ultra on the same Wi-Fi: the request page could not be opened, so approval and picture were not reached. Earlier: Windows 0.1.167 on the 24-core PC, 3:39 AM Eastern: the app's step 1 says to open the name address with /remote-desktop; a typed visit returns \"Page not found\" (404), and the viewer page cannot show inside the library frame. Picture and control were not run. (The web menu Remote tap itself works; the typed address is the problem.)"
             }
           ]
         },
@@ -2791,7 +2796,7 @@
               "result": "Fail",
               "build": "0.1.161",
               "date": "Dec 9, 2026",
-              "scope": "Windows 0.1.161, 4-core PC, and Galaxy S24 on Android 2.03 (build 176), Dec 9, 2026, 11:04 PM to 11:46 PM Eastern. (1) Galaxy S24 as an admin household account on mobile data: NOT SURE; the film started a new conversion at Auto (480p) and again at 720p, so no kept copy was used. From reading the code: a kept copy matches only the account that prepared it, the phone app has no prepare button, and every conversion, kept ones included, is closed and its folder removed after 3 minutes unused and at every restart. (2) Desktop app as the owner: Prepare for streaming at 720p failed 3 of 3 with \"Could not prepare this\" because the kept-copy list still named a copy whose folder was empty; a 1080p copy with its files present was reused and said Ready in about 5 seconds; a new 480p copy prepared and said \"playing this later will start instantly\". (3) Chrome signed in as the same owner, 480p, 3 of 3: a fresh conversion started every time and the kept copy's last-used time did not change, so the prepared copy was not used (the video played fine). The desktop Play button opens the file in the Windows default player, so it was not a streaming test. Nick decided Dec 9, 2026, 11:17 PM Eastern that prepare-now, watch-later must work for every account in the home; today it does not."
+              "scope": "Dec 13, 2026, Windows 0.1.174 code in a test home: the account that prepared the film started from the prepared copy, but a second account started a new conversion. The goal is every account in the home, so the failure stands. Windows 0.1.161, 4-core PC, and Galaxy S24 on Android 2.03 (build 176), Dec 9, 2026, 11:04 PM to 11:46 PM Eastern. (1) Galaxy S24 as an admin household account on mobile data: NOT SURE; the film started a new conversion at Auto (480p) and again at 720p, so no kept copy was used. From reading the code: a kept copy matches only the account that prepared it, the phone app has no prepare button, and every conversion, kept ones included, is closed and its folder removed after 3 minutes unused and at every restart. (2) Desktop app as the owner: Prepare for streaming at 720p failed 3 of 3 with \"Could not prepare this\" because the kept-copy list still named a copy whose folder was empty; a 1080p copy with its files present was reused and said Ready in about 5 seconds; a new 480p copy prepared and said \"playing this later will start instantly\". (3) Chrome signed in as the same owner, 480p, 3 of 3: a fresh conversion started every time and the kept copy's last-used time did not change, so the prepared copy was not used (the video played fine). The desktop Play button opens the file in the Windows default player, so it was not a streaming test. Nick decided Dec 9, 2026, 11:17 PM Eastern that prepare-now, watch-later must work for every account in the home; today it does not."
             }
           ]
         },
@@ -3328,7 +3333,7 @@
               "result": "Fail",
               "build": "0.1.173",
               "date": "Dec 13, 2026",
-              "scope": "Chrome on a Galaxy S24 Ultra, five switches between Wi-Fi and 5G: two after at least a minute of playing carried on; three after about 10 seconds kept the place but stayed paused. Earlier: Chrome on a Galaxy S24 on the home’s public address, home PC on Windows 0.1.160 (4-core), 3 tries: switching from Wi-Fi to mobile data kept the position within 10 seconds, but the player reloaded and stayed paused until tapped. In one try the connection ended after 60 seconds. Dec 9, 2026, 11:15 PM Eastern, Galaxy S24 Android 2.03 (build 176) Chrome with Windows 0.1.161, 1 try stopped on purpose: Wi-Fi turned off 2 minutes into a film; the page went back to the start with a loading ring and after about 80 seconds said the video format cannot play. It did not continue and the position was lost."
+              "scope": "Dec 13, 2026, Windows 0.1.174 code in a test home: a film paused by hand stayed paused in a hidden tab, and a playing film went on. The switch between Wi-Fi and 5G was not tried on that version, so the failure stands. Windows 0.1.173: Chrome on a Galaxy S24 Ultra, five switches between Wi-Fi and 5G: two after at least a minute of playing carried on; three after about 10 seconds kept the place but stayed paused. Earlier: Chrome on a Galaxy S24 on the home’s public address, home PC on Windows 0.1.160 (4-core), 3 tries: switching from Wi-Fi to mobile data kept the position within 10 seconds, but the player reloaded and stayed paused until tapped. In one try the connection ended after 60 seconds. Dec 9, 2026, 11:15 PM Eastern, Galaxy S24 Android 2.03 (build 176) Chrome with Windows 0.1.161, 1 try stopped on purpose: Wi-Fi turned off 2 minutes into a film; the page went back to the start with a loading ring and after about 80 seconds said the video format cannot play. It did not continue and the position was lost."
             },
             {
               "id": "254",
@@ -3593,14 +3598,10 @@
             {
               "id": "266",
               "name": "MPEG4 Original displays video or an explicit player message",
-              "result": "Pass",
-              "build": "0.1.160",
-              "date": "Dec 9, 2026",
-              "earlierPass": {
-                "build": "0.1.159",
-                "date": "Dec 8, 2026"
-              },
-              "scope": "Windows 0.1.160, 4-core PC, Chrome: a film made with the old MPEG-4 Part 2 format played at 720p with moving frames and no error, and on the long test film choosing Original gave the clear message \"This video's format can't play on this device\" while the converted stream kept playing, 3 of 3. No black picture or silent clock."
+              "result": "Fail",
+              "build": "0.1.173",
+              "date": "Dec 13, 2026",
+              "scope": "Windows 0.1.173 code in a test home, Chrome: a film in an old video format, set to Original, ran with a black picture and no message. Sound was not judged. Earlier pass (0.1.160, Dec 9, 2026): Windows 0.1.160, 4-core PC, Chrome: a film made with the old MPEG-4 Part 2 format played at 720p with moving frames and no error, and on the long test film choosing Original gave the clear message \"This video's format can't play on this device\" while the converted stream kept playing, 3 of 3. No black picture or silent clock."
             },
             {
               "id": "494",
@@ -4135,5 +4136,6 @@
         }
       ]
     }
-  ]
+  ],
+  "countedAlso": "Also counted: results for Windows 0.1.174 and Android 2.11, and newer failures on Windows 0.1.173 and Android 2.09, through Dec 13, 2026, 9:33 PM Eastern. Later passes on replaced versions are not in this list yet."
 }

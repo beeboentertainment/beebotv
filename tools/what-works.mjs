@@ -98,7 +98,7 @@ export function whatWorksData({ status, checklist, map, directory, wording = {} 
       ...(f.issueReview?.minor || []).map(i => breaking.length ? 'Small issue. ' + i.issue : i.issue),
     ];
     // Text printed from the row (the held-at note and the open-issue lines) gets the same privacy scan as the check names.
-    for (const [what, text] of [...(capped ? [['scoreNote', f.scoreNote]] : []), ...issueLines.map((t) => ['issue line', t])]) {
+    for (const [what, text] of [...(capped ? [['scoreNote', f.scoreNote]] : []), ...(f.plannedLater ? [['plannedLater', f.plannedLater]] : []), ...issueLines.map((t) => ['issue line', t])]) {
       const bad = privacyProblems(String(text));
       if (bad.length) throw new Error(`${f.name}: ${what} would show ${bad.join(', ')} on the public page`);
     }
@@ -110,6 +110,7 @@ export function whatWorksData({ status, checklist, map, directory, wording = {} 
       openIssuesMinor: minor,
       issueLines,
       moreToCome: capped,
+      plannedLater: f.plannedLater || '',
       note: capped ? f.scoreNote : '',
       checks: checks.map((c) => ({ id: c.id, name: wording[c.id] || c.name, platform: c.platformName, build: c.build, date: c.date })),
     });
@@ -140,6 +141,7 @@ function card(f) {
     `<p class="small works-where">Tested on: ${f.platforms.map(esc).join(', ')}</p>` +
     `<ul class="works-checks">${checks}</ul>` +
     (f.moreToCome ? `<p class="works-more"><strong>More checks to come:</strong> ${esc(f.note)}</p>` : '<p class="small works-scope">Only the checks above are covered. Other parts of this feature may not have been tested yet.</p>') +
+    (f.plannedLater ? `<p class="works-later"><strong>Planned for later, not working today:</strong> ${esc(f.plannedLater)}</p>` : '') +
     openIssueLine(f) + recordLink + `</article>`;
 }
 

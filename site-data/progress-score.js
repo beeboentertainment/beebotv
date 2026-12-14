@@ -20,6 +20,8 @@
  *                "Retired or not offered" note with its status, so nothing is hidden. label is the short status shown (Retired, Switched off,
  *                Not submitted, Not tested); note is one plain sentence. Use this for any future retired or switched-off feature too.
  *   percentCap   optional whole number. An explicit upper limit that is explained by the feature's scoreNote.
+ *   plannedLater optional text. A part that does not work today and is on the later list (Nick, Dec 13, 2026). It does not change the
+ *                score; every page that shows the feature's record prints it after "Planned for later, not working today:".
  *
  * Works in Node (require) and in a browser (window.BeeboProgress). No dependencies.
  *   const P = require('./progress-score.js');

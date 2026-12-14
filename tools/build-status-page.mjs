@@ -233,7 +233,7 @@ function row(f) {
     `<td class="done-cell">${P.isNotTested(f) ? '<strong>Not tested</strong>' : `<strong>${f.percentComplete}%</strong> <span class="tier-tag tier-${t}">${label}</span>`}${P.isExcluded(f) ? ` <span class="tier-tag not-counted-tag" title="${esc(f.scoreExcluded.note)}">Not counted${P.isNotTested(f) ? '' : `: ${esc(f.scoreExcluded.label)}`}</span>` : ''}${P.nextUpdateTag(f, J.scoring) ? ` <span class="tier-tag next-update-tag" title="${esc(f.nextUpdate.evidence)} (${esc(f.nextUpdate.date)}). This tag does not change the percentage.">${esc(P.nextUpdateTag(f, J.scoring))}</span>` : ''}${delta ? `<br>${delta}` : ''}` +
     (P.isNotTested(f) ? '' : `<span class="bar" aria-hidden="true"><i style="width:${f.percentComplete}%"></i>${prevTick}</span>`) + '</td>' +
     `<td class="chk-cell" aria-label="${aria}">${chips}</td>${lastTestedCell(f)}</tr>` +
-    `<tr class="feature-notes"><td colspan="5" headers="${id}-name"><div class="feature-notes-content"><p class="feature-left-short"><strong>Left to reach 100%:</strong> ${esc(leftLine(f))}</p>${testHistory(f, note)}</div></td></tr>`;
+    `<tr class="feature-notes"><td colspan="5" headers="${id}-name"><div class="feature-notes-content"><p class="feature-left-short"><strong>Left to reach 100%:</strong> ${esc(leftLine(f))}</p>${f.plannedLater ? `<p class="planned-later"><strong>Planned for later, not working today:</strong> ${esc(f.plannedLater)}</p>` : ''}${testHistory(f, note)}</div></td></tr>`;
 }
 
 const features = J.features || [];
@@ -431,7 +431,7 @@ else html = html.replace('<section class="evidence-hero"', () => `${stampHtml}\n
 {
   const ready = features.filter(f => f.percentComplete === 100 && P.eligibleForFullScore(f));
   const readySmall = ready.filter(f => P.smallIssues(f).length).length;
-  const list = ready.map(f => `<li><a href="#${featureId(f)}">${esc(f.name)}</a>${P.smallIssues(f).length ? ` <span class="ready-small">Small things still open: ${P.smallIssues(f).length}</span>` : ''}</li>`).join('');
+  const list = ready.map(f => `<li><a href="#${featureId(f)}">${esc(f.name)}</a>${P.smallIssues(f).length ? ` <span class="ready-small">Small things still open: ${P.smallIssues(f).length}</span>` : ''}${f.plannedLater ? ' <span class="ready-small">One part does not work today and is planned for later, see its row</span>' : ''}</li>`).join('');
   const bannerHtml = ready.length
     ? `<!--READY-BANNER--><section class="ready-banner" aria-labelledby="ready-banner-title"><i class="glit" aria-hidden="true"></i><p class="ready-banner-star" aria-hidden="true">&#9733; &#9733; &#9733;</p><h2 id="ready-banner-title">${ready.length} feature${ready.length === 1 ? ' is' : 's are'} 100%: every listed check passed</h2><p>Each row shows pass dates and build labels where recorded. Nothing important is recorded as broken on them. ${readySmall ? `${readySmall} of them still ${readySmall === 1 ? 'has' : 'have'} small things open, shown here and listed on the row. ` : ''}Their passes include earlier builds and do not establish that every check passed on the current release.</p><ul class="ready-banner-list">${list}</ul></section><!--/READY-BANNER-->`
     : '<!--READY-BANNER--><!--/READY-BANNER-->';
