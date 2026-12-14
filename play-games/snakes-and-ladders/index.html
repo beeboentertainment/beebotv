@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Snakes and Ladders - Play free | Beebo Entertainment</title>
-<meta name="description" content="Play Snakes and Ladders free in your browser: a dice race for 2 to 4 players, against Hopping Beebo or friends on the same screen. No sign-in, no download.">
+<meta name="description" content="Play Snakes and Ladders free in your browser: a dice race for 2 to 6 players, against Hopping Beebo or friends on the same screen. No sign-in, no download.">
 <meta name="color-scheme" content="dark">
 <style>
 :root{
@@ -138,6 +138,8 @@ footer.site{margin:20px 0 32px;padding-top:12px;border-top:1px solid var(--line)
 .art-face:nth-child(5) { transform:rotateX(-90deg) translateZ(calc(var(--die)/2)); background:#cdb99d; }
 .art-face:nth-child(6) { transform:rotateY(180deg) translateZ(calc(var(--die)/2)); }
 </style>
+<style id="landscape-fit">[data-short-board] body{padding-bottom:var(--board-scroll-tail)}</style>
+<script src="../landscape-fit.js?v=20261214"></script>
 </head>
 <body data-campsite-art="snakes-and-ladders">
 <div class="wrap">
@@ -151,7 +153,7 @@ footer.site{margin:20px 0 32px;padding-top:12px;border-top:1px solid var(--line)
 <form class="controls" onsubmit="return false">
 
 <div class="field"><label for="players">Players</label>
-<select id="players"><option value="2" selected>2 players</option><option value="3">3 players</option><option value="4">4 players</option></select></div>
+<select id="players"><option value="2" selected>2 players</option><option value="3">3 players</option><option value="4">4 players</option><option value="5">5 players</option><option value="6">6 players</option></select></div>
 <div class="field"><label for="computers">Hopping Beebo plays</label>
 <select id="computers"></select></div>
 <button type="button" class="btn" id="new-game">New game</button>
@@ -191,7 +193,7 @@ footer.site{margin:20px 0 32px;padding-top:12px;border-top:1px solid var(--line)
 </footer>
 </div>
 <script src="../campsite-art.js"></script>
-<script src="game.js"></script>
+<script src="game.js?v=20261214-six"></script>
 <script>
 (function () {
 'use strict';
@@ -224,12 +226,13 @@ function playerNames(count, computers) {
   return out;
 }
 function vb(name, you, other) { return name === 'You' ? you : other; }
-var PCOLORS = ['var(--p1)', 'var(--p2)', 'var(--p3)', 'var(--p4)'];
+var PCOLORS = ['var(--p1)', 'var(--p2)', 'var(--p3)', 'var(--p4)', 'var(--cream)', 'var(--muted)'];
 
 var G = window.BeeboSnakes;
 var game = null, busy = false, timer = null;
 var NS = 'http://www.w3.org/2000/svg';
-var COLOR_HEX = ['#bc9cf8', '#efcc69', '#8adab0', '#f3adb4'];
+// Optional seats 5/6 reuse existing theme colors; numbered tokens still identify every player.
+var COLOR_HEX = ['#bc9cf8', '#efcc69', '#8adab0', '#f3adb4', '#f4ecd8', '#9aa7b6'];
 
 function el(name, attrs, parent) {
   var e = document.createElementNS(NS, name);
@@ -296,7 +299,10 @@ function placeToken(i, square) {
   var c = square === 0 ? startPoint(i) : center(square);
   var share = 0, k;
   for (k = 0; k < i; k++) if (game.pos[k] === square && square !== 0) share++;
-  var ox = square === 0 ? 0 : (share % 2 ? 22 : -22) * (share ? 1 : 0), oy = square === 0 ? 0 : (share > 1 ? 22 : (share ? -10 : 0));
+  // Preserve the existing first four offsets, with two distinct positions for optional seats.
+  var offsets = [[0, 0], [22, -10], [-22, 22], [22, 22], [-22, -22], [0, -32]];
+  var offset = square === 0 ? offsets[0] : offsets[share];
+  var ox = offset[0], oy = offset[1];
   g.style.transform = 'translate(' + (c.x + ox) + 'px,' + (c.y + oy) + 'px)';
   g.setAttribute('transform', 'translate(' + (c.x + ox) + ' ' + (c.y + oy) + ')');
 }

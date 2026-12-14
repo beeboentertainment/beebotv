@@ -16,6 +16,8 @@ button,select{font:inherit}a:focus-visible,button:focus-visible,select:focus-vis
 .board-note{text-align:center;color:var(--muted);font-size:.85rem;margin:5px 0}.moves{max-height:160px;overflow:auto;margin:0;padding-left:25px;columns:2}.moves li{break-inside:avoid}.moves span{display:inline-block;min-width:34px;color:var(--muted)}.hint{color:var(--muted);font-size:.9rem}.score{display:flex;gap:8px;justify-content:center}.score span{flex:1;text-align:center;background:var(--panel2);padding:5px;border-radius:8px}.score b{color:var(--gold)}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}details ul{padding-left:22px}footer{color:var(--muted);font-size:.9rem;margin-top:24px;border-top:1px solid var(--line);padding-top:14px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media(min-width:440px){.board{grid-template-columns:repeat(8,min(11vw,60px));width:min(88vw,480px)}.square{width:min(11vw,60px);height:min(11vw,60px)}.piece{font-size:clamp(36px,8vw,49px)}}@media(max-width:380px){.wrap{padding:12px 8px 32px}.board{margin-left:0;margin-right:0}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<style id="landscape-fit">[data-short-board] body{padding-bottom:var(--board-scroll-tail)}</style>
+<script src="../landscape-fit.js?v=20261214"></script>
 </head>
 <body>
 <main class="wrap">

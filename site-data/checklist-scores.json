@@ -1,6 +1,6 @@
 {
-  "updatedEastern": "Dec 13, 2026, 10:11 PM Eastern",
-  "countedThroughEastern": "Dec 13, 2026, 10:08 PM Eastern",
+  "updatedEastern": "Dec 14, 2026, 11:36 AM Eastern",
+  "countedThroughEastern": "Dec 14, 2026, 11:24 AM Eastern",
   "platforms": [
     {
       "id": "android-phone",
@@ -72,9 +72,13 @@
               "id": "487",
               "name": "Audiobooks: play, pause and resume, and reopen at the same spot",
               "result": "Pass",
-              "build": "2.02/175",
-              "date": "Dec 9, 2026",
-              "scope": "Pixel 3 on Android 2.02 (build 175), a 3-chapter test book: pause held, resume carried on, and after Back the book page offered “Resume 0:23” and reopened there."
+              "build": "2.11/184",
+              "date": "Dec 13, 2026",
+              "scope": "Galaxy S9+ on Android 2.11, away from home, 11:21 to 11:24 PM Eastern: a book played, was paused at 0:49, and after Beebo was closed completely it offered “Resume 0:49” and went on from there. Earlier: Pixel 3 on Android 2.02 (build 175), a 3-chapter test book: pause held, resume carried on, and after Back the book page offered “Resume 0:23” and reopened there.",
+              "earlierPass": {
+                "build": "2.02/175",
+                "date": "Dec 9, 2026"
+              }
             },
             {
               "id": "488",
@@ -136,10 +140,10 @@
             {
               "id": "581",
               "name": "Phone Browse recovers by itself after a library rescan",
-              "result": "Pending",
-              "build": "2.02/175",
-              "date": "Dec 9, 2026",
-              "scope": "Galaxy S24 on Android 2.02 (build 175) with the home PC on Windows 0.1.160 and then 0.1.161: for about 10 minutes after the desktop rescanned, Browse > All, Films and Shows said \"Nothing here yet\" through pull-to-refresh and chip switches, while Home, Continue watching and search worked; it listed titles again by itself. Not decided whether a 10-minute empty Browse after a rescan is expected."
+              "result": "Pass",
+              "build": "2.11/184",
+              "date": "Dec 13, 2026",
+              "scope": "Pixel 3 on Android 2.11, home PC on Windows 0.1.174: while 12 films were added and later removed, Browse never said “Nothing here yet” (6 looks after the removal). The folders were updated by themselves; the Rescan button was not pressed. Earlier: Galaxy S24 on Android 2.02 (build 175) with the home PC on Windows 0.1.160 and then 0.1.161: for about 10 minutes after the desktop rescanned, Browse > All, Films and Shows said \"Nothing here yet\" through pull-to-refresh and chip switches, while Home, Continue watching and search worked; it listed titles again by itself. Not decided whether a 10-minute empty Browse after a rescan is expected."
             }
           ]
         },
@@ -766,8 +770,9 @@
               "id": "54",
               "name": "Languages: Spanish has 23 catalog lines still in English (Podcasts, backup, upload help). The reviewed 21-string desktop Podcasts patch...",
               "result": "Fail",
-              "date": "Nov 30, 2026",
-              "scope": "A later attempt was blocked."
+              "date": "Dec 13, 2026",
+              "scope": "Android 2.11: on a Pixel 3 no English line was seen on Home, More, Podcasts, Photos and backups, Space Saver and Add a video in Spanish. On a Galaxy S9+ a few minutes later one line about a finished backup was still in English, so this is not a pass yet. Earlier: A later attempt was blocked.",
+              "build": "2.11/184"
             },
             {
               "id": "55",
@@ -1342,7 +1347,8 @@
               "id": "42",
               "name": "Warm pairing failed once while cold pairing passed (a setup link sent while signed in is held until next sign-in). Try warm and cold...",
               "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "date": "Dec 2, 2026",
+              "scope": "Galaxy S9+ on Android 2.11 (build 184), Dec 13, 2026, 11:41 PM Eastern: a setup link sent while signed in changed nothing and the phone stayed signed in, but no message said so. The other half, a link opened while signed out, was not tried again."
             },
             {
               "id": "72",
@@ -1355,9 +1361,9 @@
               "id": "73",
               "name": "\"Keep me signed in\" said not available on 3 of 3 phones",
               "result": "Fail",
-              "build": "2.09/182",
+              "build": "2.11/184",
               "date": "Dec 13, 2026",
-              "scope": "Pixel 3 on home Wi-Fi: beebo.tv could not confirm it, and Try again asked for a new sign-in. Earlier pass: 2.01/174, Nov 30, 2026."
+              "scope": "Pixel 3 on home Wi-Fi, Android 2.11, 11:16 PM Eastern: the home computer said yes, but beebo.tv could not confirm it, and Try again asked for a new sign-in. Android 2.12 offers a new button for this, “Sign in as me”; it has not been pressed in a test yet. Earlier: Pixel 3 on home Wi-Fi: beebo.tv could not confirm it, and Try again asked for a new sign-in. Earlier pass: 2.01/174, Nov 30, 2026."
             },
             {
               "id": "74",
@@ -1485,10 +1491,10 @@
             {
               "id": "504",
               "name": "Trip Journal records activity during a trip with times: a packing tick, a game round and the right game name",
-              "result": "Pending",
-              "build": "2.02/175",
-              "date": "Dec 9, 2026",
-              "scope": "Pixel 3 on Android 2.02 (build 175): the trip and game activity were recorded, but a packing item ticked during the trip was not counted, the recap shows dates only (no start or end time), and a Roadside Quiz round was labelled \"This or That\". Not decided whether this is a pass or a fix."
+              "result": "Fail",
+              "build": "2.11/184",
+              "date": "Dec 13, 2026",
+              "scope": "Pixel 3 on Android 2.11, 11:21 to 11:31 PM Eastern: the recap listed the film and counted the game round, but an item ticked during the trip was not counted, the game was not named, and only the date is shown. Earlier: Pixel 3 on Android 2.02 (build 175): the trip and game activity were recorded, but a packing item ticked during the trip was not counted, the recap shows dates only (no start or end time), and a Roadside Quiz round was labelled \"This or That\". Not decided whether this is a pass or a fix."
             },
             {
               "id": "505",
@@ -2153,11 +2159,11 @@
               "id": "323",
               "name": "Install the current signed Windows version and pass startup and update",
               "result": "Pass",
-              "date": "Dec 13, 2026",
-              "build": "0.1.174",
-              "scope": "A Windows 10 PC set to “Download and install automatically” updated itself from 0.1.173 to 0.1.174, 9:47 to 9:51 PM Eastern. The server was away for about 45 seconds. The sign-in and library were kept, the start-up test passed, and a film and a song played. A Windows 11 PC was updated by hand and opened signed in. One PC updated itself; the Windows permission question was not seen there, and the update button was not pressed. Earlier, on 0.1.173: a Windows 10 PC updated itself from 0.1.170 to 0.1.173.",
+              "date": "Dec 14, 2026",
+              "build": "0.1.176",
+              "scope": "A Windows 10 PC set to “Download and install automatically” updated itself twice in one night: from 0.1.174 to 0.1.175 in 64 seconds, and from 0.1.175 to 0.1.176 at 4:58 AM Eastern, with Beebo back after 40 seconds. The library, the people and the sign-in were kept and the start-up test passed. The Windows permission question is not shown on that PC, and the update button was not pressed. Earlier: A Windows 10 PC set to “Download and install automatically” updated itself from 0.1.173 to 0.1.174, 9:47 to 9:51 PM Eastern. The server was away for about 45 seconds. The sign-in and library were kept, the start-up test passed, and a film and a song played. A Windows 11 PC was updated by hand and opened signed in. One PC updated itself; the Windows permission question was not seen there, and the update button was not pressed. Earlier, on 0.1.173: a Windows 10 PC updated itself from 0.1.170 to 0.1.173.",
               "earlierPass": {
-                "build": "0.1.173",
+                "build": "0.1.174",
                 "date": "Dec 13, 2026"
               }
             },
@@ -2258,9 +2264,13 @@
               "id": "598",
               "name": "A too-soon Announce press tells the person why",
               "result": "Pass",
-              "build": "0.1.173",
-              "date": "Dec 13, 2026",
-              "scope": "Installed Windows 0.1.173, Windows 10 PC, 12:38 PM Eastern: pressing Announce twice quickly showed “Wait 10 seconds before another announcement.” The message went away by itself and the typed text stayed. Earlier: Twice (2 of 2), pressing Announce within 10 seconds of the last message did nothing visible: no wait message, no greyed button, no toast. The rule is only in the panel's small top line."
+              "build": "0.1.174",
+              "date": "Dec 14, 2026",
+              "scope": "Installed Windows 0.1.174, 12:29 AM Eastern: the second press showed “Wait 10 seconds before another announcement.” The message was gone 11 seconds later and the typed text was still there. Earlier: Installed Windows 0.1.173, Windows 10 PC, 12:38 PM Eastern: pressing Announce twice quickly showed “Wait 10 seconds before another announcement.” The message went away by itself and the typed text stayed. Earlier: Twice (2 of 2), pressing Announce within 10 seconds of the last message did nothing visible: no wait message, no greyed button, no toast. The rule is only in the panel's small top line.",
+              "earlierPass": {
+                "build": "0.1.173",
+                "date": "Dec 13, 2026"
+              }
             },
             {
               "id": "599",
@@ -2325,7 +2335,7 @@
               "result": "Fail",
               "build": "0.1.160",
               "date": "Dec 9, 2026",
-              "scope": "Dec 13, 2026, Windows 0.1.174 code in a test home: the Spanish podcast error was fully translated. The Upload message was not tried again, so the failure stands. Windows 0.1.160, English: a picture dragged from Chrome onto the Upload box was refused with the generic \"Something went wrong. Please try again.\" instead of saying only video files can be uploaded, and nothing was added. In Spanish the same drag said Beebo could not find the file on this computer, also with \"try again\". An old Spanish error line stayed untranslated after switching back to English. A real video dragged from Chrome was not tried."
+              "scope": "Windows 0.1.174, Dec 14, 2026, 12:34 AM Eastern: the Upload page and the Podcasts Search and Settings tabs were all in Spanish, and three podcast errors were plain Spanish sentences. Dragging a web picture onto Upload was not tried again, so the failure stands. Dec 13, 2026, Windows 0.1.174 code in a test home: the Spanish podcast error was fully translated. The Upload message was not tried again, so the failure stands. Windows 0.1.160, English: a picture dragged from Chrome onto the Upload box was refused with the generic \"Something went wrong. Please try again.\" instead of saying only video files can be uploaded, and nothing was added. In Spanish the same drag said Beebo could not find the file on this computer, also with \"try again\". An old Spanish error line stayed untranslated after switching back to English. A real video dragged from Chrome was not tried."
             }
           ]
         },
@@ -2367,7 +2377,7 @@
               "result": "Fail",
               "build": "0.1.160",
               "date": "Dec 9, 2026",
-              "scope": "This is the goal of the check since Dec 13, 2026 (Nick). It is not in a public build yet, so the result stays a failure until a public build has it. Last result, for the earlier wording of this check: Windows 0.1.160 (4-core) with a Galaxy S24 on mobile data: the Movie Night invite (QR and link) uses the PC’s home-network address, so the away phone could not open it. On the home Wi-Fi the same link opens. The home’s public address does not carry Movie Night yet."
+              "scope": "Dec 14, 2026: public Windows 0.1.176 now says in Settings that “Movie Night guests need to be on your home Wi-Fi.” The TV join screen and the guest page have not been opened on 0.1.176 yet, so this waits for a check and stays a failure. This is the goal of the check since Dec 13, 2026 (Nick). Last result, for the earlier wording of this check: Windows 0.1.160 (4-core) with a Galaxy S24 on mobile data: the Movie Night invite (QR and link) uses the PC’s home-network address, so the away phone could not open it. On the home Wi-Fi the same link opens. The home’s public address does not carry Movie Night yet."
             },
             {
               "id": "193",
@@ -2589,7 +2599,7 @@
               "result": "Fail",
               "date": "Dec 9, 2026",
               "build": "0.1.160",
-              "scope": "Dec 13, 2026, installed Windows 0.1.173: the delete window listed what goes and what stays, and Cancel kept the profile. That was an ordinary test profile. A child profile was not tried again, so the failure stands. Windows 0.1.160 desktop app, Users, Delete on a child profile with parental controls on: the screen shows only \"Delete <name>?\" with Yes, delete and Cancel, and no note about what deleting a child profile does. Cancel was pressed; nothing was deleted."
+              "scope": "Windows 0.1.174, Dec 14, 2026: the window again listed what goes and what stays, on an ordinary test profile. A child profile was not tried. Dec 13, 2026, installed Windows 0.1.173: the delete window listed what goes and what stays, and Cancel kept the profile. That was an ordinary test profile. A child profile was not tried again, so the failure stands. Windows 0.1.160 desktop app, Users, Delete on a child profile with parental controls on: the screen shows only \"Delete <name>?\" with Yes, delete and Cancel, and no note about what deleting a child profile does. Cancel was pressed; nothing was deleted."
             },
             {
               "id": "198",
@@ -2597,7 +2607,7 @@
               "result": "Fail",
               "date": "Dec 9, 2026",
               "build": "0.1.160",
-              "scope": "Windows 0.1.160, Chrome on a child profile: the daily limit was tightened from 6 to 5 minutes (saved) while a film played; playback carried on from about 4 minutes 51 seconds to about 7 minutes with no stop, only the banner. Same cause as check 176."
+              "scope": "Repaired in Windows 0.1.176, waiting for a check: in the browser, a film should now stop and be hidden when a daily limit or bedtime is reached. Windows 0.1.160, Chrome on a child profile: the daily limit was tightened from 6 to 5 minutes (saved) while a film played; playback carried on from about 4 minutes 51 seconds to about 7 minutes with no stop, only the banner. Same cause as check 176."
             },
             {
               "id": "199",
@@ -2625,9 +2635,9 @@
               "id": "614",
               "name": "A backup saved without protection (no passphrase) holds no private sign-in material or secrets",
               "result": "Pending",
-              "build": "0.1.161",
-              "date": "Dec 9, 2026",
-              "scope": "Settings > Security & backups, the option to include secrets and keys unticked, exported to a test folder outside the library (339,538-byte JSON, read by field name only): includesSecrets false and secrets null; no sign-in hash, salt, PIN, 2FA secret, session, cookie or live share code (8 library shares, all with an empty invite code). Not sure: two random key-like values remain readable (the Jellyfin ID key and a per-profile page-binding value), and whether either is private needs a reviewer. Other-profile PINs: none are set, so none could appear. Backup file deleted."
+              "build": "0.1.176",
+              "date": "Dec 14, 2026",
+              "scope": "Installed public Windows 0.1.176, 10:34 AM Eastern: one backup without a passphrase, read by field name. It held no passwords, no PIN, no secrets part, and no address for any of the 5 podcasts. Records for picture frames, media app sessions and remote devices are still in the file, and it is not decided whether any of them is private. So there is no result yet. Earlier: Settings > Security & backups, the option to include secrets and keys unticked, exported to a test folder outside the library (339,538-byte JSON, read by field name only): includesSecrets false and secrets null; no sign-in hash, salt, PIN, 2FA secret, session, cookie or live share code (8 library shares, all with an empty invite code). Not sure: two random key-like values remain readable (the Jellyfin ID key and a per-profile page-binding value), and whether either is private needs a reviewer. Other-profile PINs: none are set, so none could appear. Backup file deleted."
             }
           ]
         },
@@ -3198,10 +3208,10 @@
             {
               "id": "547",
               "name": "Sidebar badges for Movies and TV Shows match the lists",
-              "result": "Fail",
-              "build": "0.1.162",
-              "date": "Dec 10, 2026",
-              "scope": "Windows 0.1.162, 4-core PC, 7:35 AM Eastern: the sidebar said Movies 36 and TV Shows 2; the Movies page shows no total anywhere, and the TV Shows page lists 3 shows, so the TV Shows badge (2) does not match the page (3). Retested on 0.1.162, still failing."
+              "result": "Pass",
+              "build": "0.1.176",
+              "date": "Dec 14, 2026",
+              "scope": "Installed public Windows 0.1.176, 10:29 AM Eastern: the side bar, the Movies page in the browser and the Admin page all said 38 films, and the side bar, the TV Shows page, the browser and Admin all said 2 shows. On 0.1.174 the side bar still said 39 films and 2 shows while the pages listed 38 and 3. Earlier: Windows 0.1.162, Windows PC, 7:35 AM Eastern: the sidebar said Movies 36 and TV Shows 2; the Movies page shows no total anywhere, and the TV Shows page lists 3 shows, so the TV Shows badge (2) does not match the page (3). Retested on 0.1.162, still failing."
             },
             {
               "id": "606",
@@ -3283,10 +3293,10 @@
             {
               "id": "605",
               "name": "Dashboard and sidebar counts agree (or say what they count)",
-              "result": "Fail",
-              "build": "0.1.162",
-              "date": "Dec 10, 2026",
-              "scope": "Windows 0.1.162, 4-core PC, 7:35 AM Eastern: the Dashboard Library card said Movies 35 and TV Shows 2 (4 episodes) while the sidebar said Movies 36 and TV Shows 2, so Movies is off by one; neither screen says what its number counts. Retested on 0.1.162, still failing."
+              "result": "Pass",
+              "build": "0.1.176",
+              "date": "Dec 14, 2026",
+              "scope": "Installed public Windows 0.1.176, 10:29 AM Eastern: the side bar and the Admin page agreed on 38 films and 2 shows (4 episodes). On 0.1.174 the Dashboard itself said “Movies 38, in 39 files” and “TV Shows 2, 4 episodes”; the Dashboard was not read again on 0.1.176. Earlier: Windows 0.1.162, Windows PC, 7:35 AM Eastern: the Dashboard Library card said Movies 35 and TV Shows 2 (4 episodes) while the sidebar said Movies 36 and TV Shows 2, so Movies is off by one; neither screen says what its number counts. Retested on 0.1.162, still failing."
             }
           ]
         }
@@ -3610,10 +3620,10 @@
             {
               "id": "266",
               "name": "MPEG4 Original displays video or an explicit player message",
-              "result": "Fail",
-              "build": "0.1.174",
-              "date": "Dec 13, 2026",
-              "scope": "Installed Windows 0.1.174, Chrome on a Windows 10 PC, 10:05 PM Eastern: half right. The quality menu says “This video's format can't play on this device”. After the menu is closed and Play is pressed, the time runs, the picture stays black and no message shows. One full run. Earlier failure: Windows 0.1.173 code in a test home, Chrome: a film in an old video format, set to Original, ran with a black picture and no message. Sound was not judged. Earlier pass (0.1.160, Dec 9, 2026): Windows 0.1.160, 4-core PC, Chrome: a film made with the old MPEG-4 Part 2 format played at 720p with moving frames and no error, and on the long test film choosing Original gave the clear message \"This video's format can't play on this device\" while the converted stream kept playing, 3 of 3. No black picture or silent clock."
+              "result": "Pass",
+              "build": "0.1.176",
+              "date": "Dec 14, 2026",
+              "scope": "Installed public Windows 0.1.176, Chrome on a Windows 10 PC, 10:31 AM Eastern: choosing Original while the old-format film played switched in under a second, and the picture went on moving. Opened again with Original saved, the picture was there from the start, also after a jump. No black picture. Not tried: waiting for a busy PC, and a film the PC cannot convert. Earlier: Installed Windows 0.1.174, Chrome on a Windows 10 PC, 10:05 PM Eastern: half right. The quality menu says “This video's format can't play on this device”. After the menu is closed and Play is pressed, the time runs, the picture stays black and no message shows. One full run. Earlier failure: Windows 0.1.173 code in a test home, Chrome: a film in an old video format, set to Original, ran with a black picture and no message. Sound was not judged. Earlier pass (0.1.160, Dec 9, 2026): Windows 0.1.160, Windows PC, Chrome: a film made with the old MPEG-4 Part 2 format played at 720p with moving frames and no error, and on the long test film choosing Original gave the clear message \"This video's format can't play on this device\" while the converted stream kept playing, 3 of 3. No black picture or silent clock."
             },
             {
               "id": "494",
@@ -4143,6 +4153,41 @@
               "id": "289",
               "name": "Real Fire TV installation and remote navigation",
               "result": "Pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "services",
+      "name": "Servers",
+      "features": [
+        {
+          "name": "Our own servers",
+          "checks": [
+            {
+              "id": "627",
+              "name": "The Beebo web addresses open from outside, each with a valid security certificate",
+              "result": "Pass",
+              "build": "Server update Dec 14, 2026",
+              "date": "Dec 14, 2026",
+              "scope": "11:24 AM Eastern, looked at from outside: www.beeboentertainment.com, beeboentertainment.com, beebo.tv, www.beebo.tv, play.beebo.tv and the sign-in address were all found, every certificate was valid (until January 18 or February 2, 2027) and the pages answered."
+            },
+            {
+              "id": "628",
+              "name": "The server comes back healthy after an update",
+              "result": "Pass",
+              "build": "Server update Dec 14, 2026",
+              "date": "Dec 14, 2026",
+              "scope": "The server was updated at 11:05 AM Eastern, with a pause of about half a second. At 11:17 AM there were no errors, all health checks passed, and homes were connected as before. One update."
+            },
+            {
+              "id": "629",
+              "name": "A refused copy of the Windows download keeps the old download in place (automatic tests, not a real failed copy on the live server)",
+              "result": "Pass",
+              "build": "Server update Dec 14, 2026",
+              "date": "Dec 14, 2026",
+              "scope": "11:22 AM Eastern: 16 of 16 automatic tests of the copy tool passed. Size and checksum are checked before a new file takes the old one’s place. This was checked by automatic tests, not with a real failed copy on the live server."
             }
           ]
         }

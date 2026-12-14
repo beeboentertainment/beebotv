@@ -73,6 +73,13 @@ footer.site{margin:20px 0 32px;padding-top:12px;border-top:1px solid var(--line)
 .shipbtn.done{border-color:var(--teal)}
 .cover{text-align:center;padding:32px 12px}
 .cover h2{font-size:1.4rem}
+.dock{padding:8px;border:2px dashed var(--line);border-radius:12px;transition:border-color .1s}
+.dock.drop-ready{border-color:var(--gold);background:#1b273650}
+.shipbtn{touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab}
+.cell.ship{touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+.cell.preview-ok{box-shadow:inset 0 0 0 3px var(--teal);background:#5cc8c044!important}
+.cell.preview-bad{box-shadow:inset 0 0 0 3px var(--coral);background:#ff8a7a44!important}
+.ghosted{opacity:.35}
 .afloat{display:flex;gap:6px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
 .afloat .hull{display:inline-flex;gap:2px}
 .afloat .hull i{width:14px;height:14px;background:var(--cream);border-radius:3px;display:inline-block}
@@ -157,6 +164,8 @@ footer.site{margin:20px 0 32px;padding-top:12px;border-top:1px solid var(--line)
 .art-face:nth-child(5) { transform:rotateX(-90deg) translateZ(calc(var(--die)/2)); background:#cdb99d; }
 .art-face:nth-child(6) { transform:rotateY(180deg) translateZ(calc(var(--die)/2)); }
 </style>
+<style id="landscape-fit">[data-short-board] body{padding-bottom:var(--board-scroll-tail)}</style>
+<script src="../landscape-fit.js?v=20261214"></script>
 </head>
 <body data-campsite-art="sea-battle">
 <div class="wrap">
@@ -188,7 +197,8 @@ footer.site{margin:20px 0 32px;padding-top:12px;border-top:1px solid var(--line)
 
 <ol>
 <li>The sea is an 8 by 8 grid. Each captain hides five ships: lengths 4, 3, 3, 2 and 2. Ships may touch but never overlap.</li>
-<li>To place a ship, pick it, choose Across or Down, then press the square where it starts. Press Shuffle fleet for a random layout.</li>
+<li>To place a ship, drag it from the dock onto your sea; the squares light up green where it fits and red where it does not. Drag a ship already on the sea to move it, or drop it back on the dock to take it off. Press Rotate ship (or the R key) to turn the picked ship. Shuffle fleet places all five for you and Clear sea starts again.</li>
+<li>No dragging? Pick a ship from the dock, then press the square where it starts. The arrow keys move around the sea, and Enter or Space on a ship in the dock or a square picks or places it.</li>
 <li>Take turns calling one square each. You are told hit or miss, and when a whole ship is sunk.</li>
 <li>One shot per turn, hit or miss. The first captain to sink every enemy ship wins.</li>
 </ol>
@@ -282,7 +292,7 @@ function buildGrid(container, opts) {
     var t = e.target.closest ? e.target.closest('.cell') : null;
     if (!t || t.disabled || !opts.onPick) return;
     cells.forEach(function (x) { x.tabIndex = -1; }); t.tabIndex = 0;
-    opts.onPick(Number(t.dataset.i));
+    opts.onPick(Number(t.dataset.i), e);
   });
   container.appendChild(grid);
   return cells;
@@ -297,84 +307,292 @@ function setCell(b, cls, content, label) {
 function names() { return ui.mode === 'cpu' ? ['You', G.BOT_NAME] : ['Captain 1', 'Captain 2']; }
 
 /* ---------- setup / placement ---------- */
+var DOCK_HINT = 'Drag a ship onto your sea, or pick it and press a starting square.';
 function newGame() {
-  clearTimeout(timer); busy = false; game = null;
+  clearTimeout(timer); busy = false; game = null; cancelDrag();
   ui = ui || {};
   ui.mode = $('mode').value; ui.level = $('level').value;
   $('level').disabled = ui.mode !== 'cpu';
   var key = ui.mode;
   if (ui.tallyKey !== key) { resetTally(names()); ui.tallyKey = key; }
   ui.placed = [[null, null, null, null, null], [null, null, null, null, null]];
-  ui.captain = 0; ui.sel = 0; ui.across = true;
+  ui.captain = 0; ui.sel = 0; ui.orient = [true, true, true, true, true];
+  ui.ignoreClickUntil = 0;
   ui.phase = 'place';
   renderPlace();
-  announce(ui.mode === 'cpu' ? 'Place your fleet. Pick a ship, then press a square.' : 'Captain 1, place your fleet. Captain 2, look away.');
+  announce(ui.mode === 'cpu' ? 'Place your fleet. ' + DOCK_HINT : 'Captain 1, place your fleet. Captain 2, look away.');
 }
 
 function takenCells(p) { var t = []; p.forEach(function (s) { if (s) t = t.concat(s); }); return t; }
+function othersOf(p, i) { var o = []; p.forEach(function (s, k) { if (s && k !== i) o = o.concat(s); }); return o; }
+/** Across or down for ship i: a placed ship is read from its cells, otherwise from the chosen turn. */
+function isAcross(i) {
+  var s = ui.placed[ui.captain][i];
+  return s ? (s.length < 2 || s[1] - s[0] === 1) : ui.orient[i] !== false;
+}
+function shipName(i) { return 'ship of ' + G.SHIPS[i]; }
+
+/* A cancelled drag (Escape, pointercancel, lost capture) must swallow the click that comes when the
+   button is finally let go, however long it is held. The guard stays until that release has been seen and
+   its click swallowed, or a new press starts, or the page loses focus. A long timeout only runs after the
+   release, as a last resort. */
+var cancelGuard = null;
+function clearCancelGuard() {
+  if (!cancelGuard) return;
+  clearTimeout(cancelGuard.timer); cancelGuard = null;
+  window.removeEventListener('pointerup', onGuardRelease, true);
+  window.removeEventListener('pointercancel', onGuardRelease, true);
+  window.removeEventListener('pointerdown', clearCancelGuard, true);
+  window.removeEventListener('blur', clearCancelGuard);
+  document.removeEventListener('visibilitychange', clearCancelGuard);
+}
+function onGuardRelease() {
+  if (!cancelGuard) return;
+  cancelGuard.released = true;
+  clearTimeout(cancelGuard.timer);
+  cancelGuard.timer = setTimeout(clearCancelGuard, 5000);
+}
+function armCancelGuard(alreadyReleased) {
+  clearCancelGuard();
+  cancelGuard = { released: false, timer: 0 };
+  window.addEventListener('pointerup', onGuardRelease, true);
+  window.addEventListener('pointercancel', onGuardRelease, true);
+  window.addEventListener('pointerdown', clearCancelGuard, true);
+  window.addEventListener('blur', clearCancelGuard);
+  document.addEventListener('visibilitychange', clearCancelGuard);
+  if (alreadyReleased) onGuardRelease();
+}
+/** True when a click must be ignored: it follows a drag, or ends a cancelled press. */
+function clickSuppressed(e) {
+  if (cancelGuard) {
+    if (!cancelGuard.released) {
+      /* The cancelled press is still held down: no click can be its release click. A keyboard click (detail 0)
+         works normally but must not use up the guard; a pointer click stays suppressed and keeps it too. */
+      return !(e && e.detail === 0);
+    }
+    clearCancelGuard(); return true;
+  }
+  return Date.now() < ui.ignoreClickUntil;
+}
+
+/* ---- drag state (Pointer Events: mouse, touch and pen) ---- */
+var drag = null;
+function cancelDrag() {
+  if (!drag) return;
+  var d = drag; drag = null;
+  detach(d.source);
+  try { if (d.source.releasePointerCapture && d.source.hasPointerCapture && d.source.hasPointerCapture(d.pointerId)) d.source.releasePointerCapture(d.pointerId); } catch (_) {}
+  clearDragMarks();
+}
+function clearDragMarks() {
+  var st = $('stage'); if (!st) return;
+  st.querySelectorAll('.preview-ok,.preview-bad,.ghosted,.drop-ready').forEach(function (n) { n.classList.remove('preview-ok', 'preview-bad', 'ghosted', 'drop-ready'); });
+}
+function seaGeometry() {
+  var cs = $('stage').querySelectorAll('.grid .cell');
+  if (cs.length < 64) return null;
+  var a = cs[0].getBoundingClientRect(), b = cs[63].getBoundingClientRect();
+  var strideX = (b.left - a.left) / 7, strideY = (b.top - a.top) / 7;
+  if (!(strideX > 0) || !(strideY > 0)) return null;
+  return { left: a.left, top: a.top, sx: strideX, sy: strideY, right: b.right, bottom: b.bottom, cells: cs };
+}
+function pointToCell(g, x, y) {
+  if (!g || x < g.left || y < g.top || x >= g.right || y >= g.bottom) return -1;
+  var c = Math.floor((x - g.left) / g.sx), r = Math.floor((y - g.top) / g.sy);
+  return (c < 0 || c > 7 || r < 0 || r > 7) ? -1 : r * 8 + c;
+}
+function overDock(x, y) {
+  var d = $('stage').querySelector('.dock'); if (!d) return false;
+  var r = d.getBoundingClientRect();
+  return r.width > 0 && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+}
+/** Where a drag would put the ship: {cells|null, row, col} from the pointer cell and the grab offset. */
+function dragTarget(d, pointerCell) {
+  if (pointerCell < 0) return { cells: null, row: 0, col: 0, onSea: false };
+  var pr = Math.floor(pointerCell / 8), pc = pointerCell % 8;
+  var row = d.across ? pr : pr - d.grab, col = d.across ? pc - d.grab : pc;
+  var cells = G.shipCells(row, col, G.SHIPS[d.id], d.across);
+  var ok = !!cells && G.canPlace(cells, othersOf(ui.placed[ui.captain], d.id));
+  return { cells: ok ? cells : null, row: row, col: col, onSea: true };
+}
+function paintPreview(d, t, g) {
+  clearDragMarks();
+  var st = $('stage');
+  if (d.wasPlaced) st.querySelectorAll('.ship-art[data-ship-id="' + d.id + '"],.cell[data-ship-id="' + d.id + '"]').forEach(function (n) { n.classList.add('ghosted'); });
+  if (!t.onSea) { if (overDock(d.x, d.y) && d.wasPlaced) st.querySelector('.dock').classList.add('drop-ready'); return; }
+  var size = G.SHIPS[d.id], cls = t.cells ? 'preview-ok' : 'preview-bad';
+  for (var k = 0; k < size; k++) {
+    var r = d.across ? t.row : t.row + k, c = d.across ? t.col + k : t.col;
+    if (r >= 0 && r < 8 && c >= 0 && c < 8) g.cells[r * 8 + c].classList.add(cls);
+  }
+}
+function beginDrag(e, source, id, grab, wasPlaced) {
+  if (e.isPrimary === false || (e.button !== undefined && e.button !== 0)) return;
+  if (ui.phase !== 'place' || drag) return;
+  drag = { source: source, pointerId: e.pointerId, id: id, grab: grab, wasPlaced: wasPlaced, across: isAcross(id), x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, moved: false, cap: ui.captain };
+  try { if (source.setPointerCapture) source.setPointerCapture(e.pointerId); } catch (_) {}
+  source.addEventListener('pointermove', onDragMove);
+  source.addEventListener('pointerup', onDragEnd);
+  source.addEventListener('pointercancel', onDragAbort);
+  source.addEventListener('lostpointercapture', onDragAbort);
+}
+function detach(source) {
+  source.removeEventListener('pointermove', onDragMove);
+  source.removeEventListener('pointerup', onDragEnd);
+  source.removeEventListener('pointercancel', onDragAbort);
+  source.removeEventListener('lostpointercapture', onDragAbort);
+}
+function onDragMove(e) {
+  var d = drag; if (!d || e.pointerId !== d.pointerId) return;
+  d.x = e.clientX; d.y = e.clientY;
+  if (!d.moved) { if (Math.hypot(d.x - d.sx, d.y - d.sy) <= 5) return; d.moved = true; }
+  if (e.cancelable) e.preventDefault();
+  var g = seaGeometry(), t = dragTarget(d, pointToCell(g, d.x, d.y));
+  if (g) paintPreview(d, t, g);
+  if (t.onSea) announce(t.cells ? 'Release to place the ' + shipName(d.id) + ' at ' + cellName(t.row * 8 + t.col) + '.' : 'That spot will not fit. Keep the ship inside the sea and clear of other ships.');
+  else if (overDock(d.x, d.y) && d.wasPlaced) announce('Release to return the ' + shipName(d.id) + ' to the dock.');
+}
+function onDragAbort(e) {
+  var d = drag; if (!d || e.pointerId !== d.pointerId) return;
+  cancelDrag();
+  if (d.moved) { armCancelGuard(e.type === 'pointercancel'); announce('Placement cancelled. Your fleet has not changed.'); }
+}
+function onDragEnd(e) {
+  var d = drag; if (!d || e.pointerId !== d.pointerId) return;
+  var moved = d.moved; cancelDrag();
+  if (!moved) return;                       // a plain tap: the normal click handlers do the work
+  ui.ignoreClickUntil = Date.now() + 350;   // swallow the click that follows a drag
+  ui.sel = d.id;
+  if (d.cap !== ui.captain || ui.phase !== 'place') return;
+  var g = seaGeometry(), pc = pointToCell(g, e.clientX, e.clientY);
+  if (pc >= 0) {
+    var t = dragTarget(d, pc);
+    if (t.cells) { placeShip(d.id, t.cells, 'cell-' + (t.row * 8 + t.col)); return; }
+    announce('Ship kept where it was. That spot is outside the sea or overlaps another ship.');
+    renderPlace(); focusSel(d.id); return;
+  }
+  if (overDock(e.clientX, e.clientY)) {
+    if (d.wasPlaced) { returnToDock(d.id); return; }
+    renderPlace(); focusSel(d.id); return;
+  }
+  announce('Ship kept where it was. Drop it on your sea, or on the dock to take it off the sea.');
+  renderPlace(); focusSel(d.id);
+}
+function focusSel(i) { var b = $('stage').querySelectorAll('.shipbtn')[i]; if (b) b.focus(); }
+
+function placeShip(i, cells, focusKey) {
+  var cap = ui.captain;
+  ui.placed[cap][i] = cells; ui.orient[i] = cells.length < 2 || cells[1] - cells[0] === 1;
+  var nextFree = -1; for (var k = 0; k < 5; k++) if (!ui.placed[cap][k]) { nextFree = k; break; }
+  ui.sel = nextFree >= 0 ? nextFree : i;
+  renderPlace();
+  announce('Placed the ' + shipName(i) + ' at ' + cellName(cells[0]) + (ui.orient[i] ? ' across.' : ' down.') + (nextFree < 0 ? ' All ships placed. Press Ready.' : ''));
+  if (focusKey && focusKey.indexOf('cell-') === 0) focusCell(focusKey.slice(5));
+}
+function focusCell(idx) {
+  var f = $('stage').querySelector('.cell[data-i="' + idx + '"]');
+  if (f) { $('stage').querySelectorAll('.grid .cell').forEach(function (x) { x.tabIndex = -1; }); f.tabIndex = 0; f.focus(); }
+}
+function returnToDock(i) {
+  ui.placed[ui.captain][i] = null; ui.sel = i;
+  renderPlace();
+  announce('The ' + shipName(i) + ' is back on the dock.');
+  focusSel(i);
+}
+function rotateSel() {
+  var cap = ui.captain, i = ui.sel, s = ui.placed[cap][i];
+  if (!s) { ui.orient[i] = !(ui.orient[i] !== false); renderPlace(); announce('The ' + shipName(i) + ' will go ' + (ui.orient[i] ? 'across' : 'down') + '.'); focusRot(); return; }
+  var across = !(s.length < 2 || s[1] - s[0] === 1);
+  var cells = G.shipCells(Math.floor(s[0] / 8), s[0] % 8, s.length, across);
+  if (!cells || !G.canPlace(cells, othersOf(ui.placed[cap], i))) { announce('No room to turn the ' + shipName(i) + ' here. Move it into open water first.'); return; }
+  ui.placed[cap][i] = cells; ui.orient[i] = across;
+  renderPlace(); announce('Turned the ' + shipName(i) + ' to go ' + (across ? 'across' : 'down') + '.'); focusRot();
+}
+function focusRot() { var r = $('stage').querySelector('.rotbtn'); if (r) r.focus(); }
 
 function renderPlace() {
+  cancelDrag();
   var cap = ui.captain, placed = ui.placed[cap];
   var stage = $('stage'); stage.innerHTML = '';
   var h = document.createElement('h2');
   h.textContent = ui.mode === 'cpu' ? 'Place your fleet' : names()[cap] + ', place your fleet';
   stage.appendChild(h);
-  var bar = document.createElement('div'); bar.className = 'fleetbar'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Ships to place');
+  var help = document.createElement('p'); help.className = 'lede'; help.style.margin = '0 0 8px';
+  help.textContent = 'Drag each ship from the dock onto your sea. Drag a ship on the sea to move it, or drop it back on the dock. You can also pick a ship and press a starting square.';
+  stage.appendChild(help);
+  var bar = document.createElement('div'); bar.className = 'fleetbar dock'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Ship dock. Ships to place');
   G.SHIPS.forEach(function (size, i) {
     var b = document.createElement('button'); b.type = 'button';
     b.className = 'btn secondary shipbtn' + (placed[i] ? ' done' : '');
     b.setAttribute('aria-pressed', ui.sel === i ? 'true' : 'false');
+    b.dataset.ship = i;
     b.textContent = 'Ship of ' + size + (placed[i] ? ' (placed)' : '');
     b.insertBefore(ART.ship({id:i, size:size, vertical:false}), b.firstChild);
-    b.addEventListener('click', function () { ui.sel = i; renderPlace(); $('stage').querySelectorAll('.shipbtn')[i].focus(); });
+    b.addEventListener('click', function (e) {
+      if (clickSuppressed(e)) return;
+      ui.sel = i; renderPlace(); focusSel(i);
+    });
+    b.addEventListener('pointerdown', function (e) { beginDrag(e, b, i, 0, !!placed[i]); });
     bar.appendChild(b);
   });
   stage.appendChild(bar);
   var ctl = document.createElement('div'); ctl.className = 'row'; ctl.style.margin = '8px 0';
-  var rot = document.createElement('button'); rot.type = 'button'; rot.className = 'btn secondary';
-  rot.textContent = 'Direction: ' + (ui.across ? 'Across' : 'Down') + ' (press to turn)';
-  rot.addEventListener('click', function () { ui.across = !ui.across; renderPlace(); stage.querySelector('.rotbtn').focus(); });
-  rot.classList.add('rotbtn');
-  var sh = document.createElement('button'); sh.type = 'button'; sh.className = 'btn secondary'; sh.textContent = 'Shuffle fleet';
+  var rot = document.createElement('button'); rot.type = 'button'; rot.className = 'btn secondary rotbtn';
+  rot.textContent = 'Rotate ship (now ' + (isAcross(ui.sel) ? 'across' : 'down') + ')';
+  rot.setAttribute('aria-keyshortcuts', 'R');
+  rot.addEventListener('click', rotateSel);
+  var ret = document.createElement('button'); ret.type = 'button'; ret.className = 'btn secondary retbtn'; ret.textContent = 'Return ship to dock';
+  ret.disabled = !placed[ui.sel];
+  ret.addEventListener('click', function () { returnToDock(ui.sel); });
+  var sh = document.createElement('button'); sh.type = 'button'; sh.className = 'btn secondary shufbtn'; sh.textContent = 'Shuffle fleet';
   sh.addEventListener('click', function () {
     var f = G.placeFleet(G.defaultRng());
     ui.placed[cap] = f.map(function (s) { return s.cells; });
+    ui.sel = 0;
     renderPlace(); announce('Fleet shuffled. Press Ready when you like it.');
   });
-  var clear = document.createElement('button'); clear.type = 'button'; clear.className = 'btn secondary'; clear.textContent = 'Clear';
-  clear.addEventListener('click', function () { ui.placed[cap] = [null, null, null, null, null]; ui.sel = 0; renderPlace(); announce('Fleet cleared.'); });
+  var clear = document.createElement('button'); clear.type = 'button'; clear.className = 'btn secondary clearbtn'; clear.textContent = 'Clear sea';
+  clear.addEventListener('click', function () { ui.placed[cap] = [null, null, null, null, null]; ui.sel = 0; renderPlace(); announce('Sea cleared. All ships are back on the dock.'); });
   var ready = document.createElement('button'); ready.type = 'button'; ready.className = 'btn'; ready.id = 'ready';
   var all = placed.every(function (x) { return !!x; });
   ready.textContent = ui.mode === 'cpu' ? 'Ready: start battle' : (cap === 0 ? 'Ready: hide my fleet' : 'Ready: start battle');
   ready.disabled = !all;
   ready.addEventListener('click', onReady);
-  [rot, sh, clear, ready].forEach(function (x) { ctl.appendChild(x); });
+  [rot, ret, sh, clear, ready].forEach(function (x) { ctl.appendChild(x); });
   stage.appendChild(ctl);
   var holder = document.createElement('div'); stage.appendChild(holder);
-  var cells = buildGrid(holder, { label: 'Your sea. Press a square to place the selected ship.', onPick: onPlace });
+  var cells = buildGrid(holder, { label: 'Your sea. Drop a ship here, or press a square to place the selected ship.', onPick: onPlace });
   var owner = {};
   placed.forEach(function (s, i) { if (s) s.forEach(function (c) { owner[c] = i; }); });
   cells.forEach(function (b, i) {
-    if (i in owner) setCell(b, 'ship', '', cellName(i) + ', ship of ' + G.SHIPS[owner[i]]);
-    else setCell(b, '', '', cellName(i) + ', water');
+    if (i in owner) {
+      setCell(b, 'ship', '', cellName(i) + ', ' + shipName(owner[i]));
+      b.dataset.shipId = owner[i];
+      var s = placed[owner[i]];
+      b.addEventListener('pointerdown', function (e) { beginDrag(e, b, owner[i], s.indexOf(i), true); });
+    } else setCell(b, '', '', cellName(i) + ', water');
   });
-  placed.forEach(function (s, i) { ART.shipOverlay(holder.querySelector('.grid'), i, s, false); });
+  placed.forEach(function (s, i) {
+    ART.shipOverlay(holder.querySelector('.grid'), i, s, false);
+    if (s) holder.querySelector('.grid').lastChild.dataset.shipId = i;
+  });
 }
 
-function onPlace(cell) {
-  var cap = ui.captain, i = ui.sel;
-  var row = Math.floor(cell / 8), col = cell % 8;
-  var cells = G.shipCells(row, col, G.SHIPS[i], ui.across);
-  var others = [];
-  ui.placed[cap].forEach(function (s, k) { if (s && k !== i) others = others.concat(s); });
+function onPlace(cell, ev) {
+  if (clickSuppressed(ev)) return;
+  var cap = ui.captain, placed = ui.placed[cap];
+  var hit = -1; placed.forEach(function (s, k) { if (s && s.indexOf(cell) >= 0) hit = k; });
+  if (hit >= 0 && hit !== ui.sel) {
+    ui.sel = hit; renderPlace();
+    announce('Picked the ' + shipName(hit) + '. Drag it to move it, or press Rotate.');
+    focusCell(cell);
+    return;
+  }
+  var i = ui.sel;
+  var cells = G.shipCells(Math.floor(cell / 8), cell % 8, G.SHIPS[i], isAcross(i));
   if (!cells) { announce('That ship does not fit there. It would leave the sea. Try another square or turn it.'); return; }
-  if (!G.canPlace(cells, others)) { announce('That ship would overlap another. Try another square.'); return; }
-  ui.placed[cap][i] = cells;
-  var nextFree = -1; for (var k = 0; k < 5; k++) if (!ui.placed[cap][k]) { nextFree = k; break; }
-  if (nextFree >= 0) ui.sel = nextFree;
-  renderPlace();
-  announce('Placed the ship of ' + G.SHIPS[i] + ' at ' + cellName(cells[0]) + (ui.across ? ' across.' : ' down.') + (nextFree < 0 ? ' All ships placed. Press Ready.' : ''));
-  var focus = $('stage').querySelector('.cell[data-i="' + cell + '"]'); if (focus) { $('stage').querySelectorAll('.cell').forEach(function (x) { x.tabIndex = -1; }); focus.tabIndex = 0; focus.focus(); }
+  if (!G.canPlace(cells, othersOf(placed, i))) { announce('That ship would overlap another. Try another square.'); return; }
+  placeShip(i, cells, 'cell-' + cell);
 }
 
 function fleetOf(p) { return G.SHIPS.map(function (size, i) { return { size: size, cells: ui.placed[p][i].slice() }; }); }
@@ -384,7 +602,7 @@ function onReady() {
     var rng = G.defaultRng();
     startBattle([fleetOf(0), G.placeFleet(rng)]);
   } else if (ui.captain === 0) {
-    ui.captain = 1; ui.sel = 0; ui.across = true;
+    ui.captain = 1; ui.sel = 0; ui.orient = [true, true, true, true, true];
     showCover('Captain 2, your turn to hide a fleet', 'Pass the device to Captain 2. Captain 1, look away. Captain 2, press the button when you have it.', 'I am Captain 2', function () { renderPlace(); announce('Captain 2, place your fleet.'); });
   } else {
     startBattle([fleetOf(0), fleetOf(1)]);
@@ -524,6 +742,28 @@ function cpuTurn() {
 
 function finish(winner) { addWin(names()[winner]); }
 
+$('stage').addEventListener('keydown', function (e) {
+  if (ui.phase !== 'place' || e.ctrlKey || e.metaKey || e.altKey) return;
+  var t = e.target, tag = t && t.tagName;
+  if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+  if (drag) {                               // a drag is in progress: keys act on the dragged ship only
+    var d = drag;
+    if (e.key === 'Escape') { e.preventDefault(); cancelDrag(); if (d.moved) { armCancelGuard(false); announce('Placement cancelled. Your fleet has not changed.'); } }
+    else if (e.key === 'r' || e.key === 'R') {
+      e.preventDefault();
+      if (d.moved) {
+        d.across = !d.across;
+        var g = seaGeometry();
+        if (g) paintPreview(d, dragTarget(d, pointToCell(g, d.x, d.y)), g);
+        announce('The ' + shipName(d.id) + ' will go ' + (d.across ? 'across' : 'down') + '.');
+      }
+    }
+    else if (e.key === 'Delete' || e.key === 'Backspace') e.preventDefault();   // ignored while dragging
+    return;
+  }
+  if (e.key === 'r' || e.key === 'R') { e.preventDefault(); rotateSel(); }
+  else if ((e.key === 'Delete' || e.key === 'Backspace') && ui.placed[ui.captain][ui.sel]) { e.preventDefault(); returnToDock(ui.sel); }
+});
 $('new-game').addEventListener('click', newGame);
 $('mode').addEventListener('change', newGame);
 $('level').addEventListener('change', newGame);

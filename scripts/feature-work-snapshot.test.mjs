@@ -460,8 +460,10 @@ test('Music closes the keyboard problem on 2.11 and keeps the newer film handoff
   const m = data.features.find(f => f.name.startsWith('Music on the phone'));
   const id = featureId(m);
   assert.deepEqual([m.openIssues, m.openIssuesMinor, m.issueReview.minor.length, m.issueReview.breaking.length, m.percentComplete], [3, 2, 2, 1, 90]);
-  assert.match(m.issueReview.closed[0].issue, /search keyboard covered Pause/);
-  assert.match(m.issueReview.closed[0].evidence, /Passed on a Pixel 3 on the public Android 2\.11 \(build 184\), Dec 13, 2026/);
+  assert.match(m.issueReview.closed[0].issue, /Android 2\.11 \(build 184\).*album radio stopped/);
+  assert.match(m.issueReview.closed[0].evidence, /Android 2\.12 \(build 185\), Dec 14, 2026/);
+  assert.match(m.issueReview.closed[1].issue, /search keyboard covered Pause/);
+  assert.match(m.issueReview.closed[1].evidence, /Passed on a Pixel 3 on the public Android 2\.11 \(build 184\), Dec 13, 2026/);
   assert.match(m.issueReview.breaking[0].issue, /Dec 13, 2026.*Android 2\.09 \(build 182\).*film took over.*older song.*not proven/);
   assert.match(JSON.stringify(m.issueReview.minor), /jumps to the top.*message.*cut off/);
   assert.match(m.issueReview.history[0].minor[0].issue, /Dec 11, 2026.*album/);
@@ -482,7 +484,7 @@ test('check 192 states the home Wi-Fi goal and still counts as a failure', () =>
   const check = checklist.platforms.flatMap(p => p.features.flatMap(g => g.checks)).find(c => c.id === '192');
   assert.equal(check.name, "Movie Night guests join by QR on the host's home Wi-Fi. Opened from outside, the invite says so.");
   assert.deepEqual([check.result, check.build, check.date], ['Fail', '0.1.160', 'Dec 9, 2026']);
-  assert.match(check.scope, /^This is the goal of the check since Dec 13, 2026.*not in a public build yet/);
+  assert.match(check.scope, /^Dec 14, 2026: public Windows 0\.1\.176 now says in Settings.*guest page have not been opened.*stays a failure.*This is the goal of the check since Dec 13, 2026/);
 });
 
 test('listed pass provenance distinguishes recorded builds from dated website checks without a build', () => {
@@ -532,12 +534,12 @@ test('listed pass provenance distinguishes recorded builds from dated website ch
 test('important open issues cap a score; small ones stay listed and no longer hold it (Nick, Dec 13, 2026)', () => {
   const P = require('../site-data/progress-score.js');
   const rows = [
-    ['Playing films, seeking, picture-in-picture', 2, 90, 4], ['Podcasts and radio', 0, 90, 2],
+    ['Playing films, seeking, picture-in-picture', 1, 90, 3], ['Podcasts and radio', 0, 90, 2],
     ['Audiobooks', 0, 90, 5], ['Campsite games', 3, 100],
     ['Packing List (shared between phones)', 0, 90, 1],
-    ['Keyboard and screen-reader support', 1, 100], ['Beebo Relay (fallback connection)', 2, 100],
+    ['Keyboard and screen-reader support', 1, 100], ['Beebo Relay (fallback connection)', 3, 100],
     ['Campsite host start and stop', 4, 100], ['Music on the PC (library, mixes, desktop player)', 1, 100],
-    ['Website and browser games', 1, 99],
+    ['Our own servers and DNS', 1, 100], ['Website and browser games', 1, 99],
   ];
   const banner = page.split('<!--READY-BANNER-->')[1].split('<!--/READY-BANNER-->')[0];
   for (const [name, minor, score, total = minor] of rows) {
@@ -560,15 +562,15 @@ test('important open issues cap a score; small ones stay listed and no longer ho
     }
     assert.doesNotMatch(JSON.stringify(f.issueReview.minor), /#\d{3}|[0-9a-f]{9,}|github|\.js\b|@|\b\d{1,3}(?:\.\d{1,3}){3}\b/, id);
   }
-  assert.equal(data.features.filter(f => f.percentComplete === 100).length, 23);
+  assert.equal(data.features.filter(f => f.percentComplete === 100).length, 24);
   // today's known failures: none of these features may show 100%
-  for (const [name, text] of [['Chromecast', /Subtitles chosen on the phone never appeared on the TV/], ['Pack for a trip', /still missing from Continue Watching/], ['Opening the app', /Keep me signed in/], ['Playing films', /Four listed films could not be played/], ['Library, player and web player', /picture stays black and no message shows/]]) {
+  for (const [name, text] of [['Chromecast', /Subtitles chosen on the phone never appeared on the TV/], ['Pack for a trip', /still missing from Continue Watching/], ['Opening the app', /Keep me signed in/], ['Playing films', /Four listed films could not be played/], ['Library, player and web player', /A tap on Play jumped the film/]]) {
     const f = data.features.find(x => x.name.startsWith(name));
     assert.ok(f.percentComplete <= 90 && f.issueReview.breaking.some(i => text.test(i.issue)), name);
   }
   // Dec 13, 2026: a newer failure on a listed check, or a new breaking issue, takes a row down to the cap.
   const opening = data.features.find(f => f.name === 'Opening the app and the five tabs');
-  assert.deepEqual([opening.previousPercent, opening.percentComplete, opening.openIssues, opening.openIssuesMinor], [99, 90, 1, 0]);
+  assert.deepEqual([opening.previousPercent, opening.percentComplete, opening.openIssues, opening.openIssuesMinor], [90, 90, 1, 0]);
   assert.equal(opening.listedChecks.find(c => c.id === '73').result, 'Fail');
   const online = data.features.find(f => f.name === 'Online games (play with others)');
   assert.deepEqual([online.previousPercent, online.percentComplete, online.openIssues], [98, 90, 1]);
@@ -628,11 +630,12 @@ test('the resize problem is closed by a pass in the installed app and stays on r
 test('passes on replaced builds count with their own build and date, and open questions stay open', () => {
   const checklist = JSON.parse(readFileSync(new URL('../site-data/checklist-scores.json', import.meta.url)));
   const by = id => checklist.platforms.flatMap(p => p.features.flatMap(g => g.checks)).find(c => c.id === id);
-  for (const id of ['84', '177', '180', '184', '195', '213', '257', '258', '598']) assert.deepEqual([by(id).result, by(id).build, by(id).date], ['Pass', '0.1.173', 'Dec 13, 2026'], id);
+  for (const id of ['84', '177', '180', '184', '195', '213', '257', '258']) assert.deepEqual([by(id).result, by(id).build, by(id).date], ['Pass', '0.1.173', 'Dec 13, 2026'], id);
   for (const id of ['177', '180', '184', '195', '213']) assert.match(by(id).scope, /test home.*not the signed installer/, id);
   assert.deepEqual([by('196').result, by('197').result, by('198').result, by('614').result], ['Blocked', 'Fail', 'Fail', 'Pending']);
-  assert.deepEqual([by('323').result, by('323').build], ['Pass', '0.1.174']);
-  assert.deepEqual([by('266').result, by('266').build], ['Fail', '0.1.174']);
+  assert.deepEqual([by('598').result, by('598').build, by('598').earlierPass.build], ['Pass', '0.1.174', '0.1.173']);
+  for (const id of ['266', '323', '547', '605']) assert.deepEqual([by(id).result, by(id).build, by(id).date], ['Pass', '0.1.176', 'Dec 14, 2026'], id);
+  assert.match(by('614').scope, /not decided whether any of them is private/);
 });
 
 test('modeled sign-out issues are distinct from recorded device checks and earlier passes', () => {
@@ -660,7 +663,7 @@ test('modeled sign-out issues are distinct from recorded device checks and earli
   assert.equal(books.listedChecks.length, 6);
   assert.ok(progress.allListedPass(books));
   const resume = books.listedChecks.find(c => c.id === '487');
-  assert.deepEqual([resume.result, resume.build, resume.date], ['Pass','2.02/175','Dec 9, 2026']);
+  assert.deepEqual([resume.result, resume.build, resume.date], ['Pass','2.11/184','Dec 13, 2026']);
   assert.equal(progress.percentFor({...books, openIssues: 0}, data.scoring), 100);
   assert.equal(cast.listedChecks.find(c => c.id === '318').result, 'Fail');
   assert.match(cast.changeHistory[3].changeNote, /choosing the TV before starting music failed/);
@@ -678,8 +681,8 @@ test('modeled playback risks explain the limits of earlier audiobook and Cast re
   assert.match(cast.issueReview.breaking.at(-1).issue, /simulated receiver.*no Stop.*real TV.*unverified/i);
   assert.match(cast.changeNote, /separate from the music transfer failure/i);
   assert.match(cast.changeHistory[0].changeNote, /separate from the music transfer failure/i);
-  assert.equal(books.changeHistory[2].previousPercent, 100);
-  assert.match(books.changeHistory[2].changeNote, /100% to 99%/);
+  assert.equal(books.changeHistory[3].previousPercent, 100);
+  assert.match(books.changeHistory[3].changeNote, /100% to 99%/);
 });
 
 test('website gaps keep their dates, Cast music stays failed and the scoreboard stays historical', () => {
@@ -705,6 +708,20 @@ test('website gaps keep their dates, Cast music stays failed and the scoreboard 
   assert.match(history, /At 99% \(11\)/);
   assert.ok(!history.includes(data.updatedEastern));
   assert.doesNotMatch(history, /build and date of each pass|from the rows below/);
+});
+
+test('the server row has three dated passes and says how the copy tool was checked', () => {
+  const P = require('../site-data/progress-score.js');
+  const f = data.features.find(x => x.name === 'Our own servers and DNS');
+  assert.deepEqual(f.listedChecks.map(c => [c.id, c.result, c.build, c.date]), ['627', '628', '629'].map(id => [id, 'Pass', 'Server update Dec 14, 2026', 'Dec 14, 2026']));
+  assert.deepEqual([f.previousPercent, f.percentComplete, f.percentCap, f.issueReview.breaking.length], [90, 100, undefined, 0]);
+  assert.match(f.issueReview.closed[0].evidence, /16 of 16 automatic tests.*not tried with a real failed copy on the live server/);
+  for (const build of ['Server update', 'Server update Dec 2026', 'server update Dec 14, 2026']) assert.equal(P.percentFor({...f, listedChecks: f.listedChecks.map(c => ({...c, build}))}, data.scoring), 99, build);
+  const own = readFileSync(new URL('../features/' + featureId(f) + '.html', import.meta.url), 'utf8');
+  const works = readFileSync(new URL('../what-works.html', import.meta.url), 'utf8').split('id="works-' + featureId(f) + '"')[1].split('</article>')[0];
+  assert.match(works, /Passed on the server update of Dec 14, 2026/);
+  assert.match(page.split('<!--CHECKLIST-SCORES-->')[1], /checked by automatic tests, not with a real failed copy on the live server/);
+  for (const text of [own, works]) assert.match(text, /automatic tests, not a real failed copy on the live server/);
 });
 
 test('every link inside the evidence page has a target', () => {

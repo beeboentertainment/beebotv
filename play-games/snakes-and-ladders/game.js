@@ -53,10 +53,10 @@
     return 1 + Math.floor(rng() * 6);
   }
 
-  /** players: [{name, bot}] (2 to 4). */
+  /** players: [{name, bot}] (2 to 6, matching the app's optional seat range). */
   function createGame(opts) {
     var players = (opts && opts.players) || [];
-    if (players.length < 2 || players.length > 4) throw new Error('Snakes and Ladders needs 2 to 4 players.');
+    if (players.length < 2 || players.length > 6) throw new Error('Snakes and Ladders needs 2 to 6 players.');
     return {
       players: players.map(function (p, i) { return { name: p.name || ('Player ' + (i + 1)), bot: !!p.bot }; }),
       rng: (opts && opts.rng) || defaultRng(),
@@ -96,6 +96,13 @@
       ev.to = j;
     }
     state.pos[who] = ev.to;
+    if (ev.to >= LAST) {
+      // A ladder home (80 to 100) wins at once, the same as reaching 100 by the die.
+      ev.home = true;
+      state.over = true; state.winner = who;
+      state.last = ev;
+      return ev;
+    }
 
     if (state.rolls >= ROLL_CAP) {
       state.over = true; state.capped = true; ev.capped = true;
@@ -128,6 +135,10 @@
   function describe(state, ev) {
     var name = state.players[ev.player].name;
     var you = name === 'You';
+    if (ev.home && ev.jump === 'ladder') {
+      return name + ' rolled ' + ev.die + ' to square ' + ev.landed + ', climbed a ladder up to ' + ev.to +
+        ' and got home. ' + name + (you ? ' win!' : ' wins!');
+    }
     if (ev.home) return name + ' rolled ' + ev.die + ' and got home. ' + name + (you ? ' win!' : ' wins!');
     var s = name + ' rolled ' + ev.die + ' to square ' + ev.landed;
     if (ev.jump === 'ladder') s += ', climbed a ladder up to ' + ev.to;

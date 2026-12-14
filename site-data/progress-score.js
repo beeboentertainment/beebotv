@@ -12,7 +12,8 @@
  *                is important. One important open issue caps the score (scoring.openIssuesCap, 90).
  *   listedChecks optional dated check results. A full score needs a nonempty list of passes, all with recorded builds and dates,
  *                no important open issue and no hold (percentCap) on the row. The build is an app version, or for a check of
- *                the website itself the commit the site was on ("Website commit 1234abcd").
+ *                the website itself the commit the site was on ("Website commit 1234abcd"), or for our
+ *                own server the dated update that was live ("Server update Dec 14, 2026").
  *   nextUpdate   optional { emulatorPassed, date, evidence }: newest main code passed on the emulator / test PC.
  *                Shows a tag only; never changes the percent. Cleared on release day.
  *   scoreExcluded optional { label, note }. Nick, Dec 11 and Dec 13, 2026: a feature that is retired, switched off, not submitted or not tested is
@@ -53,7 +54,8 @@
 
   // A recorded build: an app version ("0.1.173", "2.09/182"), or for a check of the website itself the commit it was on.
   function isRecordedBuild(build) {
-    return /^\d+\.\d+(?:\.\d+|\/\d+)$/.test(build) || /^Website commit [0-9a-f]{8}$/.test(build);
+    return /^\d+\.\d+(?:\.\d+|\/\d+)$/.test(build) || /^Website commit [0-9a-f]{8}$/.test(build)
+      || /^Server update [A-Z][a-z]{2} \d{1,2}, \d{4}$/.test(build); // our own server: the dated update that was live
   }
 
   // Retired, switched-off, not-submitted or not-tested features are listed but never counted in the averages (Nick, Dec 11 and Dec 13, 2026).

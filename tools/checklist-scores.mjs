@@ -26,6 +26,7 @@ export function listedScore(feature, scoring) {
 export function listedBuildLabel(build) {
   if (build === 'Website build unknown') return 'website build unknown';
   if (/^Website commit /.test(build)) return 'website commit ' + build.slice(15);
+  if (/^Server update /.test(build)) return 'the server update of ' + build.slice(14);
   return build === 'Build unrecorded' ? 'build not recorded' : 'build ' + build;
 }
 

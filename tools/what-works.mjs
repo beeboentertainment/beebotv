@@ -42,6 +42,7 @@ export function privacyProblems(text) {
 export function buildLabel(build) {
   if (build === 'Website build unknown') return 'website build unknown';
   if (/^Website commit /.test(build)) return 'website commit ' + build.slice(15);
+  if (/^Server update /.test(build)) return 'the server update of ' + build.slice(14);
   if (!build || /^build unrecorded$/i.test(build)) return 'build not recorded';
   const m = /^(\d+\.\d+)\/(\d+)$/.exec(build);
   return m ? `${m[1]} (build ${m[2]})` : build;

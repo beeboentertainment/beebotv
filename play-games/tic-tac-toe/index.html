@@ -128,6 +128,13 @@ footer{color:var(--muted);font-size:.9rem;margin-top:24px;border-top:1px solid v
 .art-face:nth-child(5) { transform:rotateX(-90deg) translateZ(calc(var(--die)/2)); background:#cdb99d; }
 .art-face:nth-child(6) { transform:rotateY(180deg) translateZ(calc(var(--die)/2)); }
 </style>
+<style id="landscape-fit">
+/* Held sideways, size the square board by the screen height too, so it is never taller than the view. */
+@media (orientation:landscape) and (max-height:520px){#board.ttt{width:min(92vw,360px,calc(100vh - 8px))}.ttt .cell{min-height:0}}
+[data-short-board] #board.ttt{width:min(92vw,360px,calc(var(--board-view-height) - 8px))}[data-short-board] .ttt .cell{min-height:0}
+[data-short-board] body{padding-bottom:var(--board-scroll-tail)}
+</style>
+<script src="../landscape-fit.js?v=20261214"></script>
 </head>
 <body data-campsite-art="tic-tac-toe">
 <main class="wrap">
