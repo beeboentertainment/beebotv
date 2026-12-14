@@ -562,9 +562,9 @@ test('important open issues cap a score; small ones stay listed and no longer ho
     }
     assert.doesNotMatch(JSON.stringify(f.issueReview.minor), /#\d{3}|[0-9a-f]{9,}|github|\.js\b|@|\b\d{1,3}(?:\.\d{1,3}){3}\b/, id);
   }
-  assert.equal(data.features.filter(f => f.percentComplete === 100).length, 27);
+  assert.equal(data.features.filter(f => f.percentComplete === 100).length, 30);
   // today's known failures: none of these features may show 100%
-  for (const [name, text] of [['Chromecast', /Subtitles chosen on the phone never appeared on the TV/], ['Pack for a trip', /the first time Pack for a trip was opened/], ['Packing List', /never reached the other phone/], ['Chromecast', /did not find the TV again/], ['Audiobooks', /closing the small player puts the old place back/], ['Playing films', /Four listed films could not be played/], ['Playing films', /takes about 6 to 18 seconds/], ['Library, player and web player', /A tap on Play jumped the film/]]) {
+  for (const [name, text] of [['Chromecast', /Subtitles chosen on the phone never appeared on the TV/], ['Packing List', /never reached the other phone/], ['Chromecast', /did not find the TV again/], ['Audiobooks', /closing the small player puts the old place back/], ['Playing films', /Four listed films could not be played/], ['Playing films', /takes about 6 to 18 seconds/], ['Library, player and web player', /A tap on Play jumped the film/]]) {
     const f = data.features.find(x => x.name.startsWith(name));
     assert.ok(f.percentComplete <= 90 && f.issueReview.breaking.some(i => text.test(i.issue)), name);
   }
@@ -644,7 +644,7 @@ test('passes on replaced builds count with their own build and date, and open qu
   for (const id of ['266', '323', '547', '605']) assert.deepEqual([by(id).result, by(id).build, by(id).date], ['Pass', '0.1.176', 'Dec 14, 2026'], id);
   // Only this general sentence is public until the repair is out.
   assert.equal(by('614').scope, 'A backup saved without a passphrase still contains some sign-in data that it should leave out; repair planned.');
-  for (const [id, result, build] of [['46', 'Pass', '2.12/185'], ['623', 'Pass', '2.12/185'], ['198', 'Pass', '0.1.176'], ['185', 'Pass', '0.1.176'], ['152', 'Fail', '2.12/185'], ['324', 'Fail', '0.1.176'], ['586', 'Fail', '0.1.176']]) assert.deepEqual([by(id).result, by(id).build, by(id).date], [result, build, 'Dec 14, 2026'], id);
+  for (const [id, result, build] of [['46', 'Pass', '2.12/185'], ['623', 'Pass', '2.12/185'], ['198', 'Pass', '0.1.176'], ['185', 'Pass', '0.1.176'], ['152', 'Fail', '2.12/185'], ['324', 'Fail', '0.1.176'], ['83', 'Pass', '2.12/185'], ['586', 'Fail', '0.1.176']]) assert.deepEqual([by(id).result, by(id).build, by(id).date], [result, build, 'Dec 14, 2026'], id);
   // Passed on an emulator only: the failure on a real TV stands.
   assert.deepEqual([by('622').result, by('622').build], ['Fail', '2.05/178']);
   // A picture at home does not make Remote Desktop ready: it is not available from outside the home.

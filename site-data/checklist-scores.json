@@ -1,6 +1,6 @@
 {
-  "updatedEastern": "Dec 14, 2026, 2:17 PM Eastern",
-  "countedThroughEastern": "Dec 14, 2026, 2:08 PM Eastern",
+  "updatedEastern": "Dec 14, 2026, 2:57 PM Eastern",
+  "countedThroughEastern": "Dec 14, 2026, 2:55 PM Eastern",
   "platforms": [
     {
       "id": "android-phone",
@@ -447,8 +447,13 @@
               "id": "83",
               "name": "First-visit Pack planner controls and downloads entry",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Nov 30, 2026"
+              "build": "2.12/185",
+              "date": "Dec 14, 2026",
+              "earlierPass": {
+                "build": "2.01/174",
+                "date": "Nov 30, 2026"
+              },
+              "scope": "Galaxy S9+ on Android 2.12 (build 185), 2:39 PM Eastern: Pack for a trip was opened with an empty plan, which is exactly what a first visit shows. A film was added, and the size choice, the free space, the estimated time, “See all downloads” and “Start packing” were all there. The film was taken out again."
             },
             {
               "id": "85",
@@ -2823,7 +2828,7 @@
               "result": "Fail",
               "build": "0.1.176",
               "date": "Dec 14, 2026",
-              "scope": "Windows 0.1.176, our own test server, 12:34 to 12:53 PM Eastern: the account that prepared the film started from the prepared copy, also after the server was started again, and no new conversion began. A second account was not tried. The goal is every account in the home, so the failure stands. Earlier: Dec 13, 2026, Windows 0.1.174 code in a test home: the account that prepared the film started from the prepared copy, but a second account started a new conversion. The goal is every account in the home, so the failure stands. Windows 0.1.161, 4-core PC, and Galaxy S24 on Android 2.03 (build 176), Dec 9, 2026, 11:04 PM to 11:46 PM Eastern. (1) Galaxy S24 as an admin household account on mobile data: NOT SURE; the film started a new conversion at Auto (480p) and again at 720p, so no kept copy was used. From reading the code: a kept copy matches only the account that prepared it, the phone app has no prepare button, and every conversion, kept ones included, is closed and its folder removed after 3 minutes unused and at every restart. (2) Desktop app as the owner: Prepare for streaming at 720p failed 3 of 3 with \"Could not prepare this\" because the kept-copy list still named a copy whose folder was empty; a 1080p copy with its files present was reused and said Ready in about 5 seconds; a new 480p copy prepared and said \"playing this later will start instantly\". (3) Chrome signed in as the same owner, 480p, 3 of 3: a fresh conversion started every time and the kept copy's last-used time did not change, so the prepared copy was not used (the video played fine). The desktop Play button opens the file in the Windows default player, so it was not a streaming test. Nick decided Dec 9, 2026, 11:17 PM Eastern that prepare-now, watch-later must work for every account in the home; today it does not."
+              "scope": "Windows 0.1.176, our own test server, Dec 14, 2026, 2:29 to 2:45 PM Eastern: the account that prepared the film started from the prepared copy, also after the server was started again. A second account and a child profile each started a new conversion. The goal is every account in the home, so this is still a failure. Earlier: Dec 13, 2026, Windows 0.1.174 code in a test home: the account that prepared the film started from the prepared copy, but a second account started a new conversion. The goal is every account in the home, so the failure stands. Windows 0.1.161, 4-core PC, and Galaxy S24 on Android 2.03 (build 176), Dec 9, 2026, 11:04 PM to 11:46 PM Eastern. (1) Galaxy S24 as an admin household account on mobile data: NOT SURE; the film started a new conversion at Auto (480p) and again at 720p, so no kept copy was used. From reading the code: a kept copy matches only the account that prepared it, the phone app has no prepare button, and every conversion, kept ones included, is closed and its folder removed after 3 minutes unused and at every restart. (2) Desktop app as the owner: Prepare for streaming at 720p failed 3 of 3 with \"Could not prepare this\" because the kept-copy list still named a copy whose folder was empty; a 1080p copy with its files present was reused and said Ready in about 5 seconds; a new 480p copy prepared and said \"playing this later will start instantly\". (3) Chrome signed in as the same owner, 480p, 3 of 3: a fresh conversion started every time and the kept copy's last-used time did not change, so the prepared copy was not used (the video played fine). The desktop Play button opens the file in the Windows default player, so it was not a streaming test. Nick decided Dec 9, 2026, 11:17 PM Eastern that prepare-now, watch-later must work for every account in the home; today it does not."
             }
           ]
         },
@@ -3770,7 +3775,7 @@
               "result": "Pass",
               "build": "Website build unknown",
               "date": "Dec 9, 2026",
-              "scope": "Dec 14, 2026, 1:09 PM Eastern, Firefox 162 on website version 441d4979: in Tic-Tac-Toe, Drop Four and Checkers the first move worked and Beebo answered, in a normal window and in a sideways phone size. No round was played to the end, so the result below stays as it is. Earlier: Firefox 162 on Windows, public games page with no sign-in: Tic-Tac-Toe (draw), Drop Four, Memory Match, Reversi and War all loaded, Hopping Beebo answered every move, and each reached its end screen. A person clicked while the end screens were read. The Firefox console was not checked."
+              "scope": "Dec 14, 2026, 2:40 to 2:48 PM Eastern, Chrome on Windows, public website: Tic-Tac-Toe, Drop Four, Memory Match, Reversi and War were all played to the end against Hopping Beebo in a normal window, and the first four also at the size of a phone held sideways. This check asks for Firefox, so its result stays as it is. Dec 14, 2026, 1:09 PM Eastern, Firefox 162 on website version 441d4979: in Tic-Tac-Toe, Drop Four and Checkers the first move worked and Beebo answered, in a normal window and in a sideways phone size. No round was played to the end, so the result below stays as it is. Earlier: Firefox 162 on Windows, public games page with no sign-in: Tic-Tac-Toe (draw), Drop Four, Memory Match, Reversi and War all loaded, Hopping Beebo answered every move, and each reached its end screen. A person clicked while the end screens were read. The Firefox console was not checked."
             }
           ]
         },
