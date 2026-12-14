@@ -1,6 +1,6 @@
 {
-  "updatedEastern": "Dec 14, 2026, 3:09 PM Eastern",
-  "countedThroughEastern": "Dec 14, 2026, 2:55 PM Eastern",
+  "updatedEastern": "Dec 14, 2026, 6:06 PM Eastern",
+  "countedThroughEastern": "Dec 14, 2026, 6:06 PM Eastern",
   "platforms": [
     {
       "id": "android-phone",
@@ -883,9 +883,10 @@
             {
               "id": "112",
               "name": "Status clears when the waiting setup ends",
-              "result": "Fail",
-              "date": "Nov 30, 2026",
-              "scope": "A later attempt was blocked."
+              "result": "Pass",
+              "date": "Dec 14, 2026",
+              "scope": "Android emulator with a stand-in for the TV, 3:52 PM Eastern: the waiting line ended with a plain message after the code had run out. Not repeated with a real TV. Earlier: A later attempt was blocked.",
+              "build": "2.12/185"
             },
             {
               "id": "113",
@@ -1415,8 +1416,10 @@
             {
               "id": "130",
               "name": "Story Studio voices: judge by ear",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Pass",
+              "date": "Dec 14, 2026",
+              "scope": "A person listened to all 28 story voices on PC speakers, about 4:17 PM Eastern, and all of them sounded fine. Not covered: the voices in a finished, exported story.",
+              "build": "0.1.176"
             }
           ]
         },
@@ -1477,10 +1480,10 @@
             {
               "id": "152",
               "name": "Packing List correctly reports family sync state",
-              "result": "Fail",
-              "build": "2.12/185",
+              "result": "Pass",
+              "build": "2.13/186",
               "date": "Dec 14, 2026",
-              "scope": "Galaxy S9+ and Pixel 3 on Android 2.12 (build 185), 12:06 to 12:11 PM Eastern: new items and ticks reached the other phone within about 7 to 15 seconds, and an item added offline arrived after the phone was online again. But one older item was only on the Pixel 3, while both phones said “Shared and in sync”. Earlier pass (2.01/174, Nov 30, 2026)."
+              "scope": "Galaxy S9+ and Galaxy S24 Ultra on Android 2.13 (build 186), 5:08 to 5:14 PM Eastern: an item added on one phone while the app on the other was closed reached the other phone as soon as both had the list open. This worked in both directions, also with a tick. Both phones then showed the same list and “Shared and in sync”. Earlier on Dec 14 this failed on 2.12 (build 185): one older item stayed on one phone."
             },
             {
               "id": "346",
