@@ -562,9 +562,9 @@ test('important open issues cap a score; small ones stay listed and no longer ho
     }
     assert.doesNotMatch(JSON.stringify(f.issueReview.minor), /#\d{3}|[0-9a-f]{9,}|github|\.js\b|@|\b\d{1,3}(?:\.\d{1,3}){3}\b/, id);
   }
-  assert.equal(data.features.filter(f => f.percentComplete === 100).length, 30);
+  assert.equal(data.features.filter(f => f.percentComplete === 100).length, 29);
   // today's known failures: none of these features may show 100%
-  for (const [name, text] of [['Chromecast', /Subtitles chosen on the phone never appeared on the TV/], ['Packing List', /never reached the other phone/], ['Chromecast', /did not find the TV again/], ['Audiobooks', /closing the small player puts the old place back/], ['Playing films', /Four listed films could not be played/], ['Playing films', /takes about 6 to 18 seconds/], ['Library, player and web player', /A tap on Play jumped the film/]]) {
+  for (const [name, text] of [['Chromecast', /Subtitles chosen on the phone never appeared on the TV/], ['Packing List', /never reached the other phone/], ['Picture frame', /Not tried yet on a real tablet or TV/], ['Chromecast', /did not find the TV again/], ['Audiobooks', /closing the small player puts the old place back/], ['Playing films', /Four listed films could not be played/], ['Playing films', /takes about 6 to 18 seconds/], ['Library, player and web player', /A tap on Play jumped the film/]]) {
     const f = data.features.find(x => x.name.startsWith(name));
     assert.ok(f.percentComplete <= 90 && f.issueReview.breaking.some(i => text.test(i.issue)), name);
   }
