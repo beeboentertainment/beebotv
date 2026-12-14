@@ -1,6 +1,6 @@
 {
-  "updatedEastern": "Dec 14, 2026, 12:08 PM Eastern",
-  "countedThroughEastern": "Dec 14, 2026, 12:02 PM Eastern",
+  "updatedEastern": "Dec 14, 2026, 2:17 PM Eastern",
+  "countedThroughEastern": "Dec 14, 2026, 2:08 PM Eastern",
   "platforms": [
     {
       "id": "android-phone",
@@ -211,10 +211,10 @@
             {
               "id": "46",
               "name": "Casting a film downloaded on the phone: the phone plays it offline, then Cast continues it on the TV and the controls work",
-              "result": "Fail",
-              "date": "Dec 13, 2026",
-              "scope": "Galaxy S24 Ultra and a Cast TV on Android 2.09 (build 182): a film downloaded on the phone did not start on the TV, 0 of 2. The home computer was on. Earlier pass (2.03/176, Dec 9, 2026): Pixel 3 and a Cast TV on Android 2.03 (build 176): a film downloaded to the phone (\"Ready offline\", 239.4 MB) played offline, then Cast to the TV continued from the same point (1:13); the TV media session showed it playing, phone pause and play moved the TV, and Stop casting returned the TV to its home screen.",
-              "build": "2.09/182"
+              "result": "Pass",
+              "date": "Dec 14, 2026",
+              "scope": "Galaxy S24 Ultra to a Google TV on Android 2.12 (build 185), about 1:00 PM Eastern: a film downloaded on the phone was cast and played on the TV. Pause held, a jump forward of 15 seconds arrived, and it played on. One film, one try. Earlier: Galaxy S24 Ultra and a Cast TV on Android 2.09 (build 182): a film downloaded on the phone did not start on the TV, 0 of 2. The home computer was on. Earlier pass (2.03/176, Dec 9, 2026): Pixel 3 and a Cast TV on Android 2.03 (build 176): a film downloaded to the phone (\"Ready offline\", 239.4 MB) played offline, then Cast to the TV continued from the same point (1:13); the TV media session showed it playing, phone pause and play moved the TV, and Stop casting returned the TV to its home screen.",
+              "build": "2.12/185"
             },
             {
               "id": "56",
@@ -250,7 +250,7 @@
               "result": "Blocked",
               "build": "2.05/178",
               "date": "Dec 10, 2026",
-              "scope": "Dec 13, 2026, Android 2.09 (build 182): a decision, not a pass. This TV does not accept volume from the app, and the app says to use the TV remote. Nick accepts that. No volume change was heard or tested. Earlier: Pixel 3 casting to a Google TV on the public Android 2.05 (build 178), 10:12 PM Eastern: the cast worked, but the cast controls showed no TV volume slider and the TV stayed at volume 25 (it reports fixed volume). An audible change cannot be judged without a listener. On Dec 12, 2026 a Galaxy S9+ on Android 2.07 (build 180) directed the viewer to the TV remote. In-app volume and mute remained untested."
+              "scope": "Dec 14, 2026, Android 2.12 (build 185): still no result. While casting, one press of the volume keys, sent to the phone by the test computer, changed neither the TV nor the phone, and no volume bar was shown. A person has not tried the real buttons yet. Earlier: Dec 13, 2026, Android 2.09 (build 182): a decision, not a pass. This TV does not accept volume from the app, and the app says to use the TV remote. Nick accepts that. No volume change was heard or tested. Earlier: Pixel 3 casting to a Google TV on the public Android 2.05 (build 178), 10:12 PM Eastern: the cast worked, but the cast controls showed no TV volume slider and the TV stayed at volume 25 (it reports fixed volume). An audible change cannot be judged without a listener. On Dec 12, 2026 a Galaxy S9+ on Android 2.07 (build 180) directed the viewer to the TV remote. In-app volume and mute remained untested."
             },
             {
               "id": "132",
@@ -960,10 +960,10 @@
             {
               "id": "578",
               "name": "Phone Music: after a film takes over, Resume shows and resumes at the saved position",
-              "result": "Fail",
-              "build": "2.09/182",
-              "date": "Dec 13, 2026",
-              "scope": "Pixel 3 on Android 2.09 (build 182): a song was playing at 0:19 and a film took over. After the film the mini player was gone and Music offered an older song. On Android 2.11 (build 184) the same day a Resume button was shown again on Music and Home, but the song had been about to end, so the saved place was not proven. Earlier pass (2.02/175, Dec 9, 2026): Galaxy S24 on Android 2.02 (build 175): a song played to about 0:20, a film was started and replaced the music; back in Browse > Music \"Resume <song>\" showed at the top of Music and above the bottom bar, and tapping it resumed at about 0:31, not 0:00. The same happened with another song earlier. Heard overlap, manual track reselection and the Family viewing and sign-out cases were not tested."
+              "result": "Pass",
+              "build": "2.12/185",
+              "date": "Dec 14, 2026",
+              "scope": "Galaxy S24 Ultra on Android 2.12 (build 185), 12:09 to 12:10 PM Eastern: a song was at 23 seconds when a film took over. After the film, Resume showed the same song and it went on from 23 seconds. On an Android emulator the same worked with a five-minute song (about 66 seconds before the film, about 70 seconds after). Earlier: Pixel 3 on Android 2.09 (build 182): a song was playing at 0:19 and a film took over. After the film the mini player was gone and Music offered an older song. On Android 2.11 (build 184) the same day a Resume button was shown again on Music and Home, but the song had been about to end, so the saved place was not proven. Earlier pass (2.02/175, Dec 9, 2026): Galaxy S24 on Android 2.02 (build 175): a song played to about 0:20, a film was started and replaced the music; back in Browse > Music \"Resume <song>\" showed at the top of Music and above the bottom bar, and tapping it resumed at about 0:31, not 0:00. The same happened with another song earlier. Heard overlap, manual track reselection and the Family viewing and sign-out cases were not tested."
             },
             {
               "id": "579",
@@ -1472,9 +1472,10 @@
             {
               "id": "152",
               "name": "Packing List correctly reports family sync state",
-              "result": "Pass",
-              "build": "2.01/174",
-              "date": "Nov 30, 2026"
+              "result": "Fail",
+              "build": "2.12/185",
+              "date": "Dec 14, 2026",
+              "scope": "Galaxy S9+ and Pixel 3 on Android 2.12 (build 185), 12:06 to 12:11 PM Eastern: new items and ticks reached the other phone within about 7 to 15 seconds, and an item added offline arrived after the phone was online again. But one older item was only on the Pixel 3, while both phones said “Shared and in sync”. Earlier pass (2.01/174, Nov 30, 2026)."
             },
             {
               "id": "346",
@@ -2337,9 +2338,9 @@
               "id": "324",
               "name": "Spanish Upload location error and Podcasts wording on installed Windows",
               "result": "Fail",
-              "build": "0.1.160",
-              "date": "Dec 9, 2026",
-              "scope": "Windows 0.1.174, Dec 14, 2026, 12:34 AM Eastern: the Upload page and the Podcasts Search and Settings tabs were all in Spanish, and three podcast errors were plain Spanish sentences. Dragging a web picture onto Upload was not tried again, so the failure stands. Dec 13, 2026, Windows 0.1.174 code in a test home: the Spanish podcast error was fully translated. The Upload message was not tried again, so the failure stands. Windows 0.1.160, English: a picture dragged from Chrome onto the Upload box was refused with the generic \"Something went wrong. Please try again.\" instead of saying only video files can be uploaded, and nothing was added. In Spanish the same drag said Beebo could not find the file on this computer, also with \"try again\". An old Spanish error line stayed untranslated after switching back to English. A real video dragged from Chrome was not tried."
+              "build": "0.1.176",
+              "date": "Dec 14, 2026",
+              "scope": "Windows 0.1.176, our own test server, Dec 14, 2026, between 12:34 and 12:53 PM Eastern: when a file that is not a video was uploaded, the Spanish and the German page showed an internal code instead of a sentence. “Podcasts” is written in several ways in Spanish. The message about the upload location was not tried. Earlier: Windows 0.1.174, Dec 14, 2026, 12:34 AM Eastern: the Upload page and the Podcasts Search and Settings tabs were all in Spanish, and three podcast errors were plain Spanish sentences. Dragging a web picture onto Upload was not tried again, so the failure stands. Dec 13, 2026, Windows 0.1.174 code in a test home: the Spanish podcast error was fully translated. The Upload message was not tried again, so the failure stands. Windows 0.1.160, English: a picture dragged from Chrome onto the Upload box was refused with the generic \"Something went wrong. Please try again.\" instead of saying only video files can be uploaded, and nothing was added. In Spanish the same drag said Beebo could not find the file on this computer, also with \"try again\". An old Spanish error line stayed untranslated after switching back to English. A real video dragged from Chrome was not tried."
             }
           ]
         },
@@ -2379,9 +2380,9 @@
               "id": "192",
               "name": "Movie Night guests join by QR on the host's home Wi-Fi. Opened from outside, the invite says so.",
               "result": "Fail",
-              "build": "0.1.160",
-              "date": "Dec 9, 2026",
-              "scope": "Dec 14, 2026: public Windows 0.1.176 now says in Settings that “Movie Night guests need to be on your home Wi-Fi.” The TV join screen and the guest page have not been opened on 0.1.176 yet, so this waits for a check and stays a failure. This is the goal of the check since Dec 13, 2026 (Nick). Last result, for the earlier wording of this check: Windows 0.1.160 (4-core) with a Galaxy S24 on mobile data: the Movie Night invite (QR and link) uses the PC’s home-network address, so the away phone could not open it. On the home Wi-Fi the same link opens. The home’s public address does not carry Movie Night yet."
+              "build": "0.1.176",
+              "date": "Dec 14, 2026",
+              "scope": "Windows 0.1.176. At home, 1:17 PM Eastern: a Movie Night room was opened, one guest joined from Chrome on the same PC, and the screen said “Movie Night guests need to be on the host’s home Wi-Fi.” From another house, 1:18 PM Eastern: the Movie Night page of that home’s beebo.tv address only said “Page not found”. It does not yet say why, so this stays a failure. No phone scanned the QR code in this run. Earlier: Dec 14, 2026: public Windows 0.1.176 now says in Settings that “Movie Night guests need to be on your home Wi-Fi.” The TV join screen and the guest page have not been opened on 0.1.176 yet, so this waits for a check and stays a failure. This is the goal of the check since Dec 13, 2026 (Nick). Last result, for the earlier wording of this check: Windows 0.1.160 (4-core) with a Galaxy S24 on mobile data: the Movie Night invite (QR and link) uses the PC’s home-network address, so the away phone could not open it. On the home Wi-Fi the same link opens. The home’s public address does not carry Movie Night yet."
             },
             {
               "id": "193",
@@ -2608,10 +2609,10 @@
             {
               "id": "198",
               "name": "Tighter child daily limit stops already-playing video",
-              "result": "Fail",
-              "date": "Dec 9, 2026",
-              "build": "0.1.160",
-              "scope": "Repaired in Windows 0.1.176, waiting for a check: in the browser, a film should now stop and be hidden when a daily limit or bedtime is reached. Windows 0.1.160, Chrome on a child profile: the daily limit was tightened from 6 to 5 minutes (saved) while a film played; playback carried on from about 4 minutes 51 seconds to about 7 minutes with no stop, only the banner. Same cause as check 176."
+              "result": "Pass",
+              "date": "Dec 14, 2026",
+              "build": "0.1.176",
+              "scope": "Windows 0.1.176, our own test server, Dec 14, 2026, between 12:34 and 12:53 PM Eastern: a film was playing in the browser for a limited profile when its daily limit was lowered from 30 minutes to 1. It stopped about 10 seconds later and said the limit was reached. On an Android emulator with Android 2.12 the film also stopped, about 2 minutes late. Earlier: Repaired in Windows 0.1.176, waiting for a check: in the browser, a film should now stop and be hidden when a daily limit or bedtime is reached. Windows 0.1.160, Chrome on a child profile: the daily limit was tightened from 6 to 5 minutes (saved) while a film played; playback carried on from about 4 minutes 51 seconds to about 7 minutes with no stop, only the banner. Same cause as check 176."
             },
             {
               "id": "199",
@@ -2638,10 +2639,10 @@
             {
               "id": "614",
               "name": "A backup saved without protection (no passphrase) holds no private sign-in material or secrets",
-              "result": "Pending",
+              "result": "Fail",
               "build": "0.1.176",
               "date": "Dec 14, 2026",
-              "scope": "Installed public Windows 0.1.176, 10:34 AM Eastern: one backup without a passphrase, read by field name. It held no passwords, no PIN, no secrets part, and no address for any of the 5 podcasts. Records for picture frames, media app sessions and remote devices are still in the file, and it is not decided whether any of them is private. So there is no result yet. Earlier: Settings > Security & backups, the option to include secrets and keys unticked, exported to a test folder outside the library (339,538-byte JSON, read by field name only): includesSecrets false and secrets null; no sign-in hash, salt, PIN, 2FA secret, session, cookie or live share code (8 library shares, all with an empty invite code). Not sure: two random key-like values remain readable (the Jellyfin ID key and a per-profile page-binding value), and whether either is private needs a reviewer. Other-profile PINs: none are set, so none could appear. Backup file deleted."
+              "scope": "A backup saved without a passphrase still contains some sign-in data that it should leave out; repair planned."
             }
           ]
         },
@@ -2738,10 +2739,10 @@
             {
               "id": "185",
               "name": "Remote Desktop: the viewer disconnects about 1 second after approval with no picture, 5 of 5 tries. Start Sharing has a source repair at...",
-              "result": "Fail",
-              "build": "0.1.173",
-              "date": "Dec 13, 2026",
-              "scope": "Windows 0.1.173 on a Windows 10 PC with Chrome on a Galaxy S24 Ultra on the same Wi-Fi: the request page could not be opened, so approval and picture were not reached. Earlier: Windows 0.1.167 on the 24-core PC, 3:39 AM Eastern: the app's step 1 says to open the name address with /remote-desktop; a typed visit returns \"Page not found\" (404), and the viewer page cannot show inside the library frame. Picture and control were not run. (The web menu Remote tap itself works; the typed address is the problem.)"
+              "result": "Pass",
+              "build": "0.1.176",
+              "date": "Dec 14, 2026",
+              "scope": "Windows 0.1.176, 1:22 to 1:25 PM Eastern, at home: after the approval, Chrome on the same PC showed a live picture for 3 minutes and 15 seconds, and it ended cleanly with Disconnect. The old problem, losing the connection after about 1 second, did not come back. A second device, the mouse and the keyboard were not tried. From outside the home Remote Desktop is not available yet: the page says “Page not found”. Earlier: Windows 0.1.173 on a Windows 10 PC with Chrome on a Galaxy S24 Ultra on the same Wi-Fi: the request page could not be opened, so approval and picture were not reached. Earlier: Windows 0.1.167 on the 24-core PC, 3:39 AM Eastern: the app's step 1 says to open the name address with /remote-desktop; a typed visit returns \"Page not found\" (404), and the viewer page cannot show inside the library frame. Picture and control were not run. (The web menu Remote tap itself works; the typed address is the problem.)"
             }
           ]
         },
@@ -2820,9 +2821,9 @@
               "id": "586",
               "name": "A film prepared for streaming starts from the prepared copy when it is played later",
               "result": "Fail",
-              "build": "0.1.161",
-              "date": "Dec 9, 2026",
-              "scope": "Dec 13, 2026, Windows 0.1.174 code in a test home: the account that prepared the film started from the prepared copy, but a second account started a new conversion. The goal is every account in the home, so the failure stands. Windows 0.1.161, 4-core PC, and Galaxy S24 on Android 2.03 (build 176), Dec 9, 2026, 11:04 PM to 11:46 PM Eastern. (1) Galaxy S24 as an admin household account on mobile data: NOT SURE; the film started a new conversion at Auto (480p) and again at 720p, so no kept copy was used. From reading the code: a kept copy matches only the account that prepared it, the phone app has no prepare button, and every conversion, kept ones included, is closed and its folder removed after 3 minutes unused and at every restart. (2) Desktop app as the owner: Prepare for streaming at 720p failed 3 of 3 with \"Could not prepare this\" because the kept-copy list still named a copy whose folder was empty; a 1080p copy with its files present was reused and said Ready in about 5 seconds; a new 480p copy prepared and said \"playing this later will start instantly\". (3) Chrome signed in as the same owner, 480p, 3 of 3: a fresh conversion started every time and the kept copy's last-used time did not change, so the prepared copy was not used (the video played fine). The desktop Play button opens the file in the Windows default player, so it was not a streaming test. Nick decided Dec 9, 2026, 11:17 PM Eastern that prepare-now, watch-later must work for every account in the home; today it does not."
+              "build": "0.1.176",
+              "date": "Dec 14, 2026",
+              "scope": "Windows 0.1.176, our own test server, 12:34 to 12:53 PM Eastern: the account that prepared the film started from the prepared copy, also after the server was started again, and no new conversion began. A second account was not tried. The goal is every account in the home, so the failure stands. Earlier: Dec 13, 2026, Windows 0.1.174 code in a test home: the account that prepared the film started from the prepared copy, but a second account started a new conversion. The goal is every account in the home, so the failure stands. Windows 0.1.161, 4-core PC, and Galaxy S24 on Android 2.03 (build 176), Dec 9, 2026, 11:04 PM to 11:46 PM Eastern. (1) Galaxy S24 as an admin household account on mobile data: NOT SURE; the film started a new conversion at Auto (480p) and again at 720p, so no kept copy was used. From reading the code: a kept copy matches only the account that prepared it, the phone app has no prepare button, and every conversion, kept ones included, is closed and its folder removed after 3 minutes unused and at every restart. (2) Desktop app as the owner: Prepare for streaming at 720p failed 3 of 3 with \"Could not prepare this\" because the kept-copy list still named a copy whose folder was empty; a 1080p copy with its files present was reused and said Ready in about 5 seconds; a new 480p copy prepared and said \"playing this later will start instantly\". (3) Chrome signed in as the same owner, 480p, 3 of 3: a fresh conversion started every time and the kept copy's last-used time did not change, so the prepared copy was not used (the video played fine). The desktop Play button opens the file in the Windows default player, so it was not a streaming test. Nick decided Dec 9, 2026, 11:17 PM Eastern that prepare-now, watch-later must work for every account in the home; today it does not."
             }
           ]
         },
@@ -3351,7 +3352,7 @@
               "result": "Pending",
               "build": "0.1.160",
               "date": "Dec 9, 2026",
-              "scope": "Windows 0.1.160, 4-core PC, Chrome: the desktop half passed. A person pressed F on the keyboard and the film filled the screen edge to edge (\"Exit full screen\", playing), and Esc restored the window to its starting size. When the browser tool pressed the button the page went full screen but the window stayed normal size, which was the tool being attached to the tab, not the app. The landscape half needs a phone and was not run, so this check stays pending. Dec 11, 2026, 8:20 AM Eastern, Windows 0.1.168, 4-core PC, Chrome: with a real mouse click Full screen turned on and Esc turned it off twice; the Full screen / Exit full screen button stayed visible after each change, and the film kept playing. Three automated presses were refused by Chrome and the button stayed usable. The landscape half still needs a phone and was not run, so this check stays pending."
+              "scope": "Dec 14, 2026, Windows 0.1.176, in an automated Chrome on a PC, also at the size of a sideways phone: full screen went on and off with the button and the F key, and Esc left it (3 of 3). A phone was not tried, so there is no full result yet. Earlier: Windows 0.1.160, 4-core PC, Chrome: the desktop half passed. A person pressed F on the keyboard and the film filled the screen edge to edge (\"Exit full screen\", playing), and Esc restored the window to its starting size. When the browser tool pressed the button the page went full screen but the window stayed normal size, which was the tool being attached to the tab, not the app. The landscape half needs a phone and was not run, so this check stays pending. Dec 11, 2026, 8:20 AM Eastern, Windows 0.1.168, 4-core PC, Chrome: with a real mouse click Full screen turned on and Esc turned it off twice; the Full screen / Exit full screen button stayed visible after each change, and the film kept playing. Three automated presses were refused by Chrome and the button stayed usable. The landscape half still needs a phone and was not run, so this check stays pending."
             },
             {
               "id": "252",
@@ -3769,7 +3770,7 @@
               "result": "Pass",
               "build": "Website build unknown",
               "date": "Dec 9, 2026",
-              "scope": "Firefox 162 on Windows, public games page with no sign-in: Tic-Tac-Toe (draw), Drop Four, Memory Match, Reversi and War all loaded, Hopping Beebo answered every move, and each reached its end screen. A person clicked while the end screens were read. The Firefox console was not checked."
+              "scope": "Dec 14, 2026, 1:09 PM Eastern, Firefox 162 on website version 441d4979: in Tic-Tac-Toe, Drop Four and Checkers the first move worked and Beebo answered, in a normal window and in a sideways phone size. No round was played to the end, so the result below stays as it is. Earlier: Firefox 162 on Windows, public games page with no sign-in: Tic-Tac-Toe (draw), Drop Four, Memory Match, Reversi and War all loaded, Hopping Beebo answered every move, and each reached its end screen. A person clicked while the end screens were read. The Firefox console was not checked."
             }
           ]
         },
@@ -4095,15 +4096,15 @@
               "result": "Fail",
               "build": "2.05/178",
               "date": "Dec 10, 2026",
-              "scope": "Google TV on the public Android 2.05 (build 178), 10:07 PM Eastern: a film from Continue watching played about 45 seconds (progress 50% to 51%), then Back and Home to the Google TV launcher: no Beebo Continue watching row on the launcher, and the system Watch Next list was still empty 60 seconds later."
+              "scope": "Dec 14, 2026, Android 2.12 (build 185): on an Android TV emulator, Beebo did appear in the Continue watching row of the start screen. The failure was on a real Google TV, and it was not tried there again, so the failure stands. Earlier: Google TV on the public Android 2.05 (build 178), 10:07 PM Eastern: a film from Continue watching played about 45 seconds (progress 50% to 51%), then Back and Home to the Google TV launcher: no Beebo Continue watching row on the launcher, and the system Watch Next list was still empty 60 seconds later."
             },
             {
               "id": "623",
               "name": "TV search: the D-pad moves focus out of the search box after the keyboard is closed, and Back goes up one screen at a time",
-              "result": "Fail",
-              "build": "2.09/182",
-              "date": "Dec 13, 2026",
-              "scope": "Android TV emulator, not a real TV: after the keyboard closed in Browse, the remote could not leave the search box. Passed earlier on a real Google TV with 2.03/176, Dec 9, 2026. Earlier: Living Room TV on 2.03 (build 176): typed a letter with the on-screen keyboard, Back closed the keyboard, D-pad Down moved focus to the filter chips and into the results grid, Right and Down moved between posters, and Back went results, Filters, Beebo Home, Google TV Home one screen at a time."
+              "result": "Pass",
+              "build": "2.12/185",
+              "date": "Dec 14, 2026",
+              "scope": "A real Google TV on Android 2.12 (build 185), about 1:05 PM Eastern: after the keyboard was closed in Browse, the remote moved from the search box to the filter chips, and Back went one step at a time. Earlier: Android TV emulator, not a real TV: after the keyboard closed in Browse, the remote could not leave the search box. Passed earlier on a real Google TV with 2.03/176, Dec 9, 2026. Earlier: Living Room TV on 2.03 (build 176): typed a letter with the on-screen keyboard, Back closed the keyboard, D-pad Down moved focus to the filter chips and into the results grid, Right and Down moved between posters, and Back went results, Filters, Beebo Home, Google TV Home one screen at a time."
             }
           ]
         }
