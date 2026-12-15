@@ -492,10 +492,10 @@ test('check 192 states the home Wi-Fi goal and still counts as a failure', () =>
 test('listed pass provenance distinguishes recorded builds from dated website checks without a build', () => {
   const games = data.features.find(f => f.name === 'Website and browser games');
   const missing = games.listedChecks.filter(c => c.result === 'Pass' && c.build === 'Website build unknown');
-  // 572 and 573 have a later pass whose proof names the website commit; 511 (Firefox) still has none, so the row cannot show 100%.
-  assert.deepEqual(missing.map(c => c.id), ['511']);
-  assert.deepEqual(games.listedChecks.filter(c => /^Website commit /.test(c.build)).map(c => [c.id, c.build, c.date]), [['572', 'Website commit f2370886', 'Dec 13, 2026'], ['573', 'Website commit f2370886', 'Dec 13, 2026']]);
-  assert.equal(games.percentComplete, 99);
+  // All three listed checks have a pass whose proof names the website commit (511 in Firefox since Dec 14, 2026), so the row may show 100%.
+  assert.deepEqual(missing.map(c => c.id), []);
+  assert.deepEqual(games.listedChecks.filter(c => /^Website commit /.test(c.build)).map(c => [c.id, c.build, c.date]), [['511', 'Website commit ad59fc4d', 'Dec 14, 2026'], ['572', 'Website commit f2370886', 'Dec 13, 2026'], ['573', 'Website commit f2370886', 'Dec 13, 2026']]);
+  assert.equal(games.percentComplete, 100);
   const views = f => {
     const id = featureId(f);
     const summary = page.split('<tr id="' + id + '"')[1].split('<tr id="')[0];
@@ -505,7 +505,8 @@ test('listed pass provenance distinguishes recorded builds from dated website ch
   for (const html of views(games)) {
     const section = html.match(/<[^>]+>Listed checks[\s\S]*?<\/ul>/)[0];
     assert.doesNotMatch(section, /build build/i);
-    assert.equal(section.match(/\(website build unknown, Dec 9, 2026\)/g)?.length, 1);
+    assert.equal(section.match(/\(website build unknown, /g), null);
+    assert.equal(section.match(/\(website commit ad59fc4d, Dec 14, 2026\)/g)?.length, 1);
     assert.equal(section.match(/\(website commit f2370886, Dec 13, 2026\)/g)?.length, 2);
     for (const c of missing) {
       const item = section.split(escape(c.name))[1].split('</li>')[0];
@@ -524,12 +525,12 @@ test('listed pass provenance distinguishes recorded builds from dated website ch
     assert.doesNotMatch(text, /build and date of each pass|each pass is shown with its build and date/i);
     assert.match(text, /build labels where recorded/i);
   }
-  assert.ok(!banner.includes(featureId(games)));
-  assert.match(guide, /website build is unknown for 1 game check and 2 website checks of Dec 9, 2026/);
+  assert.ok(banner.includes(featureId(games)));
+  assert.match(guide, /website build is unknown for 2 website checks of Dec 9, 2026/);
   const works = readFileSync(new URL('../what-works.html', import.meta.url), 'utf8');
   assert.doesNotMatch(works.split('<!--WHAT-WORKS-->')[0], /build and date of each pass|on which build, and when/i);
   const card = works.split('id="works-' + featureId(games) + '"')[1].split('</article>')[0];
-  assert.equal(card.match(/website build unknown, Dec 9, 2026/g)?.length, 1);
+  assert.equal(card.match(/Passed on website commit ad59fc4d, Dec 14, 2026/g)?.length, 1);
   assert.equal(card.match(/Passed on website commit f2370886, Dec 13, 2026/g)?.length, 2);
 });
 
@@ -540,7 +541,7 @@ test('important open issues cap a score; small ones stay listed and no longer ho
     ['Audiobooks', 1, 90, 3], ['Campsite games', 4, 100],
     ['Keyboard and screen-reader support', 1, 100], ['Beebo Relay (fallback connection)', 3, 100],
     ['Campsite host start and stop', 8, 100], ['Music on the PC (library, mixes, desktop player)', 1, 100],
-    ['Our own servers and DNS', 1, 100], ['Website and browser games', 1, 99],
+    ['Our own servers and DNS', 1, 100], ['Website and browser games', 1, 100],
   ];
   const banner = page.split('<!--READY-BANNER-->')[1].split('<!--/READY-BANNER-->')[0];
   for (const [name, minor, score, total = minor] of rows) {
@@ -563,7 +564,7 @@ test('important open issues cap a score; small ones stay listed and no longer ho
     }
     assert.doesNotMatch(JSON.stringify(f.issueReview.minor), /#\d{3}|[0-9a-f]{9,}|github|\.js\b|@|\b\d{1,3}(?:\.\d{1,3}){3}\b/, id);
   }
-  assert.equal(data.features.filter(f => f.percentComplete === 100).length, 34);
+  assert.equal(data.features.filter(f => f.percentComplete === 100).length, 36);
   // today's known failures: none of these features may show 100%
   for (const [name, text] of [['Chromecast', /Subtitles chosen on the phone never appeared on the TV/], ['Chromecast', /did not find the TV again/], ['Audiobooks', /closing the small player puts the old place back/], ['Playing films', /Four listed films could not be played/], ['Playing films', /takes about 6 to 18 seconds/], ['Library, player and web player', /A tap on Play jumped the film/]]) {
     const f = data.features.find(x => x.name.startsWith(name));
@@ -574,10 +575,10 @@ test('important open issues cap a score; small ones stay listed and no longer ho
   assert.deepEqual([opening.previousPercent, opening.percentComplete, opening.openIssues, opening.openIssuesMinor], [100, 100, 1, 1]);
   const keep = opening.listedChecks.find(c => c.id === '73');
   assert.deepEqual([keep.result, keep.build, keep.date], ['Pass', '2.12/185', 'Dec 14, 2026']);
-  // Dec 14, 2026: a closed issue does not lift older limits. Library health keeps 98%, Away from home keeps its older open issues.
+  // Dec 14, 2026: Library health lost its 98% limit only after the all-clear page was seen. Away from home keeps its older open issues.
   const health = data.features.find(f => f.name === 'Library health');
-  assert.deepEqual([health.previousPercent, health.percentComplete, health.percentCap, health.openIssues], [98, 98, 98, 1]);
-  assert.match(health.scoreNote, /One thing is left: a library where nothing needs attention has not been seen yet/);
+  assert.deepEqual([health.previousPercent, health.percentComplete, health.percentCap, health.openIssues], [98, 100, undefined, 1]);
+  assert.match(health.lastTested, /^Dec 14, 2026, 6:53 PM Eastern · PUBLIC Android 2\.13 \(build 186\).*“All clear”/, 'the last missing view was seen before the limit went away');
   const away = data.features.find(f => f.name.startsWith('Away from home'));
   assert.deepEqual([away.percentComplete, away.openIssues, P.breakingIssues(away)], [90, 6, 5]);
   const online = data.features.find(f => f.name === 'Online games (play with others)');
@@ -599,7 +600,8 @@ test('important open issues cap a score; small ones stay listed and no longer ho
   assert.deepEqual(data.features.filter(f => f.plannedLater).map(f => f.name), ['Car party (host and passengers)', 'Trip Journal link away from home']);
   const games = data.features.find(f => f.name === rows.at(-1)[0]);
   const clear = {...games, openIssues: 0, openIssuesMinor: 0};
-  assert.equal(P.percentFor(clear, data.scoring), 99, 'the website build is still unknown');
+  assert.equal(P.percentFor(clear, data.scoring), 100);
+  assert.equal(P.percentFor({...clear, listedChecks: clear.listedChecks.map(c => c.id === '511' ? {...c, build: 'Website build unknown'} : c)}, data.scoring), 99, 'an unknown website build still keeps a row below 100');
   const dated = {...clear, listedChecks: [{id:'1', name:'Example', result:'Pass', build:'2.09/182', date:'Dec 12, 2026'}]};
   assert.equal(P.percentFor(dated, data.scoring), 100);
   assert.equal(P.percentFor({...dated, listedChecks: []}, data.scoring), 99);
@@ -704,7 +706,7 @@ test('website gaps keep their dates, Cast music stays failed and the scoreboard 
   const checklist = JSON.parse(readFileSync(new URL('../site-data/checklist-scores.json', import.meta.url)));
   const checks = checklist.platforms.flatMap(p => p.features.flatMap(g => g.checks));
   const gaps = checks.filter(c => c.build === 'Website build unknown');
-  assert.deepEqual(gaps.map(c => c.id).sort(), ['511','553','554']);
+  assert.deepEqual(gaps.map(c => c.id).sort(), ['553','554']);
   const rendered = page.split('<!--CHECKLIST-SCORES-->')[1].split('<!--/CHECKLIST-SCORES-->')[0];
   for (const c of gaps) {
     assert.deepEqual([c.result,c.date], ['Pass','Dec 9, 2026']);
