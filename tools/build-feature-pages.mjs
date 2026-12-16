@@ -23,6 +23,16 @@ function listedChecksSection(f) {
   return `<section><h2>Listed checks: ${pass} of ${list.length} passed</h2><p>${listedScore(f, data.scoring)} The build is the app version that was tested, which can be a test build that is not public yet.</p><ul>${items}</ul></section>`;
 }
 export function renderFeature(f, entry) {
+  const video = entry.demoVideo;
+  const demo = video ? `
+<figure class="feature-demo">
+  <video controls playsinline preload="none" poster="../${esc(video.poster)}" aria-labelledby="feature-demo-caption">
+    <source src="../${esc(video.source)}" type="video/mp4">
+    <track kind="captions" src="../${esc(video.captions)}" srclang="en" label="English">
+    <a href="../${esc(video.source)}">Open the ${esc(f.name)} video (MP4)</a>
+  </video>
+  <figcaption id="feature-demo-caption">${esc(video.caption)}</figcaption>
+</figure>` : '';
   const remaining = f.roadTo100?.remaining || [];
   const counts = Object.entries(kinds).map(([kind, name]) => [remaining.filter(r => r.kind === kind).length, name]).filter(([count]) => count);
   const unavailable = /^(Planned|In development|Retired)\b/.test(f.status);
@@ -31,7 +41,7 @@ export function renderFeature(f, entry) {
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(f.name)} — Beebo</title><meta name="description" content="${esc(entry.purpose)}"><link rel="stylesheet" href="../assets/feature-detail.css"><script src="../assets/feature-activity.js" defer></script></head>
 <body class="feature-detail-page"><main class="feature-detail-wrap"><nav aria-label="Breadcrumb"><a href="../release-evidence.html#features">All features and progress</a> / <span>${esc(f.name)}</span></nav>
-<header><p class="eyebrow">${esc(f.group)} · ${esc(f.status)}</p><h1>${esc(f.name)}</h1><p class="feature-detail-intro">${esc(entry.purpose)}</p></header>
+<header><p class="eyebrow">${esc(f.group)} · ${esc(f.status)}</p><h1>${esc(f.name)}</h1><p class="feature-detail-intro">${esc(entry.purpose)}</p></header>${demo}
 <section class="feature-progress" aria-label="Recorded readiness"><div class="feature-progress-top"><span>Recorded readiness · ${esc(f.status)}</span><strong>${progress.isNotTested(f) ? 'Not tested' : `${f.percentComplete}%`}</strong></div>${progress.isNotTested(f) ? '' : `<progress value="${f.percentComplete}" max="100" aria-label="Recorded readiness">${f.percentComplete}%</progress>`}<p>${progress.breakingIssues(f) ? `${knownIssueWording(f)} recorded.` : f.openIssues ? 'No important open issue recorded.' : 'No open known issue recorded.'} ${progress.isNotTested(f) ? 'This is not a release date or a time estimate.' : 'This score is the same as the feature list. It is not a release date or a time estimate.'}${f.scoreExcluded ? ` <strong>${esc(f.scoreExcluded.label)}: not counted in the group or overall averages.</strong> ${esc(f.scoreExcluded.note)}` : ''}</p>${smallIssuesMarkup(f, esc, 'h2')}<p>Evidence record updated: ${esc(f.changedEastern || data.updatedEastern)}. This is the record date, not a new device test.</p></section>
 ${featureAuditMarkup(entry.id, f)}
 ${activityMarkup(entry.id)}<p>Activity comes from dated confirmations. A green dot only means a work step was recently confirmed running; it does not mean the feature has passed its checks.</p>
@@ -39,7 +49,7 @@ ${activityMarkup(entry.id)}<p>Activity comes from dated confirmations. A green d
 ${listedChecksSection(f)}<section><h2>How to use it</h2>${steps}<p><a href="../${esc(entry.guide)}">${esc(entry.guideLabel)}</a></p></section>
 <section><h2>What remains</h2>${f.plannedLater ? `<p><strong>Planned for later, not working today:</strong> ${esc(f.plannedLater)}</p>` : ''}${entry.limits?.length ? `<ul>${entry.limits.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}<ul>${counts.map(([count,label]) => `<li>${esc(label)}: ${count} recorded item${count === 1 ? '' : 's'}.</li>`).join('')}</ul><p>${counts.length ? 'These are remaining checks or prerequisites, not a forecast of when the feature will be finished.' : 'No further roadmap item is listed here. Read the full evidence record for any qualifications.'}</p><p><a href="../release-evidence.html#${esc(entry.id)}">Read the dated evidence and known limits for this feature</a></p></section></div>
 <aside><section class="feature-detail-panel"><h2>Platforms and requirements</h2><p>${esc(entry.requirements || `This record covers ${f.group.toLowerCase()}. Support and readiness on other platforms must be checked separately.`)}</p><p><a href="../platforms.html">Compare platform support</a></p></section><section class="feature-detail-panel"><h2>About the progress</h2><p>Implementation, automated checks, device checks and real-world checks are separate milestones. A 100% score requires a dated pass and recorded build for every listed check, no later failure, no important open issue and no lower score limit. Small open issues stay listed on this page and do not lower the score (rule of Dec 13, 2026). Dated results apply to the builds shown. A new build or a work update does not add a checkmark.</p></section></aside></div>
-<section><h2>Screenshots</h2>${gallery}</section>
+${video && !entry.gallery.length ? '' : `<section><h2>Screenshots</h2>${gallery}</section>`}
 <details class="feature-detail-panel"><summary>Technical details and evidence</summary><h2>What completion means</h2><p>${esc(f.roadTo100?.means || 'See “About the progress” for the full scoring requirements.')}</p><p>The original dated test history, failures, scope limits and remaining checks are kept in the <a href="../release-evidence.html#${esc(entry.id)}">full evidence record</a>.</p><p><a href="../testing-status.json">Public readiness data</a> · <a href="../site-data/feature-activity.json">Public activity confirmations</a></p></details>
 <footer><a href="../release-evidence.html#features">Back to all features</a> · <a href="../help.html">Help</a><p>Progress describes recorded evidence. It does not promise a completion date.</p></footer></main>${activityDirectoryMarkup()}</body></html>
 `;
@@ -49,6 +59,13 @@ for (const entry of featureDirectory) {
   ids.add(entry.id); names.add(entry.name);
   const f = data.features.find(f => f.name === entry.name);
   if (!f || !entry.purpose || !Array.isArray(entry.gallery) || !existsSync(join(root, entry.guide))) throw Error('Incomplete feature directory entry.');
+  if (entry.demoVideo) {
+    const { source, poster, captions, caption } = entry.demoVideo;
+    if (!caption?.trim() || ![source, poster, captions].every((file, i) =>
+      typeof file === 'string' && /^assets\/videos\/[a-z0-9-]+\.(mp4|jpg|vtt)$/.test(file) &&
+      file.endsWith(['.mp4', '.jpg', '.vtt'][i]) && existsSync(join(root, file))
+    )) throw Error('Feature video requires local media, a poster, captions and a description.');
+  }
   for (const g of entry.gallery) {
     if (!/^assets\/[a-zA-Z0-9/_-]+\.(png|jpe?g|webp)$/.test(g.image) || !existsSync(join(root,g.image)) || !g.alt || !g.caption || !g.platform || !g.build || !Number.isFinite(Date.parse(g.capturedAt)) || !Number.isInteger(g.order)) throw Error('Gallery requires a real local image and capture metadata.');
   }
