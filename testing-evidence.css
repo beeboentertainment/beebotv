@@ -1105,3 +1105,37 @@ html[data-aurora][data-theme="light"] .tier-tag.next-update-tag { color: #24517f
 /* Small things still open: listed on every feature that has them (Dec 13, 2026). */
 .small-open{margin:.6rem 0}.small-open h2,.small-open h4,.small-open h5{margin:0 0 .3rem;font-size:1rem}.small-open ul{margin:0;padding-left:1.2rem}.small-open li{margin:.3rem 0;overflow-wrap:anywhere}.small-why{display:block;opacity:.85}
 .ready-small{display:block;font-size:.85em}
+
+/* Dated test reports stay distinct from the historical score cards. */
+#latest-results, #score-snapshot { scroll-margin-top: 6rem; }
+#latest-results { margin-bottom: 2.25rem; overflow-wrap: anywhere; }
+#latest-results > p { max-width: 76ch; }
+#latest-results details {
+  margin: .7rem 0;
+  border: 1px solid var(--aurora-hairline);
+  border-radius: 14px;
+  background: var(--aurora-surface);
+}
+#latest-results summary {
+  display: list-item;
+  padding: 1rem 1.2rem;
+  cursor: pointer;
+  line-height: 1.45;
+}
+#latest-results summary::marker { color: var(--aurora-gold); }
+#latest-results summary:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 12px; }
+#latest-results summary span { display: block; margin: .2rem 0 0 1.1rem; font-size: .92rem; }
+#latest-results ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 0 1.75rem;
+  padding: 0 1.2rem;
+  margin: 0;
+  list-style: none;
+}
+#latest-results li { padding: 1rem 0; border-top: 1px solid var(--aurora-hairline); min-width: 0; }
+#latest-results h3 { margin: 0 0 .25rem; font-size: 1.08rem; }
+#latest-results small, #latest-results summary span { color: var(--aurora-text-muted); }
+#latest-results li p { margin: .5rem 0 0; line-height: 1.55; }
+#latest-results .result-limit { border-inline-start: 3px solid var(--aurora-gold); padding-inline-start: .8rem; }
+#latest-results .results-note { margin: 1.25rem 0 0; font-size: .94rem; }

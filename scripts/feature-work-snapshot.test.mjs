@@ -24,6 +24,31 @@ function domAt(time=snapshot.capturedAt) {
  return dom;
 }
 
+test('dated results separate public devices, private tests and remaining work from the score snapshot', () => {
+  const dom = new JSDOM(page);
+  const doc = dom.window.document;
+  const report = doc.querySelector('#features > #latest-results');
+  assert.equal(doc.querySelectorAll('#latest-results').length, 1);
+  assert.equal(report.nextElementSibling.id, 'score-snapshot');
+  assert.ok(report.nextElementSibling.textContent.includes(data.updatedEastern));
+  assert.equal(report.querySelector('time').textContent, data.verifiedResults.updatedEastern);
+  assert.ok(doc.querySelector('#site-updated a[href="#latest-results"]'));
+  const panels = [...report.querySelectorAll('details')];
+  assert.equal(panels.length, data.verifiedResults.groups.length);
+  for (const [index, group] of data.verifiedResults.groups.entries()) {
+    const panel = panels[index];
+    assert.equal(panel.querySelector('summary strong').textContent, group.title);
+    const entries = [...panel.querySelectorAll('li')];
+    assert.deepEqual(entries.map(row => [...row.children].map(el => el.textContent)),
+      group.items.map(({title, when, result, limit}) => [title, when, result, limit]));
+  }
+  assert.match(panels[0].textContent, /Public downloads/);
+  assert.match(panels[1].textContent, /Private Android/);
+  assert.equal(report.querySelectorAll('a:not([href^="#"]), img, iframe, script, form').length, 0);
+  assert.doesNotMatch(report.textContent, /[0-9a-f]{40}|\.apk\b|[a-z]:[\\/]|github\.com|https?:\/\//i);
+  dom.window.close();
+});
+
 test('all 70 original feature rows remain unique and obey the existing rubric', () => {
   assert.equal(data.features.length, 70);
   assert.equal(new Set(data.features.map(f => f.name)).size, 70);

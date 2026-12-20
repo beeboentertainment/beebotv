@@ -69,6 +69,7 @@ function requireIso(label, v) { if (v !== undefined && v !== null && !ISO_FULL_R
 function checkStamps(Jd) {
   for (const key of ['updatedEastern', 'countedThroughEastern']) requireStamp('checklist.' + key, checklist[key] || '');
   requireStamp('updatedEastern', Jd.updatedEastern);
+  requireStamp('verifiedResults.updatedEastern', Jd.verifiedResults?.updatedEastern || '');
   requireStamp('previousUpdatedEastern', Jd.previousUpdatedEastern);
   requireIso('updated', Jd.updated);
   requireStamp('fullProgress.updatedEastern', Jd.fullProgress?.updatedEastern);
@@ -260,8 +261,27 @@ function unknownWebsiteBuilds() {
 }
 // How many features the scores count, and how many are listed but not counted: shown open, right under the heading.
 const countLine = notOffered.length ? `<p class="feature-count-line"><strong>${scoredOf(features).length} of the ${features.length} features are counted in the scores. ${notOffered.length} ${notOffered.length === 1 ? 'is' : 'are'} listed but not counted</strong>, because ${notOffered.length === 1 ? 'it is' : 'they are'} retired, switched off, not ready, not submitted or not tested. <a href="#retired-or-not-offered">See which ones</a>.${J.countNote ? ` ${esc(J.countNote)}` : ''}</p>\n` : '';
-let sec = `<section class="evidence-section" id="features" aria-labelledby="features-title">
-<span class="evidence-kicker">Weighted snapshot${upd ? ` · ${esc(upd)}` : ''}</span><h2 id="features-title">Readiness scores for all ${features.length} features</h2>
+function latestResults(report) {
+  const groups = report.groups.map(group => {
+    if (!group.items.length || !group.title || !group.line) throw new Error('Incomplete result group');
+    const rows = group.items.map(({title, when, result, limit}) => {
+      if (![title, when, result, limit].every(v => typeof v === 'string' && v.trim())) {
+        throw new Error('Each test result needs a title, date, observation and limit');
+      }
+      return `<li><h3>${esc(title)}</h3><small>${esc(when)}</small><p>${esc(result)}</p><p class="result-limit">${esc(limit)}</p></li>`;
+    });
+    return `<details><summary><strong>${esc(group.title)}</strong><span>${esc(group.line)}</span></summary><ul>${rows.join('\n')}</ul></details>`;
+  });
+  return `<div id="latest-results">
+<span class="evidence-kicker">Test results · <time datetime="${iso(report.updatedEastern)}">${esc(report.updatedEastern)}</time></span>
+<h2 id="results-title">${esc(report.headline)}</h2>
+<p>${esc(report.summary)}</p>
+${groups.join('\n')}
+<p class="results-note">These results cover the checks described above. The <a href="#score-snapshot">earlier scores</a> include passes on older versions. We’ll only mark a feature complete after checking every listed use on the current build and resolving all known issues.</p>
+</div>`;
+}
+let sec = `<section class="evidence-section" id="features" aria-labelledby="results-title features-title">
+<span class="evidence-kicker" id="score-snapshot">Weighted snapshot${upd ? ` · ${esc(upd)}` : ''}</span><h2 id="features-title">Readiness scores for all ${features.length} features</h2>
 <p><a href="#checklist-scores">See the latest test checklist scores and dated pass records.</a></p>
 <p><strong>How the percentage works.</strong> ${esc(J.scoring.rule)} Rows show pass dates and build labels where recorded. ${unknownWebsiteBuilds()} The browser and download versions do not identify the deployed website.</p>
 `;
@@ -368,6 +388,8 @@ const workFooterStart = sec.indexOf('<p id="data-download">');
 sec = sec.slice(0, workHeaderEnd) + countLine + workLegend + '<div id="tier-key-panel" class="tier-key-panel">' + workCards + '</div>' + notOfferedNote +
   '<details class="feature-evidence" id="feature-evidence"><summary>Detailed checks, explanations and test history for all 70 features</summary>' +
   sec.slice(workHeaderEnd, workFooterStart) + '</details>' + sec.slice(workFooterStart);
+// Keep new observations outside the dated score calculations and their expandable history.
+sec = sec.replace('<span class="evidence-kicker" id="score-snapshot">', marker => latestResults(J.verifiedResults) + marker);
 
 // The features section now holds a nested <section> (Checks confirmed working), so match through its own tail (the data-download line), not the first </section>.
 const secRe = /<section class="evidence-section" id="features"[\s\S]*?<p id="data-download">[\s\S]*?<\/p>\s*<\/section>/;
@@ -410,8 +432,9 @@ if (J.hero) {
 const hn = (J.historyNew || []).map(e => `<details class="history-entry"><summary><span class="history-date"><time datetime="${esc(e.iso)}">${esc(e.date)}</time></span><span class="history-headline">${esc(e.headline)}</span></summary><div class="history-body"><p><strong>What was tested:</strong> ${esc(e.tested)}</p><p><strong>What happened:</strong> ${esc(e.happened)}</p></div></details>`).join('\n');
 html = html.replace(/<!--HISTORY-NEW-->[\s\S]*?<!--\/HISTORY-NEW-->/, () => `<!--HISTORY-NEW-->${hn}<!--/HISTORY-NEW-->`);
 
-const checklistAt = checklist.updatedEastern;
-const stampHtml = `<!--STATUS-STAMP--><p class="site-stamp" id="site-updated"><strong>Site last updated:</strong> <time datetime="${iso(checklistAt)}">${esc(checklistAt)}</time> · <a href="#checklist-scores">See the latest scores</a></p><!--/STATUS-STAMP-->`;
+const pageUpdated = [checklist.updatedEastern, J.updatedEastern, J.verifiedResults.updatedEastern]
+  .sort((a, b) => Date.parse(iso(b)) - Date.parse(iso(a)))[0];
+const stampHtml = `<!--STATUS-STAMP--><p class="site-stamp" id="site-updated"><strong>Site last updated:</strong> <time datetime="${iso(pageUpdated)}">${esc(pageUpdated)}</time> · <a href="#latest-results">Latest test results</a> · <a href="#checklist-scores">Checklist scores</a></p><!--/STATUS-STAMP-->`;
 if (html.includes('<!--STATUS-STAMP-->')) html = html.replace(/<!--STATUS-STAMP-->[\s\S]*?<!--\/STATUS-STAMP-->/, () => stampHtml);
 else html = html.replace('<section class="evidence-hero"', () => `${stampHtml}\n    <section class="evidence-hero"`);
 
@@ -421,7 +444,7 @@ else html = html.replace('<section class="evidence-hero"', () => `${stampHtml}\n
   const ab = JSON.parse(readFileSync(join(root, 'downloads', 'app-build.json'), 'utf8'));
   const au = JSON.parse(readFileSync(join(root, 'downloads', 'auto-build.json'), 'utf8'));
   const when = v => v ? ` (published <time${iso(v) ? ` datetime="${iso(v)}"` : ''}>${esc(v)}</time>)` : '';
-  const block = `<!--CURRENT-DOWNLOADS--><section class="current-downloads" id="current-downloads" aria-labelledby="current-downloads-title"><h2 id="current-downloads-title">Current downloads</h2><ul><li><strong>Windows</strong> ${esc(hv.version)}${when(hv.publishedAtEastern)}</li><li><strong>Android phone</strong> ${esc(ab.versionName)} (build ${esc(ab.versionCode)})${when(ab.publishedAtEastern)}</li><li><strong>Beebo Auto</strong> ${esc(au.versionName)} (build ${esc(au.versionCode)})${when(au.publishedAtEastern)}</li></ul><p>The scores below are for the ${features.length} features as of the stamp above. See <a href="#older-evidence">older evidence</a> for the previous scoreboard and earlier test results.</p></section><!--/CURRENT-DOWNLOADS-->`;
+  const block = `<!--CURRENT-DOWNLOADS--><section class="current-downloads" id="current-downloads" aria-labelledby="current-downloads-title"><h2 id="current-downloads-title">Current downloads</h2><ul><li><strong>Windows</strong> ${esc(hv.version)}${when(hv.publishedAtEastern)}</li><li><strong>Android phone</strong> ${esc(ab.versionName)} (build ${esc(ab.versionCode)})${when(ab.publishedAtEastern)}</li><li><strong>Beebo Auto</strong> ${esc(au.versionName)} (build ${esc(au.versionCode)})${when(au.publishedAtEastern)}</li></ul><p>See the <a href="#latest-results">latest results on phones, TVs and computers</a>. The scores for ${features.length} features reflect the ${esc(upd)} snapshot. <a href="#older-evidence">See the previous scoreboard and older evidence</a>.</p></section><!--/CURRENT-DOWNLOADS-->`;
   if (html.includes('<!--CURRENT-DOWNLOADS-->')) html = html.replace(/<!--CURRENT-DOWNLOADS-->[\s\S]*?<!--\/CURRENT-DOWNLOADS-->/, () => block);
   else html = html.replace('<!--/STATUS-STAMP-->', () => `<!--/STATUS-STAMP-->\n${block}`);
 }
@@ -433,7 +456,7 @@ else html = html.replace('<section class="evidence-hero"', () => `${stampHtml}\n
   const readySmall = ready.filter(f => P.smallIssues(f).length).length;
   const list = ready.map(f => `<li><a href="#${featureId(f)}">${esc(f.name)}</a>${P.smallIssues(f).length ? ` <span class="ready-small">Small things still open: ${P.smallIssues(f).length}</span>` : ''}${f.plannedLater ? ' <span class="ready-small">One part does not work today and is planned for later, see its row</span>' : ''}</li>`).join('');
   const bannerHtml = ready.length
-    ? `<!--READY-BANNER--><section class="ready-banner" aria-labelledby="ready-banner-title"><i class="glit" aria-hidden="true"></i><p class="ready-banner-star" aria-hidden="true">&#9733; &#9733; &#9733;</p><h2 id="ready-banner-title">${ready.length} feature${ready.length === 1 ? ' is' : 's are'} 100%: every listed check passed</h2><p>Each row shows pass dates and build labels where recorded. Nothing important is recorded as broken on them. ${readySmall ? `${readySmall} of them still ${readySmall === 1 ? 'has' : 'have'} small things open, shown here and listed on the row. ` : ''}Their passes include earlier builds and do not establish that every check passed on the current release.</p><ul class="ready-banner-list">${list}</ul></section><!--/READY-BANNER-->`
+    ? `<!--READY-BANNER--><section class="ready-banner" aria-labelledby="ready-banner-title"><i class="glit" aria-hidden="true"></i><p class="ready-banner-star" aria-hidden="true">&#9733; &#9733; &#9733;</p><h2 id="ready-banner-title">${ready.length} feature${ready.length === 1 ? '' : 's'} scored 100% in the earlier snapshot</h2><p>The ${esc(upd)} snapshot counted passes across versions. The rows show pass dates and build labels where recorded. ${readySmall ? `${readySmall} of them had open notes. ` : ''}See the <a href="#latest-results">new test results and remaining issues</a> for the latest checks.</p><ul class="ready-banner-list">${list}</ul></section><!--/READY-BANNER-->`
     : '<!--READY-BANNER--><!--/READY-BANNER-->';
   if (html.includes('<!--READY-BANNER-->')) html = html.replace(/<!--READY-BANNER-->[\s\S]*?<!--\/READY-BANNER-->/, () => bannerHtml);
   else html = html.replace('<section class="evidence-hero"', () => `${bannerHtml}\n    <section class="evidence-hero"`);
@@ -491,7 +514,7 @@ if (!html.includes('<!--/READY-BANNER-->')) throw new Error('Missing checklist i
 html = html.replace('<!--/READY-BANNER-->', () => `<!--/READY-BANNER-->\n    ${checklistBlock}`);
 
 // Description dates and JSON-LD.
-const sd = checklist.updatedEastern;
+const sd = pageUpdated;
 const STAMP_IN_TEXT = '[A-Z][a-z]{2} \\d{1,2}, \\d{4}(?:, \\d{1,2}:\\d{2} (?:AM|PM) Eastern)?';
 if (sd) html = html.replace(new RegExp(`Beebo testing status, updated ${STAMP_IN_TEXT}:`, 'g'), `Beebo testing status, updated ${sd}:`);
 html = html.replace(/(<script type="application\/ld\+json" id="testing-ld">)([\s\S]*?)(<\/script>)/, (all, a, body, c) => {
@@ -531,7 +554,7 @@ function responsiveTables(page) {
 }
 html = responsiveTables(html);
 html=html.replace(/<script>\(function\(\)\{try\{document\.querySelectorAll\('tr\.feat'\)[\s\S]*?<\/script>/g,'');
-html=html.replace(/testing-evidence\.css\?v=[A-Za-z0-9]*/,'testing-evidence.css?v=20261109latest');
+html=html.replace(/testing-evidence\.css\?v=[A-Za-z0-9]*/,'testing-evidence.css?v=20261220results');
 if(J.platformMatrix){ if(!html.includes('src="/assets/platform-matrix.js?v=')) html=html.replace('</body>','<script src="/assets/platform-matrix.js?v=20261028a" defer></script></body>'); else html=html.replace(/(platform-matrix\.js\?v=)[A-Za-z0-9]*/,(_m,a)=>a+'20261028a'); }
 if(!html.includes('src="/assets/evidence-tier-tabs.js?v=')) html=html.replace(/<script src="\/assets\/evidence-tier-tabs\.js[^"]*" defer><\/script>/, '').replace('</body>','<script src="/assets/evidence-tier-tabs.js?v=20261029work" defer></script></body>');
 else html=html.replace(/(evidence-tier-tabs\.js\?v=)[A-Za-z0-9]*/,(_m,a)=>a+'20261029work');

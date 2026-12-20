@@ -1,5 +1,228 @@
 {
   "title": "Beebo Entertainment: testing status by feature",
+  "verifiedResults": {
+    "updatedEastern": "Dec 20, 2026, 1:27 AM Eastern",
+    "headline": "What we tested from December 15 to 20",
+    "summary": "Start Over, picture-in-picture and download recovery worked on the phones we tested. We also found slow seeks, Chromecast playback problems and a shared library that wouldn’t open.",
+    "groups": [
+      {
+        "title": "Public downloads on real devices",
+        "line": "Android 2.14 build 188 and Windows 0.1.176",
+        "items": [
+          {
+            "title": "Start Over and resume",
+            "when": "Dec 16 · Pixel 3 and Galaxy S9+",
+            "result": "Start Over cleared the old resume prompt. Both phones saved a new position and returned to it. The Pixel kept its sign-in through the update.",
+            "limit": "On the S9+, some seeks took 6.56 to 18.28 seconds."
+          },
+          {
+            "title": "Picture-in-picture and captions",
+            "when": "Dec 16 · Pixel 3 and Galaxy S9+",
+            "result": "The picture kept moving on the Pixel and returned to the player paused. Pause, expand and replay worked on the S9+. Phone captions stayed visible after seeking in both directions.",
+            "limit": "Caption playback on a TV needs a separate check."
+          },
+          {
+            "title": "Downloads",
+            "when": "Dec 16 · Pixel 3 and Galaxy S9+",
+            "result": "The Pixel kept its progress through two stop and resume cycles, completed a 1.8 GB download and played it to the end. The S9+ also completed a download and played it.",
+            "limit": "These checks did not include a network outage."
+          },
+          {
+            "title": "Audiobooks",
+            "when": "Dec 16 · Pixel 3 and Galaxy S9+",
+            "result": "On the Pixel, Back moved 15 seconds and Forward moved 30 seconds.",
+            "limit": "The compact controls on both phones left out the skip durations."
+          },
+          {
+            "title": "Packing, music and playlists",
+            "when": "Dec 16 · Galaxy S9+ and Galaxy S24 Ultra",
+            "result": "The S9+ opened the trip planner and displayed the manual playlist. Both phones returned to the same place in an album.",
+            "limit": "Smart playlists with enlarged text still need a separate retest."
+          },
+          {
+            "title": "Stories, recipes and search",
+            "when": "Dec 16 · Galaxy S24 Ultra",
+            "result": "Four checks passed for illustrated page turns, missing artwork, changing servings from four to two and back, and action labels at 80% text size.",
+            "limit": "Search matched the exact title and the corrected spelling but missed the typo. Favourites omitted the year in all four comparisons."
+          },
+          {
+            "title": "Chromecast",
+            "when": "Dec 16 · Galaxy S24 Ultra and TV",
+            "result": "The TV showed the picture and played sound. Pause, play and seeking worked. Selecting captions again worked three times. The Pixel 3 also found a receiver.",
+            "limit": "Stop and replay failed. Music stayed on the phone. The first attempt to reload captions failed. Receiver discovery alone doesn’t confirm playback."
+          },
+          {
+            "title": "Library Sharing",
+            "when": "Dec 17 · Windows 0.1.176",
+            "result": "The Windows app found the existing share.",
+            "limit": "The shared library appeared offline on both attempts to open it. We still need to verify the invitation, connection, playback and sound across two homes."
+          }
+        ]
+      },
+      {
+        "title": "Private Android testing",
+        "line": "Seven checks passed on a Galaxy S9+ · No new download",
+        "items": [
+          {
+            "title": "Update and Packing List",
+            "when": "Dec 20 · Galaxy S9+",
+            "result": "The update kept the existing sign-in and library. A checked item stayed changed after reopening, and adding a new item saved exactly one copy.",
+            "limit": "These three checks covered one phone. Recovery after a refused edit still needs a two-phone test."
+          },
+          {
+            "title": "Family Recipes",
+            "when": "Dec 20 · Galaxy S9+",
+            "result": "Both serving checks passed. Halving four servings gave “1 green onion” and “1 bag of carrots”. Two boxes of three lemons became one box of three. Restoring four servings restored the original amounts.",
+            "limit": "This result covers the two tested recipes."
+          },
+          {
+            "title": "Film playback",
+            "when": "Dec 20 · Galaxy S9+",
+            "result": "Both playback checks passed. Resume, pause, forward 15 seconds, back 5 seconds and returning Home worked.",
+            "limit": "Both starts buffered for several seconds. Sound, exact start time, casting and switching devices weren’t measured."
+          },
+          {
+            "title": "Automated Android checks",
+            "when": "Dec 19 · Private test build",
+            "result": "The full Android website edition suite recorded 16,496 passes, 21 skips and zero failures. Each of the website, Play and Amazon variants passed the same 136 focused checks.",
+            "limit": "The website edition total already includes its focused checks. Skipped checks remain untested. These results do not indicate a store release."
+          },
+          {
+            "title": "Packing List reconnect",
+            "when": "Dec 20 · Separate offline simulation",
+            "result": "All 12 checks passed for recovery, input and controls. The test covered refused edits, reconnecting and a delayed response arriving before the participant list refreshed.",
+            "limit": "A simulated second player took part. This does not establish two-phone recovery."
+          }
+        ]
+      },
+      {
+        "title": "Feature checks in the lab",
+        "line": "Browser, Windows and Android tests · Separate from the public downloads",
+        "items": [
+          {
+            "title": "Films and picture-in-picture",
+            "when": "Dec 19 · Browser",
+            "result": "Both delayed loading checks passed. Returning to the same film restored its position once. Switching films left the new film paused at its own position.",
+            "limit": "This was a controlled browser test. Slow seeks on phones still need investigation."
+          },
+          {
+            "title": "Browser subtitles",
+            "when": "Dec 19 · Browser",
+            "result": "Six checks passed for late captions arriving after subtitles were turned off or the film changed.",
+            "limit": "These checks used a controlled browser session. The TV caption problem remains open."
+          },
+          {
+            "title": "Quality switching",
+            "when": "Dec 19 · Browser",
+            "result": "Switching to Original kept a paused film at 32 seconds. During playback the position changed by less than a tenth of a second and the picture kept moving.",
+            "limit": "The test used a prepared clip. Other file types and installed players still need testing."
+          },
+          {
+            "title": "Away from Home",
+            "when": "Dec 19 · Windows test code",
+            "result": "Four of six status checks failed initially. A private correction passed all six, including the distinction between a direct and relayed connection.",
+            "limit": "The Windows setup screens still need to show the same status through a connection change."
+          },
+          {
+            "title": "Audiobook progress",
+            "when": "Dec 19–20 · Android test code",
+            "result": "Four of eight checks passed when testing what happens after resetting progress.",
+            "limit": "A delayed player event could restore an old position. We still need to prove a correction preserves deliberate seeks and new listening."
+          },
+          {
+            "title": "Chromecast controls",
+            "when": "Dec 20 · Android simulation",
+            "result": "We checked whether the phone’s volume buttons returned to normal after disconnecting.",
+            "limit": "The simulated button never received focus. The test stopped before sending the key, so the outcome is unknown."
+          },
+          {
+            "title": "Android Auto",
+            "when": "Dec 20 · Private menu change",
+            "result": "The menu now places Radio before Audiobooks in the test version. The expanded suite passed 74 of 75 checks.",
+            "limit": "Switching which item was played last produced identical information for a podcast and an audiobook. Continue Listening still needs to pick the correct title, and the menu needs a car test."
+          },
+          {
+            "title": "Windows updater",
+            "when": "Dec 19 · Offline simulation",
+            "result": "A change to the update prompt improved the result from two to four passes out of four. It prevented an outdated installer from starting in these cases.",
+            "limit": "We did not run an installer. Switching editions during a pending update still needs testing."
+          },
+          {
+            "title": "Library Sharing",
+            "when": "Dec 19 · Android test code",
+            "result": "All 45 checks for browsing when the other home stops responding passed.",
+            "limit": "These checks do not resolve the offline result on Windows."
+          },
+          {
+            "title": "Car Bingo and Campsite games",
+            "when": "Dec 19 · Android test code",
+            "result": "All 25 Bingo checks passed, including two players claiming the final plate and reconnecting. All 15 Campsite game checks passed, including placing a thirteenth entrant in a second game.",
+            "limit": "The revised Bingo logic still needs a two-phone test for retained claims and one agreed winner."
+          },
+          {
+            "title": "Trip Journal",
+            "when": "Dec 19 · Android test code",
+            "result": "All five restoration checks passed for active, ended and removed trips.",
+            "limit": "Reopening the journal on a phone still needs a check."
+          },
+          {
+            "title": "Downloads and Library Health",
+            "when": "Dec 19 · Android test code",
+            "result": "Nine checks passed for retained partial downloads. Ten library checks passed, including preventing a cancelled scan from replacing newer results.",
+            "limit": "These runs used test files and simulated interruptions."
+          },
+          {
+            "title": "Songbook",
+            "when": "Dec 19–20 · Android simulation",
+            "result": "With text enlarged to 200%, the active lyric could disappear. After two changes, all nine checks passed, including rotating to landscape and back.",
+            "limit": "The change still needs a physical screen check."
+          },
+          {
+            "title": "Desktop music",
+            "when": "Dec 19 · Windows interface tests",
+            "result": "Both queue checks kept the selected song at 42.5 seconds after the list changed. All 26 French and Spanish display checks passed.",
+            "limit": "We still need to hear playback from Recently Added and verify recovery after an unavailable song."
+          },
+          {
+            "title": "Live TV",
+            "when": "Dec 19 · Browser",
+            "result": "Three simulated scenarios passed while the channel list refreshed, including a delayed response and a channel number change.",
+            "limit": "A real tuner or live channel was outside this test."
+          },
+          {
+            "title": "Story Studio",
+            "when": "Dec 19 · Story builder",
+            "result": "Two controls passed and one test reproduced a repeated entrance when consecutive story cards used the same campsite.",
+            "limit": "The proposed correction still needs a complete saved-story, voice and video export check."
+          },
+          {
+            "title": "Story voices",
+            "when": "Dec 19 · Windows test code",
+            "result": "The voice preparation tests passed all 93 simulated checks. Both reviewers checked the changes.",
+            "limit": "The next check needs an isolated Windows installation. We still need to hear both voices in the exported video."
+          }
+        ]
+      },
+      {
+        "title": "Earlier checks and outstanding notes",
+        "line": "How to read the December 14 scores",
+        "items": [
+          {
+            "title": "Earlier Chromecast timing",
+            "when": "Dec 15 · Pixel 3 on Android build 186",
+            "result": "The TV showed motion and stopped on request.",
+            "limit": "The first confirmed picture took over 18 seconds, missing the 15-second target. This was an earlier build. Sound was unverified."
+          },
+          {
+            "title": "Review of the 55 notes",
+            "when": "Dec 14 snapshot · 29 features",
+            "result": "We matched all 55 notes to their original feature rows. The album position check passed again. The playlist check covered manual playlists only.",
+            "limit": "No note has both a verified public fix and its matching retest recorded in this review. The Start Over fix was tracked separately."
+          }
+        ]
+      }
+    ]
+  },
   "codeVsHuman": {
     "updatedEastern": "Nov 26, 2026, 6:12 AM Eastern",
     "method": "The legacy code-check estimate is the share of the Built and Automated tests checks that passed. The separate Device and real-world checks recorded figure is the share of Real device, Real-world check and Ready to call Available that passed. It includes AI tests on real devices; it does not mean a person checked every feature. The final Ready check needs a human look, recorded by Nick. These separate figures keep their existing checklist method. Group figures are the average of their features and are never rounded up to 100. Stored legacy code estimates may show 100% despite required code work or an open issue; those estimates are unverified. A feature counts as \"Confirmed working on real devices\" only when all five checks passed. Remaining counts are open road-to-100 items. All 70 features are counted, including those that are planned or on hold. That applies to this earlier checklist only: the current scores count 57 of the 70 features. Current display correction: code-completion percentages are not verified and are shown as unknown. Historical codeDone fields only encode the Built and Automated tests checks. Each row’s device/world record percentage is rounded down from its three checkmarks; group and overall averages are rounded to the nearest integer, but a value below 100 is never rounded up to 100. These are records, not current-build retest percentages.",
