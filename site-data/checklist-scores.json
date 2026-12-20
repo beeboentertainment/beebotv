@@ -1,6 +1,6 @@
 {
-  "updatedEastern": "Dec 14, 2026, 6:53 PM Eastern",
-  "countedThroughEastern": "Dec 14, 2026, 6:53 PM Eastern",
+  "updatedEastern": "Dec 20, 2026, 4:00 PM Eastern",
+  "countedThroughEastern": "Dec 20, 2026, 4:00 PM Eastern",
   "platforms": [
     {
       "id": "android-phone",
@@ -227,8 +227,13 @@
               "id": "100",
               "name": "Short movie reaches ended state on the TV",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Nov 30, 2026"
+              "build": "2.15/190",
+              "date": "Dec 20, 2026",
+              "earlierPass": {
+                "build": "2.01/174",
+                "date": "Nov 30, 2026"
+              },
+              "scope": "Pixel 3 casting to a Google TV, public Android 2.15 (build 190) with Windows 0.1.177, Dec 20, 2026, 2:11 to 2:57 PM Eastern: a film that reached its end said “Playback finished” on the phone, 2 of 2."
             },
             {
               "id": "101",
@@ -241,8 +246,13 @@
               "id": "102",
               "name": "Saved-at-end movie can replay or close normally",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Nov 30, 2026"
+              "build": "2.15/190",
+              "date": "Dec 20, 2026",
+              "earlierPass": {
+                "build": "2.01/174",
+                "date": "Nov 30, 2026"
+              },
+              "scope": "Pixel 3 casting to a Google TV, public Android 2.15 (build 190) with Windows 0.1.177, Dec 20, 2026, 2:11 to 2:57 PM Eastern: a film that had ended opened again from the start (0:02), 2 of 2."
             },
             {
               "id": "131",
@@ -321,10 +331,10 @@
             {
               "id": "322",
               "name": "Same-home handset recovers control of the same receiver after a short phone-only Wi-Fi drop",
-              "result": "Pass",
-              "build": "2.06/179",
-              "date": "Dec 11, 2026",
-              "scope": "Galaxy S9+ casting to a Chromecast TV, Android 2.06 (build 179) installed over 2.05, 4:29 AM Eastern, Wi-Fi off about 30 to 40 seconds, three timings (Wi-Fi back before the tap; tap while Wi-Fi still off; wait about 60 seconds after Wi-Fi returns). The paused screen offered one action, Play on this phone; the phone played from the held position each time and the TV stayed playing (the phone never stopped it). The Cast SDK did not reconnect by itself in any timing, so a Reconnect path was not reachable. Earlier result: fail on 2.05 (build 178), Dec 10, 2026, 10:12 PM Eastern. Repeated Dec 11, 2026, 9:11 to 9:13 AM Eastern on a Galaxy S24 (Android 2.06, build 179, Windows 0.1.169 at home) with a Chromecast TV Nick chose: Wi-Fi off about 35 seconds, then on; the paused screen showed only Play on this phone, the phone resumed from its own position (10:39) and the TV kept playing."
+              "result": "Fail",
+              "build": "2.15/190",
+              "date": "Dec 20, 2026",
+              "scope": "Pixel 3 casting to a Google TV, public Android 2.15 (build 190) with Windows 0.1.177, Dec 20, 2026, 2:11 to 2:57 PM Eastern: with the phone’s Wi-Fi off for 20 seconds the TV went on playing, but the phone lost control after about 6 seconds and later said “The TV could not confirm this movie”. Earlier pass: Android 2.06 (build 179), Dec 11, 2026. Galaxy S9+ casting to a Chromecast TV, Android 2.06 (build 179) installed over 2.05, 4:29 AM Eastern, Wi-Fi off about 30 to 40 seconds, three timings (Wi-Fi back before the tap; tap while Wi-Fi still off; wait about 60 seconds after Wi-Fi returns). The paused screen offered one action, Play on this phone; the phone played from the held position each time and the TV stayed playing (the phone never stopped it). The Cast SDK did not reconnect by itself in any timing, so a Reconnect path was not reachable. Earlier result: fail on 2.05 (build 178), Dec 10, 2026, 10:12 PM Eastern. Repeated Dec 11, 2026, 9:11 to 9:13 AM Eastern on a Galaxy S24 (Android 2.06, build 179, Windows 0.1.169 at home) with a Chromecast TV Nick chose: Wi-Fi off about 35 seconds, then on; the paused screen showed only Play on this phone, the phone resumed from its own position (10:39) and the TV kept playing."
             },
             {
               "id": "620",
@@ -1481,17 +1491,25 @@
               "id": "152",
               "name": "Packing List correctly reports family sync state",
               "result": "Pass",
-              "build": "2.13/186",
-              "date": "Dec 14, 2026",
-              "scope": "Galaxy S9+ and Galaxy S24 Ultra on Android 2.13 (build 186), 5:08 to 5:14 PM Eastern: an item added on one phone while the app on the other was closed reached the other phone as soon as both had the list open. This worked in both directions, also with a tick. Both phones then showed the same list and “Shared and in sync”. Earlier on Dec 14 this failed on 2.12 (build 185): one older item stayed on one phone."
+              "build": "2.15/190",
+              "date": "Dec 20, 2026",
+              "scope": "Pixel 3, Galaxy S9+ and Galaxy S24 Ultra on public Android 2.15 (build 190), Dec 20, 2026, 3:43 to 3:54 PM Eastern, after a new sign-in on the Pixel: all three phones joined the shared list and showed the same items. Earlier the same day, 3:01 PM, this FAILED on the Pixel: it could not join and said “Reconnecting to sync with the family” without end, because its right to join had run out after seven days. Earlier: Galaxy S9+ and Galaxy S24 Ultra on Android 2.13 (build 186), 5:08 to 5:14 PM Eastern: an item added on one phone while the app on the other was closed reached the other phone as soon as both had the list open. This worked in both directions, also with a tick. Both phones then showed the same list and “Shared and in sync”. Earlier on Dec 14 this failed on 2.12 (build 185): one older item stayed on one phone.",
+              "earlierPass": {
+                "build": "2.13/186",
+                "date": "Dec 14, 2026"
+              }
             },
             {
               "id": "346",
               "name": "Packing List on two phones: an item ticked while offline reaches the other phone's open list",
               "result": "Pass",
-              "date": "Dec 9, 2026",
-              "scope": "Pixel 3 (Test Kid) and Galaxy S9+ (24core3) on Android 2.03 (build 176), both on Packing List and both saying \"Shared and in sync\": a tick made online on the S9+ reached the Pixel. With the Pixel's Wi-Fi off, a tick on the Pixel showed \"Saved on this phone. Reconnecting to sync with the family…\"; with Wi-Fi back on, the S9+'s already-open list updated within 10 seconds and the Pixel returned to \"Shared and in sync\". Test ticks were undone. Also seen: one older test item (\"ZZ QA item\") is only on the Pixel's list (3 items against 2) while both phones say \"Shared and in sync\"; it looks like a row added while the Pixel could not sync that was never sent.",
-              "build": "2.03/176"
+              "date": "Dec 20, 2026",
+              "scope": "Pixel 3 and Galaxy S9+ (with a Galaxy S24 Ultra as third phone) on public Android 2.15 (build 190), Dec 20, 2026, 3:43 to 3:54 PM Eastern: with the Pixel’s Wi-Fi off for 20 seconds, an item added on the S9+ showed on the Pixel 25.9 seconds later (limit 30 seconds). Earlier: Pixel 3 (Test Kid) and Galaxy S9+ (24core3) on Android 2.03 (build 176), both on Packing List and both saying \"Shared and in sync\": a tick made online on the S9+ reached the Pixel. With the Pixel's Wi-Fi off, a tick on the Pixel showed \"Saved on this phone. Reconnecting to sync with the family…\"; with Wi-Fi back on, the S9+'s already-open list updated within 10 seconds and the Pixel returned to \"Shared and in sync\". Test ticks were undone. Also seen: one older test item (\"ZZ QA item\") is only on the Pixel's list (3 items against 2) while both phones say \"Shared and in sync\"; it looks like a row added while the Pixel could not sync that was never sent.",
+              "build": "2.15/190",
+              "earlierPass": {
+                "build": "2.03/176",
+                "date": "Dec 9, 2026"
+              }
             },
             {
               "id": "503",
