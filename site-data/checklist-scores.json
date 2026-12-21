@@ -1,6 +1,6 @@
 {
-  "updatedEastern": "Dec 20, 2026, 4:00 PM Eastern",
-  "countedThroughEastern": "Dec 20, 2026, 4:00 PM Eastern",
+  "updatedEastern": "Dec 21, 2026, 6:00 PM Eastern",
+  "countedThroughEastern": "Dec 21, 2026, 6:00 PM Eastern",
   "platforms": [
     {
       "id": "android-phone",
@@ -72,21 +72,25 @@
               "id": "487",
               "name": "Audiobooks: play, pause and resume, and reopen at the same spot",
               "result": "Pass",
-              "build": "2.11/184",
-              "date": "Dec 13, 2026",
-              "scope": "Galaxy S9+ on Android 2.11, away from home, 11:21 to 11:24 PM Eastern: a book played, was paused at 0:49, and after Beebo was closed completely it offered “Resume 0:49” and went on from there. Earlier: Pixel 3 on Android 2.02 (build 175), a 3-chapter test book: pause held, resume carried on, and after Back the book page offered “Resume 0:23” and reopened there.",
+              "build": "2.16/191",
+              "date": "Dec 21, 2026",
+              "scope": "Galaxy S9+, public Android 2.16 (build 191) with Windows 0.1.178, Dec 21, 2026, 1:14 PM Eastern, a 12-minute test book with 3 chapters: play started in about 3 seconds, Pause held, and after the app was closed completely and opened again the book page offered “Resume 9:11” in Chapter 3 and carried on from there. Earlier: Galaxy S9+ on Android 2.11, away from home, 11:21 to 11:24 PM Eastern: a book played, was paused at 0:49, and after Beebo was closed completely it offered “Resume 0:49” and went on from there. Earlier: Pixel 3 on Android 2.02 (build 175), a 3-chapter test book: pause held, resume carried on, and after Back the book page offered “Resume 0:23” and reopened there.",
               "earlierPass": {
-                "build": "2.02/175",
-                "date": "Dec 9, 2026"
+                "build": "2.11/184",
+                "date": "Dec 13, 2026"
               }
             },
             {
               "id": "488",
               "name": "Audiobooks: chapter list, chapter jump, next and previous chapter",
               "result": "Pass",
-              "build": "2.02/175",
-              "date": "Dec 9, 2026",
-              "scope": "Pixel 3: the Chapters list showed 3 chapters with start times; tapping a chapter jumped to its start; next and previous chapter moved one chapter each way."
+              "build": "2.16/191",
+              "date": "Dec 21, 2026",
+              "scope": "Galaxy S9+, public Android 2.16 (build 191) with Windows 0.1.178, Dec 21, 2026, 1:14 PM Eastern: the book page listed 3 chapters (0:00, 4:00, 8:00). Next chapter went to Chapter 2 at 4:00, Previous from the start of Chapter 2 went back to Chapter 1, and a chapter that ended carried on into the next with no gap. Earlier: Pixel 3: the Chapters list showed 3 chapters with start times; tapping a chapter jumped to its start; next and previous chapter moved one chapter each way.",
+              "earlierPass": {
+                "build": "2.02/175",
+                "date": "Dec 9, 2026"
+              }
             },
             {
               "id": "489",
@@ -100,9 +104,13 @@
               "id": "490",
               "name": "Audiobooks: the end-of-chapter sleep timer pauses at the chapter end",
               "result": "Pass",
-              "build": "2.02/175",
-              "date": "Dec 9, 2026",
-              "scope": "Pixel 3: with Sleep set to “End of chapter”, playback paused by itself about 0.9 seconds before the next chapter began, and the button went back to “Sleep”. There is no separate “timer ended” message."
+              "build": "2.16/191",
+              "date": "Dec 21, 2026",
+              "scope": "Galaxy S9+, public Android 2.16 (build 191) with Windows 0.1.178, Dec 21, 2026, 1:14 PM Eastern: with Sleep set to End of chapter, playback paused at 3:58, the end of chapter 1, and did not run on into chapter 2; the timer cleared. Earlier: Pixel 3: with Sleep set to “End of chapter”, playback paused by itself about 0.9 seconds before the next chapter began, and the button went back to “Sleep”. There is no separate “timer ended” message.",
+              "earlierPass": {
+                "build": "2.02/175",
+                "date": "Dec 9, 2026"
+              }
             }
           ]
         },
@@ -183,9 +191,13 @@
               "id": "24",
               "name": "Same movie and receiver recover across three Wi-Fi drops on the corrected build",
               "result": "Pass",
-              "build": "2.06/179",
-              "date": "Dec 11, 2026",
-              "scope": "Galaxy S9+ casting to a Chromecast TV, Android 2.06 (build 179), 4:29 AM Eastern: the same three Wi-Fi-drop timings as check 322, each leaving Play on this phone as the only action; Back on the paused screen closed the player to Home with the TV still playing; a normal re-cast from the player then reached the TV and played. Earlier result: fail on 2.05 (build 178), Dec 10, 2026. The same Wi-Fi-drop recovery also passed once on the Galaxy S24 on Dec 11, 2026, 9:11 AM Eastern (see check 322)."
+              "build": "2.16/191",
+              "date": "Dec 21, 2026",
+              "scope": "Galaxy S24 casting a 53-minute film to a Google TV, public Android 2.16 (build 191) with Windows 0.1.178, Dec 21, 2026, 1:59 to 2:03 PM Eastern: the phone’s Wi-Fi was off for 20 seconds, three times. The TV kept playing every time and its place kept moving. After Wi-Fi came back the phone had control again, 3 of 3 (Pause paused the TV and Play resumed it in the first run; the TV stayed playing in the other two). Seen at the same time: the cast button opened the list of TVs instead of Stop casting while the screen still said Casting, and a notice “Preparing your TV…” stayed over the film until a few seconds after Wi-Fi returned. Earlier: Galaxy S9+ casting to a Chromecast TV, Android 2.06 (build 179), 4:29 AM Eastern: the same three Wi-Fi-drop timings as check 322, each leaving Play on this phone as the only action; Back on the paused screen closed the player to Home with the TV still playing; a normal re-cast from the player then reached the TV and played. Earlier result: fail on 2.05 (build 178), Dec 10, 2026. The same Wi-Fi-drop recovery also passed once on the Galaxy S24 on Dec 11, 2026, 9:11 AM Eastern (see check 322).",
+              "earlierPass": {
+                "build": "2.06/179",
+                "date": "Dec 11, 2026"
+              }
             },
             {
               "id": "25",
@@ -220,20 +232,25 @@
               "id": "56",
               "name": "Cast selects correct TV on the first attempt after real sleep/wake",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Nov 30, 2026"
+              "build": "2.16/191",
+              "date": "Dec 21, 2026",
+              "scope": "Galaxy S24 and a Google TV, public Android 2.16 (build 191) with Windows 0.1.178, Dec 21, 2026, 1:41 and 1:42 PM Eastern: with the TV asleep, the TV was woken and chosen in the phone’s list within 1 second. Both times the TV loaded the film by itself (paused in the first run because the phone’s film was paused; playing about 9 seconds after waking in the second), 2 of 2.",
+              "earlierPass": {
+                "build": "2.01/174",
+                "date": "Nov 30, 2026"
+              }
             },
             {
               "id": "100",
               "name": "Short movie reaches ended state on the TV",
               "result": "Pass",
-              "build": "2.15/190",
-              "date": "Dec 20, 2026",
+              "build": "2.16/191",
+              "date": "Dec 21, 2026",
+              "scope": "Galaxy S24 casting a 20-second film to a Google TV, public Android 2.16 (build 191) with Windows 0.1.178, Dec 21, 2026, 1:26 to 1:28 PM Eastern: the film reached its end and the phone said “Playback finished”, 2 of 2. Earlier: Pixel 3 casting to a Google TV, public Android 2.15 (build 190) with Windows 0.1.177, Dec 20, 2026, 2:11 to 2:57 PM Eastern: a film that reached its end said “Playback finished” on the phone, 2 of 2.",
               "earlierPass": {
-                "build": "2.01/174",
-                "date": "Nov 30, 2026"
-              },
-              "scope": "Pixel 3 casting to a Google TV, public Android 2.15 (build 190) with Windows 0.1.177, Dec 20, 2026, 2:11 to 2:57 PM Eastern: a film that reached its end said “Playback finished” on the phone, 2 of 2."
+                "build": "2.15/190",
+                "date": "Dec 20, 2026"
+              }
             },
             {
               "id": "101",
@@ -245,14 +262,10 @@
             {
               "id": "102",
               "name": "Saved-at-end movie can replay or close normally",
-              "result": "Pass",
-              "build": "2.15/190",
-              "date": "Dec 20, 2026",
-              "earlierPass": {
-                "build": "2.01/174",
-                "date": "Nov 30, 2026"
-              },
-              "scope": "Pixel 3 casting to a Google TV, public Android 2.15 (build 190) with Windows 0.1.177, Dec 20, 2026, 2:11 to 2:57 PM Eastern: a film that had ended opened again from the start (0:02), 2 of 2."
+              "result": "Fail",
+              "build": "2.16/191",
+              "date": "Dec 21, 2026",
+              "scope": "Galaxy S24 casting a 20-second film to a Google TV, public Android 2.16 (build 191) with Windows 0.1.178, Dec 21, 2026, 1:26 and 1:28 PM Eastern: after the film ended on the TV, stopping the cast and opening it again from the Library showed it paused at 0:19 of 0:20, not at the start, 0 of 2. A film that ended on the phone itself opened at 0:00. Earlier pass: public Android 2.15 (build 190), Dec 20, 2026. Earlier: Pixel 3 casting to a Google TV, public Android 2.15 (build 190) with Windows 0.1.177, Dec 20, 2026, 2:11 to 2:57 PM Eastern: a film that had ended opened again from the start (0:02), 2 of 2."
             },
             {
               "id": "131",
@@ -317,9 +330,13 @@
               "id": "320",
               "name": "Cast episode Previous and app-return Pause control the same receiver",
               "result": "Pass",
-              "build": "2.02/175",
-              "date": "Dec 9, 2026",
-              "scope": "Pixel 3 on Android 2.02 (build 175) casting episodes to a TV: Previous pressed 3 seconds in went to the previous episode at 0:00; at about 17 seconds the first Previous restarted the episode and a second Previous about a second later went to the previous episode. Pause after leaving and re-entering the app reached the same TV (earlier run the same day). This replaces the earlier Fail."
+              "build": "2.16/191",
+              "date": "Dec 21, 2026",
+              "scope": "Galaxy S24 casting a show to a Google TV, public Android 2.16 (build 191) with Windows 0.1.178, Dec 21, 2026, 1:45 to 1:50 PM Eastern: the TV moved on from episode 1 to episodes 2 and 3 by itself. After the app was left for 10 seconds and opened again, the phone and the TV showed the same episode with the place still moving. Previous, pressed 3 seconds into an episode, restarted that episode, and Pause paused the TV, 1 of 1. Earlier: Pixel 3 on Android 2.02 (build 175) casting episodes to a TV: Previous pressed 3 seconds in went to the previous episode at 0:00; at about 17 seconds the first Previous restarted the episode and a second Previous about a second later went to the previous episode. Pause after leaving and re-entering the app reached the same TV (earlier run the same day). This replaces the earlier Fail.",
+              "earlierPass": {
+                "build": "2.02/175",
+                "date": "Dec 9, 2026"
+              }
             },
             {
               "id": "321",
@@ -331,10 +348,14 @@
             {
               "id": "322",
               "name": "Same-home handset recovers control of the same receiver after a short phone-only Wi-Fi drop",
-              "result": "Fail",
-              "build": "2.15/190",
-              "date": "Dec 20, 2026",
-              "scope": "Pixel 3 casting to a Google TV, public Android 2.15 (build 190) with Windows 0.1.177, Dec 20, 2026, 2:11 to 2:57 PM Eastern: with the phone’s Wi-Fi off for 20 seconds the TV went on playing, but the phone lost control after about 6 seconds and later said “The TV could not confirm this movie”. Earlier pass: Android 2.06 (build 179), Dec 11, 2026. Galaxy S9+ casting to a Chromecast TV, Android 2.06 (build 179) installed over 2.05, 4:29 AM Eastern, Wi-Fi off about 30 to 40 seconds, three timings (Wi-Fi back before the tap; tap while Wi-Fi still off; wait about 60 seconds after Wi-Fi returns). The paused screen offered one action, Play on this phone; the phone played from the held position each time and the TV stayed playing (the phone never stopped it). The Cast SDK did not reconnect by itself in any timing, so a Reconnect path was not reachable. Earlier result: fail on 2.05 (build 178), Dec 10, 2026, 10:12 PM Eastern. Repeated Dec 11, 2026, 9:11 to 9:13 AM Eastern on a Galaxy S24 (Android 2.06, build 179, Windows 0.1.169 at home) with a Chromecast TV Nick chose: Wi-Fi off about 35 seconds, then on; the paused screen showed only Play on this phone, the phone resumed from its own position (10:39) and the TV kept playing."
+              "result": "Pass",
+              "build": "2.16/191",
+              "date": "Dec 21, 2026",
+              "scope": "Galaxy S24 casting a 53-minute film to a Google TV, public Android 2.16 (build 191) with Windows 0.1.178, Dec 21, 2026, 1:59 to 2:03 PM Eastern: with the phone’s Wi-Fi off for 20 seconds the TV went on playing and the phone had control again afterwards, 3 of 3. This replaces the fail on public Android 2.15 (build 190), Dec 20, 2026, where the phone lost control after about 6 seconds. After a longer drop (Wi-Fi off 2 minutes on mobile data, 2:03 to 2:06 PM) the TV kept playing, and the phone said that the TV could not confirm the movie and that it might still be playing. Earlier: Pixel 3 casting to a Google TV, public Android 2.15 (build 190) with Windows 0.1.177, Dec 20, 2026, 2:11 to 2:57 PM Eastern: with the phone’s Wi-Fi off for 20 seconds the TV went on playing, but the phone lost control after about 6 seconds and later said “The TV could not confirm this movie”. Earlier pass: Android 2.06 (build 179), Dec 11, 2026. Galaxy S9+ casting to a Chromecast TV, Android 2.06 (build 179) installed over 2.05, 4:29 AM Eastern, Wi-Fi off about 30 to 40 seconds, three timings (Wi-Fi back before the tap; tap while Wi-Fi still off; wait about 60 seconds after Wi-Fi returns). The paused screen offered one action, Play on this phone; the phone played from the held position each time and the TV stayed playing (the phone never stopped it). The Cast SDK did not reconnect by itself in any timing, so a Reconnect path was not reachable. Earlier result: fail on 2.05 (build 178), Dec 10, 2026, 10:12 PM Eastern. Repeated Dec 11, 2026, 9:11 to 9:13 AM Eastern on a Galaxy S24 (Android 2.06, build 179, Windows 0.1.169 at home) with a Chromecast TV Nick chose: Wi-Fi off about 35 seconds, then on; the paused screen showed only Play on this phone, the phone resumed from its own position (10:39) and the TV kept playing.",
+              "earlierPass": {
+                "build": "2.06/179",
+                "date": "Dec 11, 2026"
+              }
             },
             {
               "id": "620",
@@ -1223,12 +1244,12 @@
               "id": "68",
               "name": "Subtitles after seek",
               "result": "Pass",
-              "build": "2.07/180",
-              "date": "Dec 12, 2026",
-              "scope": "Galaxy S9+ showed English cues matching the film clock after forward and backward seeks. Earlier record. Pixel 3 on Android 2.02 (build 175): a 6-minute test film with English subtitles (one cue every 5 seconds). After 4 seeks forward and back, the cue shown matched the player clock each time, with no stale line. Each seek re-buffered first; one took about 14 seconds to resume.",
+              "build": "2.16/191",
+              "date": "Dec 21, 2026",
+              "scope": "Pixel 3, public Android 2.16 (build 191) with Windows 0.1.178, Dec 21, 2026, 1:16 to 1:52 PM Eastern: three new films with embedded English subtitles (two MKV, one MP4) showed the right line at 0:30 and again after jumps to 50% and 90%; Off hid the line and On brought it back; the choice was kept after closing and reopening, 3 of 3. A German track passed the same steps, 1 of 1. Earlier: Galaxy S9+ showed English cues matching the film clock after forward and backward seeks. Earlier record. Pixel 3 on Android 2.02 (build 175): a 6-minute test film with English subtitles (one cue every 5 seconds). After 4 seeks forward and back, the cue shown matched the player clock each time, with no stale line. Each seek re-buffered first; one took about 14 seconds to resume.",
               "earlierPass": {
-                "build": "2.02/175",
-                "date": "Dec 9, 2026"
+                "build": "2.07/180",
+                "date": "Dec 12, 2026"
               }
             },
             {
@@ -1272,12 +1293,12 @@
               "id": "523",
               "name": "Phone Home: Continue watching resumes mid-film",
               "result": "Pass",
-              "build": "2.09/182",
-              "date": "Dec 12, 2026",
-              "scope": "Galaxy S24 Ultra on the pre-release build resumed a film at 4:05 of 10:34 from 38% and advanced to 40%. This covers that entry only. Earlier record. Galaxy S24 on Android 2.02 (build 175): the Continue watching card (30%) started at about 0:54, not 0:00; after leaving at 1:32 it showed first at 77%; a later card from 33% resumed at 0:40 within a second, with no Resume box.",
+              "build": "2.16/191",
+              "date": "Dec 21, 2026",
+              "scope": "Pixel 3, public Android 2.16 (build 191) with Windows 0.1.178, Dec 21, 2026, 12:44 PM Eastern: a film saved at 28:31 resumed at 28:31; after the app was closed completely it resumed again at the saved place (26:40), 2 of 2. Earlier: Galaxy S24 Ultra on the pre-release build resumed a film at 4:05 of 10:34 from 38% and advanced to 40%. This covers that entry only. Earlier record. Galaxy S24 on Android 2.02 (build 175): the Continue watching card (30%) started at about 0:54, not 0:00; after leaving at 1:32 it showed first at 77%; a later card from 33% resumed at 0:40 within a second, with no Resume box.",
               "earlierPass": {
-                "build": "2.02/175",
-                "date": "Dec 9, 2026"
+                "build": "2.09/182",
+                "date": "Dec 12, 2026"
               }
             },
             {
@@ -2210,9 +2231,13 @@
               "id": "501",
               "name": "The public Windows download matches the update feed: same size, same checksum, one download link",
               "result": "Pass",
-              "build": "0.1.160",
-              "date": "Dec 9, 2026",
-              "scope": "Windows 0.1.160 feed: the release asset size matched the feed (about 275 MB), the checksum matched, the download page had exactly one installer link, and it was the feed's link. Nothing was downloaded."
+              "build": "0.1.178",
+              "date": "Dec 21, 2026",
+              "scope": "Windows 0.1.178, Dec 21, 2026, 2:12 PM Eastern: the public installer was downloaded again and its size and checksum matched the build that was tested; its signature was valid with a timestamp; both Windows update feeds offered 0.1.178. The number of download links on the page was not counted. Earlier: Windows 0.1.160 feed: the release asset size matched the feed (about 275 MB), the checksum matched, the download page had exactly one installer link, and it was the feed's link. Nothing was downloaded.",
+              "earlierPass": {
+                "build": "0.1.160",
+                "date": "Dec 9, 2026"
+              }
             }
           ]
         },
@@ -4150,8 +4175,10 @@
             {
               "id": "306",
               "name": "Beebo Auto landscape Settings never scrolls under the clock",
-              "result": "Blocked",
-              "date": "Dec 2, 2026"
+              "result": "Fail",
+              "build": "1.22/23",
+              "date": "Dec 21, 2026",
+              "scope": "Galaxy S24, public Beebo Auto 1.22 (build 23) with phone app 2.16, no car, Dec 21, 2026, about 12:48 PM Eastern: the phone’s settings screen stays upright because it is portrait only, but when it is scrolled the text slides under the clock and the status icons and overlaps them (2 of 2). A private test build, Beebo Auto 1.23, kept the text clear of the clock in portrait at two font sizes on the same phone (Dec 21, 2:58 PM); it is not public, and the sideways case could not be tested because the screen cannot turn. This check was blocked on Dec 2, 2026."
             },
             {
               "id": "307",
