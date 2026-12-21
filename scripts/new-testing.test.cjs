@@ -49,7 +49,7 @@ test('Auto retains older limited car evidence without claiming current-build acc
   const auto = row(doc, 'Beebo Auto (Android Auto)').textContent;
   assert.match(auto, /limited car checks on older builds/);
   assert.match(auto, /Oct 6 and Oct 27, 2026/);
-  assert.match(auto, /current build \(1\.22\) has not been tested in a real car/);
+  assert.match(auto, /current build \(1\.23\) has not been tested in a real car/);
   assert.match(auto, /Beebo Auto 1\.20/);
   assert.match(auto, /Bounded observation by the owner, not a whole-feature acceptance/);
   assert.match(auto, /19 PASS \/ 0 FAIL \/ 6 NOT RUN/);

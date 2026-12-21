@@ -70,7 +70,7 @@
   }
 
   function knownLimits(feature) {
-    if (feature.name === 'Beebo Auto (Android Auto)') return '<h4>Known limits and remaining checks</h4><p>Beebo Auto had limited car checks on older builds on Oct 6 and Oct 27, 2026. The current build (1.22) has not been tested in a real car. Car controls, sound, head-unit behavior and driving conditions remain unverified on this build.</p>';
+    if (feature.name === 'Beebo Auto (Android Auto)') return '<h4>Known limits and remaining checks</h4><p>Beebo Auto had limited car checks on older builds on Oct 6 and Oct 27, 2026. The current build (1.23) has not been tested in a real car. Car controls, sound, head-unit behavior and driving conditions remain unverified on this build.</p>';
     const current = detailText((feature.leftToReach100 || '').split(/Earlier(?:\s+dated)?\s+record\s*\(\s*kept\s*\)\s*:/i)[0]);
     const remaining = [...new Set((feature.roadTo100?.remaining || []).map(item => detailText(item.text)).filter(Boolean))];
     return current || remaining.length ? `<h4>Known limits and remaining checks</h4>${current ? `<p>${esc(current)}</p>` : ''}${remaining.length ? `<ul>${remaining.map(text => `<li>${esc(text)}</li>`).join('')}</ul>` : ''}` : '<h4>Known limits and remaining checks</h4><p>No further description is recorded in these fields. This is not evidence that every path works.</p>';
