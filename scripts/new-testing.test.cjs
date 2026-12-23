@@ -50,7 +50,8 @@ test('Auto retains older limited car evidence without claiming current-build acc
   assert.match(auto, /limited car checks on older builds/);
   assert.match(auto, /Oct 6 and Oct 27, 2026/);
   // Dec 23, 2026: the owner reports a real-car use without naming the version; no claim may name one for it.
-  assert.match(auto, /owner reported podcasts and radio playing in a real car; the version was not named/);
+  assert.match(auto, /owner reports that podcasts and radio played in a real car and that the buttons worked, except that the steering wheel’s Next button does nothing/);
+  assert.match(auto, /version not recorded\)\. That report did not cover search in the car, a lost connection, films or passenger screens, or Car Party/);
   assert.match(auto, /Beebo Auto 1\.20/);
   assert.match(auto, /Bounded observation by the owner, not a whole-feature acceptance/);
   // Only the three newest dated records show here. The older 19 PASS record moved out of view but stays on the row.
