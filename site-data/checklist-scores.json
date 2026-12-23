@@ -1,6 +1,6 @@
 {
-  "updatedEastern": "Dec 21, 2026, 6:20 PM Eastern",
-  "countedThroughEastern": "Dec 21, 2026, 6:20 PM Eastern",
+  "updatedEastern": "Dec 23, 2026, 1:40 AM Eastern",
+  "countedThroughEastern": "Dec 23, 2026, 1:40 AM Eastern",
   "platforms": [
     {
       "id": "android-phone",
@@ -72,12 +72,12 @@
               "id": "487",
               "name": "Audiobooks: play, pause and resume, and reopen at the same spot",
               "result": "Pass",
-              "build": "2.16/191",
-              "date": "Dec 21, 2026",
-              "scope": "Galaxy S9+, Android 2.16 (build 191) (the same signed build, public at 3:00 PM Eastern) with Windows 0.1.178 (the same signed build, public at 2:12 PM Eastern), Dec 21, 2026, 1:14 PM Eastern, a 12-minute test book with 3 chapters: play started in about 3 seconds, Pause held, and after the app was closed completely and opened again the book page offered “Resume 9:11” in Chapter 3 and carried on from there. Earlier: Galaxy S9+ on Android 2.11, away from home, 11:21 to 11:24 PM Eastern: a book played, was paused at 0:49, and after Beebo was closed completely it offered “Resume 0:49” and went on from there. Earlier: Pixel 3 on Android 2.02 (build 175), a 3-chapter test book: pause held, resume carried on, and after Back the book page offered “Resume 0:23” and reopened there.",
+              "build": "2.17/193",
+              "date": "Dec 22, 2026",
+              "scope": "Pixel 3, public Android 2.17 (build 193) with Windows 0.1.178, Dec 22, 2026, 10:54 to 11:11 AM Eastern: the place never went back after 10 quick Pause and Play taps, after Beebo was closed from the recent apps list while playing, or after 60 seconds without Wi-Fi. Speed and place were kept after the app was restarted. Earlier: Galaxy S9+, Android 2.16 (build 191) (the same signed build, public at 3:00 PM Eastern) with Windows 0.1.178 (the same signed build, public at 2:12 PM Eastern), Dec 21, 2026, 1:14 PM Eastern, a 12-minute test book with 3 chapters: play started in about 3 seconds, Pause held, and after the app was closed completely and opened again the book page offered “Resume 9:11” in Chapter 3 and carried on from there. Earlier: Galaxy S9+ on Android 2.11, away from home, 11:21 to 11:24 PM Eastern: a book played, was paused at 0:49, and after Beebo was closed completely it offered “Resume 0:49” and went on from there. Earlier: Pixel 3 on Android 2.02 (build 175), a 3-chapter test book: pause held, resume carried on, and after Back the book page offered “Resume 0:23” and reopened there.",
               "earlierPass": {
-                "build": "2.11/184",
-                "date": "Dec 13, 2026"
+                "build": "2.16/191",
+                "date": "Dec 21, 2026"
               }
             },
             {
@@ -104,12 +104,12 @@
               "id": "490",
               "name": "Audiobooks: the end-of-chapter sleep timer pauses at the chapter end",
               "result": "Pass",
-              "build": "2.16/191",
-              "date": "Dec 21, 2026",
-              "scope": "Galaxy S9+, Android 2.16 (build 191) (the same signed build, public at 3:00 PM Eastern) with Windows 0.1.178 (the same signed build, public at 2:12 PM Eastern), Dec 21, 2026, 1:14 PM Eastern: with Sleep set to End of chapter, playback paused at 3:58, the end of chapter 1, and did not run on into chapter 2; the timer cleared. Earlier: Pixel 3: with Sleep set to “End of chapter”, playback paused by itself about 0.9 seconds before the next chapter began, and the button went back to “Sleep”. There is no separate “timer ended” message.",
+              "build": "2.17/193",
+              "date": "Dec 22, 2026",
+              "scope": "Pixel 3, public Android 2.17 (build 193) with Windows 0.1.178, Dec 22, 2026, 10:54 to 11:11 AM Eastern: the end-of-chapter sleep timer and the 5-minute sleep timer each passed once. Earlier: Galaxy S9+, Android 2.16 (build 191) (the same signed build, public at 3:00 PM Eastern) with Windows 0.1.178 (the same signed build, public at 2:12 PM Eastern), Dec 21, 2026, 1:14 PM Eastern: with Sleep set to End of chapter, playback paused at 3:58, the end of chapter 1, and did not run on into chapter 2; the timer cleared. Earlier: Pixel 3: with Sleep set to “End of chapter”, playback paused by itself about 0.9 seconds before the next chapter began, and the button went back to “Sleep”. There is no separate “timer ended” message.",
               "earlierPass": {
-                "build": "2.02/175",
-                "date": "Dec 9, 2026"
+                "build": "2.16/191",
+                "date": "Dec 21, 2026"
               }
             }
           ]
@@ -307,8 +307,13 @@
               "id": "317",
               "name": "Active Music reaches the confirmed selected TV and follows Pause/Resume",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Nov 30, 2026"
+              "build": "2.17/193",
+              "date": "Dec 22, 2026",
+              "scope": "Pixel 3 and a Google TV, public Android 2.17 (build 193) with Windows 0.1.178, Dec 22, 2026, 9:53 to 10:25 AM Eastern: music started on the TV in 7.5 seconds; Pause, Resume and Next passed 3 of 3 each. The TV’s player state was read.",
+              "earlierPass": {
+                "build": "2.01/174",
+                "date": "Nov 30, 2026"
+              }
             },
             {
               "id": "318",
@@ -348,14 +353,10 @@
             {
               "id": "322",
               "name": "Same-home handset recovers control of the same receiver after a short phone-only Wi-Fi drop",
-              "result": "Pass",
-              "build": "2.16/191",
-              "date": "Dec 21, 2026",
-              "scope": "Galaxy S24 casting a 53-minute film to a Google TV, Android 2.16 (build 191) (the same signed build, public at 3:00 PM Eastern) with Windows 0.1.178 (the same signed build, public at 2:12 PM Eastern), Dec 21, 2026, 1:59 to 2:03 PM Eastern: with the phone’s Wi-Fi off for 20 seconds the TV went on playing, 3 of 3, and the phone had control again in the first run (not checked in the other two). This replaces the fail on public Android 2.15 (build 190), Dec 20, 2026, where the phone lost control after about 6 seconds. After a longer drop (Wi-Fi off 2 minutes on mobile data, 2:03 to 2:06 PM) the TV kept playing, and the phone said that the TV could not confirm the movie and that it might still be playing. Earlier: Pixel 3 casting to a Google TV, public Android 2.15 (build 190) with Windows 0.1.177, Dec 20, 2026, 2:11 to 2:57 PM Eastern: with the phone’s Wi-Fi off for 20 seconds the TV went on playing, but the phone lost control after about 6 seconds and later said “The TV could not confirm this movie”. Earlier pass: Android 2.06 (build 179), Dec 11, 2026. Galaxy S9+ casting to a Chromecast TV, Android 2.06 (build 179) installed over 2.05, 4:29 AM Eastern, Wi-Fi off about 30 to 40 seconds, three timings (Wi-Fi back before the tap; tap while Wi-Fi still off; wait about 60 seconds after Wi-Fi returns). The paused screen offered one action, Play on this phone; the phone played from the held position each time and the TV stayed playing (the phone never stopped it). The Cast SDK did not reconnect by itself in any timing, so a Reconnect path was not reachable. Earlier result: fail on 2.05 (build 178), Dec 10, 2026, 10:12 PM Eastern. Repeated Dec 11, 2026, 9:11 to 9:13 AM Eastern on a Galaxy S24 (Android 2.06, build 179, Windows 0.1.169 at home) with a Chromecast TV Nick chose: Wi-Fi off about 35 seconds, then on; the paused screen showed only Play on this phone, the phone resumed from its own position (10:39) and the TV kept playing.",
-              "earlierPass": {
-                "build": "2.06/179",
-                "date": "Dec 11, 2026"
-              }
+              "result": "Fail",
+              "build": "2.17/193",
+              "date": "Dec 22, 2026",
+              "scope": "Pixel 3 and a Google TV, public Android 2.17 (build 193) with Windows 0.1.178, Dec 22, 2026, 10:26 to 10:33 AM Eastern, with music: the phone’s Wi-Fi was off for 10 seconds once and 20 seconds twice. The TV kept playing and went on to the next songs, but the phone did not get control back: it showed the first song paused and offered the TV again, 0 of 3. A film passed this check on Android 2.16 on Dec 21. Earlier: Galaxy S24 casting a 53-minute film to a Google TV, Android 2.16 (build 191) (the same signed build, public at 3:00 PM Eastern) with Windows 0.1.178 (the same signed build, public at 2:12 PM Eastern), Dec 21, 2026, 1:59 to 2:03 PM Eastern: with the phone’s Wi-Fi off for 20 seconds the TV went on playing, 3 of 3, and the phone had control again in the first run (not checked in the other two). This replaces the fail on public Android 2.15 (build 190), Dec 20, 2026, where the phone lost control after about 6 seconds. After a longer drop (Wi-Fi off 2 minutes on mobile data, 2:03 to 2:06 PM) the TV kept playing, and the phone said that the TV could not confirm the movie and that it might still be playing. Earlier: Pixel 3 casting to a Google TV, public Android 2.15 (build 190) with Windows 0.1.177, Dec 20, 2026, 2:11 to 2:57 PM Eastern: with the phone’s Wi-Fi off for 20 seconds the TV went on playing, but the phone lost control after about 6 seconds and later said “The TV could not confirm this movie”. Earlier pass: Android 2.06 (build 179), Dec 11, 2026. Galaxy S9+ casting to a Chromecast TV, Android 2.06 (build 179) installed over 2.05, 4:29 AM Eastern, Wi-Fi off about 30 to 40 seconds, three timings (Wi-Fi back before the tap; tap while Wi-Fi still off; wait about 60 seconds after Wi-Fi returns). The paused screen offered one action, Play on this phone; the phone played from the held position each time and the TV stayed playing (the phone never stopped it). The Cast SDK did not reconnect by itself in any timing, so a Reconnect path was not reachable. Earlier result: fail on 2.05 (build 178), Dec 10, 2026, 10:12 PM Eastern. Repeated Dec 11, 2026, 9:11 to 9:13 AM Eastern on a Galaxy S24 (Android 2.06, build 179, Windows 0.1.169 at home) with a Chromecast TV Nick chose: Wi-Fi off about 35 seconds, then on; the paused screen showed only Play on this phone, the phone resumed from its own position (10:39) and the TV kept playing."
             },
             {
               "id": "620",
@@ -1305,9 +1306,13 @@
               "id": "524",
               "name": "Phone Continue watching: a film with under a minute left restarts or asks",
               "result": "Pass",
-              "build": "2.02/175",
-              "date": "Dec 9, 2026",
-              "scope": "Galaxy S24 on Android 2.02 (build 175), Dec 9, 2026: a 2-minute film at 77% (under a minute left) started near the beginning with no question and Home then showed 12%; from 33% it resumed correctly. Nick decided on Dec 9, 2026, 4:19 PM Eastern (#680 comment 7566158237) that a film with under a minute left starting over is by design, so this check passes on that run."
+              "build": "2.17/193",
+              "date": "Dec 22, 2026",
+              "scope": "Pixel 3, public Android 2.17 (build 193) with Windows 0.1.178, Dec 22, 2026, 10:41 to 10:49 AM Eastern: a film stopped with 39 seconds left (11-minute film) and one with 1 minute left (2 hour 40 minute film) left Continue watching and started from 0:00, 2 of 2. Earlier: Galaxy S24 on Android 2.02 (build 175), Dec 9, 2026: a 2-minute film at 77% (under a minute left) started near the beginning with no question and Home then showed 12%; from 33% it resumed correctly. Nick decided on Dec 9, 2026, 4:19 PM Eastern (#680 comment 7566158237) that a film with under a minute left starting over is by design, so this check passes on that run.",
+              "earlierPass": {
+                "build": "2.02/175",
+                "date": "Dec 9, 2026"
+              }
             },
             {
               "id": "525",
@@ -4092,16 +4097,21 @@
               "id": "47",
               "name": "Android TV Browse Filters Music selection retains D-pad focus",
               "result": "Pass",
-              "build": "2.00/173",
-              "date": "Dec 2, 2026"
+              "build": "2.16/191",
+              "date": "Dec 21, 2026",
+              "scope": "Google TV, public Android 2.16 (build 191), the evening of Dec 21, 2026: the Music filter kept the remote’s focus after it was chosen.",
+              "earlierPass": {
+                "build": "2.00/173",
+                "date": "Dec 2, 2026"
+              }
             },
             {
               "id": "103",
               "name": "TV labels itself TV rather than phone",
-              "result": "Pass",
-              "build": "2.05/178",
-              "date": "Dec 10, 2026",
-              "scope": "Dec 13, 2026, Android 2.09 on an Android TV emulator: the film page still said “Saved on this phone”. This check covers the More menu only. Earlier: Google TV on the public Android 2.05 (build 178), 10:07 PM Eastern: the More menu was read in full; Switch profile says \"on this TV\", Library health says \"low TV storage\", Read It To Me says \"Read text aloud.\"; no phone wording."
+              "result": "Fail",
+              "build": "2.16/191",
+              "date": "Dec 21, 2026",
+              "scope": "Google TV, public Android 2.16 (build 191), the evening of Dec 21, 2026: the TV screen Settings, Photos and backups still said “before freeing phone space”. Earlier: Dec 13, 2026, Android 2.09 on an Android TV emulator: the film page still said “Saved on this phone”. This check covers the More menu only. Earlier: Google TV on the public Android 2.05 (build 178), 10:07 PM Eastern: the More menu was read in full; Switch profile says \"on this TV\", Library health says \"low TV storage\", Read It To Me says \"Read text aloud.\"; no phone wording."
             },
             {
               "id": "104",
@@ -4149,9 +4159,9 @@
               "id": "622",
               "name": "After watching a film on the TV, Beebo appears in the Google TV launcher's Continue watching (Watch Next) row",
               "result": "Fail",
-              "build": "2.05/178",
-              "date": "Dec 10, 2026",
-              "scope": "Dec 14, 2026, Android 2.12 (build 185): on an Android TV emulator, Beebo did appear in the Continue watching row of the start screen. The failure was on a real Google TV, and it was not tried there again, so the failure stands. Earlier: Google TV on the public Android 2.05 (build 178), 10:07 PM Eastern: a film from Continue watching played about 45 seconds (progress 50% to 51%), then Back and Home to the Google TV launcher: no Beebo Continue watching row on the launcher, and the system Watch Next list was still empty 60 seconds later."
+              "build": "2.16/191",
+              "date": "Dec 21, 2026",
+              "scope": "Google TV, public Android 2.16 (build 191), the evening of Dec 21, 2026: after a film played for 69 seconds and was left, the Google TV home screen showed no Beebo row. The offer to continue inside Beebo worked. Earlier: Dec 14, 2026, Android 2.12 (build 185): on an Android TV emulator, Beebo did appear in the Continue watching row of the start screen. The failure was on a real Google TV, and it was not tried there again, so the failure stands. Earlier: Google TV on the public Android 2.05 (build 178), 10:07 PM Eastern: a film from Continue watching played about 45 seconds (progress 50% to 51%), then Back and Home to the Google TV launcher: no Beebo Continue watching row on the launcher, and the system Watch Next list was still empty 60 seconds later."
             },
             {
               "id": "623",
@@ -4183,7 +4193,10 @@
             {
               "id": "307",
               "name": "Beebo Auto test in actual car",
-              "result": "Pending"
+              "result": "Pass",
+              "build": "Build unrecorded",
+              "date": "Dec 23, 2026",
+              "scope": "Reported by the owner, Dec 23, 2026: in a real car, podcasts played and radio stations played, and the owner pressed all the buttons and was happy with it. The version was not named. Not covered: the steering wheel’s Next button with radio and podcasts (it does nothing today), search in the car, and a lost connection."
             }
           ]
         }

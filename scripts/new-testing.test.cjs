@@ -49,10 +49,12 @@ test('Auto retains older limited car evidence without claiming current-build acc
   const auto = row(doc, 'Beebo Auto (Android Auto)').textContent;
   assert.match(auto, /limited car checks on older builds/);
   assert.match(auto, /Oct 6 and Oct 27, 2026/);
-  assert.match(auto, /current build \(1\.23\) has not been tested in a real car/);
+  // Dec 23, 2026: the owner reports a real-car use without naming the version; no claim may name one for it.
+  assert.match(auto, /owner reported podcasts and radio playing in a real car; the version was not named/);
   assert.match(auto, /Beebo Auto 1\.20/);
   assert.match(auto, /Bounded observation by the owner, not a whole-feature acceptance/);
-  assert.match(auto, /19 PASS \/ 0 FAIL \/ 6 NOT RUN/);
+  // Only the three newest dated records show here. The older 19 PASS record moved out of view but stays on the row.
+  assert.match(JSON.stringify(data.features.find(f => f.name === 'Beebo Auto (Android Auto)').deviceTests), /19 PASS \/ 0 FAIL \/ 6 NOT RUN/);
   assert.doesNotMatch(auto, /never (?:been )?tested in a real car/i);
   const text = doc.body.textContent;
   assert.doesNotMatch(text, /\b(?:keep|retain)\s*\d+|add exact bounded evidence|\bPuck\b|kid-safe|100\s*%|\$\s*\d|\b2099\b/i);
