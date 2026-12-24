@@ -353,10 +353,10 @@
             {
               "id": "322",
               "name": "Same-home handset recovers control of the same receiver after a short phone-only Wi-Fi drop",
-              "result": "Fail",
-              "build": "2.17/193",
-              "date": "Dec 22, 2026",
-              "scope": "Pixel 3 and a Google TV, public Android 2.17 (build 193) with Windows 0.1.178, Dec 22, 2026, 10:26 to 10:33 AM Eastern, with music: the phone’s Wi-Fi was off for 10 seconds once and 20 seconds twice. The TV kept playing and went on to the next songs, but the phone did not get control back: it showed the first song paused and offered the TV again, 0 of 3. A film passed this check on Android 2.16 on Dec 21. Earlier: Galaxy S24 casting a 53-minute film to a Google TV, Android 2.16 (build 191) (the same signed build, public at 3:00 PM Eastern) with Windows 0.1.178 (the same signed build, public at 2:12 PM Eastern), Dec 21, 2026, 1:59 to 2:03 PM Eastern: with the phone’s Wi-Fi off for 20 seconds the TV went on playing, 3 of 3, and the phone had control again in the first run (not checked in the other two). This replaces the fail on public Android 2.15 (build 190), Dec 20, 2026, where the phone lost control after about 6 seconds. After a longer drop (Wi-Fi off 2 minutes on mobile data, 2:03 to 2:06 PM) the TV kept playing, and the phone said that the TV could not confirm the movie and that it might still be playing. Earlier: Pixel 3 casting to a Google TV, public Android 2.15 (build 190) with Windows 0.1.177, Dec 20, 2026, 2:11 to 2:57 PM Eastern: with the phone’s Wi-Fi off for 20 seconds the TV went on playing, but the phone lost control after about 6 seconds and later said “The TV could not confirm this movie”. Earlier pass: Android 2.06 (build 179), Dec 11, 2026. Galaxy S9+ casting to a Chromecast TV, Android 2.06 (build 179) installed over 2.05, 4:29 AM Eastern, Wi-Fi off about 30 to 40 seconds, three timings (Wi-Fi back before the tap; tap while Wi-Fi still off; wait about 60 seconds after Wi-Fi returns). The paused screen offered one action, Play on this phone; the phone played from the held position each time and the TV stayed playing (the phone never stopped it). The Cast SDK did not reconnect by itself in any timing, so a Reconnect path was not reachable. Earlier result: fail on 2.05 (build 178), Dec 10, 2026, 10:12 PM Eastern. Repeated Dec 11, 2026, 9:11 to 9:13 AM Eastern on a Galaxy S24 (Android 2.06, build 179, Windows 0.1.169 at home) with a Chromecast TV Nick chose: Wi-Fi off about 35 seconds, then on; the paused screen showed only Play on this phone, the phone resumed from its own position (10:39) and the TV kept playing."
+              "result": "Pass",
+              "build": "2.18/197",
+              "date": "Dec 23, 2026",
+              "scope": "Galaxy S9+ and a Google TV, private test build 197 of Android 2.18 (casting session code as in the released build 199), Dec 23, 2026, 4:42 to 5:19 PM Eastern: after 20 seconds without Wi-Fi with a song, an audiobook and a film, 2 of 2 each, the phone showed casting, offered Stop casting and went on after the TV was picked again. The Dec 22 failure on 2.17 stays in the record."
             },
             {
               "id": "620",
@@ -2196,9 +2196,10 @@
             {
               "id": "242",
               "name": "In-app update from public 0.1.142 to 0.1.143",
-              "result": "Pass",
-              "build": "0.1.143",
-              "date": "Nov 25, 2026"
+              "result": "Fail",
+              "build": "0.1.178",
+              "date": "Dec 23, 2026",
+              "scope": "Newest result of the in-app update: on the owner’s PC, Dec 23, 2026, 8:00 to 8:56 PM Eastern, the update from public Windows 0.1.178 to 0.1.180 did not start the installer, 4 of 4 tries. The earlier pass (0.1.142 to 0.1.143, Nov 25, 2026) stays in the record."
             },
             {
               "id": "243",
