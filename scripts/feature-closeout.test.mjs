@@ -18,17 +18,23 @@ test('ten 90% features have distinct dated closeout plans in the feature table',
     assert.match(plan.textContent, /Important open issues/);
   }
 });
-test('Cast evidence is a scoped result, not an inflated score or counted pass', () => {
+test('Cast exact reopen retest counts once, while remaining failures keep the score at 90%', () => {
   const f = data.features.find(x => x.name === 'Chromecast');
   assert.equal(f.percentComplete, 90);
-  assert.equal(f.listedChecks.filter(x => x.result === 'Pass').length, 17);
-  assert.equal(f.listedChecks.find(x => x.id === '102').result, 'Fail');
+  assert.equal(f.listedChecks.filter(x => x.result === 'Pass').length, 18);
+  assert.equal(f.listedChecks.length, 21);
+  assert.equal(f.listedChecks.find(x => x.id === '102').result, 'Pass');
+  assert.equal(f.openIssues, 27);
+  assert.equal(f.openIssuesMinor, 10);
   const th = [...doc.querySelectorAll('tr.feat th')].find(el => el.textContent.startsWith(f.name));
   const plan = th.closest('tr').nextElementSibling.querySelector('.feature-closeout');
   assert.match(plan.textContent, /five Stop-after-Replay/i);
   assert.match(plan.textContent, /intermittent/i);
   assert.match(plan.textContent, /long film/i);
   assert.match(plan.textContent, /two members/i);
+  assert.match(plan.textContent, /20-second.*2 of 2/i);
+  assert.match(plan.textContent, /0 of 2/i);
+  assert.match(plan.textContent, /7 minutes 38 seconds/i);
 });
 test('incomplete issue inventories do not silently imply every issue is itemized', () => {
   const th = [...doc.querySelectorAll('tr.feat th')].find(el => el.textContent.startsWith('Library sharing with another household'));
