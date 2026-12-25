@@ -26,6 +26,7 @@ import { join, dirname } from 'node:path';
 import { loadAiTested, validateAiTested, aiTestedBlock, needsDeviceSection } from './ai-tested.mjs';
 import { fileURLToPath } from 'node:url';
 import { syncWhatWorksPage } from './what-works.mjs';
+import { closeoutMarkup } from './feature-closeout.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const J = JSON.parse(readFileSync(join(root, 'testing-status.json'), 'utf8'));
@@ -234,7 +235,7 @@ function row(f) {
     `<td class="done-cell">${P.isNotTested(f) ? '<strong>Not tested</strong>' : `<strong>${f.percentComplete}%</strong> <span class="tier-tag tier-${t}">${label}</span>`}${P.isExcluded(f) ? ` <span class="tier-tag not-counted-tag" title="${esc(f.scoreExcluded.note)}">Not counted${P.isNotTested(f) ? '' : `: ${esc(f.scoreExcluded.label)}`}</span>` : ''}${P.nextUpdateTag(f, J.scoring) ? ` <span class="tier-tag next-update-tag" title="${esc(f.nextUpdate.evidence)} (${esc(f.nextUpdate.date)}). This tag does not change the percentage.">${esc(P.nextUpdateTag(f, J.scoring))}</span>` : ''}${delta ? `<br>${delta}` : ''}` +
     (P.isNotTested(f) ? '' : `<span class="bar" aria-hidden="true"><i style="width:${f.percentComplete}%"></i>${prevTick}</span>`) + '</td>' +
     `<td class="chk-cell" aria-label="${aria}">${chips}</td>${lastTestedCell(f)}</tr>` +
-    `<tr class="feature-notes"><td colspan="5" headers="${id}-name"><div class="feature-notes-content"><p class="feature-left-short"><strong>Left to reach 100%:</strong> ${esc(leftLine(f))}</p>${f.plannedLater ? `<p class="planned-later"><strong>Planned for later, not working today:</strong> ${esc(f.plannedLater)}</p>` : ''}${testHistory(f, note)}</div></td></tr>`;
+    `<tr class="feature-notes"><td colspan="5" headers="${id}-name"><div class="feature-notes-content"><p class="feature-left-short"><strong>Left to reach 100%:</strong> ${esc(leftLine(f))}</p>${f.plannedLater ? `<p class="planned-later"><strong>Planned for later, not working today:</strong> ${esc(f.plannedLater)}</p>` : ''}${closeoutMarkup(f, esc)}${testHistory(f, note)}</div></td></tr>`;
 }
 
 const features = J.features || [];

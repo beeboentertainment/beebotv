@@ -593,7 +593,7 @@ test('important open issues cap a score; small ones stay listed and no longer ho
   assert.equal(data.features.filter(f => f.percentComplete === 100).length, 34); // Dec 23, 2026: the failed in-app update takes Update modes to 90%.
   // today's known failures: none of these features may show 100%
   // (Dec 21, 2026: the Chromecast issue "did not find the TV again" is closed by check 322 passing 3 of 3 on Android 2.16; Playing films' slow-jump issue is closed by 11 of 11 fast jumps.)
-  for (const [name, text] of [['Chromecast', /film that had finished on the TV opened again at its end/], ['Audiobooks', /closing the small player puts the old place back/], ['Playing films', /Four listed films could not be played/], ['Library, player and web player', /A tap on Play jumped the film/]]) {
+  for (const [name, text] of [['Chromecast', /A long film lost the TV after 3 to 8 minutes/], ['Audiobooks', /closing the small player puts the old place back/], ['Playing films', /Four listed films could not be played/], ['Library, player and web player', /A tap on Play jumped the film/]]) {
     const f = data.features.find(x => x.name.startsWith(name));
     assert.ok(f.percentComplete <= 90 && f.issueReview.breaking.some(i => text.test(i.issue)), name);
   }
@@ -678,7 +678,11 @@ test('passes on replaced builds count with their own build and date, and open qu
   // Dec 20, 2026 public 2.15 results: 152 failed at 3:01 PM, then passed after a new sign-in; 322 failed on a Google TV.
   for (const [id, result] of [['152', 'Pass'], ['346', 'Pass']]) assert.deepEqual([by(id).result, by(id).build, by(id).date], [result, '2.15/190', 'Dec 20, 2026'], id);
   // Dec 21, 2026 public 2.16 (build 191) results on a Google TV: 322 passes again (3 of 3), a film that ended on the TV opened at its end again (102).
-  for (const [id, result] of [['24', 'Pass'], ['100', 'Pass'], ['102', 'Fail'], ['56', 'Pass'], ['320', 'Pass'], ['523', 'Pass'], ['68', 'Pass'], ['488', 'Pass']]) assert.deepEqual([by(id).result, by(id).build, by(id).date], [result, '2.16/191', 'Dec 21, 2026'], id);
+  for (const [id, result] of [['24', 'Pass'], ['100', 'Pass'], ['56', 'Pass'], ['320', 'Pass'], ['523', 'Pass'], ['68', 'Pass'], ['488', 'Pass']]) assert.deepEqual([by(id).result, by(id).build, by(id).date], [result, '2.16/191', 'Dec 21, 2026'], id);
+  assert.deepEqual([by('102').result, by('102').build, by('102').date], ['Pass', '2.18/199', 'Dec 24, 2026']);
+  assert.match(by('102').scope, /2 of 2/);
+  assert.match(by('102').scope, /0 of 2/);
+  assert.match(by('102').scope, /2\.16.*191/);
   assert.deepEqual([by('306').result, by('306').build, by('306').date], ['Fail', '1.22/23', 'Dec 21, 2026']);
   assert.deepEqual([by('501').result, by('501').build, by('501').date], ['Pass', '0.1.178', 'Dec 21, 2026']);
   // Dec 22, 2026 public 2.17 (build 193): 322 failed with music (3 of 3); 317, 487, 490 and 524 passed. The owner's car report (307) names no version.
@@ -697,7 +701,7 @@ test('modeled sign-out issues are distinct from recorded device checks and earli
   const progress = require('../site-data/progress-score.js');
   const books = data.features.find(f => f.name === 'Audiobooks');
   const cast = data.features.find(f => f.name === 'Chromecast');
-  for (const [f, total, minor, before] of [[books, 5, 3, 90], [cast, 28, 10, 90]]) {
+  for (const [f, total, minor, before] of [[books, 5, 3, 90], [cast, 27, 10, 90]]) {
     assert.deepEqual([f.openIssues, f.openIssuesMinor || 0, f.previousPercent, f.percentComplete], [total, minor, before, 90]);
     assert.equal(progress.breakingIssues(f), total - minor);
     assert.equal(progress.percentFor(f, data.scoring), 90);
