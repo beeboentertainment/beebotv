@@ -1,6 +1,6 @@
 {
   "note": "The open items of each feature, for what-works.html. Written by a script from our own work list; do not edit by hand. The verified checks are not here: tools/open-items.mjs counts them from checklist-scores.json.",
-  "updatedEastern": "Dec 28, 2026, 5:33 PM Eastern",
+  "updatedEastern": "Dec 28, 2026, 5:52 PM Eastern",
   "publicVersions": {
     "windows": "0.1.181",
     "android": "2.18",
@@ -24,15 +24,7 @@
     {
       "name": "Audiobooks",
       "sorted": true,
-      "needsCoding": [
-        {
-          "check": "When the TV is switched off for good while the phone sleeps, the audiobook goes back to the last place that was heard (must pass 3 of 3).",
-          "on": [
-            "Phone",
-            "TV"
-          ]
-        }
-      ],
+      "needsCoding": [],
       "readyToTest": [],
       "waitingForBuild": [
         {
@@ -66,6 +58,14 @@
             "TV"
           ],
           "needs": "Android 2.19"
+        },
+        {
+          "check": "When the TV is switched off for good while the phone sleeps, the audiobook goes back to the last place that was heard (must pass 3 of 3).",
+          "on": [
+            "Phone",
+            "TV"
+          ],
+          "needs": "a later Android version"
         }
       ]
     },
@@ -73,13 +73,6 @@
       "name": "Playing films, seeking, picture-in-picture",
       "sorted": true,
       "needsCoding": [
-        {
-          "check": "A film without a credits marker plays to its last second before Up next takes over (must pass 3 of 3).",
-          "on": [
-            "Phone",
-            "Browser"
-          ]
-        },
         {
           "check": "A converted old AVI film without sound goes on exactly where it was when the conversion starts again (must pass 3 of 3).",
           "on": [
@@ -158,6 +151,14 @@
             "Windows PC"
           ],
           "needs": "a later Windows version"
+        },
+        {
+          "check": "A film without a credits marker plays to its last second before Up next takes over (must pass 3 of 3).",
+          "on": [
+            "Phone",
+            "Browser"
+          ],
+          "needs": "a later Windows version and Android 2.19"
         },
         {
           "check": "A film finished offline earlier does not replace a newer place from another device (must pass 3 of 3).",
@@ -447,17 +448,18 @@
           ]
         },
         {
-          "check": "When a film cast from the browser has ended, the page says so and the TV leaves the Cast screen (must pass 3 of 3). It is being repaired.",
+          "check": "A film that the computer converts starts on the TV at its own beginning, not at the place of the film before it (must pass 3 of 3).",
           "on": [
             "TV",
-            "Browser"
+            "Phone"
           ]
         },
         {
-          "check": "Reloading the browser page keeps the film on the TV, and the page offers its controls again (must pass 5 of 5). It is being repaired.",
+          "check": "A long converted film cast from the browser stays at normal speed on the TV for 95 minutes (must pass once on each TV). It was seen once, on a private test version; the cause is not known.",
           "on": [
             "TV",
-            "Browser"
+            "Browser",
+            "Windows PC"
           ]
         }
       ],
@@ -558,14 +560,6 @@
           "needs": "a later Windows version"
         },
         {
-          "check": "A film that was never opened starts on the TV at its beginning, not at the place of the film before it (must pass 3 of 3).",
-          "on": [
-            "TV",
-            "Phone"
-          ],
-          "needs": "Android 2.19"
-        },
-        {
           "check": "Your own music and photos stay on the TV when the film player from before is closed (must pass 3 of 3).",
           "on": [
             "TV",
@@ -580,6 +574,22 @@
             "Phone"
           ],
           "needs": "a later Android version"
+        },
+        {
+          "check": "When a film cast from the browser has ended, the page says so and the TV leaves the Cast screen (must pass 3 of 3).",
+          "on": [
+            "TV",
+            "Browser"
+          ],
+          "needs": "a later Windows version"
+        },
+        {
+          "check": "Reloading the browser page keeps the film on the TV, and the page offers its controls again (must pass 5 of 5).",
+          "on": [
+            "TV",
+            "Browser"
+          ],
+          "needs": "a later Windows version"
         }
       ]
     },
@@ -802,7 +812,15 @@
           ]
         }
       ],
-      "readyToTest": [],
+      "readyToTest": [
+        {
+          "check": "In the browser of a phone away from home, a film goes on by itself at its place when Wi-Fi changes to mobile data and back (must pass 6 of 6: 3 slow and 3 quick changes).",
+          "on": [
+            "Phone",
+            "Browser"
+          ]
+        }
+      ],
       "waitingForBuild": [
         {
           "check": "In the browser, buttons are easy to read in every theme, and a music search without a hit says so (must pass once in each theme).",

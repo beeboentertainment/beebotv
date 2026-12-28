@@ -26,15 +26,15 @@ test('Cast exact reopen retest counts once, while remaining failures keep the sc
   assert.equal(f.listedChecks.find(x => x.id === '102').result, 'Pass');
   // Dec 28, 2026: three small problems added (black Cast screen after a film, wrong notice, no choices in Chrome while casting).
   // Later the same day: the picture freeze in a converted film, and a Cast button that does nothing right after Stop.
-  // Afternoon of Dec 28, 2026: four important problems and a small one closed on public versions, three of each newly listed.
+  // Afternoon of Dec 28, 2026: four important problems and a small one closed on public versions, four important and two small ones newly listed.
   assert.equal(f.openIssues, 33);
-  assert.equal(f.openIssuesMinor, 16);
+  assert.equal(f.openIssuesMinor, 15);
   const has = (kind, re) => f.issueReview[kind].some(i => re.test(i.issue));
   for (const re of [/With the film paused on the TV, a jump back/, /When the TV gave up on a film/, /A jump made 5 seconds before Stop/, /Choosing the same TV again 9 to 17 seconds/]) {
     assert.ok(has('closed', re) && !has('breaking', re), String(re));
   }
   // what that round did not cover stays open: no Wi-Fi drop, no video from Photos, no lock screen; one long film is one pass
-  for (const re of [/does not get control of the TV back/, /Play on this phone did not stop the TV, 2 of 2/, /A video from Photos never played on the TV/, /The lock screen still needs one look/, /for 90 minutes to its end, 1 of 1\. It passed once/, /seen three times on one afternoon, not brought back in 17 tries/]) {
+  for (const re of [/does not get control of the TV back/, /Play on this phone did not stop the TV, 2 of 2/, /A video from Photos never played on the TV/, /The lock screen still needs one look/, /for 90 minutes to its end, 1 of 1\. It passed once/, /seen three times on one afternoon, not brought back in 17 tries/, /at the place where the film before it had been.*Seen twice/]) {
     assert.ok(has('breaking', re), String(re));
   }
   const th = [...doc.querySelectorAll('tr.feat th')].find(el => el.textContent.startsWith(f.name));

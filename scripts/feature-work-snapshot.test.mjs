@@ -714,7 +714,7 @@ test('modeled sign-out issues are distinct from recorded device checks and earli
   const progress = require('../site-data/progress-score.js');
   const books = data.features.find(f => f.name === 'Audiobooks');
   const cast = data.features.find(f => f.name === 'Chromecast');
-  for (const [f, total, minor, before, score] of [[books, 11, 6, 95, 93], [cast, 33, 16, 90, 90]]) {
+  for (const [f, total, minor, before, score] of [[books, 11, 6, 95, 93], [cast, 33, 15, 90, 90]]) {
     assert.deepEqual([f.openIssues, f.openIssuesMinor || 0, f.previousPercent, f.percentComplete], [total, minor, before, score]);
     assert.equal(progress.breakingIssues(f), total - minor);
     assert.equal(progress.percentFor(f, data.scoring), score);
