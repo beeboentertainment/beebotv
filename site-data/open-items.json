@@ -1,6 +1,6 @@
 {
   "note": "The open items of each feature, for what-works.html. Written by a script from our own work list; do not edit by hand. The verified checks are not here: tools/open-items.mjs counts them from checklist-scores.json.",
-  "updatedEastern": "Dec 28, 2026, 11:56 AM Eastern",
+  "updatedEastern": "Dec 28, 2026, 12:19 PM Eastern",
   "publicVersions": {
     "windows": "0.1.181",
     "android": "2.18",
@@ -291,13 +291,6 @@
           ]
         },
         {
-          "check": "A film goes on and keeps its place when Wi-Fi is switched off (must pass 3 of 3).",
-          "on": [
-            "Phone",
-            "Browser"
-          ]
-        },
-        {
           "check": "After watching away from home, the network connections Beebo opened are closed again (must pass once).",
           "on": [
             "Windows PC",
@@ -351,14 +344,14 @@
           ]
         },
         {
-          "check": "The TV goes back to its own start screen within 10 seconds of signing out (must pass once).",
+          "check": "The Cast button works again right after Stop (it did nothing in 4 of 4 tries), and the controls of a paused film stay in the notification.",
           "on": [
             "TV",
             "Phone"
           ]
         },
         {
-          "check": "The Cast button works again right after Stop (it did nothing in 4 of 4 tries), and the controls of a paused film stay in the notification.",
+          "check": "After a Wi-Fi drop, “Play on this phone” stops the TV within a few seconds or says that the TV cannot be reached (must pass 3 of 3). It failed 2 of 2 when the film runs through the phone; the cause is known.",
           "on": [
             "TV",
             "Phone"
@@ -367,22 +360,7 @@
       ],
       "readyToTest": [
         {
-          "check": "The 18 older important points in the record are compared with their newest results; several were repaired or passed since. They count as one item here.",
-          "on": [
-            "TV",
-            "Phone",
-            "Browser"
-          ]
-        },
-        {
           "check": "A 90-minute film cast in Original and left alone stays on the TV to its end (must pass once).",
-          "on": [
-            "TV",
-            "Phone"
-          ]
-        },
-        {
-          "check": "After a Wi-Fi drop, “Play on this phone” stops the TV within a few seconds or says that the TV cannot be reached (must pass 3 of 3). It failed once and is being tested again.",
           "on": [
             "TV",
             "Phone"
@@ -392,6 +370,14 @@
       "waitingForBuild": [
         {
           "check": "No false “another device is using this TV” message, and a stopped TV is noticed (must pass 3 of 3).",
+          "on": [
+            "TV",
+            "Phone"
+          ],
+          "needs": "a later Android version"
+        },
+        {
+          "check": "The TV goes back to its own start screen within 10 seconds of signing out (must pass once).",
           "on": [
             "TV",
             "Phone"
@@ -431,7 +417,7 @@
       ],
       "waitingForBuild": [
         {
-          "check": "The 14 older points in the record each get their own entry or are closed with proof. A safety repair among them is waiting for its version. They count as one item here.",
+          "check": "A safety repair is waiting for its version.",
           "on": [
             "Phone",
             "Windows PC"
@@ -443,21 +429,8 @@
     {
       "name": "Online games (play with others)",
       "sorted": true,
-      "needsCoding": [
-        {
-          "check": "Road Trip Bingo keeps the claimed squares when you leave the game and come back (must pass 3 of 3).",
-          "on": [
-            "Phone"
-          ]
-        }
-      ],
+      "needsCoding": [],
       "readyToTest": [
-        {
-          "check": "Car Bingo claims show on both phones. Passed on Android 2.18 on Dec 28, 2026; the result still has to be added to the record.",
-          "on": [
-            "Two phones"
-          ]
-        },
         {
           "check": "A list of checks for online games still has to be written. Until then the score cannot rise.",
           "on": [
@@ -474,6 +447,13 @@
           ],
           "needs": "Android 2.19",
           "privatePass": "3 of 3"
+        },
+        {
+          "check": "Road Trip Bingo keeps the claimed squares when you leave the game and come back (must pass 3 of 3).",
+          "on": [
+            "Phone"
+          ],
+          "needs": "a later Android version"
         }
       ]
     },
@@ -489,6 +469,13 @@
         },
         {
           "check": "A podcast on the TV keeps the right episode and place after a quick Next and Previous (must pass 3 of 3).",
+          "on": [
+            "Phone",
+            "TV"
+          ]
+        },
+        {
+          "check": "On the TV, a skip from a phone that was asleep counts from the place on the TV (must pass 3 of 3).",
           "on": [
             "Phone",
             "TV"
@@ -512,20 +499,6 @@
       "readyToTest": [
         {
           "check": "Photos open, swipe, turn and show in their albums (must pass once).",
-          "on": [
-            "Phone"
-          ]
-        }
-      ],
-      "waitingForBuild": []
-    },
-    {
-      "name": "Music on the phone (albums, songs, player, sleep timer)",
-      "sorted": false,
-      "needsCoding": [],
-      "readyToTest": [
-        {
-          "check": "Music: queue, repeat, shuffle and 20 minutes in the background (must pass once).",
           "on": [
             "Phone"
           ]
@@ -577,6 +550,46 @@
           "on": [
             "Windows PC",
             "Browser"
+          ]
+        }
+      ],
+      "readyToTest": [],
+      "waitingForBuild": []
+    },
+    {
+      "name": "Music on the phone (albums, songs, player, sleep timer)",
+      "sorted": false,
+      "needsCoding": [
+        {
+          "check": "Repeat all stays switched on after the app was closed (must pass 3 of 3).",
+          "on": [
+            "Phone"
+          ]
+        }
+      ],
+      "readyToTest": [],
+      "waitingForBuild": []
+    },
+    {
+      "name": "Library, player and web player",
+      "sorted": false,
+      "needsCoding": [
+        {
+          "check": "In the browser, buttons are easy to read in every theme, and a music search without a hit says so (must pass once in each theme).",
+          "on": [
+            "Browser"
+          ]
+        },
+        {
+          "check": "In the browser, music goes on after another page is opened (must pass 3 of 3).",
+          "on": [
+            "Browser"
+          ]
+        },
+        {
+          "check": "The Dashboard shows the stream and its speed while a film plays on a TV (must pass 2 of 2).",
+          "on": [
+            "Windows PC"
           ]
         }
       ],

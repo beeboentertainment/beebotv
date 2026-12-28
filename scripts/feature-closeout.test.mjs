@@ -4,9 +4,9 @@ import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 const data = JSON.parse(readFileSync(new URL('../testing-status.json', import.meta.url), 'utf8'));
 const doc = new JSDOM(readFileSync(new URL('../release-evidence.html', import.meta.url), 'utf8')).window.document;
-test('the ten features from 90% to 99% have distinct dated closeout plans in the feature table', () => {
+test('the features from 90% to 99% have distinct dated closeout plans in the feature table', () => {
   const priority = data.features.filter(f => f.percentComplete >= 90 && f.percentComplete < 100);
-  assert.equal(priority.length, 10);
+  assert.equal(priority.length, 13); // Dec 28, 2026: Podcasts, Campsite games and Beebo Relay left 100%
   for (const f of priority) {
     assert.ok(f.closeoutPlan?.estimate && f.closeoutPlan?.remaining?.length, f.name);
     const th = [...doc.querySelectorAll('tr.feat th')].find(el => el.textContent.startsWith(f.name));
@@ -21,12 +21,13 @@ test('the ten features from 90% to 99% have distinct dated closeout plans in the
 test('Cast exact reopen retest counts once, while remaining failures keep the score at 90%', () => {
   const f = data.features.find(x => x.name === 'Chromecast');
   assert.equal(f.percentComplete, 90);
-  assert.equal(f.listedChecks.filter(x => x.result === 'Pass').length, 18);
+  assert.equal(f.listedChecks.filter(x => x.result === 'Pass').length, 16); // checks 24 and 322 failed on Android 2.18 (Dec 28, 2026)
   assert.equal(f.listedChecks.length, 21);
   assert.equal(f.listedChecks.find(x => x.id === '102').result, 'Pass');
   // Dec 28, 2026: three small problems added (black Cast screen after a film, wrong notice, no choices in Chrome while casting).
-  assert.equal(f.openIssues, 31); // and a picture freeze in a converted film
-  assert.equal(f.openIssuesMinor, 13);
+  // Later the same day: the picture freeze in a converted film, and a Cast button that does nothing right after Stop.
+  assert.equal(f.openIssues, 32);
+  assert.equal(f.openIssuesMinor, 14);
   const th = [...doc.querySelectorAll('tr.feat th')].find(el => el.textContent.startsWith(f.name));
   const plan = th.closest('tr').nextElementSibling.querySelector('.feature-closeout');
   assert.match(plan.textContent, /five Stop-after-Replay/i);
@@ -39,9 +40,13 @@ test('Cast exact reopen retest counts once, while remaining failures keep the sc
   // the later pass on another Chromecast does not close the long-film problem
   assert.match(plan.textContent, /ended after 3 minutes 32 seconds/i);
   assert.match(plan.textContent, /played to its end on another Chromecast \(1 of 1\)\. Status Dec 28: still open/i);
+  // Dec 28, 2026, Android 2.18: the failed repair is said in plain words, and what is repaired costs one point, not two
+  assert.match(plan.textContent, /did not stop the TV, 2 of 2/i);
+  assert.match(plan.textContent, /does not get control of the TV back/i);
+  assert.match(th.closest('tr').nextElementSibling.querySelector('.score-points').textContent, /repaired in the public version; one check is still owed/i);
 });
 test('each score from 90% to 99% shows its open items and their points on the feature page and in the table', () => {
-  const want = { 'Playing films, seeking, picture-in-picture': 90, 'Away from home (direct, then relay)': 90, Audiobooks: 95, Chromecast: 90, 'Beebo Auto (Android Auto)': 93, 'Packing List (shared between phones)': 98, 'Installer and self-update': 93, 'Update modes and start with Windows': 95, 'Library sharing with another household': 90, 'Online games (play with others)': 90 };
+  const want = { 'Playing films, seeking, picture-in-picture': 90, 'Away from home (direct, then relay)': 90, Audiobooks: 95, Chromecast: 90, 'Beebo Auto (Android Auto)': 93, 'Packing List (shared between phones)': 98, 'Installer and self-update': 93, 'Update modes and start with Windows': 95, 'Library sharing with another household': 90, 'Online games (play with others)': 90, 'Podcasts and radio': 95, 'Campsite games': 97, 'Beebo Relay (fallback connection)': 98 };
   const directory = JSON.parse(readFileSync(new URL('../site-data/feature-directory.json', import.meta.url), 'utf8')).features;
   for (const [name, score] of Object.entries(want)) {
     const f = data.features.find(x => x.name === name), id = directory.find(x => x.name === name).id;
@@ -56,10 +61,18 @@ test('each score from 90% to 99% shows its open items and their points on the fe
       for (const t of lines) assert.match(t, /^−\d+ .+: .+\.$/, name);
     }
   }
-  assert.equal(doc.querySelectorAll('.score-points').length, 10);
+  assert.equal(doc.querySelectorAll('.score-points').length, 13);
 });
-test('incomplete issue inventories do not silently imply every issue is itemized', () => {
+test('the 14 older sharing problems each have their own entry, and unlisted ones are still said elsewhere', () => {
   const th = [...doc.querySelectorAll('tr.feat th')].find(el => el.textContent.startsWith('Library sharing with another household'));
   const plan = th.closest('tr').nextElementSibling.querySelector('.feature-closeout');
-  assert.match(plan.textContent, /14 more recorded important issues are not itemized/i);
+  assert.doesNotMatch(plan.textContent, /not itemized/i);
+  const f = data.features.find(x => x.name === 'Library sharing with another household'), r = f.issueReview;
+  const older = l => l.filter(i => /one of 14 older problems/.test(i.issue)).length;
+  assert.deepEqual([older(r.breaking), older(r.minor), older(r.closed)], [6, 1, 7]);
+  assert.equal(f.openIssues, r.breaking.length + r.minor.length);
+  // other rows with problems that are only counted still say so
+  const gap = data.features.find(x => (x.openIssues || 0) - (x.openIssuesMinor || 0) > (x.issueReview?.breaking || []).length);
+  const own = readFileSync(new URL('../features/' + JSON.parse(readFileSync(new URL('../site-data/feature-directory.json', import.meta.url), 'utf8')).features.find(x => x.name === gap.name).id + '.html', import.meta.url), 'utf8');
+  assert.match(own, /not itemized/i, gap.name);
 });
