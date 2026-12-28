@@ -175,8 +175,8 @@ test('new evidence preserves availability and final acceptance while requiring r
   const current=data.features.find(f=>f.name===old.name);
   assert.equal(current.status,old.status,old.name+': no release inferred');
   assert.ok(!(current.checks['Ready to call Available']&&!old.checks['Ready to call Available']),old.name+': no new owner acceptance');
-  // A breaking open issue caps the row at 90; minor issues (openIssuesMinor, Nick Dec 8, 2026) do not.
-  if((current.openIssues||0)-(current.openIssuesMinor||0)>0)assert.ok(current.percentComplete<=90,old.name+': unresolved failure cap');
+  // A breaking open issue costs at least 1 of the 99 points (Dec 28, 2026); minor issues (openIssuesMinor, Nick Dec 8, 2026) cost nothing.
+  if((current.openIssues||0)-(current.openIssuesMinor||0)>0)assert.ok(current.percentComplete<=98,old.name+': unresolved failure costs points');
   for(const check of ['Real device','Real-world check','Emulator']){
    if(current.checks[check]&&!old.checks[check]){
     assert.ok(current.deviceTests.some(r=>r.result==='PASS'&&r.ticks?.includes(check)&&r.sourceCommentIds?.length&&/PUBLIC/.test(r.build)),old.name+': new '+check+' needs a dated public-build report');
@@ -559,12 +559,12 @@ test('listed pass provenance distinguishes recorded builds from dated website ch
   assert.equal(card.match(/Passed on website commit f2370886, Dec 13, 2026/g)?.length, 2);
 });
 
-test('important open issues cap a score; small ones stay listed and no longer hold it (Nick, Dec 13, 2026)', () => {
+test('important open issues cost points; small ones stay listed and no longer hold it (Nick, Dec 13, 2026)', () => {
   const P = require('../site-data/progress-score.js');
   const rows = [
-    ['Playing films, seeking, picture-in-picture', 2, 90, 3], ['Podcasts and radio', 2, 100],
-    ['Audiobooks', 3, 90, 5], ['Campsite games', 4, 100],
-    ['Keyboard and screen-reader support', 1, 100], ['Beebo Relay (fallback connection)', 3, 100],
+    ['Playing films, seeking, picture-in-picture', 7, 90, 13], ['Podcasts and radio', 2, 100],
+    ['Audiobooks', 7, 95, 10], ['Campsite games', 4, 100],
+    ['Keyboard and screen-reader support', 2, 100], ['Beebo Relay (fallback connection)', 3, 100],
     ['Campsite host start and stop', 8, 100], ['Music on the PC (library, mixes, desktop player)', 1, 100],
     ['Our own servers and DNS', 1, 100], ['Website and browser games', 1, 100],
   ];
@@ -575,7 +575,7 @@ test('important open issues cap a score; small ones stay listed and no longer ho
     assert.ok(P.allListedPass(f), name);
     assert.equal(P.percentFor(f, data.scoring), score);
     assert.equal(banner.includes(featureId(f)), score === 100, name);
-    assert.ok(P.percentFor({...f, openIssuesMinor: 0}, data.scoring) <= Math.min(90, score), name);
+    assert.ok(P.percentFor({...f, openIssuesMinor: 0}, data.scoring) <= Math.min(97, score), name);
   }
   // every small issue is on the feature's row, card and own page, with the plain count line and its text
   for (const f of data.features.filter(x => x.openIssuesMinor > 0)) {
@@ -595,7 +595,7 @@ test('important open issues cap a score; small ones stay listed and no longer ho
   // (Dec 21, 2026: the Chromecast issue "did not find the TV again" is closed by check 322 passing 3 of 3 on Android 2.16; Playing films' slow-jump issue is closed by 11 of 11 fast jumps.)
   for (const [name, text] of [['Chromecast', /A long film lost the TV after 3 to 8 minutes/], ['Audiobooks', /closing the small player puts the old place back/], ['Playing films', /Four listed films could not be played/], ['Library, player and web player', /A tap on Play jumped the film/]]) {
     const f = data.features.find(x => x.name.startsWith(name));
-    assert.ok(f.percentComplete <= 90 && f.issueReview.breaking.some(i => text.test(i.issue)), name);
+    assert.ok(f.percentComplete <= 98 && f.issueReview.breaking.some(i => text.test(i.issue)), name);
   }
   // Dec 13, 2026: a newer failure on a listed check, or a new breaking issue, takes a row down to the cap.
   const opening = data.features.find(f => f.name === 'Opening the app and the five tabs');
@@ -631,37 +631,37 @@ test('important open issues cap a score; small ones stay listed and no longer ho
   assert.equal(P.percentFor({...clear, listedChecks: clear.listedChecks.map(c => c.id === '511' ? {...c, build: 'Website build unknown'} : c)}, data.scoring), 99, 'an unknown website build still keeps a row below 100');
   const dated = {...clear, listedChecks: [{id:'1', name:'Example', result:'Pass', build:'2.09/182', date:'Dec 12, 2026'}]};
   assert.equal(P.percentFor(dated, data.scoring), 100);
-  assert.equal(P.percentFor({...dated, listedChecks: []}, data.scoring), 99);
+  assert.equal(P.percentFor({...dated, listedChecks: []}, data.scoring), 90); // no listed check: stays at 90 (Dec 28, 2026)
   assert.equal(P.percentFor({...dated, percentCap: 98}, data.scoring), 98);
   const small = {issueReview: {minor: [{issue: 'A label is cut off.', evidence: 'Looks only.'}]}};
   assert.equal(P.percentFor({...dated, openIssues: 1, openIssuesMinor: 1, ...small}, data.scoring), 100);
   // counted as small but not written out, or with no reason: important
-  assert.equal(P.percentFor({...dated, openIssues: 1, openIssuesMinor: 1, issueReview: {}}, data.scoring), 90);
-  assert.equal(P.percentFor({...dated, openIssues: 1, openIssuesMinor: 1, issueReview: {minor: [{issue: 'A label is cut off.', evidence: ''}]}}, data.scoring), 90);
-  assert.equal(P.percentFor({...dated, openIssues: 2, openIssuesMinor: 1, ...small}, data.scoring), 90);
+  assert.equal(P.percentFor({...dated, openIssues: 1, openIssuesMinor: 1, issueReview: {}}, data.scoring), 97);
+  assert.equal(P.percentFor({...dated, openIssues: 1, openIssuesMinor: 1, issueReview: {minor: [{issue: 'A label is cut off.', evidence: ''}]}}, data.scoring), 97);
+  assert.equal(P.percentFor({...dated, openIssues: 2, openIssuesMinor: 1, ...small}, data.scoring), 97);
   for (const [build, ok] of [['Website commit f2370886', true], ['Website build unknown', false], ['Build unrecorded', false], ['Website commit', false], ['commit f2370886', false]]) assert.equal(P.percentFor({...dated, listedChecks: [{...dated.listedChecks[0], build}]}, data.scoring), ok ? 100 : 99, build);
-  assert.equal(P.percentFor({...dated, openIssues: 1}, data.scoring), 90);
+  assert.equal(P.percentFor({...dated, openIssues: 1}, data.scoring), 97);
 });
 
 test('the resize problem is closed by a pass in the installed app and stays on record', () => {
   const P = require('../site-data/progress-score.js');
   const f = data.features.find(row => row.name === 'Keyboard and screen-reader support');
-  assert.deepEqual([f.previousPercent, f.percentComplete, f.openIssues, f.openIssuesMinor], [74, 100, 1, 1]);
+  assert.deepEqual([f.previousPercent, f.percentComplete, f.openIssues, f.openIssuesMinor], [100, 100, 2, 2]);
   assert.deepEqual(f.issueReview.breaking, []);
-  assert.equal(f.issueReview.minor.length, 1);
+  assert.equal(f.issueReview.minor.length, 2); // Dec 28, 2026: the Cast button's double Tab stop
   assert.equal(P.percentFor(f, data.scoring), 100);
-  assert.equal(P.percentFor({...f, openIssues: 2}, data.scoring), 74);
+  assert.equal(P.percentFor({...f, openIssues: 3}, data.scoring), 74);
   assert.ok(P.allListedPass(f));
   assert.equal(f.listedChecks.length, 8);
   assert.match(f.issueReview.closed[0].issue, /Dec 12, 2026.*Edge 159.*real Movies component.*synthetic films/);
   assert.match(f.issueReview.closed[0].evidence, /installed public Windows 0\.1\.173.*Dec 13, 2026.*180 test films/);
   assert.match(f.deviceTests[0].build, /^PUBLIC Windows 0\.1\.173$/);
-  assert.match(f.changeNote, /74% to 100%/);
-  assert.match(f.changeHistory[0].changeNote, /98% to 74%/);
+  assert.match(f.changeHistory[0].changeNote, /74% to 100%/);
+  assert.match(f.changeHistory[1].changeNote, /98% to 74%/);
   const id = featureId(f);
   const works = readFileSync(new URL('../what-works.html', import.meta.url), 'utf8');
   const card = works.split('id="works-' + id + '"')[1].split('</article>')[0];
-  assert.ok(!card.includes('Important issue.') && card.includes('Small things still open: 1.'));
+  assert.ok(!card.includes('Important issue.') && card.includes('Small things still open: 2.'));
 });
 
 test('passes on replaced builds count with their own build and date, and open questions stay open', () => {
@@ -683,7 +683,9 @@ test('passes on replaced builds count with their own build and date, and open qu
   assert.match(by('102').scope, /2 of 2/);
   assert.match(by('102').scope, /0 of 2/);
   assert.match(by('102').scope, /2\.16.*191/);
-  assert.deepEqual([by('306').result, by('306').build, by('306').date], ['Fail', '1.22/23', 'Dec 21, 2026']);
+  assert.deepEqual([by('306').result, by('306').build, by('306').date], ['Pass', '1.24/25', 'Dec 28, 2026']);
+  assert.match(by('306').scope, /no car.*6 of 6 rounds/);
+  assert.match(by('306').scope, /had failed on Beebo Auto 1\.22 \(build 23\) on Dec 21, 2026/);
   assert.deepEqual([by('501').result, by('501').build, by('501').date], ['Pass', '0.1.178', 'Dec 21, 2026']);
   // Dec 22, 2026 public 2.17 (build 193): 322 failed with music (3 of 3); 317, 487, 490 and 524 passed. The owner's car report (307) names no version.
   // Dec 23, 2026: 322 passed on private build 197 of 2.18 (casting session code as released).
@@ -701,10 +703,10 @@ test('modeled sign-out issues are distinct from recorded device checks and earli
   const progress = require('../site-data/progress-score.js');
   const books = data.features.find(f => f.name === 'Audiobooks');
   const cast = data.features.find(f => f.name === 'Chromecast');
-  for (const [f, total, minor, before] of [[books, 5, 3, 90], [cast, 27, 10, 90]]) {
-    assert.deepEqual([f.openIssues, f.openIssuesMinor || 0, f.previousPercent, f.percentComplete], [total, minor, before, 90]);
+  for (const [f, total, minor, before, score] of [[books, 10, 7, 90, 95], [cast, 31, 13, 90, 90]]) {
+    assert.deepEqual([f.openIssues, f.openIssuesMinor || 0, f.previousPercent, f.percentComplete], [total, minor, before, score]);
     assert.equal(progress.breakingIssues(f), total - minor);
-    assert.equal(progress.percentFor(f, data.scoring), 90);
+    assert.equal(progress.percentFor(f, data.scoring), score);
     const finding = f.issueReview.breaking.at(-1);
     assert.equal(finding.checkId, undefined);
     assert.match(finding.issue, /Dec 12, 2026.*Android Web 2\.09 \(build 182\)/);
@@ -716,7 +718,7 @@ test('modeled sign-out issues are distinct from recorded device checks and earli
     for (const html of [row, detail]) {
       assert.ok(html.includes(escape(finding.issue)), id);
       assert.ok(html.includes(total + ' open known issues' + (minor ? ', ' + minor + ' of them small' : '')), id);
-      assert.ok(html.includes('Feature score <strong>90%</strong>. A known problem caps the score at 90%.'), id);
+      assert.ok(html.includes(`Feature score <strong>${score}%</strong>. “How this score is worked out” names each open item and its points.`), id);
     }
   }
   assert.equal(books.listedChecks.length, 6);
@@ -725,7 +727,27 @@ test('modeled sign-out issues are distinct from recorded device checks and earli
   assert.deepEqual([resume.result, resume.build, resume.date], ['Pass','2.17/193','Dec 22, 2026']);
   assert.equal(progress.percentFor({...books, openIssues: 0}, data.scoring), 100);
   assert.equal(cast.listedChecks.find(c => c.id === '318').result, 'Fail');
-  assert.match(cast.changeHistory[8].changeNote, /choosing the TV before starting music failed/);
+  assert.match(cast.changeHistory[9].changeNote, /choosing the TV before starting music failed/);
+});
+
+// Dec 28, 2026: results of the public versions from Dec 24 to 28.
+test('new problems of the public versions are listed, and problems known only from automated tests say so', () => {
+  const by = n => data.features.find(f => f.name.startsWith(n));
+  const has = (n, kind, re) => assert.ok(by(n).issueReview[kind].some(i => re.test(i.issue)), n + ' ' + re);
+  has('Playing films', 'breaking', /always after 636 seconds/);
+  has('Playing films', 'breaking', /built-in subtitle track.*breaks off before its end/);
+  has('Android TV', 'breaking', /always after 636 seconds/);
+  has('Audiobooks', 'breaking', /song from the queue plays between two parts/);
+  has('Beebo Auto', 'closed', /clock/);
+  for (const [n, count] of [['Audiobooks', 1], ['Beebo Auto', 5], ['Installer and', 1], ['Update modes', 2]]) {
+    const f = by(n), modeled = [...f.issueReview.breaking, ...f.issueReview.minor].filter(i => /Found by our automated tests with the code of this version; not yet seen on a real (?:device|PC)\./.test(i.issue));
+    assert.equal(modeled.length, count, n);
+    for (const i of modeled) assert.ok(!JSON.stringify([f.deviceTests, f.listedChecks]).includes(i.issue), n);
+  }
+  // Auto: both listed checks have a pass, but one names no version, so the row cannot be at 100%.
+  const auto = by('Beebo Auto');
+  assert.deepEqual(auto.listedChecks.map(c => [c.id, c.result, c.build]), [['306', 'Pass', '1.24/25'], ['307', 'Pass', 'Build unrecorded']]);
+  assert.ok(auto.percentComplete < 100);
 });
 
 test('modeled playback risks explain the limits of earlier audiobook and Cast results', () => {
@@ -733,15 +755,15 @@ test('modeled playback risks explain the limits of earlier audiobook and Cast re
   const cast = data.features.find(f => f.name === 'Chromecast');
   const works = readFileSync(new URL('../what-works.html', import.meta.url), 'utf8');
   const card = works.split('id="works-' + featureId(books) + '"')[1].split('</article>')[0];
-  assert.ok(card.includes('5 problems are still open for this feature'));
+  assert.ok(card.includes('10 problems are still open for this feature'));
   assert.ok(card.includes(escape(books.issueReview.breaking.at(-1).issue)));
   assert.match(card, /actual server.*modeled Android events.*137 seconds.*Mark finished.*Mark not started.*sign-out.*background/i);
-  assert.ok(card.includes("5 problems are still open for this feature, 3 of them small"));
+  assert.ok(card.includes("10 problems are still open for this feature, 7 of them small"));
   assert.match(cast.issueReview.breaking.at(-1).issue, /simulated receiver.*no Stop.*real TV.*unverified/i);
+  assert.match(cast.changeHistory[6].changeNote, /separate from the music transfer failure/i);
   assert.match(cast.changeHistory[5].changeNote, /separate from the music transfer failure/i);
-  assert.match(cast.changeHistory[4].changeNote, /separate from the music transfer failure/i);
-  assert.equal(books.changeHistory[8].previousPercent, 100);
-  assert.match(books.changeHistory[8].changeNote, /100% to 99%/);
+  assert.equal(books.changeHistory[10].previousPercent, 100);
+  assert.match(books.changeHistory[10].changeNote, /100% to 99%/);
 });
 
 test('website gaps keep their dates, Cast music stays failed and the scoreboard stays historical', () => {

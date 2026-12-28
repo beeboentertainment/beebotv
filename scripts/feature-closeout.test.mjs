@@ -4,8 +4,8 @@ import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 const data = JSON.parse(readFileSync(new URL('../testing-status.json', import.meta.url), 'utf8'));
 const doc = new JSDOM(readFileSync(new URL('../release-evidence.html', import.meta.url), 'utf8')).window.document;
-test('ten 90% features have distinct dated closeout plans in the feature table', () => {
-  const priority = data.features.filter(f => f.percentComplete === 90);
+test('the ten features from 90% to 99% have distinct dated closeout plans in the feature table', () => {
+  const priority = data.features.filter(f => f.percentComplete >= 90 && f.percentComplete < 100);
   assert.equal(priority.length, 10);
   for (const f of priority) {
     assert.ok(f.closeoutPlan?.estimate && f.closeoutPlan?.remaining?.length, f.name);
@@ -24,8 +24,9 @@ test('Cast exact reopen retest counts once, while remaining failures keep the sc
   assert.equal(f.listedChecks.filter(x => x.result === 'Pass').length, 18);
   assert.equal(f.listedChecks.length, 21);
   assert.equal(f.listedChecks.find(x => x.id === '102').result, 'Pass');
-  assert.equal(f.openIssues, 27);
-  assert.equal(f.openIssuesMinor, 10);
+  // Dec 28, 2026: three small problems added (black Cast screen after a film, wrong notice, no choices in Chrome while casting).
+  assert.equal(f.openIssues, 31); // and a picture freeze in a converted film
+  assert.equal(f.openIssuesMinor, 13);
   const th = [...doc.querySelectorAll('tr.feat th')].find(el => el.textContent.startsWith(f.name));
   const plan = th.closest('tr').nextElementSibling.querySelector('.feature-closeout');
   assert.match(plan.textContent, /five Stop-after-Replay/i);
@@ -35,6 +36,27 @@ test('Cast exact reopen retest counts once, while remaining failures keep the sc
   assert.match(plan.textContent, /20-second.*2 of 2/i);
   assert.match(plan.textContent, /0 of 2/i);
   assert.match(plan.textContent, /7 minutes 38 seconds/i);
+  // the later pass on another Chromecast does not close the long-film problem
+  assert.match(plan.textContent, /ended after 3 minutes 32 seconds/i);
+  assert.match(plan.textContent, /played to its end on another Chromecast \(1 of 1\)\. Status Dec 28: still open/i);
+});
+test('each score from 90% to 99% shows its open items and their points on the feature page and in the table', () => {
+  const want = { 'Playing films, seeking, picture-in-picture': 90, 'Away from home (direct, then relay)': 90, Audiobooks: 95, Chromecast: 90, 'Beebo Auto (Android Auto)': 93, 'Packing List (shared between phones)': 98, 'Installer and self-update': 93, 'Update modes and start with Windows': 95, 'Library sharing with another household': 90, 'Online games (play with others)': 90 };
+  const directory = JSON.parse(readFileSync(new URL('../site-data/feature-directory.json', import.meta.url), 'utf8')).features;
+  for (const [name, score] of Object.entries(want)) {
+    const f = data.features.find(x => x.name === name), id = directory.find(x => x.name === name).id;
+    assert.equal(f.percentComplete, score, name);
+    const own = new JSDOM(readFileSync(new URL('../features/' + id + '.html', import.meta.url), 'utf8')).window.document;
+    const row = doc.getElementById(id).nextElementSibling;
+    for (const box of [own.querySelector('.score-points'), row.querySelector('.score-points')]) {
+      const lines = [...box.querySelectorAll('li')].map(li => li.textContent);
+      const total = lines.reduce((n, t) => n + Number(/^−(\d+) /.exec(t)[1]), 0);
+      if (f.listedChecks?.length) assert.equal(Math.max(90, 99 - total), score, name + ': the points on the page give the score');
+      else assert.match(box.textContent, /No check is listed for this feature yet, so its score stays at 90%/, name);
+      for (const t of lines) assert.match(t, /^−\d+ .+: .+\.$/, name);
+    }
+  }
+  assert.equal(doc.querySelectorAll('.score-points').length, 10);
 });
 test('incomplete issue inventories do not silently imply every issue is itemized', () => {
   const th = [...doc.querySelectorAll('tr.feat th')].find(el => el.textContent.startsWith('Library sharing with another household'));

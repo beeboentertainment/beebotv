@@ -9,7 +9,16 @@
  *                must be written out in issueReview.minor with its text ("issue") and the reason it is small ("evidence").
  *                An issue counted as minor without both is treated as IMPORTANT, so an unclear issue can never pass as small.
  *                Important means a person cannot use the feature, loses data, or a limit or privacy rule fails; when in doubt it
- *                is important. One important open issue caps the score (scoring.openIssuesCap, 90).
+ *                is important. An important open issue costs points (see "Points" below).
+ *   Points between 90 and 99 (the owner, Dec 28, 2026; scoring.points). A feature whose evidence steps reach 90 or more, so all its main parts
+ *                work, and that is not at 100%, starts at 99 and loses 1 point for each open item that is repaired or ready and only waits
+ *                for a check on a public version, and 2 points for each important problem or failed check that still needs a repair.
+ *                It never falls below 90. Small issues cost nothing. A feature without a listed check stays at 90. Below 90 nothing changed.
+ *                Each important issue carries its points next to its text: issueReview.breaking[i] = { issue, short, cost: 1|2, costWhy,
+ *                coversCheck }. coversCheck is the id of the listed check that shows the same fault, so the two count once.
+ *                An issue without a cost, and every important issue that is only counted, costs 2.
+ *   openPoints   optional list of { item, cost: 1|2, why, coversCheck }: open items that are not issues (a check still to be done). They also
+ *                hold the feature below 100%.
  *   listedChecks optional dated check results. A full score needs a nonempty list of passes, all with recorded builds and dates,
  *                no important open issue and no hold (percentCap) on the row. The build is an app version, or for a check of
  *                the website itself the commit the site was on ("Website commit 1234abcd"), or for our
@@ -76,7 +85,7 @@
   // Checklist completion, eligibility for full credit and the lower evidence steps
   // are distinct. An unknown build is a real historical gap, not a version number.
   function qualifiesForListedScore(feature) {
-    return !isExcluded(feature) && breakingIssues(feature) === 0 &&
+    return !isExcluded(feature) && breakingIssues(feature) === 0 && !(feature.openPoints || []).length &&
       allListedPass(feature) && feature.listedChecks.every(c =>
         isRecordedBuild(c.build) && /^[A-Z][a-z]{2} \d{1,2}, \d{4}$/.test(c.date));
   }
@@ -92,7 +101,24 @@
       .some((r) => r && r.result === 'PASS' && !/emulator|simulator/i.test(r.device || '') && /\b(public|published)\b/i.test(r.build || '') && !/\bnot public\b|private test build|unpublished/i.test(r.build || ''));
   }
 
-  function percentFor(feature, scoring) {
+  // The open items that cost points, each { item, cost, why }. A check and the fault behind it count once (coversCheck).
+  function pointsFor(feature, scoring) {
+    const { ready, repair } = scoring.points;
+    const issues = ((feature.issueReview && feature.issueReview.breaking) || []).filter((i) => i && String(i.issue || '').trim()).slice(0, breakingIssues(feature));
+    const open = feature.openPoints || [];
+    const covered = new Set([...issues, ...open].map((i) => String(i.coversCheck || i.checkId || '')));
+    const cost = (c) => (c === ready ? ready : repair);
+    const out = issues.map((i) => ({ item: i.short || 'An important open problem', cost: cost(i.cost), why: i.costWhy || 'a repair is still needed' }));
+    const gap = breakingIssues(feature) - issues.length;
+    if (gap > 0) out.push({ item: `${gap} older important problem${gap === 1 ? '' : 's'} counted without an own entry`, cost: gap * repair, why: `${repair} points each until ${gap === 1 ? 'it is' : 'they are'} settled` });
+    for (const o of open) out.push({ item: o.item, cost: cost(o.cost), why: o.why });
+    for (const c of feature.listedChecks || []) if (c.result !== 'Pass' && !covered.has(String(c.id))) out.push({ item: `Listed check: ${c.name}`, cost: repair, why: c.result === 'Fail' ? 'the newest result is a fail' : 'there is no result yet' });
+    return out;
+  }
+  const pointsTotal = (feature, scoring) => pointsFor(feature, scoring).reduce((s, o) => s + o.cost, 0);
+
+  // The score from the evidence steps alone: what the points are taken from.
+  function evidencePercent(feature, scoring) {
     const weights = scoring.weights;
     const checks = feature.checks || {};
     let p = 0;
@@ -101,7 +127,20 @@
     const em = scoring.emulator;
     const noBreakingIssues = breakingIssues(feature) === 0;
     if (em && noBreakingIssues && (checks[em.check] === true || (checks['Real device'] === true && hasRealDevicePass(feature))) && checks.Built === true && checks['Automated tests'] === true) p = Math.max(p, em.percent);
-    if (breakingIssues(feature) > 0) p = Math.min(p, scoring.openIssuesCap);
+    return p;
+  }
+  // True when a feature stands between 90 and 99 and its points decide the score.
+  function isPointsScore(feature, scoring) {
+    const limit = wholeNumber(feature.percentCap) ? feature.percentCap : 100; // a row held below 90 by its own limit has no points score
+    return Math.min(limit, evidencePercent(feature, scoring)) >= scoring.points.floor && !qualifiesForListedScore(feature);
+  }
+
+  function percentFor(feature, scoring) {
+    let p = evidencePercent(feature, scoring);
+    const { start, floor } = scoring.points;
+    if (isPointsScore(feature, scoring)) {
+      p = (feature.listedChecks || []).length ? Math.min(p, Math.max(floor, start - pointsTotal(feature, scoring))) : floor;
+    }
     // Apply the explicit limit after awarding the listed-check step.
     if (qualifiesForListedScore(feature)) p = scoring.readyPercent;
     if (wholeNumber(feature.percentCap)) p = Math.min(p, feature.percentCap);
@@ -121,6 +160,8 @@
   // "Real device passed", an emulator or test-PC pass reads "Emulator passed". Otherwise the same as labelFor.
   function stepLabel(feature, scoring) {
     const p = percentFor(feature, scoring);
+    // A 98 or 99 that comes from points is not the emulator step and not "every step done".
+    if (isPointsScore(feature, scoring) && pointsFor(feature, scoring).length) return { id: 'points', text: scoring.points.label };
     const l = labelFor(p, scoring);
     if (l && l.id === 'emulator' && (feature.checks || {})['Real device'] === true) return { id: 'real-device', text: scoring.emulator.realDeviceLabel };
     return l;
@@ -164,12 +205,12 @@
     const total = Object.values(s.weights).reduce((a, b) => a + b, 0);
     if (s.weights['Ready to call Available'] !== undefined) out.push('scoring.weights must not include "Ready to call Available" (no longer required, Dec 8, 2026)');
     if (total !== s.waitingPercent) out.push(`the four evidence checks add up to ${total}, not ${s.waitingPercent}`);
-    if (s.openIssuesCap !== 90) out.push('open issue cap must be 90');
+    const pt = s.points || {};
+    if (pt.start !== 99 || pt.floor !== 90 || pt.ready !== 1 || pt.repair !== 2 || !pt.label) { out.push('scoring.points must be { start: 99, floor: 90, ready: 1, repair: 2, label }'); return out; }
     const requiredTiers = [[100,'gold'],[99,'purple'],[90,'green'],[80,'teal'],[40,'yellow'],[0,'red']];
     if (JSON.stringify((s.tiers || []).map(t => [t.min,t.id])) !== JSON.stringify(requiredTiers)) out.push('tiers must separate 100, 99, 90–98, 80–89, 40–79 and 0–39');
     if (!s.emulator || s.emulator.check !== 'Emulator' || s.emulator.percent !== 98 || !s.emulator.label || !s.emulator.realDeviceLabel || !s.emulator.nextUpdateLabel) out.push('scoring.emulator must name the Emulator check, 98 percent, its label and the next-update tag label');
     else if (!(s.emulator.percent > s.waitingPercent - 2 && s.emulator.percent < s.waitingPercent)) out.push('the emulator step must sit just below the waiting mark');
-    if (s.openIssuesCap >= s.waitingPercent) out.push('scoring.openIssuesCap must stay below the waiting mark');
     data.features.forEach((f) => {
       const c = f.checks || {};
       if (c.Emulator !== undefined && typeof c.Emulator !== 'boolean') out.push(`${f.name}: checks.Emulator must be true or false`);
@@ -193,6 +234,14 @@
           else if (c.result === 'Pass' && (!String(c.build || '').trim() || !/^[A-Z][a-z]{2} [0-9]{1,2}, [0-9]{4}$/.test(c.date || ''))) out.push(`${f.name}: listed check ${c.id} passed but has no build and date`);
         });
       }
+      // Every point that decides a score between 90 and 99 has its plain words, its cost and its reason.
+      const openIds = new Set((f.listedChecks || []).filter((c) => c.result !== 'Pass' || !isRecordedBuild(c.build)).map((c) => String(c.id)));
+      const named = [...((f.issueReview && f.issueReview.breaking) || []).filter((i) => i.short || i.cost || i.costWhy || i.coversCheck).map((i) => [i.short, i.cost, i.costWhy, i.coversCheck]), ...(f.openPoints || []).map((o) => [o.item, o.cost, o.why, o.coversCheck])];
+      for (const [item, cost, why, id] of named) {
+        if (!String(item || '').trim() || !String(why || '').trim() || ![pt.ready, pt.repair].includes(cost)) out.push(`${f.name}: a point needs its plain words, a cost of ${pt.ready} or ${pt.repair} and a reason (${item || 'no words'})`);
+        if (id !== undefined && !openIds.has(String(id))) out.push(`${f.name}: "${item}" covers check ${id}, which is not an open listed check of this feature`);
+      }
+      if (isPointsScore(f, s)) for (const i of (f.issueReview && f.issueReview.breaking) || []) if (!i.short || !i.costWhy || !i.cost) out.push(`${f.name}: an important open problem has no short words, cost and reason for its points`);
       if (f.percentComplete === 100 && !allListedPass(f)) out.push(`${f.name}: 100% needs every listed check to be a Pass`);
       if (f.percentComplete === 100 && !eligibleForFullScore(f)) out.push(`${f.name}: full score needs dated builds, no important open issue and no lower limit`);
       if (f.scoreExcluded !== undefined && !isExcluded(f)) out.push(`${f.name}: scoreExcluded must be { label, note } with both filled in`);
@@ -214,5 +263,5 @@
     return out;
   }
 
-  return { isExcluded, isNotTested, isRecordedBuild, scoredFeatures, smallIssues, breakingIssues, allListedPass, eligibleForFullScore, percentFor, labelFor, stepLabel, hasRealDevicePass, nextUpdateTag, tierFor, average, recompute, problems };
+  return { isExcluded, isNotTested, isRecordedBuild, scoredFeatures, smallIssues, breakingIssues, allListedPass, eligibleForFullScore, pointsFor, pointsTotal, evidencePercent, isPointsScore, percentFor, labelFor, stepLabel, hasRealDevicePass, nextUpdateTag, tierFor, average, recompute, problems };
 });

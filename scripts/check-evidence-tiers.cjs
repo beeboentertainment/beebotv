@@ -9,9 +9,9 @@ for (const [value, tier] of [[0,'red'],[39,'red'],[40,'yellow'],[79,'yellow'],[8
   assert.equal(P.tierFor(value,d.scoring).id,tier, 'tier boundary '+value);
 }
 const checks=Object.fromEntries(Object.keys(d.scoring.weights).map(k=>[k,true]));
-assert.equal(P.percentFor({checks,openIssues:1},d.scoring),90,'an open issue caps even five passed checks');
-assert.equal(P.percentFor({checks,openIssues:0},d.scoring),99,'the four evidence checks give 99, never 100 on their own');
-assert.equal(P.percentFor({checks},d.scoring),99);
+assert.equal(P.evidencePercent({checks},d.scoring),99,'the four evidence checks give 99, never 100 on their own');
+assert.equal(P.percentFor({checks,openIssues:1},d.scoring),90,'a feature with no listed check stays at 90');
+assert.equal(P.percentFor({checks},d.scoring),90,'also with nothing open');
 // 100% rule (Nick, Dec 8, 2026): every listed check's newest result is a Pass; Nick's Ready tick is not needed and not counted.
 {
  const sc=d.scoring, pass=id=>({id:String(id),name:'Check '+id,result:'Pass',build:'2.01/174',date:'Nov 30, 2026'});
@@ -19,18 +19,39 @@ assert.equal(P.percentFor({checks},d.scoring),99);
  assert.equal(Object.values(sc.weights).reduce((a,b)=>a+b,0),99);
  assert.equal(P.percentFor({checks:{},listedChecks:[pass(1),pass(2)]},sc),100,'all listed checks passed gives 100 without any tick');
  assert.equal(P.percentFor({checks:{Built:true},listedChecks:[pass(1)]},sc),100);
- assert.equal(P.percentFor({checks,listedChecks:[pass(1),{id:'2',name:'b',result:'Fail'}]},sc),99,'one failed listed check blocks 100');
- assert.equal(P.percentFor({checks,listedChecks:[pass(1),{id:'2',name:'b',result:'Blocked'}]},sc),99,'a blocked listed check blocks 100');
- assert.equal(P.percentFor({checks,listedChecks:[pass(1),{id:'2',name:'b',result:'Pending'}]},sc),99,'a listed check with no result blocks 100');
- assert.equal(P.percentFor({checks},sc),99,'a feature with no listed checks cannot reach 100');
- assert.equal(P.percentFor({checks,listedChecks:[]},sc),99,'an empty list cannot reach 100');
- assert.equal(P.percentFor({checks,listedChecks:[pass(1)],openIssues:1},sc),90,'an open issue (breaking by default) caps even when every listed check passed');
+ assert.equal(P.percentFor({checks,listedChecks:[pass(1),{id:'2',name:'b',result:'Fail'}]},sc),97,'one failed listed check blocks 100 and costs 2');
+ assert.equal(P.percentFor({checks,listedChecks:[pass(1),{id:'2',name:'b',result:'Blocked'}]},sc),97,'a blocked listed check blocks 100 and costs 2 unless its record says it only waits for a check');
+ assert.equal(P.percentFor({checks,listedChecks:[pass(1),{id:'2',name:'b',result:'Pending'}]},sc),97,'a listed check with no result blocks 100 and costs 2');
+ assert.equal(P.percentFor({checks},sc),90,'a feature with no listed checks stays at 90');
+ assert.equal(P.percentFor({checks,listedChecks:[]},sc),90,'an empty list stays at 90');
+ assert.equal(P.percentFor({checks,listedChecks:[pass(1)],openIssues:1},sc),97,'an open issue (breaking by default) blocks 100 and costs 2 even when every listed check passed');
  const small=n=>({openIssuesMinor:n,issueReview:{minor:Array.from({length:n},(_,i)=>({issue:'Label '+i+' is cut off.',evidence:'Looks only.'}))}});
- assert.equal(P.percentFor({checks,listedChecks:[pass(1)],openIssues:2,...small(1)},sc),90,'one important issue left still caps');
+ assert.equal(P.percentFor({checks,listedChecks:[pass(1)],openIssues:2,...small(1)},sc),97,'one important issue left costs 2, the small one nothing');
  assert.equal(P.percentFor({checks,listedChecks:[pass(1)],openIssues:2,...small(2)},sc),100,'small issues no longer hold a feature below 100 (Nick, Dec 13, 2026)');
- assert.equal(P.percentFor({checks,listedChecks:[pass(1)],openIssues:2,openIssuesMinor:2},sc),90,'an issue without its text and reason is important, never silently small');
+ assert.equal(P.percentFor({checks,listedChecks:[pass(1)],openIssues:2,openIssuesMinor:2},sc),95,'an issue without its text and reason is important, never silently small');
  assert.equal(P.percentFor({checks,listedChecks:[pass(1)],openIssues:2,...small(2),percentCap:98},sc),98,'a hold still applies with only small issues');
- assert.equal(P.percentFor({checks,openIssues:3,...small(3)},sc),99,'small issues do not cap the evidence steps either, and no listed check means no 100');
+ assert.equal(P.percentFor({checks,openIssues:3,...small(3)},sc),90,'no listed check means 90, with small issues too');
+ assert.equal(P.percentFor({checks,listedChecks:[{...pass(1),build:'Build unrecorded'}],openIssues:3,...small(3)},sc),99,'small issues cost nothing; a pass without a recorded build stays at 99');
+ // Points between 90 and 99 (the owner, Dec 28, 2026).
+ {
+  const issue=(cost,more)=>({issue:'x',short:'Item',cost,costWhy:'why',...more}), f=(breaking,more={})=>({checks,listedChecks:[pass(1)],openIssues:breaking.length,issueReview:{breaking},...more});
+  assert.equal(P.percentFor(f([issue(1)]),sc),98,'repaired and waiting for a check: 1 point');
+  assert.equal(P.percentFor(f([issue(1),issue(2)]),sc),96,'a repair still needed: 2 points');
+  assert.equal(P.percentFor(f([issue(undefined)]),sc),97,'an issue without a cost counts 2');
+  assert.equal(P.percentFor(f(Array.from({length:9},()=>issue(2))),sc),90,'never below 90');
+  assert.equal(P.percentFor(f([],{openPoints:[{item:'Search in the car',cost:1,why:'not tried'}]}),sc),98,'a check still to be done holds the row below 100');
+  const failed={id:'2',name:'b',result:'Fail'};
+  assert.equal(P.percentFor(f([issue(1,{coversCheck:'2'})],{listedChecks:[pass(1),failed]}),sc),98,'a check and the fault behind it count once');
+  assert.equal(P.percentFor(f([issue(1)],{listedChecks:[pass(1),failed]}),sc),96,'a failed check with another cause counts on its own');
+  assert.equal(P.percentFor({...f([issue(1)]),openIssues:3},sc),94,'important issues that are only counted cost 2 each');
+  assert.equal(P.percentFor({...f([issue(2)]),checks:{Built:true,'Automated tests':true,'Real device':true}},sc),74,'below 90 nothing changed');
+  assert.equal(P.stepLabel(f([issue(1)]),sc).id,'points','a 98 from points is not called an emulator pass');
+  const broken=JSON.parse(JSON.stringify(d)), row=broken.features.find(x=>x.name==='Audiobooks');
+  delete row.issueReview.breaking[0].costWhy; assert.ok(P.problems(broken).some(x=>/Audiobooks: .*reason/.test(x)),'a point without its reason is a problem');
+  row.issueReview.breaking[0].costWhy='why'; row.issueReview.breaking[0].coversCheck='487'; assert.ok(P.problems(broken).some(x=>/covers check 487/.test(x)),'a point cannot cover a check that has passed');
+  // the words on the pages come from the same list as the score
+  for(const x of d.features.filter(x=>P.isPointsScore(x,sc))) assert.equal(x.percentComplete,(x.listedChecks||[]).length?Math.max(90,99-P.pointsTotal(x,sc)):90,x.name);
+ }
  {const bad3=JSON.parse(JSON.stringify(d));const r=bad3.features.find(f=>f.openIssuesMinor>0);r.issueReview.minor[0].evidence='';assert.ok(P.problems(bad3).some(x=>/reason it is small/.test(x)),'a small issue without a reason is a problem');}
  assert.equal(P.percentFor({checks,listedChecks:[pass(1)],percentCap:98},sc),98,'an explicit record limit still applies');
  assert.equal(P.labelFor(100,sc).text,'Every listed check passed');
@@ -43,31 +64,31 @@ assert.equal(P.percentFor({checks},d.scoring),99);
 }
 // Emulator step (98) and the "Fixed in next update" tag.
 {
- const sc=d.scoring, B={Built:true,'Automated tests':true};
+ const sc=d.scoring, B={Built:true,'Automated tests':true}, lc=[{id:'1',name:'x',result:'Pass',build:'Build unrecorded',date:'Nov 30, 2026'}];
  assert.equal(P.percentFor({checks:{...B}},sc),49);
- assert.equal(P.percentFor({checks:{...B,Emulator:true}},sc),98,'emulator step is 98');
+ assert.equal(P.percentFor({checks:{...B,Emulator:true},listedChecks:lc},sc),98,'emulator step is 98');
  assert.equal(P.percentFor({checks:{...B,Emulator:true},openIssues:1},sc),49,'a row with an open known problem does not get the 98 step');
- assert.equal(P.percentFor({checks:{...B,'Real device':true,'Real-world check':true,Emulator:true},openIssues:1},sc),90,'open issue still caps the 99 sum at 90');
+ assert.equal(P.percentFor({checks:{...B,'Real device':true,'Real-world check':true,Emulator:true},listedChecks:lc,openIssues:1},sc),97,'an open issue costs 2 points of the 99 sum');
  assert.equal(P.percentFor({checks:{...B,Emulator:true},percentCap:60},sc),60,'percentCap still applies');
  const dev=[{result:'PASS',device:'Pixel 3 (real phone)',build:'public Android 1.56 (build 128)'}];
  assert.equal(P.percentFor({checks:{...B,'Real device':true},deviceTests:[{result:'PASS',device:'Pixel 3',build:'Android 1.56, a private test build, not public'}]},sc),74,'a PASS on a build recorded as not public does not count for the 98 step');
  assert.equal(P.percentFor({checks:{...B,'Real device':true},deviceTests:[{result:'PASS',device:'Galaxy S9+',build:'Android 1.51-tester35 (an unpublished test build)'}]},sc),74,'a PASS on an unpublished test build does not count for the 98 step');
- assert.equal(P.percentFor({checks:{...B,'Real device':true},deviceTests:dev},sc),98,'a real-device pass also reaches the 98 step');
+ assert.equal(P.percentFor({checks:{...B,'Real device':true},deviceTests:dev,listedChecks:lc},sc),98,'a real-device pass also reaches the 98 step');
  assert.equal(P.percentFor({checks:{...B,'Real device':true},deviceTests:[{result:'PASS',device:'Android 11 emulator'}]},sc),74,'an emulator record does not count as a real-device pass');
  assert.equal(P.percentFor({checks:{...B,'Real device':true}},sc),74,'a Real device tick with no recorded PASS gets no new credit (keeps 74)');
- assert.equal(P.stepLabel({checks:{...B,'Real device':true},deviceTests:dev},sc).text,'Real device passed – real-world check next');
+ assert.equal(P.stepLabel({checks:{...B,'Real device':true},deviceTests:dev,listedChecks:lc},sc).text,'Real device passed – real-world check next');
  assert.equal(P.percentFor({checks:{...B,'Real device':true},deviceTests:dev,openIssues:1},sc),74,'a real-device row with an open known problem keeps its plain 74 (no 98 step)');
  assert.equal(P.percentFor({checks:{'Real device':true,Built:true},deviceTests:dev},sc),49,'real device without Automated tests gets no 98 step');
- assert.equal(P.percentFor({checks:{...B,Emulator:true,'Real device':true,'Real-world check':true}},sc),99,'real device + real-world stays 99');
+ assert.equal(P.percentFor({checks:{...B,Emulator:true,'Real device':true,'Real-world check':true},listedChecks:lc},sc),99,'real device + real-world stays 99');
  assert.equal(P.percentFor({checks:{Emulator:true,Built:true}},sc),24,'emulator needs Built and Automated tests');
- assert.equal(P.percentFor({checks:{...B,Emulator:true,'Real device':true}},sc),98);
- assert.equal(P.stepLabel({checks:{...B,Emulator:true}},sc).text,'Emulator passed – phone test next');
+ assert.equal(P.percentFor({checks:{...B,Emulator:true,'Real device':true},listedChecks:lc},sc),98);
+ assert.equal(P.stepLabel({checks:{...B,Emulator:true},listedChecks:lc},sc).text,'Emulator passed – phone test next');
  assert.equal(P.labelFor(98,sc).text,'Emulator passed – phone test next');
  assert.equal(P.tierFor(98,sc).id,'green');
  const nu={emulatorPassed:true,date:'Nov 12, 2026, 1:00 PM Eastern',evidence:'x'};
  assert.equal(P.nextUpdateTag({checks:{...B},nextUpdate:nu},sc),'Fixed in next update – emulator passed');
  assert.equal(P.percentFor({checks:{...B},nextUpdate:nu},sc),49,'the tag never changes the percent');
- assert.equal(P.nextUpdateTag({checks:{...B,Emulator:true},nextUpdate:nu},sc),null,'no tag when the public score is already 98 or more');
+ assert.equal(P.nextUpdateTag({checks:{...B,Emulator:true},listedChecks:lc,nextUpdate:nu},sc),null,'no tag when the public score is already 98 or more');
  assert.equal(P.nextUpdateTag({checks:{...B},nextUpdate:{...nu,emulatorPassed:false}},sc),null);
  const bad=JSON.parse(JSON.stringify(d)); bad.features[0].nextUpdate=nu; bad.features[0].checks.Emulator=true; bad.features[0].percentComplete=98; bad.features[0].openIssues=0;
  assert.ok(P.problems(bad).some(x=>/must be cleared/.test(x)),'a stale tag at 98 or more is a problem');

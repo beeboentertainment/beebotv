@@ -91,15 +91,18 @@ export function whatWorksData({ status, checklist, map, directory, wording = {} 
     }
     const open = Number.isInteger(f.openIssues) ? f.openIssues : 0;
     const minor = progress.smallIssues(f).length; // only issues written out with their text and reason count as small
-    const capped = Number.isInteger(f.percentCap) && f.percentCap < 100;
-    if (capped && !f.scoreNote) throw new Error(`${f.name}: percentCap needs a scoreNote to print on the page`);
+    const limited = Number.isInteger(f.percentCap) && f.percentCap < 100;
+    const waiting = (f.openPoints || []).map((o) => o.item); // checks still to be done hold a row below 100% too
+    const capped = limited || waiting.length > 0;
+    const note = limited ? f.scoreNote : waiting.length ? `Not checked yet: ${waiting.join('; ')}.` : '';
+    if (limited && !f.scoreNote) throw new Error(`${f.name}: percentCap needs a scoreNote to print on the page`);
     const breaking = f.issueReview?.breaking || [];
     const issueLines = [
       ...breaking.map(i => 'Important issue. ' + i.issue),
       ...(f.issueReview?.minor || []).map(i => breaking.length ? 'Small issue. ' + i.issue : i.issue),
     ];
     // Text printed from the row (the held-at note and the open-issue lines) gets the same privacy scan as the check names.
-    for (const [what, text] of [...(capped ? [['scoreNote', f.scoreNote]] : []), ...(f.plannedLater ? [['plannedLater', f.plannedLater]] : []), ...issueLines.map((t) => ['issue line', t])]) {
+    for (const [what, text] of [...(capped ? [['scoreNote', note]] : []), ...(f.plannedLater ? [['plannedLater', f.plannedLater]] : []), ...issueLines.map((t) => ['issue line', t])]) {
       const bad = privacyProblems(String(text));
       if (bad.length) throw new Error(`${f.name}: ${what} would show ${bad.join(', ')} on the public page`);
     }
@@ -112,7 +115,7 @@ export function whatWorksData({ status, checklist, map, directory, wording = {} 
       issueLines,
       moreToCome: capped,
       plannedLater: f.plannedLater || '',
-      note: capped ? f.scoreNote : '',
+      note,
       checks: checks.map((c) => ({ id: c.id, name: wording[c.id] || c.name, platform: c.platformName, build: c.build, date: c.date })),
     });
   }

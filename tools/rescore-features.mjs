@@ -78,7 +78,7 @@ if (noChange) {
   console.log('Nothing changed (scores, listed checks and limits are the same): testing-status.json and its stamps are left as they are.');
   process.exit(0);
 }
-const NOTE = 'Full credit requires every listed check to pass with its build and date recorded, no important open issue and no lower limit. Small open issues stay listed on the row (rule of Dec 13, 2026).';
+const NOTE = 'Full credit requires every listed check to pass with its build and date recorded, no important open issue and no lower limit. Between 90% and 99% each open item costs one or two points (rule of Dec 28, 2026). Small open issues stay listed on the row.';
 next.features.forEach((f, i) => {
   f.percentComplete = after.percents[i];
   const was = J.features[i].percentComplete; // what the page showed (a hand-edited percentCap can differ from a recompute of the old rows)
@@ -87,14 +87,15 @@ next.features.forEach((f, i) => {
   f.previousPercent = was;
   f.changedEastern = eastern;
   const n = f.listedChecks ? f.listedChecks.filter((c) => c.result === 'Pass').length : 0;
-  f.changeNote = `${NOTE} Rescored from ${f.listedChecks ? `${n} of ${f.listedChecks.length} listed checks passed` : 'no listed checks'}: ${was}% to ${f.percentComplete}%.`;
+  f.changeNote = `${NOTE} Rescored from ${f.listedChecks ? `${n} of ${f.listedChecks.length} listed checks passed` : 'no listed checks'}${P.isPointsScore(f, next.scoring) ? `, ${P.pointsTotal(f, next.scoring)} point${P.pointsTotal(f, next.scoring) === 1 ? '' : 's'} for open items` : ''}: ${was}% to ${f.percentComplete}%.`;
 });
 // Platform progress and matrix sections: stamps move with this rescore; a feature that reached 100% leaves the "almost there" lines.
 if (next.platformProgress) {
   const pct = new Map(next.features.map((f) => [f.name, f.percentComplete]));
   for (const pl of next.platformProgress.platforms || []) {
     pl.almostNeeds = (pl.almostNeeds || []).filter((n) => pct.get(n.feature) < 100);
-    for (const b of pl.blockers || []) b.text = String(b.text).replace('While a problem is open, that feature cannot go above 90%.', 'While a problem that breaks a feature is open, that feature cannot go above 90%.');
+    for (const b of pl.blockers || []) b.text = String(b.text).replace('While a problem is open, that feature cannot go above 90%.', 'While a problem that breaks a feature is open, that feature cannot go above 90%.')
+      .replace('While a problem that breaks a feature is open, that feature cannot go above 90%.', 'While a problem that breaks a feature is open, that feature cannot reach 100%; each one costs points.');
   }
   next.platformProgress.updatedEastern = eastern;
 }

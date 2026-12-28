@@ -13,7 +13,9 @@ export function listedScore(feature, scoring) {
   if (progress.isNotTested(feature)) return 'Not tested, so no feature score is shown.';
   const score = progress.percentFor(feature, scoring);
   const parts = [`Feature score <strong>${score}%</strong>.`];
-  if (progress.breakingIssues(feature)) parts.push(`A known problem caps the score at ${scoring.openIssuesCap}%.`);
+  if (progress.isPointsScore(feature, scoring)) {
+    if (progress.pointsFor(feature, scoring).length) parts.push('“How this score is worked out” names each open item and its points.');
+  } else if (progress.breakingIssues(feature)) parts.push('An important problem is still open.');
   if (Number.isInteger(feature.percentCap) && feature.percentCap < 100) parts.push(`This feature has a separate limit of ${feature.percentCap}%.`);
   const small = progress.smallIssues(feature).length;
   if (small) parts.push(`Small things still open: ${small}. They are listed on this page and do not lower the score.`);
@@ -21,6 +23,18 @@ export function listedScore(feature, scoring) {
     parts.push('The website build for at least one of these checks is unknown, so the full score is not given yet.');
   }
   return parts.join(' ');
+}
+
+// "How this score is worked out": the open items behind a score between 90 and 99 in plain words (the owner, Dec 28, 2026).
+export function pointsMarkup(feature, scoring, esc, tag = 'h4') {
+  if (progress.isNotTested(feature) || !progress.isPointsScore(feature, scoring)) return '';
+  const { start, floor } = scoring.points, list = progress.pointsFor(feature, scoring), total = progress.pointsTotal(feature, scoring);
+  if (!list.length) return '';
+  const pts = n => `${n} point${n === 1 ? '' : 's'}`;
+  const end = !(feature.listedChecks || []).length ? `No check is listed for this feature yet, so its score stays at ${floor}% whatever is open.`
+    : start - total >= floor ? `${start} minus ${total} gives ${start - total}%.`
+    : `Together that is ${pts(total)}. The main parts work, so the score does not go below ${floor}%.`;
+  return `<div class="small-open score-points"><${tag}>How this score is worked out</${tag}><p>The main parts work, so the count starts at ${start}. An item that is repaired or ready and only waits for a check on a public version costs 1 point. An important problem or failed check that still needs a repair costs 2.</p><ul>${list.map(o => `<li><strong>−${o.cost}</strong> ${esc(o.item)}: ${esc(o.why)}.</li>`).join('')}</ul><p>${end}</p></div>`;
 }
 
 export function listedBuildLabel(build) {

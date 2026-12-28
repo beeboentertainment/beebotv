@@ -52,10 +52,13 @@ test('Auto retains older limited car evidence without claiming current-build acc
   // Dec 23, 2026: the owner reports a real-car use without naming the version; no claim may name one for it.
   assert.match(auto, /owner reports that podcasts and radio played in a real car and that the buttons worked, except that the steering wheel’s Next button does nothing/);
   assert.match(auto, /version not recorded\)\. That report did not cover search in the car, a lost connection, films or passenger screens, or Car Party/);
-  assert.match(auto, /Beebo Auto 1\.20/);
-  assert.match(auto, /Bounded observation by the owner, not a whole-feature acceptance/);
-  // Only the three newest dated records show here. The older 19 PASS record moved out of view but stays on the row.
+  // Dec 28, 2026: the settings screen passed on the public 1.24, on a phone and not in a car.
+  assert.match(auto, /Beebo Auto 1\.24 \(build 25\)/);
+  assert.match(auto, /The phone was upright and not in a car/);
+  assert.match(JSON.stringify(data.features.find(f => f.name === 'Beebo Auto (Android Auto)')), /Bounded observation by the owner, not a whole-feature acceptance/);
+  // Only the three newest dated records show here. The older records (19 PASS; Beebo Auto 1.20) moved out of view but stay on the row.
   assert.match(JSON.stringify(data.features.find(f => f.name === 'Beebo Auto (Android Auto)').deviceTests), /19 PASS \/ 0 FAIL \/ 6 NOT RUN/);
+  assert.match(JSON.stringify(data.features.find(f => f.name === 'Beebo Auto (Android Auto)').deviceTests), /requested Auto 1\.20 and a real parked head unit were unavailable/);
   assert.doesNotMatch(auto, /never (?:been )?tested in a real car/i);
   const text = doc.body.textContent;
   assert.doesNotMatch(text, /\b(?:keep|retain)\s*\d+|add exact bounded evidence|\bPuck\b|kid-safe|100\s*%|\$\s*\d|\b2099\b/i);
