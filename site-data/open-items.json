@@ -1,6 +1,6 @@
 {
   "note": "The open items of each feature, for what-works.html. Written by a script from our own work list; do not edit by hand. The verified checks are not here: tools/open-items.mjs counts them from checklist-scores.json.",
-  "updatedEastern": "Dec 28, 2026, 11:50 AM Eastern",
+  "updatedEastern": "Dec 28, 2026, 11:56 AM Eastern",
   "publicVersions": {
     "windows": "0.1.181",
     "android": "2.18",
@@ -62,6 +62,13 @@
           "on": [
             "Phone",
             "Browser"
+          ]
+        },
+        {
+          "check": "A film finished offline earlier does not replace a newer place from another device (must pass 3 of 3).",
+          "on": [
+            "Phone",
+            "TV"
           ]
         }
       ],
@@ -256,7 +263,7 @@
       "sorted": true,
       "needsCoding": [
         {
-          "check": "Changing from Wi-Fi to mobile data during a film uses no more data than the film needs. The cause is being looked for.",
+          "check": "Changing from Wi-Fi to mobile data during a film uses no more data than the film needs. The causes are known; repairs are being written.",
           "on": [
             "Phone"
           ]
@@ -288,6 +295,13 @@
           "on": [
             "Phone",
             "Browser"
+          ]
+        },
+        {
+          "check": "After watching away from home, the network connections Beebo opened are closed again (must pass once).",
+          "on": [
+            "Windows PC",
+            "Phone"
           ]
         }
       ],
@@ -391,7 +405,7 @@
       "sorted": true,
       "needsCoding": [
         {
-          "check": "Titles from another home are always complete in the list (must pass 2 of 2). The cause is being looked for.",
+          "check": "Titles from another home are always complete in the list (must pass 2 of 2). The causes are known; a repair is being written.",
           "on": [
             "Phone",
             "Second home"
@@ -466,7 +480,21 @@
     {
       "name": "Podcasts and radio",
       "sorted": false,
-      "needsCoding": [],
+      "needsCoding": [
+        {
+          "check": "Episodes added to the queue while the last one plays are played after it (must pass 3 of 3).",
+          "on": [
+            "Phone"
+          ]
+        },
+        {
+          "check": "A podcast on the TV keeps the right episode and place after a quick Next and Previous (must pass 3 of 3).",
+          "on": [
+            "Phone",
+            "TV"
+          ]
+        }
+      ],
       "readyToTest": [
         {
           "check": "A podcast: speed, skip, close and open again, next episode (must pass 3 of 3).",
@@ -538,6 +566,21 @@
           ]
         }
       ],
+      "waitingForBuild": []
+    },
+    {
+      "name": "Movie Night",
+      "sorted": false,
+      "needsCoding": [
+        {
+          "check": "Movie Night on the computer says that the film plays only when it really does, also when the browser asks for a sign-in first (must pass 3 of 3).",
+          "on": [
+            "Windows PC",
+            "Browser"
+          ]
+        }
+      ],
+      "readyToTest": [],
       "waitingForBuild": []
     }
   ]
