@@ -1,6 +1,6 @@
 {
-  "updatedEastern": "Dec 28, 2026, 12:19 PM Eastern",
-  "countedThroughEastern": "Dec 28, 2026, 12:14 PM Eastern",
+  "updatedEastern": "Dec 28, 2026, 5:33 PM Eastern",
+  "countedThroughEastern": "Dec 28, 2026, 5:14 PM Eastern",
   "platforms": [
     {
       "id": "android-phone",
@@ -244,20 +244,25 @@
               "id": "100",
               "name": "Short movie reaches ended state on the TV",
               "result": "Pass",
-              "build": "2.16/191",
-              "date": "Dec 21, 2026",
-              "scope": "Galaxy S24 casting a 20-second film to a Google TV, Android 2.16 (build 191) (the same signed build, public at 3:00 PM Eastern) with Windows 0.1.178 (the same signed build, public at 2:12 PM Eastern), Dec 21, 2026, 1:26 to 1:28 PM Eastern: the film reached its end and the phone said “Playback finished”, 2 of 2. Earlier: Pixel 3 casting to a Google TV, public Android 2.15 (build 190) with Windows 0.1.177, Dec 20, 2026, 2:11 to 2:57 PM Eastern: a film that reached its end said “Playback finished” on the phone, 2 of 2.",
+              "build": "2.18/199",
+              "date": "Dec 28, 2026",
+              "scope": "Pixel 3 casting to a Google TV, public Android 2.18 (build 199) with Windows 0.1.181, Dec 28, 2026, 2:35 to 3:13 PM Eastern: five test films of three minutes, each a different kind of file, reached their end on the TV, 5 of 5. One of them needed a second try, because it had paused by itself. Earlier (pass on 2.16/191, dec 21, 2026): Galaxy S24 casting a 20-second film to a Google TV, Android 2.16 (build 191) (the same signed build, public at 3:00 PM Eastern) with Windows 0.1.178 (the same signed build, public at 2:12 PM Eastern), Dec 21, 2026, 1:26 to 1:28 PM Eastern: the film reached its end and the phone said “Playback finished”, 2 of 2. Earlier: Pixel 3 casting to a Google TV, public Android 2.15 (build 190) with Windows 0.1.177, Dec 20, 2026, 2:11 to 2:57 PM Eastern: a film that reached its end said “Playback finished” on the phone, 2 of 2.",
               "earlierPass": {
-                "build": "2.15/190",
-                "date": "Dec 20, 2026"
+                "build": "2.16/191",
+                "date": "Dec 21, 2026"
               }
             },
             {
               "id": "101",
               "name": "New movie loads after old receiver movie ended",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Nov 30, 2026"
+              "build": "2.18/199",
+              "date": "Dec 28, 2026",
+              "scope": "Pixel 3 casting to a Google TV, public Android 2.18 (build 199) with Windows 0.1.181, Dec 28, 2026, 3:23 to 3:27 PM Eastern: after a film had played to its end on the TV, a film that had never been opened started there from its beginning, 2 of 2. Earlier (pass on 2.01/174, nov 30, 2026): no further words were recorded.",
+              "earlierPass": {
+                "build": "2.01/174",
+                "date": "Nov 30, 2026"
+              }
             },
             {
               "id": "102",
@@ -347,8 +352,13 @@
               "id": "321",
               "name": "Explicit Stop Casting preserves a newly displayed paused seek when handing back to the phone",
               "result": "Pass",
-              "build": "2.01/174",
-              "date": "Nov 30, 2026"
+              "build": "2.18/199",
+              "date": "Dec 28, 2026",
+              "scope": "Pixel 3 casting to a Google TV, public Android 2.18 (build 199) with Windows 0.1.181, Dec 28, 2026, 2:18 to 2:29 PM Eastern: the film was paused at 1:49, moved back three times to 1:34 and then stopped on the TV. The phone was paused at 1:34, 1 of 1. Earlier (pass on 2.01/174, nov 30, 2026): no further words were recorded.",
+              "earlierPass": {
+                "build": "2.01/174",
+                "date": "Nov 30, 2026"
+              }
             },
             {
               "id": "322",
@@ -1367,9 +1377,9 @@
               "id": "164",
               "name": "Podcasts Following, queue, play, skip and speed",
               "result": "Fail",
-              "build": "2.19/203",
+              "build": "2.18/199",
               "date": "Dec 28, 2026",
-              "scope": "Galaxy S9+, a private test version (not public), Dec 28, 2026: episodes added to the queue while its last one was playing were not played after it, 2 of 2. The public Android 2.18 (build 199) has the same code, so this check no longer counts as passed. Speed, skipping and Following were not the problem. Earlier (pass on 2.01/174, nov 30, 2026): no further words were recorded."
+              "scope": "Galaxy S24 Ultra, public Android 2.18 (build 199), Dec 28, 2026, 1:09 PM Eastern: an episode added to the queue while the last one was playing was not played after it, 0 of 3. A queue filled before the start did go on, 1 of 1. The place was kept after a skip and after closing the app 3 of 3, and the speed 3 of 3. The home PC ran a private test version of Windows; this fault is in the phone app. The repair passed 3 of 3 on a private test version of Android (Galaxy S9+), which is not public yet. Earlier (fail on 2.19/203, dec 28, 2026): Galaxy S9+, a private test version (not public), Dec 28, 2026: episodes added to the queue while its last one was playing were not played after it, 2 of 2. The public Android 2.18 (build 199) has the same code, so this check no longer counts as passed. Speed, skipping and Following were not the problem. Earlier (pass on 2.01/174, nov 30, 2026): no further words were recorded."
             },
             {
               "id": "338",

@@ -26,8 +26,17 @@ test('Cast exact reopen retest counts once, while remaining failures keep the sc
   assert.equal(f.listedChecks.find(x => x.id === '102').result, 'Pass');
   // Dec 28, 2026: three small problems added (black Cast screen after a film, wrong notice, no choices in Chrome while casting).
   // Later the same day: the picture freeze in a converted film, and a Cast button that does nothing right after Stop.
-  assert.equal(f.openIssues, 32);
-  assert.equal(f.openIssuesMinor, 14);
+  // Afternoon of Dec 28, 2026: four important problems and a small one closed on public versions, three of each newly listed.
+  assert.equal(f.openIssues, 33);
+  assert.equal(f.openIssuesMinor, 16);
+  const has = (kind, re) => f.issueReview[kind].some(i => re.test(i.issue));
+  for (const re of [/With the film paused on the TV, a jump back/, /When the TV gave up on a film/, /A jump made 5 seconds before Stop/, /Choosing the same TV again 9 to 17 seconds/]) {
+    assert.ok(has('closed', re) && !has('breaking', re), String(re));
+  }
+  // what that round did not cover stays open: no Wi-Fi drop, no video from Photos, no lock screen; one long film is one pass
+  for (const re of [/does not get control of the TV back/, /Play on this phone did not stop the TV, 2 of 2/, /A video from Photos never played on the TV/, /The lock screen still needs one look/, /for 90 minutes to its end, 1 of 1\. It passed once/, /seen three times on one afternoon, not brought back in 17 tries/]) {
+    assert.ok(has('breaking', re), String(re));
+  }
   const th = [...doc.querySelectorAll('tr.feat th')].find(el => el.textContent.startsWith(f.name));
   const plan = th.closest('tr').nextElementSibling.querySelector('.feature-closeout');
   assert.match(plan.textContent, /five Stop-after-Replay/i);
@@ -46,7 +55,7 @@ test('Cast exact reopen retest counts once, while remaining failures keep the sc
   assert.match(th.closest('tr').nextElementSibling.querySelector('.score-points').textContent, /repaired in the public version; one check is still owed/i);
 });
 test('each score from 90% to 99% shows its open items and their points on the feature page and in the table', () => {
-  const want = { 'Playing films, seeking, picture-in-picture': 90, 'Away from home (direct, then relay)': 90, Audiobooks: 95, Chromecast: 90, 'Beebo Auto (Android Auto)': 93, 'Packing List (shared between phones)': 98, 'Installer and self-update': 93, 'Update modes and start with Windows': 95, 'Library sharing with another household': 90, 'Online games (play with others)': 90, 'Podcasts and radio': 95, 'Campsite games': 97, 'Beebo Relay (fallback connection)': 98 };
+  const want = { 'Playing films, seeking, picture-in-picture': 90, 'Away from home (direct, then relay)': 90, Audiobooks: 93, Chromecast: 90, 'Beebo Auto (Android Auto)': 93, 'Packing List (shared between phones)': 98, 'Installer and self-update': 94, 'Update modes and start with Windows': 95, 'Library sharing with another household': 90, 'Online games (play with others)': 90, 'Podcasts and radio': 96, 'Campsite games': 97, 'Beebo Relay (fallback connection)': 98 };
   const directory = JSON.parse(readFileSync(new URL('../site-data/feature-directory.json', import.meta.url), 'utf8')).features;
   for (const [name, score] of Object.entries(want)) {
     const f = data.features.find(x => x.name === name), id = directory.find(x => x.name === name).id;
