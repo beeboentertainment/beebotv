@@ -26,6 +26,7 @@ import { join, dirname } from 'node:path';
 import { loadAiTested, validateAiTested, aiTestedBlock, needsDeviceSection } from './ai-tested.mjs';
 import { fileURLToPath } from 'node:url';
 import { syncWhatWorksPage } from './what-works.mjs';
+import { syncOpenItems } from './open-items.mjs';
 import { closeoutMarkup } from './feature-closeout.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -604,7 +605,7 @@ if (process.argv.includes('--check')) {
 // historical body is preserved; only this generated summary follows the data.
 const progressPath = join(root, 'progress-update.html');
 const progressBefore = readFileSync(progressPath, 'utf8');
-const currentProgress = `<!--CURRENT-EVIDENCE--><aside class="progress-note" aria-label="Current evidence summary"><p><strong>${checklistScore.headline}.</strong> Checklist updated ${esc(checklist.updatedEastern)}. <a href="release-evidence.html#checklist-scores">See the scores, builds and dates by platform and feature</a>.</p><p>Code completion: not yet verified.</p><p>The ${esc(upd)} weighted snapshot averaged ${overall}% across ${J.scoredFeatureCount} of ${features.length} features. Device and real-world checklist records: ${J.codeVsHuman.overall.humanTestingDone}%. The report below is dated history.</p></aside><!--/CURRENT-EVIDENCE-->`;
+const currentProgress = `<!--CURRENT-EVIDENCE--><aside class="progress-note" aria-label="Current evidence summary"><p><strong>${checklistScore.headline}.</strong> Checklist updated ${esc(checklist.updatedEastern)}. <a href="release-evidence.html#checklist-scores">See the scores, builds and dates by platform and feature</a>. <a href="/what-works.html#open-items">See what is still open, feature by feature</a>.</p><p>Code completion: not yet verified.</p><p>The ${esc(upd)} weighted snapshot averaged ${overall}% across ${J.scoredFeatureCount} of ${features.length} features. Device and real-world checklist records: ${J.codeVsHuman.overall.humanTestingDone}%. The report below is dated history.</p></aside><!--/CURRENT-EVIDENCE-->`;
 const progressOut = progressBefore.includes('<!--CURRENT-EVIDENCE-->')
   ? progressBefore.replace(/<!--CURRENT-EVIDENCE-->[\s\S]*?<!--\/CURRENT-EVIDENCE-->/, () => currentProgress)
   : progressBefore.replace(/(<main\b[^>]*>)/, (_, tag) => tag + '\n' + currentProgress);
@@ -618,7 +619,7 @@ if (process.argv.includes('--check')) {
 const sameText = (a, b) => a.replace(/\r\n/g, '\n') === b.replace(/\r\n/g, '\n');
 const testingPath = join(root, 'testing.html');
 const testingBefore = readFileSync(testingPath, 'utf8');
-const testingSummary = `<!--CHECKLIST-SUMMARY--><section class="note evidence-scope" aria-labelledby="checklist-summary-title"><h2 id="checklist-summary-title">Latest test checklist scores</h2><p><strong>${checklistScore.headline}.</strong> Updated ${esc(checklist.updatedEastern)}.</p><p><a href="/release-evidence.html#checklist-scores">See scores and dated test records by platform and feature</a> · <a href="/what-works.html">What we know works</a></p></section><!--/CHECKLIST-SUMMARY-->`;
+const testingSummary = `<!--CHECKLIST-SUMMARY--><section class="note evidence-scope" aria-labelledby="checklist-summary-title"><h2 id="checklist-summary-title">Latest test checklist scores</h2><p><strong>${checklistScore.headline}.</strong> Updated ${esc(checklist.updatedEastern)}.</p><p><a href="/release-evidence.html#checklist-scores">See scores and dated test records by platform and feature</a> · <a href="/what-works.html#open-items">What is still open, feature by feature</a> · <a href="/what-works.html">What we know works</a></p></section><!--/CHECKLIST-SUMMARY-->`;
 const testingBase = testingBefore.replace(/<!--CHECKLIST-SUMMARY-->[\s\S]*?<!--\/CHECKLIST-SUMMARY-->\r?\n/, '');
 const exampleSection = '<section class="section" aria-labelledby="examples-title">';
 if (!testingBase.includes(exampleSection)) throw new Error('Missing testing checklist insertion marker');
@@ -631,3 +632,4 @@ if (process.argv.includes('--check')) {
 
 // The public "What we know works" page is generated from the same checklist (tools/what-works.mjs).
 if (!syncWhatWorksPage(root, process.argv.includes('--check'))) { console.error('what-works.html is out of date: run node tools/build-status-page.mjs'); process.exitCode = 1; }
+if (!syncOpenItems(root, process.argv.includes('--check'))) { console.error('the open items on what-works.html are out of date: run node tools/build-status-page.mjs'); process.exitCode = 1; }

@@ -1,0 +1,544 @@
+{
+  "note": "The open items of each feature, for what-works.html. Written by a script from our own work list; do not edit by hand. The verified checks are not here: tools/open-items.mjs counts them from checklist-scores.json.",
+  "updatedEastern": "Dec 28, 2026, 11:50 AM Eastern",
+  "publicVersions": {
+    "windows": "0.1.181",
+    "android": "2.18",
+    "auto": "1.25"
+  },
+  "features": [
+    {
+      "name": "Packing List (shared between phones)",
+      "sorted": true,
+      "needsCoding": [],
+      "readyToTest": [
+        {
+          "check": "After seven real days, two phones still share the list without a new sign-in, and an item added on each one reaches the other (must pass 2 of 2). The seven days are running; the result can come on January 4, 2027.",
+          "on": [
+            "Two phones"
+          ]
+        }
+      ],
+      "waitingForBuild": []
+    },
+    {
+      "name": "Audiobooks",
+      "sorted": true,
+      "needsCoding": [
+        {
+          "check": "A book keeps its place after a song is played between two of its parts (must pass 3 of 3).",
+          "on": [
+            "Phone"
+          ]
+        }
+      ],
+      "readyToTest": [],
+      "waitingForBuild": [
+        {
+          "check": "After “Mark as not started” with the small player open, the book starts at 0:00 (must pass 3 of 3).",
+          "on": [
+            "Phone"
+          ],
+          "needs": "Android 2.19"
+        },
+        {
+          "check": "After listening offline, a newer place chosen elsewhere is kept (must pass once).",
+          "on": [
+            "Phone",
+            "Browser",
+            "Windows PC"
+          ],
+          "needs": "Windows 0.1.182",
+          "privatePass": "5 of 5"
+        }
+      ]
+    },
+    {
+      "name": "Playing films, seeking, picture-in-picture",
+      "sorted": true,
+      "needsCoding": [
+        {
+          "check": "A film without a credits marker plays to its last second before Up next takes over (must pass 3 of 3).",
+          "on": [
+            "Phone",
+            "Browser"
+          ]
+        }
+      ],
+      "readyToTest": [
+        {
+          "check": "A shared title that cannot be played gives a clear message, and Back works (must pass once).",
+          "on": [
+            "Phone",
+            "Second home"
+          ]
+        }
+      ],
+      "waitingForBuild": [
+        {
+          "check": "A converted film plays past 11 minutes on a TV without the picture stopping (must pass 2 of 2).",
+          "on": [
+            "TV",
+            "Windows PC"
+          ],
+          "needs": "Windows 0.1.182",
+          "privatePass": "4 of 4"
+        },
+        {
+          "check": "A film with a long built-in subtitle track plays to its real end (must pass 2 of 2).",
+          "on": [
+            "Phone",
+            "Windows PC"
+          ],
+          "needs": "Windows 0.1.182"
+        },
+        {
+          "check": "The small window opens, closes and opens again (must pass 3 of 3).",
+          "on": [
+            "Phone"
+          ],
+          "needs": "Android 2.19"
+        },
+        {
+          "check": "The chosen text size stays after Next episode (must pass 3 of 3).",
+          "on": [
+            "Phone"
+          ],
+          "needs": "Android 2.19",
+          "privatePass": "3 of 3"
+        },
+        {
+          "check": "A half-watched film opened from the Watchlist starts at its saved place (must pass 3 of 3).",
+          "on": [
+            "Phone"
+          ],
+          "needs": "Android 2.19"
+        },
+        {
+          "check": "A film with surround sound in Original goes on with picture and sound after a jump (must pass 2 of 2).",
+          "on": [
+            "TV",
+            "Windows PC"
+          ],
+          "needs": "a later Windows version"
+        },
+        {
+          "check": "A film in Original over a slow connection plays 30 minutes on a TV without a stop (must pass once).",
+          "on": [
+            "TV",
+            "Phone"
+          ],
+          "needs": "a later Android version"
+        },
+        {
+          "check": "A converted film whose file is damaged near its end still finishes properly (must pass 3 of 3).",
+          "on": [
+            "Windows PC"
+          ],
+          "needs": "a later Windows version"
+        }
+      ]
+    },
+    {
+      "name": "Update modes and start with Windows",
+      "sorted": true,
+      "needsCoding": [],
+      "readyToTest": [],
+      "waitingForBuild": [
+        {
+          "check": "Beebo updates itself from inside the app in each of its three update modes (must pass 3 of 3).",
+          "on": [
+            "Windows PC"
+          ],
+          "needs": "Windows 0.1.182"
+        },
+        {
+          "check": "A changed update choice is followed while an update is waiting (must pass once).",
+          "on": [
+            "Windows PC"
+          ],
+          "needs": "Windows 0.1.182"
+        },
+        {
+          "check": "Beebo starts with Windows after a real restart, for each of two Windows accounts (must pass once).",
+          "on": [
+            "Windows PC"
+          ],
+          "needs": "Windows 0.1.182"
+        }
+      ]
+    },
+    {
+      "name": "Beebo Auto (Android Auto)",
+      "sorted": true,
+      "needsCoding": [],
+      "readyToTest": [
+        {
+          "check": "After a lost connection, radio and a film go on or say why not (must pass 2 of 2).",
+          "on": [
+            "Car"
+          ]
+        },
+        {
+          "check": "Signing in as another member while connected shows the new member in the car (must pass once).",
+          "on": [
+            "Car"
+          ]
+        },
+        {
+          "check": "A passenger’s picture comes back after a failed load (must pass once).",
+          "on": [
+            "Car",
+            "Phone"
+          ]
+        },
+        {
+          "check": "The full car check in a real car, with the version written down (must pass once).",
+          "on": [
+            "Car"
+          ]
+        },
+        {
+          "check": "Search and voice search in the car (must pass 2 of 2).",
+          "on": [
+            "Car"
+          ]
+        }
+      ],
+      "waitingForBuild": [
+        {
+          "check": "The family games in the car show Easy, Medium and Harder in every language.",
+          "on": [
+            "Car"
+          ],
+          "needs": "a later Beebo Auto version"
+        }
+      ]
+    },
+    {
+      "name": "Installer and self-update",
+      "sorted": true,
+      "needsCoding": [],
+      "readyToTest": [],
+      "waitingForBuild": [
+        {
+          "check": "An update works on a slow or full disk and on a PC with two Windows accounts (must pass once).",
+          "on": [
+            "Windows PC"
+          ],
+          "needs": "a later Windows version"
+        },
+        {
+          "check": "With too little disk space, Setup gives a warning and installs nothing (must pass once).",
+          "on": [
+            "Windows PC"
+          ],
+          "needs": "a later Windows version"
+        },
+        {
+          "check": "After uninstalling, Beebo is gone and the films and the library are still there (must pass once).",
+          "on": [
+            "Windows PC"
+          ],
+          "needs": "a later Windows version"
+        },
+        {
+          "check": "A safety repair is waiting for its version.",
+          "on": [
+            "Windows PC"
+          ],
+          "needs": "Windows 0.1.182"
+        }
+      ]
+    },
+    {
+      "name": "Away from home (direct, then relay)",
+      "sorted": true,
+      "needsCoding": [
+        {
+          "check": "Changing from Wi-Fi to mobile data during a film uses no more data than the film needs. The cause is being looked for.",
+          "on": [
+            "Phone"
+          ]
+        },
+        {
+          "check": "Your own Beebo address also opens on the same Wi-Fi as the PC (must pass 3 of 3).",
+          "on": [
+            "Windows PC",
+            "Browser"
+          ]
+        }
+      ],
+      "readyToTest": [
+        {
+          "check": "A film that needs converting plays away from home (must pass 6 of 6).",
+          "on": [
+            "Browser",
+            "Windows PC"
+          ]
+        },
+        {
+          "check": "“Your connection ended” shows only when it is true and offers a way back (must pass 2 of 2).",
+          "on": [
+            "Browser"
+          ]
+        },
+        {
+          "check": "A film goes on and keeps its place when Wi-Fi is switched off (must pass 3 of 3).",
+          "on": [
+            "Phone",
+            "Browser"
+          ]
+        }
+      ],
+      "waitingForBuild": [
+        {
+          "check": "Films start within 20 seconds on mobile data (must pass 6 of 6).",
+          "on": [
+            "Phone"
+          ],
+          "needs": "Windows 0.1.182 and Android 2.19"
+        },
+        {
+          "check": "A safety repair is waiting for its version.",
+          "on": [
+            "Phone",
+            "Windows PC"
+          ],
+          "needs": "a later Windows version"
+        },
+        {
+          "check": "The speed limit for watching away is kept in every way of watching (measured once for each).",
+          "on": [
+            "Phone",
+            "Browser",
+            "Windows PC"
+          ],
+          "needs": "a later Windows version"
+        }
+      ]
+    },
+    {
+      "name": "Chromecast",
+      "sorted": true,
+      "needsCoding": [
+        {
+          "check": "A 90-minute film stays on the TV without a break (must pass once). The cause is being looked for.",
+          "on": [
+            "TV",
+            "Phone"
+          ]
+        },
+        {
+          "check": "The browser finds the TV again after the page was reloaded (must pass 3 of 3).",
+          "on": [
+            "TV",
+            "Browser"
+          ]
+        },
+        {
+          "check": "The TV goes back to its own start screen within 10 seconds of signing out (must pass once).",
+          "on": [
+            "TV",
+            "Phone"
+          ]
+        },
+        {
+          "check": "The Cast button works again right after Stop (it did nothing in 4 of 4 tries), and the controls of a paused film stay in the notification.",
+          "on": [
+            "TV",
+            "Phone"
+          ]
+        }
+      ],
+      "readyToTest": [
+        {
+          "check": "The 18 older important points in the record are compared with their newest results; several were repaired or passed since. They count as one item here.",
+          "on": [
+            "TV",
+            "Phone",
+            "Browser"
+          ]
+        },
+        {
+          "check": "A 90-minute film cast in Original and left alone stays on the TV to its end (must pass once).",
+          "on": [
+            "TV",
+            "Phone"
+          ]
+        },
+        {
+          "check": "After a Wi-Fi drop, “Play on this phone” stops the TV within a few seconds or says that the TV cannot be reached (must pass 3 of 3). It failed once and is being tested again.",
+          "on": [
+            "TV",
+            "Phone"
+          ]
+        }
+      ],
+      "waitingForBuild": [
+        {
+          "check": "No false “another device is using this TV” message, and a stopped TV is noticed (must pass 3 of 3).",
+          "on": [
+            "TV",
+            "Phone"
+          ],
+          "needs": "a later Android version"
+        }
+      ]
+    },
+    {
+      "name": "Library sharing with another household",
+      "sorted": true,
+      "needsCoding": [
+        {
+          "check": "Titles from another home are always complete in the list (must pass 2 of 2). The cause is being looked for.",
+          "on": [
+            "Phone",
+            "Second home"
+          ]
+        },
+        {
+          "check": "A guest’s place in a shared film is kept on a PC (must pass 3 of 3).",
+          "on": [
+            "Windows PC",
+            "Second home"
+          ]
+        }
+      ],
+      "readyToTest": [
+        {
+          "check": "One full round with two homes: accept, watch, see the shared titles in the list, stop sharing. Each step must pass once.",
+          "on": [
+            "Phone",
+            "Windows PC",
+            "Second home"
+          ]
+        }
+      ],
+      "waitingForBuild": [
+        {
+          "check": "The 14 older points in the record each get their own entry or are closed with proof. A safety repair among them is waiting for its version. They count as one item here.",
+          "on": [
+            "Phone",
+            "Windows PC"
+          ],
+          "needs": "a later Windows version"
+        }
+      ]
+    },
+    {
+      "name": "Online games (play with others)",
+      "sorted": true,
+      "needsCoding": [
+        {
+          "check": "Road Trip Bingo keeps the claimed squares when you leave the game and come back (must pass 3 of 3).",
+          "on": [
+            "Phone"
+          ]
+        }
+      ],
+      "readyToTest": [
+        {
+          "check": "Car Bingo claims show on both phones. Passed on Android 2.18 on Dec 28, 2026; the result still has to be added to the record.",
+          "on": [
+            "Two phones"
+          ]
+        },
+        {
+          "check": "A list of checks for online games still has to be written. Until then the score cannot rise.",
+          "on": [
+            "Phone",
+            "Browser"
+          ]
+        }
+      ],
+      "waitingForBuild": [
+        {
+          "check": "The bingo squares stay where they are and the round is kept (must pass 3 of 3).",
+          "on": [
+            "Two phones"
+          ],
+          "needs": "Android 2.19",
+          "privatePass": "3 of 3"
+        }
+      ]
+    },
+    {
+      "name": "Podcasts and radio",
+      "sorted": false,
+      "needsCoding": [],
+      "readyToTest": [
+        {
+          "check": "A podcast: speed, skip, close and open again, next episode (must pass 3 of 3).",
+          "on": [
+            "Phone"
+          ]
+        }
+      ],
+      "waitingForBuild": []
+    },
+    {
+      "name": "Shared photos and videos",
+      "sorted": false,
+      "needsCoding": [],
+      "readyToTest": [
+        {
+          "check": "Photos open, swipe, turn and show in their albums (must pass once).",
+          "on": [
+            "Phone"
+          ]
+        }
+      ],
+      "waitingForBuild": []
+    },
+    {
+      "name": "Music on the phone (albums, songs, player, sleep timer)",
+      "sorted": false,
+      "needsCoding": [],
+      "readyToTest": [
+        {
+          "check": "Music: queue, repeat, shuffle and 20 minutes in the background (must pass once).",
+          "on": [
+            "Phone"
+          ]
+        }
+      ],
+      "waitingForBuild": []
+    },
+    {
+      "name": "Languages (5 translated with machine help, 3 previews)",
+      "sorted": false,
+      "needsCoding": [
+        {
+          "check": "In Spanish, French and German the phone shows no English headings, writes speeds in one way and breaks no title (must pass once in each).",
+          "on": [
+            "Phone"
+          ]
+        }
+      ],
+      "readyToTest": [
+        {
+          "check": "Spanish and French: no cut-off or English text on the phone’s pages (must pass once).",
+          "on": [
+            "Phone"
+          ]
+        }
+      ],
+      "waitingForBuild": []
+    },
+    {
+      "name": "Story Studio",
+      "sorted": false,
+      "needsCoding": [],
+      "readyToTest": [
+        {
+          "check": "Make a new story, save the film and hear its voices (must pass once).",
+          "on": [
+            "Windows PC"
+          ]
+        }
+      ],
+      "waitingForBuild": []
+    }
+  ]
+}
