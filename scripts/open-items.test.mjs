@@ -69,6 +69,7 @@ test('a missing group, a missing check or a wrong wait stops the build', () => {
   assert.match(f({ readyToTest: [{ ...item, needs: 'Windows 0.1.182' }] }), /must not wait/);
   assert.match(f({ readyToTest: [{ ...item, privatePass: '3 of 3' }] }), /privatePass/);
   assert.equal(f({ waitingForBuild: [{ ...item, needs: 'Windows 0.1.182 and a later Android version', privatePass: '3 of 3' }] }), '');
+  assert.equal(f({ waitingForBuild: [{ ...item, needs: 'a later server update' }] }), '');
 });
 
 test('an internal name, an address, a person or another company stops the build', () => {

@@ -1,6 +1,6 @@
 {
   "note": "The open items of each feature, for what-works.html. Written by a script from our own work list; do not edit by hand. The verified checks are not here: tools/open-items.mjs counts them from checklist-scores.json.",
-  "updatedEastern": "Dec 28, 2026, 10:01 PM Eastern",
+  "updatedEastern": "Dec 28, 2026, 10:09 PM Eastern",
   "publicVersions": {
     "windows": "0.1.181",
     "android": "2.18",
@@ -130,13 +130,12 @@
           "needs": "Android 2.19"
         },
         {
-          "check": "A film with surround sound in Original goes on with picture and sound after a jump (must pass 2 of 2). In the private test nobody listened to the sound.",
+          "check": "A film with surround sound in Original goes on with picture and sound after a jump (must pass 2 of 2). In a private test a converted copy went on after jumps, 2 of 2; Original itself was not tried and nobody listened to the sound.",
           "on": [
             "TV",
             "Windows PC"
           ],
-          "needs": "a later Windows version",
-          "privatePass": "3 of 3"
+          "needs": "a later Windows version"
         },
         {
           "check": "A film in Original over a slow connection plays 30 minutes on a TV without a stop (must pass once).",
@@ -683,15 +682,7 @@
       "name": "Online games (play with others)",
       "sorted": true,
       "needsCoding": [],
-      "readyToTest": [
-        {
-          "check": "The new list of checks for online games is run with two players. On the public game pages 21 of 22 steps passed; a wrong code still needs a clear message, and the online games inside the app are not run yet.",
-          "on": [
-            "Phone",
-            "Browser"
-          ]
-        }
-      ],
+      "readyToTest": [],
       "waitingForBuild": [
         {
           "check": "The bingo squares stay where they are and the round is kept (must pass 3 of 3).",
@@ -700,6 +691,14 @@
           ],
           "needs": "Android 2.19",
           "privatePass": "3 of 3"
+        },
+        {
+          "check": "A wrong game code and a code that is too old each show a message (must pass 2 of 2). Then the rest of the list of checks is run; on the public game pages 21 of 22 steps passed.",
+          "on": [
+            "Phone",
+            "Browser"
+          ],
+          "needs": "a later server update"
         },
         {
           "check": "Road Trip Bingo keeps the claimed squares when you leave the game and come back (must pass 3 of 3).",
@@ -799,7 +798,7 @@
           "needs": "a later Android version"
         },
         {
-          "check": "The place after a skip is kept when the app is closed (private tests covered only this), and also when you skip while paused and then open another episode, which Android 2.18 lost, 2 of 2 (must pass 3 of 3 each).",
+          "check": "The place after a skip is kept when the app is closed, and also when you skip while paused and then open another episode, which Android 2.18 lost, 2 of 2 (must pass 3 of 3 each; the 9 of 9 covered only closing the app).",
           "on": [
             "Phone"
           ],

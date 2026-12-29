@@ -565,7 +565,7 @@ test('important open issues cost points; small ones stay listed and no longer ho
   const P = require('../site-data/progress-score.js');
   const rows = [
     ['Playing films, seeking, picture-in-picture', 11, 90, 29],
-    ['Audiobooks', 6, 93, 11], ['Campsite games', 4, 97, 6],
+    ['Audiobooks', 6, 94, 11], ['Campsite games', 4, 97, 6],
     ['Keyboard and screen-reader support', 2, 100],
     ['Campsite host start and stop', 8, 100], ['Music on the PC (library, mixes, desktop player)', 1, 100],
     ['Our own servers and DNS', 1, 100], ['Website and browser games', 1, 100],
@@ -714,7 +714,7 @@ test('modeled sign-out issues are distinct from recorded device checks and earli
   const progress = require('../site-data/progress-score.js');
   const books = data.features.find(f => f.name === 'Audiobooks');
   const cast = data.features.find(f => f.name === 'Chromecast');
-  for (const [f, total, minor, before, score] of [[books, 11, 6, 93, 93], [cast, 33, 15, 90, 90]]) {
+  for (const [f, total, minor, before, score] of [[books, 11, 6, 93, 94], [cast, 33, 15, 90, 90]]) {
     assert.deepEqual([f.openIssues, f.openIssuesMinor || 0, f.previousPercent, f.percentComplete], [total, minor, before, score]);
     assert.equal(progress.breakingIssues(f), total - minor);
     assert.equal(progress.percentFor(f, data.scoring), score);

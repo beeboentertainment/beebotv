@@ -40,7 +40,7 @@ const compare = (a, b) => { const x = a.split('.').map(Number), y = b.split('.')
 const isLater = (need, pub) => { // "Windows 0.1.182 and Android 2.19", "a later Windows version"
   const parts = need.split(' and ');
   return parts.length > 0 && parts.every((p) => {
-    if (/^a later (?:Windows|Android|Beebo Auto) version$/.test(p)) return true;
+    if (/^a later (?:(?:Windows|Android|Beebo Auto) version|server update)$/.test(p)) return true;
     const m = /^(Windows|Android|Beebo Auto) (\d+(?:\.\d+)+)$/.exec(p);
     return !!m && compare(m[2], { Windows: pub.windows, Android: pub.android, 'Beebo Auto': pub.auto }[m[1]]) > 0;
   });
