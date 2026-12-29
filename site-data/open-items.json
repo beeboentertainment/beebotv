@@ -1,6 +1,6 @@
 {
   "note": "The open items of each feature, for what-works.html. Written by a script from our own work list; do not edit by hand. The verified checks are not here: tools/open-items.mjs counts them from checklist-scores.json.",
-  "updatedEastern": "Dec 28, 2026, 5:52 PM Eastern",
+  "updatedEastern": "Dec 28, 2026, 10:01 PM Eastern",
   "publicVersions": {
     "windows": "0.1.181",
     "android": "2.18",
@@ -66,20 +66,20 @@
             "TV"
           ],
           "needs": "a later Android version"
+        },
+        {
+          "check": "The Audiobooks page in the browser has no Cast button. An audiobook can be sent to a TV from the phone.",
+          "on": [
+            "Browser"
+          ],
+          "needs": "a later Windows version"
         }
       ]
     },
     {
       "name": "Playing films, seeking, picture-in-picture",
       "sorted": true,
-      "needsCoding": [
-        {
-          "check": "A converted old AVI film without sound goes on exactly where it was when the conversion starts again (must pass 3 of 3).",
-          "on": [
-            "Windows PC"
-          ]
-        }
-      ],
+      "needsCoding": [],
       "readyToTest": [
         {
           "check": "A shared title that cannot be played gives a clear message, and Back works (must pass once).",
@@ -130,12 +130,13 @@
           "needs": "Android 2.19"
         },
         {
-          "check": "A film with surround sound in Original goes on with picture and sound after a jump (must pass 2 of 2).",
+          "check": "A film with surround sound in Original goes on with picture and sound after a jump (must pass 2 of 2). In the private test nobody listened to the sound.",
           "on": [
             "TV",
             "Windows PC"
           ],
-          "needs": "a later Windows version"
+          "needs": "a later Windows version",
+          "privatePass": "3 of 3"
         },
         {
           "check": "A film in Original over a slow connection plays 30 minutes on a TV without a stop (must pass once).",
@@ -150,7 +151,8 @@
           "on": [
             "Windows PC"
           ],
-          "needs": "a later Windows version"
+          "needs": "a later Windows version",
+          "privatePass": "3 of 3"
         },
         {
           "check": "A film without a credits marker plays to its last second before Up next takes over (must pass 3 of 3).",
@@ -158,7 +160,8 @@
             "Phone",
             "Browser"
           ],
-          "needs": "a later Windows version and Android 2.19"
+          "needs": "a later Windows version and Android 2.19",
+          "privatePass": "3 of 3"
         },
         {
           "check": "A film finished offline earlier does not replace a newer place from another device (must pass 3 of 3).",
@@ -217,14 +220,16 @@
             "TV",
             "Windows PC"
           ],
-          "needs": "a later Windows version"
+          "needs": "a later Windows version",
+          "privatePass": "16 of 16"
         },
         {
           "check": "A book, music and a film pause for another sound and go on afterwards; headset keys; Bluetooth off and on (must pass 2 of 2 each).",
           "on": [
             "Phone"
           ],
-          "needs": "Android 2.19"
+          "needs": "Android 2.19",
+          "privatePass": "2 of 2"
         },
         {
           "check": "Start over, chosen without a connection, is kept when the phone is online again; a newer place from another device still wins (must pass 3 of 3).",
@@ -232,6 +237,13 @@
             "Phone"
           ],
           "needs": "a later Android version"
+        },
+        {
+          "check": "A converted old AVI film without sound goes on exactly where it was when the conversion starts again (must pass 3 of 3).",
+          "on": [
+            "Windows PC"
+          ],
+          "needs": "a later Windows version"
         }
       ]
     },
@@ -357,7 +369,20 @@
     {
       "name": "Away from home (direct, then relay)",
       "sorted": true,
-      "needsCoding": [],
+      "needsCoding": [
+        {
+          "check": "When the sign-in for watching away from home has run out, the app asks to sign in again and does not say that it could not connect (must pass 3 of 3).",
+          "on": [
+            "Phone"
+          ]
+        },
+        {
+          "check": "Keep me signed in is ticked from the start, so a phone away from home stays signed in for longer than a day (must pass once).",
+          "on": [
+            "Phone"
+          ]
+        }
+      ],
       "readyToTest": [
         {
           "check": "A film that needs converting plays away from home (must pass 6 of 6).",
@@ -432,7 +457,8 @@
             "Windows PC",
             "Browser"
           ],
-          "needs": "a later Windows version"
+          "needs": "a later Windows version",
+          "privatePass": "3 of 3"
         }
       ]
     },
@@ -442,13 +468,6 @@
       "needsCoding": [
         {
           "check": "A 90-minute film stays on the TV without a break (must pass once). The cause is being looked for.",
-          "on": [
-            "TV",
-            "Phone"
-          ]
-        },
-        {
-          "check": "A film that the computer converts starts on the TV at its own beginning, not at the place of the film before it (must pass 3 of 3).",
           "on": [
             "TV",
             "Phone"
@@ -494,7 +513,7 @@
           ]
         },
         {
-          "check": "The phone finds the TV again after a break, without the old relay (must pass once).",
+          "check": "The phone finds the TV again after a break, without the old relay (must pass once). It needs a phone that is on another network than the home PC.",
           "on": [
             "TV",
             "Phone"
@@ -532,7 +551,8 @@
             "TV",
             "Phone"
           ],
-          "needs": "Android 2.19"
+          "needs": "Android 2.19",
+          "privatePass": "3 of 3"
         },
         {
           "check": "After a Wi-Fi drop, “Play on this phone” stops the TV within a few seconds or says that the TV cannot be reached (must pass 3 of 3). It failed 2 of 2 on Android 2.18.",
@@ -558,6 +578,14 @@
             "Windows PC"
           ],
           "needs": "a later Windows version"
+        },
+        {
+          "check": "A film that the computer converts starts on the TV at its own beginning, not at the place of the film before it (must pass 3 of 3).",
+          "on": [
+            "TV",
+            "Phone"
+          ],
+          "needs": "a later Android version"
         },
         {
           "check": "Your own music and photos stay on the TV when the film player from before is closed (must pass 3 of 3).",
@@ -590,6 +618,23 @@
             "Browser"
           ],
           "needs": "a later Windows version"
+        },
+        {
+          "check": "The quality list in the browser says so when the picture is converted because volume levelling is on (must pass once).",
+          "on": [
+            "Browser",
+            "Windows PC"
+          ],
+          "needs": "a later Windows version"
+        },
+        {
+          "check": "After 20 seconds without Wi-Fi the phone shows the controls of the film on the TV again, and “Preparing your TV…” goes away (must pass 3 of 3). On the public version it stayed, 3 of 3.",
+          "on": [
+            "TV",
+            "Phone"
+          ],
+          "needs": "Android 2.19",
+          "privatePass": "3 of 3"
         }
       ]
     },
@@ -640,7 +685,7 @@
       "needsCoding": [],
       "readyToTest": [
         {
-          "check": "A list of checks for online games still has to be written. Until then the score cannot rise.",
+          "check": "The new list of checks for online games is run with two players. On the public game pages 21 of 22 steps passed; a wrong code still needs a clear message, and the online games inside the app are not run yet.",
           "on": [
             "Phone",
             "Browser"
@@ -666,17 +711,53 @@
       ]
     },
     {
-      "name": "Podcasts and radio",
+      "name": "Languages (5 translated with machine help, 3 previews)",
       "sorted": false,
-      "needsCoding": [],
-      "readyToTest": [
+      "needsCoding": [
         {
-          "check": "A podcast: speed, skip, close and open again, next episode (must pass 3 of 3).",
+          "check": "Spanish and French: no cut-off or English text on the phone’s pages (must pass once). The look on December 28, 2026 found some.",
           "on": [
             "Phone"
           ]
         }
       ],
+      "readyToTest": [],
+      "waitingForBuild": [
+        {
+          "check": "In Spanish, French and German the phone shows no English headings, writes speeds in one way and breaks no title (must pass once in each).",
+          "on": [
+            "Phone"
+          ],
+          "needs": "Android 2.19"
+        },
+        {
+          "check": "German, French and Spanish use one name for each thing, for example for Watch Together, the phone and a video (must pass once in each).",
+          "on": [
+            "Phone"
+          ],
+          "needs": "a later Android version"
+        }
+      ]
+    },
+    {
+      "name": "Story Studio",
+      "sorted": false,
+      "needsCoding": [],
+      "readyToTest": [
+        {
+          "check": "Make a new story, save the film and hear its voices (must pass once).",
+          "on": [
+            "Windows PC"
+          ]
+        }
+      ],
+      "waitingForBuild": []
+    },
+    {
+      "name": "Podcasts and radio",
+      "sorted": false,
+      "needsCoding": [],
+      "readyToTest": [],
       "waitingForBuild": [
         {
           "check": "Episodes added to the queue while the last one plays are played after it (must pass 3 of 3).",
@@ -711,63 +792,28 @@
           "privatePass": "3 of 3"
         },
         {
-          "check": "An episode that ends by itself leaves Continue listening (must pass 2 of 2).",
+          "check": "An episode that ends by itself leaves Continue listening, also on a page that is already open (must pass 2 of 2).",
           "on": [
             "Phone"
           ],
-          "needs": "Android 2.19"
+          "needs": "a later Android version"
         },
         {
-          "check": "The place after a skip is kept when the app is closed 2, 5 and 10 seconds later (must pass 3 of 3 each).",
+          "check": "The place after a skip is kept when the app is closed (private tests covered only this), and also when you skip while paused and then open another episode, which Android 2.18 lost, 2 of 2 (must pass 3 of 3 each).",
           "on": [
             "Phone"
           ],
-          "needs": "Android 2.19"
-        }
-      ]
-    },
-    {
-      "name": "Languages (5 translated with machine help, 3 previews)",
-      "sorted": false,
-      "needsCoding": [],
-      "readyToTest": [
-        {
-          "check": "Spanish and French: no cut-off or English text on the phone’s pages (must pass once).",
-          "on": [
-            "Phone"
-          ]
-        }
-      ],
-      "waitingForBuild": [
-        {
-          "check": "In Spanish, French and German the phone shows no English headings, writes speeds in one way and breaks no title (must pass once in each).",
-          "on": [
-            "Phone"
-          ],
-          "needs": "Android 2.19"
+          "needs": "a later Android version",
+          "privatePass": "9 of 9"
         },
         {
-          "check": "German, French and Spanish use one name for each thing, for example for Watch Together, the phone and a video (must pass once in each).",
+          "check": "A half-heard episode that comes up from the queue goes on from its saved place, also after Next was pressed twice (must pass 3 of 3).",
           "on": [
             "Phone"
           ],
           "needs": "a later Android version"
         }
       ]
-    },
-    {
-      "name": "Story Studio",
-      "sorted": false,
-      "needsCoding": [],
-      "readyToTest": [
-        {
-          "check": "Make a new story, save the film and hear its voices (must pass once).",
-          "on": [
-            "Windows PC"
-          ]
-        }
-      ],
-      "waitingForBuild": []
     },
     {
       "name": "Movie Night",
@@ -806,14 +852,6 @@
       "sorted": false,
       "needsCoding": [
         {
-          "check": "In the browser, all words are easy to read in every colour theme, also where they are not on a button (contrast of at least 4.5).",
-          "on": [
-            "Browser"
-          ]
-        }
-      ],
-      "readyToTest": [
-        {
           "check": "In the browser of a phone away from home, a film goes on by itself at its place when Wi-Fi changes to mobile data and back (must pass 6 of 6: 3 slow and 3 quick changes).",
           "on": [
             "Phone",
@@ -821,25 +859,36 @@
           ]
         }
       ],
+      "readyToTest": [],
       "waitingForBuild": [
         {
           "check": "In the browser, buttons are easy to read in every theme, and a music search without a hit says so (must pass once in each theme).",
           "on": [
             "Browser"
           ],
-          "needs": "a later Windows version"
+          "needs": "a later Windows version",
+          "privatePass": "2 of 2"
         },
         {
           "check": "In the browser, music goes on after another page is opened (must pass 3 of 3).",
           "on": [
             "Browser"
           ],
-          "needs": "a later Windows version"
+          "needs": "a later Windows version",
+          "privatePass": "3 of 3"
         },
         {
           "check": "The Dashboard shows the stream and its speed while a film plays on a TV (must pass 2 of 2).",
           "on": [
             "Windows PC"
+          ],
+          "needs": "a later Windows version",
+          "privatePass": "1 of 1"
+        },
+        {
+          "check": "In the browser, all words are easy to read in every colour theme, also where they are not on a button (contrast of at least 4.5).",
+          "on": [
+            "Browser"
           ],
           "needs": "a later Windows version"
         }
@@ -863,15 +912,15 @@
     {
       "name": "Pack for a trip (download planner)",
       "sorted": false,
-      "needsCoding": [],
-      "readyToTest": [
+      "needsCoding": [
         {
-          "check": "A download goes on after a Wi-Fi break (must pass 3 of 3), a film, a song and a book play without a connection, and Save to phone works (must pass once each).",
+          "check": "After a downloaded film was played to its end without a connection, its old place is not offered again when the phone is back online (must pass 3 of 3). It was offered once. The download after a Wi-Fi break, the film without a connection and Save to phone passed.",
           "on": [
             "Phone"
           ]
         }
       ],
+      "readyToTest": [],
       "waitingForBuild": [
         {
           "check": "A running download offers Pause and the bin, and no Stop that only pauses (must pass once).",

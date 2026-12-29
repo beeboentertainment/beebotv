@@ -564,7 +564,7 @@ test('listed pass provenance distinguishes recorded builds from dated website ch
 test('important open issues cost points; small ones stay listed and no longer hold it (Nick, Dec 13, 2026)', () => {
   const P = require('../site-data/progress-score.js');
   const rows = [
-    ['Playing films, seeking, picture-in-picture', 11, 90, 28],
+    ['Playing films, seeking, picture-in-picture', 11, 90, 29],
     ['Audiobooks', 6, 93, 11], ['Campsite games', 4, 97, 6],
     ['Keyboard and screen-reader support', 2, 100],
     ['Campsite host start and stop', 8, 100], ['Music on the PC (library, mixes, desktop player)', 1, 100],
@@ -609,9 +609,9 @@ test('important open issues cost points; small ones stay listed and no longer ho
   assert.deepEqual([health.previousPercent, health.percentComplete, health.percentCap, health.openIssues], [98, 100, undefined, 1]);
   assert.match(health.lastTested, /^Dec 14, 2026, 6:53 PM Eastern · PUBLIC Android 2\.13 \(build 186\).*“All clear”/, 'the last missing view was seen before the limit went away');
   const away = data.features.find(f => f.name.startsWith('Away from home'));
-  assert.deepEqual([away.percentComplete, away.openIssues, P.breakingIssues(away)], [90, 11, 10]);
+  assert.deepEqual([away.percentComplete, away.openIssues, P.breakingIssues(away)], [90, 12, 11]);
   const online = data.features.find(f => f.name === 'Online games (play with others)');
-  assert.deepEqual([online.previousPercent, online.percentComplete, online.openIssues], [90, 90, 2]);
+  assert.deepEqual([online.previousPercent, online.percentComplete, online.openIssues], [90, 90, 4]);
   assert.doesNotMatch(page, /An open issue always caps the score at 90%/);
   // Dec 13, 2026 (Nick): these two holds are lifted. What does not work today stays in plain words on every page that shows the feature.
   for (const [name, later] of [['Car party (host and passengers)', /no internet/], ['Trip Journal link away from home', /through Beebo Relay/]]) {
@@ -714,7 +714,7 @@ test('modeled sign-out issues are distinct from recorded device checks and earli
   const progress = require('../site-data/progress-score.js');
   const books = data.features.find(f => f.name === 'Audiobooks');
   const cast = data.features.find(f => f.name === 'Chromecast');
-  for (const [f, total, minor, before, score] of [[books, 11, 6, 95, 93], [cast, 33, 15, 90, 90]]) {
+  for (const [f, total, minor, before, score] of [[books, 11, 6, 93, 93], [cast, 33, 15, 90, 90]]) {
     assert.deepEqual([f.openIssues, f.openIssuesMinor || 0, f.previousPercent, f.percentComplete], [total, minor, before, score]);
     assert.equal(progress.breakingIssues(f), total - minor);
     assert.equal(progress.percentFor(f, data.scoring), score);
@@ -738,7 +738,7 @@ test('modeled sign-out issues are distinct from recorded device checks and earli
   assert.deepEqual([resume.result, resume.build, resume.date], ['Pass','2.18/199','Dec 28, 2026']);
   assert.equal(progress.percentFor({...books, openIssues: 0}, data.scoring), 100);
   assert.equal(cast.listedChecks.find(c => c.id === '318').result, 'Fail');
-  assert.match(cast.changeHistory[11].changeNote, /choosing the TV before starting music failed/);
+  assert.match(cast.changeHistory[12].changeNote, /choosing the TV before starting music failed/);
 });
 
 // Dec 28, 2026: results of the public versions from Dec 24 to 28.
@@ -771,10 +771,10 @@ test('modeled playback risks explain the limits of earlier audiobook and Cast re
   assert.match(card, /actual server.*modeled Android events.*137 seconds.*Mark finished.*Mark not started.*sign-out.*background/i);
   assert.ok(card.includes("11 problems are still open for this feature, 6 of them small"));
   assert.match(cast.issueReview.breaking.at(-1).issue, /simulated receiver.*no Stop.*real TV.*unverified/i);
+  assert.match(cast.changeHistory[9].changeNote, /separate from the music transfer failure/i);
   assert.match(cast.changeHistory[8].changeNote, /separate from the music transfer failure/i);
-  assert.match(cast.changeHistory[7].changeNote, /separate from the music transfer failure/i);
-  assert.equal(books.changeHistory[12].previousPercent, 100);
-  assert.match(books.changeHistory[12].changeNote, /100% to 99%/);
+  assert.equal(books.changeHistory[13].previousPercent, 100);
+  assert.match(books.changeHistory[13].changeNote, /100% to 99%/);
 });
 
 test('website gaps keep their dates, Cast music stays failed and the scoreboard stays historical', () => {
