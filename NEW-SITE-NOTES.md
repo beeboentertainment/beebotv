@@ -95,7 +95,7 @@ Local QA scripts, raw receipts and refreshed screenshots remain in ignored `site
 | `beebo-products.html` | Retained unchanged; outside new navigation | `features.html` |
 | `beebo-relay.html` | Retained unchanged; outside new navigation | `how-it-works.html#away` |
 | `beebo-space-saver.html` | Retained unchanged; outside new navigation | `features.html#library` |
-| `beebo-vs-other-apps.html` | Retained unchanged; outside new navigation | `features.html` |
+| `beebo-vs-other-apps.html` | Removed Dec 29, 2026 (no comparison with other companies) | `features.html` |
 | `beebovpn.html` | Retained unchanged; outside new navigation | `features.html#services` |
 | `camp-stories.html` | Retained unchanged; outside new navigation | `features.html#campsite` |
 | `campsite-beta-tests/family-timeline.html` | Retained unchanged; outside new navigation | `testing.html` |
@@ -105,9 +105,9 @@ Local QA scripts, raw receipts and refreshed screenshots remain in ignored `site
 | `car-companion.html` | Retained unchanged; outside new navigation | `download.html#auto` |
 | `cast-to-tv.html` | Retained unchanged; outside new navigation | `features.html#platforms` |
 | `cinema-mode.html` | Retained unchanged; outside new navigation | `features.html#library` |
-| `compare/beebo-vs-service-a.html` | Retained unchanged; outside new navigation | `features.html` |
-| `compare/beebo-vs-service-b.html` | Retained unchanged; outside new navigation | `features.html` |
-| `compare/beebo-vs-service-c.html` | Retained unchanged; outside new navigation | `features.html` |
+| `compare/beebo-vs-service-a.html` | Removed Dec 29, 2026 (no comparison with other companies) | `features.html` |
+| `compare/beebo-vs-service-b.html` | Removed Dec 29, 2026 (no comparison with other companies) | `features.html` |
+| `compare/beebo-vs-service-c.html` | Removed Dec 29, 2026 (no comparison with other companies) | `features.html` |
 | `computer-voices-setup.html` | Retained unchanged; outside new navigation | `features.html` |
 | `delete-account.html` | Restyled; exact legal content retained | `delete-account.html` |
 | `design-lab/desktop-layouts.html` | Retained unchanged; outside new navigation | `index.html` |

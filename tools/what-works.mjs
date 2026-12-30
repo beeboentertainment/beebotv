@@ -110,6 +110,7 @@ export function whatWorksData({ status, checklist, map, directory, wording = {} 
       name: f.name,
       id: dirById.get(f.name) || null,
       platforms: [...new Set(checks.map((c) => c.platformName))],
+      percent: f.percentComplete,
       openIssues: open,
       openIssuesMinor: minor,
       issueLines,
@@ -157,9 +158,12 @@ export function whatWorksMarkup(d) {
     : '';
   const plural = (n) => `${n} ${n === 1 ? 'feature' : 'features'}`;
   const summary = `<section class="shell section works-section" aria-label="Summary"><p class="small">Showing ${d.shown.length} of ${d.totalFeatures} features. The others have a check that failed, is blocked or has not been run, or have no listed checks yet. Checklist updated ${esc(d.updatedEastern)}. Dates are Eastern time. These are checklist results. A feature with an important open issue or a missing build does not get the full score. Small open issues are listed on its card.</p></section>`;
+  // Two pages count two things: here every listed check passed, on the evidence page the score is 100% (no open item either).
+  const below = full.filter((f) => Number.isInteger(f.percent) && f.percent < 100).length;
+  const fullIntro = below ? `<p class="small">${below} of these ${below === 1 ? 'also has an open item, so its score is' : 'also have an open item, so their score is'} below 100%. The <a href="/release-evidence.html#features">evidence page</a> counts only the features at 100%.</p>` : '';
   const empty = d.shown.length ? '' : '<section class="shell section"><div class="note"><p>No feature has every one of its listed checks passed yet. This list fills in as tests pass.</p></div></section>';
   return START + summary + empty +
-    group('works-full', 'Checked and passed', `${plural(full.length)} where every check we list has passed`, full, '') +
+    group('works-full', 'Checked and passed', `${plural(full.length)} where every check we list has passed`, full, fullIntro) +
     group('works-partial', 'Passing so far', `Passing so far, more checks to come (${partial.length})`, partial,
       '<p class="small">Every check we list for these has passed, but the feature names more than we have listed, so each card says what is still to come.</p>') + END;
 }

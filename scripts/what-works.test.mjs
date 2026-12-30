@@ -59,6 +59,16 @@ test('markup lists each pass with its build, Eastern date and device type, and n
   assert.doesNotMatch(html, /100\s?%|working perfectly|kid-safe|price|\$\d/i);
 });
 
+test('a feature whose listed checks pass but whose score is below 100 is counted and explained', () => {
+  const src = fixture({ a: [check('1', 'Pass')] });
+  src.status.features[0].percentComplete = 94;
+  const html = whatWorksMarkup(whatWorksData(src));
+  assert.match(html, /1 of these also has an open item, so its score is below 100%/);
+  assert.match(html, /href="\/release-evidence\.html#features"/);
+  src.status.features[0].percentComplete = 100;
+  assert.doesNotMatch(whatWorksMarkup(whatWorksData(src)), /also has an open item/);
+});
+
 test('open known issues are shown as plain lines, or point to the testing page', () => {
   const f = fixture({ a: [check('1', 'Pass')] });
   f.status.features[0].openIssues = 2;
