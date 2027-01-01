@@ -16,6 +16,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { loadScoreProgression, scoreProgression, scoreProgressionMarkup } from './score-progression.mjs';
 import progress from '../site-data/progress-score.js';
 
 const here = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -75,7 +76,7 @@ export function listedChecksFor(spec, checklist, featureName = '') {
 }
 
 // The data the page is built from. Pure: takes the parsed JSON files, returns what to show and what was left out.
-export function whatWorksData({ status, checklist, map, directory, wording = {} }) {
+export function whatWorksData({ status, checklist, map, directory, wording = {}, scoreStages = {} }) {
   const dirById = new Map(directory.features.map((e) => [e.name, e.id]));
   const shown = [];
   const left = { noChecks: 0, notAllPass: 0 };
@@ -111,6 +112,7 @@ export function whatWorksData({ status, checklist, map, directory, wording = {} 
       id: dirById.get(f.name) || null,
       platforms: [...new Set(checks.map((c) => c.platformName))],
       percent: f.percentComplete,
+      progression: scoreProgression(f, status, scoreStages),
       openIssues: open,
       openIssuesMinor: minor,
       issueLines,
@@ -143,6 +145,7 @@ function card(f) {
     `<li><span class="works-what">${esc(c.name)}</span><span class="works-when">${c.build === 'Website build unknown' ? 'Passed · ' : 'Passed on '}${esc(buildLabel(c.build))}, ${esc(c.date)} &middot; ${esc(c.platform)}</span></li>`).join('');
   return `<article class="panel works-card" id="works-${esc(f.id || f.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'))}">` +
     `<h3>${esc(f.name)}</h3>` +
+    (f.progression ? `<p class="small">${scoreProgressionMarkup(f.progression)}</p>` : '') +
     `<p class="small works-where">Tested on: ${f.platforms.map(esc).join(', ')}</p>` +
     `<ul class="works-checks">${checks}</ul>` +
     (f.moreToCome ? `<p class="works-more"><strong>More checks to come:</strong> ${esc(f.note)}</p>` : '<p class="small works-scope">Only the checks above are covered. Other parts of this feature may not have been tested yet.</p>') +
@@ -171,6 +174,7 @@ export function whatWorksMarkup(d) {
 export function loadData(root = here) {
   return {
     status: readJson(root, 'testing-status.json'),
+    scoreStages: loadScoreProgression(root),
     checklist: readJson(root, 'site-data/checklist-scores.json'),
     map: readJson(root, 'site-data/feature-check-map.json').map,
     directory: readJson(root, 'site-data/feature-directory.json'),

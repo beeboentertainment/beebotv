@@ -8,6 +8,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { loadScoreProgression, scoreProgression, scoreProgressionMarkup } from './score-progression.mjs';
 import progress from '../site-data/progress-score.js';
 import { PAGE, buildLabel, privacyProblems } from './what-works.mjs';
 
@@ -94,13 +95,14 @@ export function verifiedFor(feature, isPublic) {
   return { count: list.reduce((n, g) => n + g.count, 0), list, privateBuild, unrecorded };
 }
 
-export function openItemsData({ status, items, directory, history }) {
+export function openItemsData({ status, items, directory, history, scoreStages = {} }) {
   const bad = openItemProblems(items, status);
   if (bad.length) throw new Error('site-data/open-items.json:\n' + bad.join('\n'));
   const known = publicVersions(history), byName = new Map(items.features.map((f) => [f.name, f]));
   const ids = new Map(directory.features.map((e) => [e.name, e.id]));
   const rows = status.features.map((f) => ({
     name: f.name, id: ids.get(f.name), score: progress.isExcluded(f) ? null : f.percentComplete, off: progress.isExcluded(f) ? f.scoreExcluded.label : '',
+    progression: scoreProgression(f, status, scoreStages),
     open: byName.get(f.name) || null, sorted: byName.get(f.name)?.sorted === true, record: f.openIssues || 0,
     allPassed: (f.listedChecks || []).length > 0 && f.listedChecks.every((c) => c.result === 'Pass'),
     verified: verifiedFor(f, (v) => known.has(v)),
@@ -120,7 +122,7 @@ const verifiedList = (r) => {
 };
 const itemList = (list) => list.length ? `<ul>${list.map((i) => `<li>${esc(i.check)}<span class="os-sub">${esc(i.on.join(', '))}${i.needs ? ` &middot; waits for ${esc(i.needs)}` : ''}${i.privatePass ? ` &middot; passed on a private test build, ${esc(i.privatePass)}` : ''}</span></li>`).join('')}</ul>` : '';
 const box = (key, label, count, body) => `<div class="os-group os-${key}"><h4><span class="os-n">${count}</span> ${label}</h4>${body}</div>`;
-const scoreText = (r) => r.off ? `Not in the score: ${esc(r.off).toLowerCase()}` : `Score ${r.score}%`;
+const scoreText = (r) => r.off ? `Not in the score: ${esc(r.off).toLowerCase()}` : `Score ${r.score}%` + (r.progression ? '<br>' + scoreProgressionMarkup(r.progression) : '');
 const recordLink = (r) => `<p class="os-sub"><a href="/release-evidence.html#${esc(r.id)}">Full record${r.record ? `, with ${plural(r.record, 'known point')}, small ones included` : ''}</a></p>`;
 
 function card(r) {
@@ -148,6 +150,7 @@ export function openItemsMarkup(d) {
 
 const readJson = (root, file) => JSON.parse(readFileSync(join(root, file), 'utf8'));
 export const loadOpenItems = (root = here) => ({
+  scoreStages: loadScoreProgression(root),
   status: readJson(root, 'testing-status.json'), items: readJson(root, 'site-data/open-items.json'),
   directory: readJson(root, 'site-data/feature-directory.json'), history: readFileSync(join(root, 'release-history.html'), 'utf8'),
 });

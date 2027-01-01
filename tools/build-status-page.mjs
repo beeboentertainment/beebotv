@@ -25,12 +25,15 @@ import { renderCards, compactEvidenceLayout, codeEstimate, renderRecentEvidence,
 import { join, dirname } from 'node:path';
 import { loadAiTested, validateAiTested, aiTestedBlock, needsDeviceSection } from './ai-tested.mjs';
 import { fileURLToPath } from 'node:url';
+import { loadScoreProgression, scoreProgression, scoreProgressionMarkup } from './score-progression.mjs';
 import { syncWhatWorksPage } from './what-works.mjs';
 import { syncOpenItems } from './open-items.mjs';
 import { closeoutMarkup } from './feature-closeout.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const J = JSON.parse(readFileSync(join(root, 'testing-status.json'), 'utf8'));
+const scoreStages = loadScoreProgression(root);
+const stageMarkup = f => scoreProgressionMarkup(scoreProgression(f, J, scoreStages));
 const checklist = JSON.parse(readFileSync(join(root, 'site-data/checklist-scores.json'), 'utf8'));
 const checklistScore = checklistSummary(checklist);
 const workSnapshot = JSON.parse(readFileSync(join(root, 'site-data/feature-work-snapshot.json'), 'utf8'));
@@ -234,7 +237,7 @@ function row(f) {
   const id = esc(featureId(f));
   return `<tr id="${id}" class="feat tier-${t}${f.percentComplete === 99 ? ' is-99' : f.percentComplete === 100 ? ' is-100' : ''}${ch ? ' is-updated' : ''}"><th id="${id}-name" scope="row">${esc(f.name)}${ch ? `<br>${badge}` : ''}</th><td>${esc(f.status)}</td>` +
     `<td class="done-cell">${P.isNotTested(f) ? '<strong>Not tested</strong>' : `<strong>${f.percentComplete}%</strong> <span class="tier-tag tier-${t}">${label}</span>`}${P.isExcluded(f) ? ` <span class="tier-tag not-counted-tag" title="${esc(f.scoreExcluded.note)}">Not counted${P.isNotTested(f) ? '' : `: ${esc(f.scoreExcluded.label)}`}</span>` : ''}${P.nextUpdateTag(f, J.scoring) ? ` <span class="tier-tag next-update-tag" title="${esc(f.nextUpdate.evidence)} (${esc(f.nextUpdate.date)}). This tag does not change the percentage.">${esc(P.nextUpdateTag(f, J.scoring))}</span>` : ''}${delta ? `<br>${delta}` : ''}` +
-    (P.isNotTested(f) ? '' : `<span class="bar" aria-hidden="true"><i style="width:${f.percentComplete}%"></i>${prevTick}</span>`) + '</td>' +
+    (P.isNotTested(f) ? '' : `<span class="bar" aria-hidden="true"><i style="width:${f.percentComplete}%"></i>${prevTick}</span>`) + stageMarkup(f) + '</td>' +
     `<td class="chk-cell" aria-label="${aria}">${chips}</td>${lastTestedCell(f)}</tr>` +
     `<tr class="feature-notes"><td colspan="5" headers="${id}-name"><div class="feature-notes-content"><p class="feature-left-short"><strong>Left to reach 100%:</strong> ${esc(leftLine(f))}</p>${f.plannedLater ? `<p class="planned-later"><strong>Planned for later, not working today:</strong> ${esc(f.plannedLater)}</p>` : ''}${pointsMarkup(f, J.scoring, esc)}${closeoutMarkup(f, esc)}${testHistory(f, note)}</div></td></tr>`;
 }
@@ -320,7 +323,7 @@ function checksLine(f) {
   const ok = CH.filter(k => c[k]).map(k => SHORT[k]), no = CH.filter(k => !c[k]).map(k => SHORT[k]);
   return 'Checks passed: ' + (ok.join(', ') || 'none yet') + (no.length ? '. Not yet: ' + no.join(', ') : '') + '.';
 }
-const workCards = renderCards(J, workSnapshot, { featureId, tierFor: P.tierFor, checksLine, leftLine, cardExtra: f => aiTestedBlock(f, J, AIT) });
+const workCards = renderCards(J, workSnapshot, { featureId, tierFor: P.tierFor, checksLine, leftLine, cardExtra: f => (stageMarkup(f) ? `<p class="feature-work-score-stages">${stageMarkup(f)}</p>` : '') + aiTestedBlock(f, J, AIT) });
 sec += '<aside class="meaning-box" aria-labelledby="meaning-score-title"><h3 id="meaning-score-title">What the tiers mean</h3><p>Green covers 90–98%: the main parts of the feature work. The score starts at 99% there and loses 1 point for each open item that is repaired or ready and only waits for a check on a public version, and 2 points for each important problem or failed check that still needs a repair. It does not go below 90%. A feature without a listed check stays at 90%. A recorded test on an emulator, a test PC or a real device alone supports at most 98%. Teal covers 80–89%.</p><p>At 99%, a missing build or a separate limit still stands in the way. A full score requires dated passes on recorded builds for all listed checks, no important open issue and no lower limit. Small open issues do not lower a score since Dec 13, 2026; each one is listed on its feature.</p></aside>';
 const workLegend = '<div class="status-legend" role="group" aria-label="Colour key and filter"><strong>Colour key</strong><div class="tier-chips">'+tierKey+'</div><p class="tier-result-count" role="status" aria-live="polite">Showing all '+features.length+' features.</p><span class="legend-note">Every feature keeps its percentage and recorded checks. Activity icons are separate from passed-check ticks.<span class="legend-hint"> Select a colour to filter the cards and detailed tables; select it again or choose &ldquo;All features&rdquo; to see every feature.</span></span></div>';
 // "Checks confirmed working": individual passed checks (with build, date, device and limits), generated from J.checksConfirmed so the

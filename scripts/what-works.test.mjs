@@ -168,7 +168,7 @@ test('what-works.html is up to date with the checklist and keeps its markers', (
 test('the generator repairs a stale page, and --check fails on it first', () => {
   const dir = mkdtempSync(join(tmpdir(), 'beebo-what-works-'));
   try {
-    for (const f of ['what-works.html', 'testing-status.json', 'site-data/checklist-scores.json', 'site-data/feature-check-map.json', 'site-data/feature-directory.json', 'site-data/progress-score.js', 'tools/what-works.mjs']) {
+    for (const f of ['what-works.html', 'testing-status.json', 'site-data/checklist-scores.json', 'site-data/feature-check-map.json', 'site-data/feature-directory.json', 'site-data/progress-score.js', 'site-data/score-progression.json', 'tools/score-progression.mjs', 'tools/what-works.mjs']) {
       mkdirSync(dirname(join(dir, f)), { recursive: true });
       cpSync(join(root, f), join(dir, f));
     }

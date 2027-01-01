@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { featureDirectory, escape as esc, activityMarkup, activityDirectoryMarkup } from './feature-directory.mjs';
+import { loadScoreProgression, scoreProgression, scoreProgressionMarkup } from './score-progression.mjs';
 import progress from '../site-data/progress-score.js';
 import { knownIssueWording } from './feature-work-snapshot.mjs';
 import { featureAuditMarkup, validateReadinessAudit } from './readiness-audit.mjs';
@@ -10,6 +11,7 @@ import { closeoutMarkup } from './feature-closeout.mjs';
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const data = JSON.parse(readFileSync(join(root, 'testing-status.json'), 'utf8'));
 validateReadinessAudit(data);
+const scoreStages = loadScoreProgression(root);
 const check = process.argv.includes('--check');
 const kinds = { CODE: 'Implementation or fixes', DEVICE: 'Device and real-world checks', NICK: 'Owner decision or acceptance', BLOCKED: 'Unresolved prerequisites' };
 const checks = { Built: 'Built', 'Automated tests': 'Automated checks', Emulator: 'Emulator or test-PC checks', 'Real device': 'Real-device checks', 'Real-world check': 'Real-world checks' };
@@ -43,7 +45,7 @@ export function renderFeature(f, entry) {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(f.name)} — Beebo</title><meta name="description" content="${esc(entry.purpose)}"><link rel="stylesheet" href="../assets/feature-detail.css"><script src="../assets/feature-activity.js" defer></script></head>
 <body class="feature-detail-page"><main class="feature-detail-wrap"><nav aria-label="Breadcrumb"><a href="../release-evidence.html#features">All features and progress</a> / <span>${esc(f.name)}</span></nav>
 <header><p class="eyebrow">${esc(f.group)} · ${esc(f.status)}</p><h1>${esc(f.name)}</h1><p class="feature-detail-intro">${esc(entry.purpose)}</p></header>${demo}
-<section class="feature-progress" aria-label="Recorded readiness"><div class="feature-progress-top"><span>Recorded readiness · ${esc(f.status)}</span><strong>${progress.isNotTested(f) ? 'Not tested' : `${f.percentComplete}%`}</strong></div>${progress.isNotTested(f) ? '' : `<progress value="${f.percentComplete}" max="100" aria-label="Recorded readiness">${f.percentComplete}%</progress>`}<p>${progress.breakingIssues(f) ? `${knownIssueWording(f)} recorded.` : f.openIssues ? 'No important open issue recorded.' : 'No open known issue recorded.'} ${progress.isNotTested(f) ? 'This is not a release date or a time estimate.' : 'This score is the same as the feature list. It is not a release date or a time estimate.'}${f.scoreExcluded ? ` <strong>${esc(f.scoreExcluded.label)}: not counted in the group or overall averages.</strong> ${esc(f.scoreExcluded.note)}` : ''}</p>${pointsMarkup(f, data.scoring, esc, 'h2')}${smallIssuesMarkup(f, esc, 'h2')}<p>Evidence record updated: ${esc(f.changedEastern || data.updatedEastern)}. This is the record date, not a new device test.</p></section>
+<section class="feature-progress" aria-label="Recorded readiness"><div class="feature-progress-top"><span>Recorded readiness · ${esc(f.status)}</span><strong>${progress.isNotTested(f) ? 'Not tested' : `${f.percentComplete}%`}</strong></div>${progress.isNotTested(f) ? '' : `<progress value="${f.percentComplete}" max="100" aria-label="Recorded readiness">${f.percentComplete}%</progress>`}<p>${progress.breakingIssues(f) ? `${knownIssueWording(f)} recorded.` : f.openIssues ? 'No important open issue recorded.' : 'No open known issue recorded.'} ${progress.isNotTested(f) ? 'This is not a release date or a time estimate.' : 'This score is the same as the feature list. It is not a release date or a time estimate.'}${f.scoreExcluded ? ` <strong>${esc(f.scoreExcluded.label)}: not counted in the group or overall averages.</strong> ${esc(f.scoreExcluded.note)}` : ''}</p>${scoreProgressionMarkup(scoreProgression(f, data, scoreStages))}${pointsMarkup(f, data.scoring, esc, 'h2')}${smallIssuesMarkup(f, esc, 'h2')}<p>Evidence record updated: ${esc(f.changedEastern || data.updatedEastern)}. This is the record date, not a new device test.</p></section>
 ${featureAuditMarkup(entry.id, f)}
 ${activityMarkup(entry.id)}<p>Activity comes from dated confirmations. A green dot only means a work step was recently confirmed running; it does not mean the feature has passed its checks.</p>
 ${closeoutMarkup(f, esc, "h2")}
