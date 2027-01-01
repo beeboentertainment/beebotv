@@ -4,10 +4,58 @@ import { join } from 'node:path';
 
 const path = 'site-data/score-progression.json';
 const wholeScore = n => Number.isInteger(n) && n >= 0 && n <= 100;
-const day = s => typeof s === 'string' && /^[A-Z][a-z]{2} \d{1,2}, \d{4}$/.test(s) && Number.isFinite(Date.parse(s));
+// Dates are real days, not just a permissive Date.parse string.
+const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function dayKey(s) {
+  const m = typeof s === 'string' && /^([A-Z][a-z]{2}) (\d{1,2}), (\d{4})$/.exec(s);
+  if (!m || !months.includes(m[1])) return null;
+  const date = new Date(Date.UTC(Number(m[3]), months.indexOf(m[1]), Number(m[2])));
+  return date.getUTCFullYear() === Number(m[3]) && date.getUTCMonth() === months.indexOf(m[1])
+    && date.getUTCDate() === Number(m[2]) ? date.toISOString().slice(0,10) : null;
+}
 const stamp = s => typeof s === 'string' && /^[A-Z][a-z]{2} \d{1,2}, \d{4}, \d{1,2}:\d{2} (AM|PM) Eastern$/.test(s);
+const stampDay = s => stamp(s) ? dayKey(s.split(',').slice(0,2).join(',')) : null;
 const testNumber = n => Number.isInteger(n) && n > 0 && n < 100000;
 const build = s => typeof s === 'string' && /^\d{1,4}\.\d{1,4}(?:\.\d{1,4}|\/\d{1,5})$/.test(s);
+const digest = s => typeof s === 'string' && /^sha256:[0-9a-f]{64}$/.test(s);
+const receiptId = s => typeof s === 'string' && /^receipt:[0-9a-f]{64}$/.test(s);
+const fields = ['product','build','testNumber','artifactDigest'];
+const sameArtifact = (a,b) => !!a && !!b && fields.every(k => a[k] === b[k]);
+const sameComponent = (a,b) => sameArtifact(a,b) && a.signedReceipt === b.signedReceipt && a.installedReceipt === b.installedReceipt;
+const sameComponents = (expected,actual) => Array.isArray(actual) && expected.length === actual.length &&
+  expected.every(c => actual.filter(x => sameComponent(c,x)).length === 1);
+
+// Only an approved, check-specific scope may enter this path. There is no fallback
+// inferred from a feature title, a listed check's platform, or an author boolean.
+// 484 is a real paired check: a physical phone on cellular THROUGH Relay to a
+// Windows host, six real fallback starts <=20s, moving picture, pause/seek, restore.
+const CHECK_SCOPES = Object.freeze({
+  '484': Object.freeze({
+    id:'relay-mobile-fallback-v1',
+    name:'On mobile data the phone app plays a film from the home PC through Beebo Relay, with pause and seek',
+    features:Object.freeze(['Beebo Relay (fallback connection)','Away from home (direct, then relay)']),
+    products:Object.freeze(['android','windows']), primary:'android'
+  })
+});
+
+function validateRelayMeasurements(data, result, fail) {
+  if (!data || !Array.isArray(data.starts) || data.starts.length !== 6
+      || !['Pass','Fail','NotRun'].includes(data.pause) || !['Pass','Fail','NotRun'].includes(data.seek)
+      || !['none','observed-and-recorded'].includes(data.rebuffer) || data.handback !== 'restored-direct-route') {
+    fail('484 requires six real starts, playback controls, rebuffer note and restored direct route');
+  }
+  for (const [i, start] of data.starts.entries()) {
+    if (!start || start.attempt !== i+1 || start.route !== 'Beebo Relay' || typeof start.movingPicture !== 'boolean'
+        || (start.movingPicture ? !Number.isFinite(start.secondsToPicture) || start.secondsToPicture < 0 : start.secondsToPicture !== null)) {
+      fail('484 start witness must bind distinct Relay attempt and actual movement/timing');
+    }
+  }
+  const startsPassed = data.starts.every(x => x.movingPicture && x.secondsToPicture <= 20);
+  const controlsPassed = data.pause === 'Pass' && data.seek === 'Pass';
+  if (result === 'Pass' && (!startsPassed || !controlsPassed)) fail('484 pass requires all six fallback starts within 20 seconds and witnessed pause/seek');
+  if (result === 'Fail' && startsPassed && data.pause !== 'Fail' && data.seek !== 'Fail') fail('484 incomplete or unrun controls are not a conclusive failure');
+}
+
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
 export function loadScoreProgression(root) {
@@ -15,33 +63,65 @@ export function loadScoreProgression(root) {
   return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
 }
 
-// Public and test-build evidence never share a score field. A separate test record is
-// accepted only after a release lead binds the exact signed installed build, effective
-// inclusion, and complete listed-check scope to the current public snapshot. That
-// record may resolve only exact matching points/important issues linked to the
-// tested check. Unmapped points, minor issues, caps and missing checks stay open.
-// Nothing here writes back to testing-status.json.
+// The website is an untrusted presentation/shape checker, not an authenticator.
+// A trusted release/evidence producer must privately verify and retain the exact
+// signed and installed artifact receipts, inclusion receipts, physical route logs
+// and mapped test witness, then provide only opaque receipt digests and public-safe
+// artifact SHA-256s. An independent reviewer resolves those opaque digests against
+// the private evidence before a score update. The structural guard below validates
+// cross-references, identities, dates, scope and result; it cannot prove the private
+// receipt contents or verify a signature cryptographically.
+// No private source SHA, workroom link, serial or path belongs in this public file.
+// Receipt kinds: signed-artifact, installed-artifact, check-inclusion, relay-route,
+// mapped-check. All use forPublicSnapshot and date. Targets and row/witness
+// components share product/build/testNumber/artifactDigest/signedReceipt/installedReceipt.
+// Missing/stale/unknown scope yields no verified number; malformed active evidence
+// stops generation. Public score data is never mutated.
 function projectedTest(feature, status, data) {
-  const row = data?.testBuild?.features?.[feature.name];
-  if (!row || data.testBuild.forPublicSnapshot !== status.updatedEastern || row.publicBaselinePercent !== feature.percentComplete) return null;
-  const fail = message => { throw Error(`Invalid test score record for ${feature.name}: ${message}`); };
-  if (!build(row.build) || !day(row.date) || row.signedInstalled !== true
-    || row.effectiveInclusion !== true || row.completeScope !== true) fail('exact signed installed build, date, inclusion and full check scope are required');
-  if (!Array.isArray(row.components) || !row.components.length || row.components.length > 3) fail('name every relevant signed test candidate');
-  const products = new Set();
-  for (const component of row.components) {
-    const { product, build: version, testNumber: sequence } = component || {};
-    if (!['windows','android','auto'].includes(product) || products.has(product) || !build(version) || !testNumber(sequence)) fail('invalid or duplicate candidate component');
-    products.add(product);
-    const active = data.testBuild.targets?.[product];
-    // Stale proof belongs to the retired candidate, not the current one.
-    if (!active || active.build !== version || active.testNumber !== sequence || active.signedInstalledVerified !== true) return null;
+  const test = data?.testBuild;
+  const row = test?.features?.[feature.name];
+  if (!row || test.forPublicSnapshot !== status.updatedEastern || row.publicBaselinePercent !== feature.percentComplete) return null;
+  const fail = message => { throw Error('Invalid test score record for ' + feature.name + ': ' + message); };
+  const publicDay = stampDay(status.updatedEastern), asOf = dayKey(test.asOf), testedOn = dayKey(row.date);
+  const today = new Date().toISOString().slice(0,10);
+  if (!publicDay || !asOf || !testedOn || asOf > today || asOf < publicDay || testedOn < publicDay || testedOn > asOf || !build(row.build)) {
+    fail('real test date in current public evidence window and exact check build required');
   }
-  if (row.components[0].build !== row.build) fail('primary candidate build must match the check build');
-  const publicBuilds = [status.currentRelease?.windows,
-    status.currentRelease?.android && `${status.currentRelease.android}/${status.currentRelease.androidBuild}`,
-    status.currentRelease?.auto && `${status.currentRelease.auto}/${status.currentRelease.autoBuild}`];
-  if (row.components.some(component => publicBuilds.includes(component.build))) fail('public build is not a separate test candidate');
+  if (!Array.isArray(row.components) || !row.components.length || row.components.length > 3) fail('name every required signed test candidate');
+  const components = row.components;
+  const products = new Set();
+  const publicBuilds = {
+    windows:status.currentRelease?.windows,
+    android:status.currentRelease?.android && (status.currentRelease.android + '/' + status.currentRelease.androidBuild),
+    auto:status.currentRelease?.auto && (status.currentRelease.auto + '/' + status.currentRelease.autoBuild)
+  };
+  function receipt(ref, kind) {
+    if (!receiptId(ref)) fail('opaque ' + kind + ' receipt reference required');
+    const r = Object.hasOwn(test.receipts || {},ref) && test.receipts[ref];
+    const d = dayKey(r?.date);
+    if (!r || r.kind !== kind || r.forPublicSnapshot !== status.updatedEastern || !d || d < publicDay || d > testedOn) {
+      fail('missing, wrong-kind, stale or out-of-window ' + kind + ' receipt');
+    }
+    return r;
+  }
+  for (const c of components) {
+    const { product, build:version, testNumber:sequence, artifactDigest, signedReceipt, installedReceipt } = c || {};
+    if (!['windows','android','auto'].includes(product) || products.has(product) || !build(version) || !testNumber(sequence)
+        || !digest(artifactDigest) || !receiptId(signedReceipt) || !receiptId(installedReceipt) || signedReceipt === installedReceipt) {
+      fail('exact unique candidate product/build/test number, signed artifact digest and distinct signed/installed receipts required');
+    }
+    products.add(product);
+    if (publicBuilds[product] === version) fail('public build is not a separate test candidate');
+    const active = test.targets?.[product];
+    if (!active) fail('no current eligible candidate target for ' + product);
+    // A row for a retired artifact is stale, never promoted to the new candidate.
+    if (!sameComponent(c,active)) return null;
+    const signed = receipt(signedReceipt,'signed-artifact'), installed = receipt(installedReceipt,'installed-artifact');
+    if (!sameArtifact(c,signed) || signed.result !== 'Verified'
+        || !sameArtifact(c,installed) || installed.result !== 'Verified' || installed.signedReceipt !== signedReceipt
+        || dayKey(installed.date) < dayKey(signed.date)) fail('signed and installed artifact receipt identities, outcome or order disagree');
+  }
+  if (components[0].build !== row.build) fail('primary candidate build must match the check build');
   if (!Array.isArray(row.checks) || !row.checks.length) fail('explicit listed check outcomes required');
   const hypothetical = structuredClone(feature);
   const checks = new Map((hypothetical.listedChecks || []).map(c => [String(c.id), c]));
@@ -49,8 +129,36 @@ function projectedTest(feature, status, data) {
   const breaking = hypothetical.issueReview?.breaking || [], points = hypothetical.openPoints || [];
   // Never use unverified arbitrary text/indices to remove an open issue.
   for (const r of row.checks) {
+    if (!r || typeof r !== 'object') fail('malformed listed check outcome');
     const id = String(r.id), c = checks.get(id);
     if (!c || seen.has(id) || !['Pass','Fail'].includes(r.result)) fail('unknown/duplicate check or nonconclusive result');
+    const spec = Object.hasOwn(CHECK_SCOPES,id) && CHECK_SCOPES[id];
+    if (!spec || c.name !== spec.name || !spec.features.includes(feature.name)) fail('no approved exact component/scope mapping for listed check');
+    if (products.size !== spec.products.length || !spec.products.every(p => products.has(p)) || components[0].product !== spec.primary) {
+      fail('484 requires exact paired Android and Windows candidates');
+    }
+    const witness = receipt(r.witnessReceipt,'mapped-check');
+    if (witness.checkId !== id || witness.scope !== spec.id || witness.result !== r.result || witness.date !== row.date
+        || !sameComponents(components,witness.components)) fail('mapped check witness must match exact check, scope, outcome, date and component receipts');
+    // Effective inclusion is checked per artifact, including both sides of 484.
+    for (const component of components) {
+      const signed = receipt(component.signedReceipt,'signed-artifact');
+      const installed = receipt(component.installedReceipt,'installed-artifact');
+      if (dayKey(installed.date) > dayKey(witness.date)) fail('check cannot predate installed artifact');
+      const inclusion = receipt(witness.inclusionReceipts?.[component.product],'check-inclusion');
+      if (!sameArtifact(component,inclusion) || inclusion.checkId !== id || inclusion.scope !== spec.id
+          || inclusion.signedReceipt !== component.signedReceipt || inclusion.result !== 'Verified effective inclusion'
+          || dayKey(inclusion.date) < dayKey(signed.date)) {
+        fail('missing/mismatched verified effective check inclusion per component');
+      }
+    }
+    const route = receipt(witness.routeReceipt,'relay-route');
+    if (route.checkId !== id || route.scope !== spec.id || route.date !== row.date
+        || route.environment !== 'physical-phone-and-windows-host' || route.connection !== 'mobile-data' || route.wifi !== 'off'
+        || route.route !== 'Beebo Relay' || !sameComponents(components,route.components)) {
+      fail('484 requires actual mobile Relay route witness for the same exact component receipts');
+    }
+    validateRelayMeasurements(witness.measurements,r.result,fail);
     seen.add(id); c.result = r.result; c.build = row.build; c.date = row.date;
     for (const key of ['resolveIssues','resolvePoints']) {
       const targets = r[key] || [];
